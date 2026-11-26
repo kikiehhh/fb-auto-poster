@@ -20,6 +20,7 @@ from datetime import datetime
 from pathlib import Path
 
 import episode
+import hook_gen
 import post_one
 import youtube_upload
 
@@ -577,7 +578,12 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
 
-    def _append(text: str, prefix: str, default_kind: str | None = None) -> float:
+    def _append(
+        text: str,
+        prefix: str,
+        default_kind: str | None = None,
+        speed: float | None = None,
+    ) -> float:
         nonlocal cursor
         sub = work / prefix
         if sub.exists():
@@ -586,10 +592,11 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
         wav, srt, dur, tl = episode.render_script_with_pauses(
             text, voice_name, sub, prefix, default_kind=default_kind,
         )
-        if LISTICLE_VOICE_SPEED and abs(LISTICLE_VOICE_SPEED - 1.0) >= 0.01:
+        tempo = LISTICLE_VOICE_SPEED if speed is None else speed
+        if tempo and abs(tempo - 1.0) >= 0.01:
             cues_u = episode._parse_srt_cues(srt)
             wav, cues_u, tl, dur = episode.apply_playback_speed(
-                wav, cues_u, tl, LISTICLE_VOICE_SPEED,
+                wav, cues_u, tl, tempo,
             )
             srt = episode._format_srt(cues_u)
         if dur < 1.0:
@@ -604,6 +611,32 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
             cues.append((start + cursor, end + cursor, tx))
         cursor += dur
         return dur
+
+    hook_info = topic.get("hook_info")
+    if not isinstance(hook_info, dict):
+        hook_fact = {
+            "id": topic.get("id"),
+            "title": topic.get("title"),
+            "hook": topic.get("title"),
+            "script": clean_script(str(topic.get("title") or "")),
+            "intro": clean_script(str(topic.get("title") or "")),
+            "items": topic.get("items") or [],
+        }
+        hook_info = hook_gen.generate_hook(hook_fact)
+        topic["hook_info"] = hook_info
+    spoken_hook = clean_script(str(hook_info.get("spoken") or topic.get("title") or ""))
+    if spoken_hook:
+        _append(spoken_hook, "hook", default_kind="hook")
+        sil_h = work / "hook_gap.wav"
+        episode._make_silence(sil_h, 0.22)
+        parts.append(sil_h)
+        cursor += 0.22
+        cta_speed = min(1.65, LISTICLE_VOICE_SPEED * 1.06)
+        _append(hook_gen.opening_cta("youtube"), "cta_open", default_kind="cta", speed=cta_speed)
+        sil_c = work / "cta_open_gap.wav"
+        episode._make_silence(sil_c, 0.28)
+        parts.append(sil_c)
+        cursor += 0.28
 
     intro = clean_script(str(topic.get("intro") or ""))
     if not intro:
@@ -624,6 +657,18 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
         if not body:
             raise post_one.PostError(f"Naskah kosong pada bagian {i+1}.")
         _append(f"Yang {ordinal}, {title}. {body}", f"item{i}")
+
+    sil_end = work / "cta_end_gap.wav"
+    episode._make_silence(sil_end, 0.35)
+    parts.append(sil_end)
+    cursor += 0.35
+    cta_speed = min(1.65, LISTICLE_VOICE_SPEED * 1.06)
+    _append(
+        hook_gen.ending_cta("youtube", hook_info if isinstance(hook_info, dict) else {}),
+        "cta_end",
+        default_kind="cta",
+        speed=cta_speed,
+    )
 
     sil = work / "outro_gap.wav"
     outro_gap = episode.OUTRO_GAP / max(LISTICLE_OUTRO_SPEED, 0.5)
@@ -853,15 +898,47 @@ def stitch_video(paths: list[Path], timeline: list[dict], work: Path) -> Path:
     return dest
 
 
-def write_ass_wide(srt: Path, dest: Path, duration: float, font_name: str = "EB Garamond") -> None:
+def write_ass_wide(
+    srt: Path,
+    dest: Path,
+    duration: float,
+    font_name: str = "EB Garamond",
+    overlays: dict | None = None,
+) -> None:
+    overlays = overlays or {}
     raw = srt.read_text(encoding="utf-8") if srt.is_file() else ""
     timeline = episode.load_timeline(srt)
     events: list[str] = []
+    hook_text = str(overlays.get("hook_text") or "").strip()
+    hook_end = float(overlays.get("hook_end") or (2.0 if hook_text else 0.0))
     logo_start = None
+    hook_kinds_end = 0.0
+    cta_ranges: list[tuple[float, float]] = list(overlays.get("cta_ranges") or [])
+    if not cta_ranges:
+        evs = [e for e in timeline if e.get("kind") == "cta"]
+        # Group contiguous CTA events into ranges (open + end).
+        block = None
+        for ev in evs:
+            st, en = float(ev["start"]), float(ev["end"])
+            if block is None:
+                block = [st, en]
+            elif st <= block[1] + 0.8:
+                block[1] = en
+            else:
+                cta_ranges.append((block[0], block[1]))
+                block = [st, en]
+        if block:
+            cta_ranges.append((block[0], block[1]))
     for ev in timeline:
         if ev.get("kind") == "logo":
             logo_start = float(ev.get("start") or 0)
-            break
+        if ev.get("kind") == "hook":
+            hook_kinds_end = max(hook_kinds_end, float(ev.get("end") or 0))
+    hold_until = max(hook_end, hook_kinds_end) if hook_text else 0.0
+
+    def in_cta(t0: float) -> bool:
+        return any(st - 0.05 <= t0 <= en + 0.05 for st, en in cta_ranges)
+
     for m in episode._SRT_BLOCK.finditer(raw):
         text = m.group(4).strip()
         if not text:
@@ -869,6 +946,10 @@ def write_ass_wide(srt: Path, dest: Path, duration: float, font_name: str = "EB 
         start = episode._ts_to_sec(m.group(2))
         end = max(episode._ts_to_sec(m.group(3)), start + 0.2)
         if logo_start is not None and start >= logo_start - 0.05:
+            continue
+        if hold_until and start < hold_until - 0.05:
+            continue
+        if in_cta(start):
             continue
         cap = re.sub(r"\s+", " ", text.replace("\\N", " ").replace("\n", " ")).upper()
         style = "Punch" if episode._is_punch_at(timeline, start) else "Caption"
@@ -878,6 +959,33 @@ def write_ass_wide(srt: Path, dest: Path, duration: float, font_name: str = "EB 
             f"Dialogue: 0,{episode._sec_to_ass(start)},{episode._sec_to_ass(end)},"
             f"{style},,0,0,0,,{{\\an5}}{episode._ass_escape(cap)}"
         )
+    hook_font = str(overlays.get("hook_font") or episode.hook_font_family(episode.find_hook_font()))
+    if hook_text:
+        hold = min(max(hook_end or 2.0, 1.2), 2.4)
+        tags = episode.hook_ass_tags(WIDTH, HEIGHT, hold)
+        events.insert(
+            0,
+            f"Dialogue: 5,0:00:00.00,{episode._sec_to_ass(hold)},"
+            f"Hook,,0,0,0,,{tags}{episode._ass_escape(hook_text)}",
+        )
+    sticker = str(overlays.get("sticker") or hook_gen.sticker_label("youtube"))
+    last_i = len(cta_ranges) - 1
+    use_ass_sticker = not overlays.get("skip_ass_sticker", True)
+    for i, (st, en) in enumerate(cta_ranges):
+        en = max(en, st + 2.5)
+        if i == last_i:
+            en = max(en, float(duration))
+        sx, sy = WIDTH // 2, int(HEIGHT * 0.86)
+        stag = (
+            f"{{\\an2\\pos({sx},{sy})\\fad(120,160)"
+            f"\\fscx80\\fscy80\\t(0,200,\\fscx108\\fscy108)"
+            f"\\t(200,320,\\fscx100\\fscy100)}}"
+        )
+        if use_ass_sticker:
+            events.append(
+                f"Dialogue: 4,{episode._sec_to_ass(st)},{episode._sec_to_ass(en)},"
+                f"Sticker,,0,0,0,,{stag}{episode._ass_escape(sticker)}"
+            )
     if logo_start is not None:
         lend = max(duration, logo_start + episode.LOGO_DUR)
         events.append(
@@ -896,6 +1004,8 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Caption,{font_name},36,&H00D2E4EC,&H000000FF,&H64000000,&H80000000,0,0,0,0,100,100,1.0,0,1,0,2,5,70,70,40,1
 Style: Punch,{font_name},44,&H00D2E4EC,&H000000FF,&H40000000,&H80000000,0,0,0,0,100,100,1.5,0,1,1,3,5,70,70,40,1
 Style: Logo,{font_name},58,&H00D2E4EC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,3.0,0,1,3,4,5,70,70,40,1
+Style: Hook,{hook_font},52,&H0000F5FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,1.0,0,1,8,3,8,40,40,0,1
+Style: Sticker,{hook_font},28,&H00FFFFFF,&H000000FF,&H00220FB0,&H80000000,1,0,0,0,100,100,1.4,0,1,5,2,2,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -903,7 +1013,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     dest.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
 
 
-def mux_long(video: Path, voice: Path, music: Path, srt: Path, dest: Path, font: str | None) -> None:
+
+def mux_long(video: Path, voice: Path, music: Path, srt: Path, dest: Path, font: str | None, overlays: dict | None = None) -> None:
     vo_dur = episode.ffprobe_duration(voice)
     out_dur = vo_dur
     fade = min(episode.FADE_SEC, 1.2)
@@ -952,21 +1063,73 @@ def mux_long(video: Path, voice: Path, music: Path, srt: Path, dest: Path, font:
             font_name = "Liberation Serif"
         elif font and "garamond" not in low:
             font_name = Path(font).stem.replace("-Regular", "").replace("_", " ")
-        write_ass_wide(srt, ass, out_dur, font_name=font_name)
+        overlays = dict(overlays or {})
+        hook_info = overlays.get("hook_info") or {}
+        if not overlays.get("hook_text"):
+            overlays["hook_text"] = str(hook_info.get("screen") or hook_info.get("spoken") or "").strip()
+        if not overlays.get("sticker"):
+            overlays["sticker"] = hook_gen.sticker_label("youtube")
+        if not overlays.get("hook_font"):
+            overlays["hook_font"] = episode.hook_font_family(episode.find_hook_font())
+        write_ass_wide(srt, ass, out_dur, font_name=font_name, overlays=overlays)
 
         captioned = work / "captioned.mp4"
-        fontsdir = str((BASE / "fonts").resolve())
+        fontdir = episode.gather_fonts_dir(
+            work / "fonts", font, episode.find_hook_font(), episode.find_font(),
+        )
         episode._run_ffmpeg([
             "ffmpeg", "-y",
             "-i", str(video),
             "-t", f"{out_dur:.3f}",
-            "-vf", f"ass={ass.as_posix()}:fontsdir={fontsdir}",
+            "-vf", f"ass={ass.as_posix()}:fontsdir={fontdir.as_posix()}",
             "-an",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
             "-pix_fmt", "yuv420p", "-r", "30",
             "-movflags", "+faststart",
             str(captioned),
         ], timeout=600)
+
+        try:
+            sticker = episode.render_cta_sticker(work / "cta_sticker.png", "youtube", width=720, height=180)
+            timeline = episode.load_timeline(srt)
+            ranges: list[tuple[float, float]] = []
+            block = None
+            for ev in timeline:
+                if ev.get("kind") != "cta":
+                    continue
+                st, en = float(ev["start"]), float(ev["end"])
+                if block is None:
+                    block = [st, en]
+                elif st <= block[1] + 0.8:
+                    block[1] = en
+                else:
+                    ranges.append((block[0], block[1]))
+                    block = [st, en]
+            if block:
+                ranges.append((block[0], block[1]))
+            if ranges:
+                # Hold the last sticker through the logo / end card.
+                last = ranges[-1]
+                ranges[-1] = (last[0], max(last[1], float(out_dur)))
+                enable = "+".join(f"between(t,{st:.3f},{en:.3f})" for st, en in ranges)
+                first = ranges[0][0]
+                stamped = work / "stickered.mp4"
+                ov = (
+                    f"[1:v]format=rgba,scale=560:-1,"
+                    f"fade=t=in:st={first:.3f}:d=0.20:alpha=1[st];"
+                    f"[0:v][st]overlay=x=(W-w)/2:y=H-h-70:enable='{enable}'[v]"
+                )
+                episode._run_ffmpeg([
+                    "ffmpeg", "-y", "-i", str(captioned), "-loop", "1", "-t", f"{out_dur:.3f}", "-i", str(sticker),
+                    "-filter_complex", ov, "-map", "[v]", "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                    "-pix_fmt", "yuv420p", "-r", "30",
+                    str(stamped),
+                ], timeout=300)
+                if stamped.is_file() and stamped.stat().st_size > 1000:
+                    captioned = stamped
+        except Exception as exc:  # noqa: BLE001
+            log("WARN", f"Long-form CTA sticker skipped: {exc}")
 
         episode._run_ffmpeg([
             "ffmpeg", "-y",
@@ -1013,8 +1176,12 @@ def build_title(topic: dict) -> str:
 
 def build_description(topic: dict) -> tuple[str, list[str]]:
     heading = build_title(topic)
+    hook_info = topic.get("hook_info") if isinstance(topic.get("hook_info"), dict) else {}
+    hook_line = str(hook_info.get("spoken") or "").strip()
+    prompt = str(hook_info.get("comment_prompt") or "Tulis pendapatmu di komentar!").strip()
     lines = [
-        heading,
+        hook_line or heading,
+        "Subscribe, like, dan komen. " + prompt,
         "Semua kisah dalam video ini disusun dari fakta yang bisa dilacak, dengan narasi berbahasa Indonesia.",
         "",
         "Bagian dalam episode ini:",
@@ -1072,20 +1239,195 @@ def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list
     return voice, srt, timeline, vo_dur
 
 
+
+def _local_wide_clip() -> Path:
+    for name in ("src.mp4", "test_inspire.mp4", "test_upgrade.mp4"):
+        p = BASE / name
+        if p.is_file() and p.stat().st_size > 10_000:
+            return p
+    raise post_one.PostError("Tidak ada klip lokal untuk sampel CTA panjang.")
+
+
+def render_cta_excerpt(topic: dict, dest: Path, work: Path) -> dict:
+    """Short 16:9 excerpt: hook + opening CTA + a taste of the intro + ending CTA."""
+    episode.apply_voice_candidate("v1")
+    hook_fact = {
+        "id": topic.get("id"),
+        "title": topic.get("title"),
+        "hook": topic.get("title"),
+        "script": clean_script(str(topic.get("title") or "")),
+        "intro": clean_script(str(topic.get("title") or "")),
+        "items": topic.get("items") or [],
+    }
+    hook_info = hook_gen.generate_hook(hook_fact)
+    topic["hook_info"] = hook_info
+    intro = clean_script(str(topic.get("intro") or ""))
+    # Keep a single introductory sentence so the sample stays short.
+    teaser = re.split(r"(?<=[.!?…])\s+", intro)[0].strip() if intro else ""
+    voice_name = episode.NARRATOR_VOICE
+    parts: list[Path] = []
+    timeline: list[dict] = []
+    cues: list[tuple[float, float, str]] = []
+    cursor = 0.0
+
+    def add(text: str, prefix: str, kind: str | None, speed: float) -> None:
+        nonlocal cursor
+        sub = work / prefix
+        if sub.exists():
+            shutil.rmtree(sub, ignore_errors=True)
+        sub.mkdir(parents=True)
+        wav, srt, dur, tl = episode.render_script_with_pauses(
+            text, voice_name, sub, prefix, default_kind=kind,
+        )
+        if speed and abs(speed - 1.0) >= 0.01:
+            cues_u = episode._parse_srt_cues(srt)
+            wav, cues_u, tl, dur = episode.apply_playback_speed(wav, cues_u, tl, speed)
+            srt = episode._format_srt(cues_u)
+        parts.append(wav)
+        for ev in tl:
+            ev = dict(ev)
+            ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
+            ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
+            timeline.append(ev)
+        for start, end, tx in episode._parse_srt_cues(srt):
+            cues.append((start + cursor, end + cursor, tx))
+        cursor += dur
+
+    spoken_hook = clean_script(str(hook_info.get("spoken") or topic.get("title") or ""))
+    add(spoken_hook, "hook", "hook", LISTICLE_VOICE_SPEED)
+    sil = work / "g1.wav"
+    episode._make_silence(sil, 0.22)
+    parts.append(sil)
+    cursor += 0.22
+    cta_speed = min(1.65, LISTICLE_VOICE_SPEED * 1.06)
+    add(hook_gen.opening_cta("youtube"), "cta_open", "cta", cta_speed)
+    if teaser:
+        sil2 = work / "g2.wav"
+        episode._make_silence(sil2, 0.28)
+        parts.append(sil2)
+        cursor += 0.28
+        add(teaser, "teaser", "speech", LISTICLE_VOICE_SPEED)
+    sil3 = work / "g3.wav"
+    episode._make_silence(sil3, 0.35)
+    parts.append(sil3)
+    cursor += 0.35
+    add(hook_gen.ending_cta("youtube", hook_info), "cta_end", "cta", cta_speed)
+    # Signature outro, then a short logo hold.
+    owav, ocues, otl, odur = episode.render_outro_audio(voice_name, work / "outro_parts", "outro")
+    if LISTICLE_OUTRO_SPEED and abs(LISTICLE_OUTRO_SPEED - 1.0) >= 0.01:
+        owav, ocues, otl, odur = episode.apply_playback_speed(
+            owav, ocues, otl, LISTICLE_OUTRO_SPEED,
+        )
+    sil4 = work / "g4.wav"
+    episode._make_silence(sil4, 0.4)
+    parts.append(sil4)
+    cursor += 0.4
+    parts.append(owav)
+    for ev in otl:
+        ev = dict(ev)
+        ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
+        ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
+        timeline.append(ev)
+    for start, end, tx in ocues:
+        cues.append((start + cursor, end + cursor, tx))
+    cursor += odur
+    spoken = work / "spoken.wav"
+    episode._concat_wavs(parts, spoken)
+    spoken_dur = episode.ffprobe_duration(spoken)
+    logo_len = 2.0
+    logo_sil = work / "logo.wav"
+    episode._make_silence(logo_sil, logo_len)
+    padded = work / "padded.wav"
+    episode._concat_wavs([spoken, logo_sil], padded)
+    timeline.append({
+        "start": round(spoken_dur, 3),
+        "end": round(spoken_dur + logo_len, 3),
+        "text": "RAHASIA DUNIA",
+        "kind": "logo",
+    })
+    dest_mp3 = work / "voice.mp3"
+    episode.process_voice(padded, dest_mp3)
+    dest_srt = work / "voice.srt"
+    dest_srt.write_text(episode._format_srt(cues), encoding="utf-8")
+    episode.write_timeline(dest_srt.with_suffix(".timeline.json"), timeline)
+    vo_dur = episode.ffprobe_duration(dest_mp3)
+
+    # Loop a local clip into a 16:9 bed covering the narration.
+    src = _local_wide_clip()
+    picture = work / "picture.mp4"
+    episode._run_ffmpeg([
+        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src),
+        "-t", f"{vo_dur:.3f}",
+        "-vf", (
+            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+            f"crop={WIDTH}:{HEIGHT},{episode.GRADE_VF},fps=30,format=yuv420p"
+        ),
+        "-an",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+        "-pix_fmt", "yuv420p", "-r", "30",
+        str(picture),
+    ], timeout=180)
+    theme = str(topic.get("music") or "mystery")
+    music = post_one.pick_music(theme)
+    mux_long(
+        picture, dest_mp3, music, dest_srt, dest, episode.find_font(),
+        overlays={"hook_info": hook_info},
+    )
+    return {
+        "hook": hook_info.get("spoken"),
+        "hook_screen": hook_info.get("screen"),
+        "hook_style": hook_info.get("style"),
+        "comment_prompt": hook_info.get("comment_prompt"),
+        "duration": episode.ffprobe_duration(dest),
+        "topic_id": topic.get("id"),
+        "title": topic.get("title"),
+    }
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Render and upload one long-form Rahasia Dunia YouTube video")
     p.add_argument("--dry-run", action="store_true", help="Render only; do not upload")
     p.add_argument("--topic", help="Force a listicle id from listicles.json")
     p.add_argument("--force", action="store_true", help="Upload even if today already has a long video")
     p.add_argument("--output", help="Where to write the mp4 (optional)")
+    p.add_argument(
+        "--cta-sample",
+        action="store_true",
+        help="Render a short intro+outro excerpt with hook and CTA overlays; do not upload",
+    )
     return p.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.cta_sample:
+        work = Path(tempfile.mkdtemp(prefix="ytlong_cta_"))
+        try:
+            data = load_long_posted()
+            topic = pick_listicle(used_topic_ids(data), getattr(args, "topic", None))
+            dest = Path(args.output).expanduser().resolve() if args.output else work / "cta_excerpt.mp4"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            meta = render_cta_excerpt(topic, dest, work)
+            print("CTA_SAMPLE_OK=1", flush=True)
+            print(f"TOPIC_ID={meta.get('topic_id') or ''}", flush=True)
+            print(f"HOOK={meta.get('hook') or ''}", flush=True)
+            print(f"HOOK_SCREEN={str(meta.get('hook_screen') or '').replace(chr(10), ' / ')}", flush=True)
+            print(f"HOOK_STYLE={meta.get('hook_style') or ''}", flush=True)
+            print(f"COMMENT_PROMPT={meta.get('comment_prompt') or ''}", flush=True)
+            print(f"DURATION={meta.get('duration'):.3f}", flush=True)
+            print(f"OUTPUT={dest}", flush=True)
+            return 0
+        except Exception as exc:  # noqa: BLE001
+            log("ERROR", f"CTA sample failed: {type(exc).__name__}: {exc}")
+            print(f"ERROR={type(exc).__name__}: {exc}", flush=True)
+            return 1
+        finally:
+            out = Path(args.output).expanduser().resolve() if args.output else None
+            if not (out and work in out.parents):
+                shutil.rmtree(work, ignore_errors=True)
     data = load_long_posted()
     existing = todays_video(data)
-    if existing and not args.dry_run and not args.force:
+    if existing and not args.dry_run and not args.force and not args.cta_sample:
         log(
             "INFO",
             f"Skipping long-form; {today_wita()} already has "
@@ -1125,7 +1467,7 @@ def main(argv: list[str] | None = None) -> int:
         font = episode.find_font()
         dest = Path(args.output).expanduser().resolve() if args.output else work / "yt_long.mp4"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        mux_long(picture, voice, music, srt, dest, font)
+        mux_long(picture, voice, music, srt, dest, font, overlays={"hook_info": topic.get("hook_info") or {}})
         duration = enforce_duration(dest)
         print(f"DURATION={duration:.3f}", flush=True)
         print(f"THEME={theme}", flush=True)

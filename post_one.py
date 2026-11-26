@@ -39,6 +39,7 @@ def _bootstrap_venv() -> None:
 _bootstrap_venv()
 
 import episode
+import hook_gen
 
 BASE = Path(__file__).resolve().parent
 SECRETS = BASE / "secrets"
@@ -871,6 +872,52 @@ def collect_clips_for_theme(api_key: str, theme: str, used: set[int], want: int 
     return found[:want], last_query
 
 
+def clip_striking_score(hit: dict) -> float:
+    """Prefer a sharp, popular clip as the opening visual (no dead air on a weak shot)."""
+    videos = hit.get("videos") or {}
+    best = videos.get("large") or videos.get("medium") or videos.get("small") or videos.get("tiny") or {}
+    try:
+        pixels = int(best.get("width") or 0) * int(best.get("height") or 0)
+    except (TypeError, ValueError):
+        pixels = 0
+    try:
+        views = float(hit.get("views") or 0)
+    except (TypeError, ValueError):
+        views = 0.0
+    try:
+        likes = float(hit.get("likes") or 0)
+    except (TypeError, ValueError):
+        likes = 0.0
+    dur = duration_of(hit)
+    dur_bonus = 1200.0 if 8 <= dur <= 40 else (400.0 if dur >= 5 else 0.0)
+    return pixels + likes * 80.0 + min(views, 2_000_000) * 0.02 + dur_bonus
+
+
+def sort_hits_striking_first(hits: list[dict]) -> list[dict]:
+    return sorted(hits, key=clip_striking_score, reverse=True)
+
+
+def _cta_windows(srt: Path) -> tuple[float | None, float | None]:
+    timeline = episode.load_timeline(srt)
+    evs = [e for e in timeline if e.get("kind") == "cta"]
+    if not evs:
+        return None, None
+    return float(evs[0]["start"]), float(evs[-1]["end"])
+
+
+def _short_overlays(hook: dict, platform: str, srt: Path) -> dict:
+    cta_start, cta_end = _cta_windows(srt)
+    return {
+        "hook_text": str(hook.get("screen") or hook.get("spoken") or "").strip(),
+        "hook_end": episode.HOOK_ONSCREEN,
+        "hook_font": episode.hook_font_family(episode.find_hook_font()),
+        "sticker": hook_gen.sticker_label(platform),
+        "platform": platform,
+        "cta_start": cta_start,
+        "cta_end": cta_end,
+    }
+
+
 def assemble_episode(
     theme: str,
     hits: list[dict],
@@ -880,24 +927,45 @@ def assemble_episode(
 ) -> dict:
     """Download 4-8 clips, narrate, caption, mix music; write dest. Does not post."""
     script = str(fact.get("script") or "").strip()
-    hook = str(fact.get("hook") or "").strip()
     if not script:
         raise PostError("Fact script is empty")
-    vo = workdir / "voice.mp3"
-    srt = workdir / "voice.srt"
+    hook_info = hook_gen.generate_hook(fact)
+    hook = str(hook_info.get("spoken") or fact.get("hook") or "").strip()
+    comment_prompt = str(hook_info.get("comment_prompt") or "")
+    cta_yt = hook_gen.spoken_cta("youtube", hook_info)
+    cta_social = hook_gen.spoken_cta("social", hook_info)
+    log(
+        "INFO",
+        f"Hook style={hook_info.get('style')} source={hook_info.get('source')} "
+        f"fact={fact.get('id')}",
+    )
+    vo = workdir / "voice_social.mp3"
+    srt = workdir / "voice_social.srt"
+    vo_yt = workdir / "voice_yt.mp3"
+    srt_yt = workdir / "voice_yt.srt"
+    voice_cache = {"dir": str(workdir / "vo_cache")}
     try:
-        voice = episode.synthesize_voice(script, vo, srt)
+        # YouTube take first so the visual timeline matches the slightly longer
+        # "subscribe" CTA; the social take reuses hook/fact/outro audio.
+        voice = episode.synthesize_voice(
+            script, vo_yt, srt_yt,
+            hook=hook, cta=cta_yt, cache=voice_cache,
+        )
+        episode.synthesize_voice(
+            script, vo, srt,
+            hook=hook, cta=cta_social, cache=voice_cache,
+        )
     except Exception as exc:
         raise PostError(f"Narasi TTS gagal: {exc}") from exc
-    vo_dur = episode.ffprobe_duration(vo)
+    vo_dur = episode.ffprobe_duration(vo_yt)
     log("INFO", f"TTS voice={voice} rate={episode.TTS_RATE} pitch={episode.TTS_PITCH} duration={vo_dur:.1f}s fact={fact.get('id')}")
     if vo_dur < 8:
         raise PostError(f"Voice-over too short ({vo_dur:.1f}s)")
-    # pick 4-8 matching clips
+    # pick 4-8 matching clips; the most striking shot opens the video.
     n = len(hits)
     if n < episode.MIN_CLIPS:
         raise PostError(f"Need at least {episode.MIN_CLIPS} matching clips, got {n}")
-    picks = hits[:episode.MAX_CLIPS]
+    picks = sort_hits_striking_first(hits)[:episode.MAX_CLIPS]
     paths: list[Path] = []
     durs: list[float] = []
     for hit in picks:
@@ -908,7 +976,7 @@ def assemble_episode(
         d = duration_of(hit) or episode.ffprobe_duration(raw)
         paths.append(raw)
         durs.append(float(d))
-    timeline = episode.load_timeline(srt)
+    timeline = episode.load_timeline(srt_yt)
     shots = episode.plan_visual_shots(timeline) if timeline else []
     clip_shots = [s for s in shots if s.get("kind") in ("clip", "logo")]
     if not shots:
@@ -951,9 +1019,17 @@ def assemble_episode(
         raise PostError("Musik latar gagal dipilih; video tanpa musik tidak akan dirender.")
     log("INFO", f"Background music={music.name} theme={theme} (ducked under VO, {episode.MUSIC_DUCK_DB} dB)")
     font = episode.find_font()
+    dest_yt = dest.with_name(dest.stem + "_yt.mp4")
     try:
         try:
-            episode.mux_voice_music_captions(stitched, vo, music, srt, dest, font)
+            episode.mux_voice_music_captions(
+                stitched, vo, music, srt, dest, font,
+                overlays=_short_overlays(hook_info, "social", srt),
+            )
+            episode.mux_voice_music_captions(
+                stitched, vo_yt, music, srt_yt, dest_yt, font,
+                overlays=_short_overlays(hook_info, "youtube", srt_yt),
+            )
         except Exception as exc:
             raise PostError(f"Audio mix/narasi gagal (video tanpa suara bicara tidak akan diunggah): {exc}") from exc
         try:
@@ -972,6 +1048,8 @@ def assemble_episode(
         raise PostError(f"ffmpeg assemble failed: {exc}") from exc
     if not dest.is_file() or dest.stat().st_size < 1000:
         raise PostError("Assembled video missing")
+    if not dest_yt.is_file() or dest_yt.stat().st_size < 1000:
+        raise PostError("YouTube Short mix missing")
     ok, report = audio_stream_ok(dest)
     if not ok:
         raise PostError(f"Assembled video has no audible audio: {report}")
@@ -980,12 +1058,26 @@ def assemble_episode(
         "voice": voice,
         "fact_id": fact.get("id"),
         "hook": hook,
+        "hook_screen": hook_info.get("screen"),
+        "hook_style": hook_info.get("style"),
+        "hook_source": hook_info.get("source"),
+        "comment_prompt": comment_prompt,
         "script": script,
         "music": music.name if music else None,
         "clip_ids": [int(h["id"]) for h in used_hits],
         "n_clips": len(used_hits),
         "vo_duration": round(vo_dur, 2),
         "audio": report,
+        "video_social": str(dest),
+        "video_yt": str(dest_yt),
+        "caption": hook_gen.caption_block(
+            hook, HASHTAGS.get(theme) or "#RahasiaDunia",
+            platform="social", comment_prompt=comment_prompt,
+        ),
+        "caption_yt": hook_gen.caption_block(
+            hook, HASHTAGS.get(theme) or "#RahasiaDunia",
+            platform="youtube", comment_prompt=comment_prompt,
+        ),
     }
 
 
@@ -1192,10 +1284,17 @@ def convert_vertical(src: Path, dest: Path, theme: str | None = None) -> str | N
     return music.name if music else None
 
 
-def build_caption(theme: str, hook: str | None = None) -> str:
+def build_caption(
+    theme: str,
+    hook: str | None = None,
+    comment_prompt: str | None = None,
+    platform: str = "social",
+) -> str:
     line = (hook or "").strip() or random.choice(CAPTIONS[theme])
     tags = HASHTAGS[theme]
-    return f"{line}\n\n{tags}\n\nVideo: Pixabay\nMusik: FreePD (CC0)"
+    return hook_gen.caption_block(
+        line, tags, platform=platform, comment_prompt=comment_prompt or "",
+    )
 
 
 def graph_post_form(path: str, token: str, fields: dict[str, str], timeout: int = 60) -> dict:
@@ -1377,7 +1476,16 @@ def make_episode(
     meta = assemble_episode(theme, hits, fact, workdir, dest)
     meta["theme"] = theme
     meta["query"] = query
-    meta["caption"] = build_caption(theme, meta.get("hook"))
+    meta["caption"] = build_caption(
+        theme, meta.get("hook"),
+        comment_prompt=str(meta.get("comment_prompt") or ""),
+        platform="social",
+    )
+    meta["caption_yt"] = build_caption(
+        theme, meta.get("hook"),
+        comment_prompt=str(meta.get("comment_prompt") or ""),
+        platform="youtube",
+    )
     return meta
 
 
@@ -1406,6 +1514,8 @@ def record_from_meta(meta: dict, reel: dict | None, story_result: dict | None) -
         "query": meta.get("query"),
         "fact_id": meta.get("fact_id"),
         "hook": meta.get("hook"),
+        "hook_style": meta.get("hook_style"),
+        "comment_prompt": meta.get("comment_prompt"),
         "voice": meta.get("voice"),
         "music": meta.get("music"),
         "vo_duration": meta.get("vo_duration"),
@@ -1525,11 +1635,18 @@ def run_dry_run(theme: str | None = None, output: Path | None = None, fact_id: s
                 meta = make_episode(theme_name, api_key, sub, records, tmp, forced_fact=fact_id, theme_locked=bool(theme))
                 if keep_output and tmp != dest:
                     dest.write_bytes(tmp.read_bytes())
+                yt_video = Path(meta.get("video_yt") or tmp)
+                if keep_output and yt_video.is_file() and yt_video.resolve() != dest.resolve():
+                    dest.write_bytes(yt_video.read_bytes())
                 print("DRY_RUN_OK=1", flush=True)
                 print(f"THEME={meta.get('theme')}", flush=True)
                 print(f"QUERY={meta.get('query')}", flush=True)
                 print(f"FACT_ID={meta.get('fact_id')}", flush=True)
                 print(f"HOOK={meta.get('hook')}", flush=True)
+                print(f"HOOK_SCREEN={str(meta.get('hook_screen') or '').replace(chr(10), ' / ')}", flush=True)
+                print(f"HOOK_STYLE={meta.get('hook_style') or ''}", flush=True)
+                print(f"HOOK_SOURCE={meta.get('hook_source') or ''}", flush=True)
+                print(f"COMMENT_PROMPT={meta.get('comment_prompt') or ''}", flush=True)
                 print(f"CLIPS={','.join(str(i) for i in meta.get('clip_ids') or [])}", flush=True)
                 print(f"VOICE={meta.get('voice')}", flush=True)
                 print(f"TTS_RATE={episode.TTS_RATE}", flush=True)
@@ -1735,6 +1852,10 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
     script = str(meta.get("script") or "")
     theme = str(meta.get("theme") or "")
     tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
+    comment_prompt = str(meta.get("comment_prompt") or "")
+    yt_video = Path(meta.get("video_yt") or video)
+    if not yt_video.is_file():
+        yt_video = video
     already_yt = current_slot_youtube(load_posted())
     if already_yt:
         prev = already_yt.get("youtube") or {}
@@ -1754,7 +1875,9 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
         }
         youtube_upload.write_job_summary(yt)
     else:
-        yt = youtube_upload.publish_youtube_short(BASE, video, hook, script, tags)
+        yt = youtube_upload.publish_youtube_short(
+            BASE, yt_video, hook, script, tags, comment_prompt=comment_prompt,
+        )
         youtube_upload.write_job_summary(yt)
     if yt.get("kind") == "invalid_grant" or (not yt.get("ok") and not yt.get("skipped") and yt.get("kind") == "auth"):
         mailer.send_alert(

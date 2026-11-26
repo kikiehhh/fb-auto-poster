@@ -1,0 +1,646 @@
+"""Curiosity-gap hooks and short CTAs for Rahasia Dunia Shorts and long-form.
+
+Hooks are generated per fact by an LLM (Gemini, then Groq, then OpenRouter)
+and fall back to templates built only from the fact itself. Never invent
+numbers or claims that are not in the source. Style rotation is stored in
+hook_history.json.
+"""
+from __future__ import annotations
+
+import json
+import os
+import random
+import re
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+HISTORY_PATH = BASE / "hook_history.json"
+HISTORY_LIMIT = 24
+
+STYLES = ("nggak_tahu", "ilmuwan", "jangan_skip", "question", "number")
+
+# Only distinctive quantities — bare words like "satu" appear in normal
+# Indonesian and must not trigger a "shocking number" hook on their own.
+_NUM_WORD_RE = re.compile(
+    r"(?i)(?:\d+(?:[.,]\d+)?|"
+    r"\bseper(?:lima|tiga|empat)\b|\bsetengah\b|"
+    r"\b(?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas)"
+    r"\s+(?:persen|sendok|meter|kilometer|km|tahun|hari|detik|jam|juta|miliar|ribu|kg)\b|"
+    r"\b(?:ratusan|ribuan|jutaan|miliaran|triliunan)\b|"
+    r"\b\d+\s*(?:%|persen)\b)"
+)
+_STOP = {
+    "yang", "dan", "atau", "di", "ke", "dari", "ini", "itu", "ada", "adalah",
+    "dengan", "untuk", "pada", "atau", "karena", "kalau", "kalo", "kamu",
+    "kita", "mereka", "bisa", "tidak", "nggak", "gak", "sudah", "akan",
+    "dalam", "juga", "lebih", "hanya", "saat", "oleh", "seperti", "agar",
+    "para", "the", "of", "a", "an", "to", "in", "on", "is", "are", "yang",
+    "pun", "nya", "lah", "kah", "punya", "bukan", "jadi", "serta", "namun",
+    "tapi", "lalu", "kemudian", "setelah", "sebelum", "masih", "telah",
+}
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def word_count(text: str) -> int:
+    return len([w for w in re.split(r"\s+", (text or "").strip()) if w])
+
+
+def normalize(text: str) -> str:
+    t = (text or "").replace("...", "…").strip()
+    t = re.sub(r"\s+", " ", t)
+    return t
+
+
+def fact_source_text(fact: dict, extra: str = "") -> str:
+    parts = [
+        str(fact.get("hook") or ""),
+        str(fact.get("script") or ""),
+        str(fact.get("title") or ""),
+        str(fact.get("intro") or ""),
+        extra or "",
+    ]
+    items = fact.get("items") or []
+    if isinstance(items, list):
+        for it in items[:3]:
+            if isinstance(it, dict):
+                parts.append(str(it.get("title") or ""))
+                parts.append(str(it.get("script") or "")[:400])
+    return normalize(" ".join(p for p in parts if p))
+
+
+def extract_numbers(text: str) -> list[str]:
+    found = _NUM_WORD_RE.findall(text or "")
+    out: list[str] = []
+    seen: set[str] = set()
+    for n in found:
+        key = n.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(n)
+    return out
+
+
+def content_tokens(text: str) -> set[str]:
+    toks = re.findall(r"[A-Za-zÀ-ÿ0-9]+", (text or "").lower())
+    return {t for t in toks if len(t) >= 4 and t not in _STOP}
+
+
+def wrap_screen(text: str, max_lines: int = 2, max_chars: int = 22) -> str:
+    """Pack hook text into at most two short lines."""
+    text = normalize(text)
+    text = text.replace("\n", " ")
+    if not text:
+        return ""
+    words = text.split(" ")
+    lines: list[str] = []
+    buf = ""
+    for w in words:
+        trial = (buf + " " + w).strip()
+        if buf and len(trial) > max_chars and len(lines) < max_lines - 1:
+            lines.append(buf)
+            buf = w
+        else:
+            buf = trial
+    if buf:
+        lines.append(buf)
+    if len(lines) > max_lines:
+        # fold overflow into the last allowed line, then trim.
+        head, rest = lines[: max_lines - 1], " ".join(lines[max_lines - 1 :])
+        lines = head + [rest]
+    lines = lines[:max_lines]
+    # hard trim a runaway last line
+    if lines and len(lines[-1]) > max_chars + 8:
+        cut = lines[-1][: max_chars + 8]
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0]
+        lines[-1] = cut.rstrip(" ,;:") + "…"
+    return "\n".join(lines)
+
+
+def load_history(path: Path | None = None) -> list[dict]:
+    p = path or HISTORY_PATH
+    if not p.is_file():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    if isinstance(data, dict):
+        rows = data.get("hooks") or []
+    elif isinstance(data, list):
+        rows = data
+    else:
+        rows = []
+    return [r for r in rows if isinstance(r, dict)]
+
+
+def save_history(rows: list[dict], path: Path | None = None) -> None:
+    p = path or HISTORY_PATH
+    keep = rows[-HISTORY_LIMIT:]
+    payload = {"hooks": keep}
+    p.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def recent_styles(history: list[dict], n: int = 4) -> list[str]:
+    out: list[str] = []
+    for row in reversed(history):
+        s = str(row.get("style") or "")
+        if s:
+            out.append(s)
+        if len(out) >= n:
+            break
+    return out
+
+
+def pick_style(fact: dict, history: list[dict] | None = None) -> str:
+    history = history if history is not None else load_history()
+    recent = recent_styles(history)
+    source = fact_source_text(fact)
+    has_number = bool(extract_numbers(source))
+    ranked = list(STYLES)
+    random.shuffle(ranked)
+    # Prefer a style that was not just used, and skip "number" if no number.
+    def ok(style: str) -> bool:
+        if style == "number" and not has_number:
+            return False
+        return style not in recent[:3]
+
+    for style in ranked:
+        if ok(style):
+            return style
+    for style in STYLES:
+        if style != "number" or has_number:
+            if style not in recent[:1]:
+                return style
+    return "question" if not has_number else "number"
+
+
+def _core_claim(fact: dict) -> str:
+    hook = normalize(str(fact.get("hook") or ""))
+    script = normalize(str(fact.get("script") or ""))
+    intro = normalize(str(fact.get("intro") or ""))
+    title = normalize(str(fact.get("title") or ""))
+    raw = hook or intro or title
+    if not raw:
+        m = re.split(r"(?<=[.!?…])\s+", script)
+        raw = m[0] if m else script
+    raw = raw.rstrip(" .")
+    # Keep a short, concrete clause.
+    words = raw.split()
+    if len(words) > 16:
+        raw = " ".join(words[:16]).rstrip(" ,;:") + "…"
+    return raw
+
+
+def _number_phrase(fact: dict) -> str | None:
+    source = fact_source_text(fact)
+    # Prefer a sentence that actually contains a number.
+    sentences = re.split(r"(?<=[.!?…])\s+", source)
+    for sent in sentences:
+        if extract_numbers(sent) and 4 <= word_count(sent) <= 28:
+            words = sent.split()
+            if len(words) > 16:
+                sent = " ".join(words[:16]).rstrip(" ,;:") + "…"
+            return sent.rstrip(" .")
+    nums = extract_numbers(source)
+    if not nums:
+        return None
+    core = _core_claim(fact)
+    return f"{core} — {nums[0]}"
+
+
+def fallback_comment_prompt(fact: dict) -> str:
+    source = fact_source_text(fact).lower()
+    if any(w in source for w in ("percaya", "mitos", "dikira", "ternyata")):
+        return "Kamu percaya nggak? Tulis di komentar!"
+    if any(w in source for w in ("lebih", "terbesar", "tertinggi", "paling")):
+        return "Menurutmu fakta ini wajar, atau justru aneh? Komen di bawah!"
+    if extract_numbers(source):
+        return "Angka ini bikin kaget nggak? Tulis di komentar!"
+    return "Kamu sudah tahu ini? Tulis di komentar!"
+
+
+def fallback_hook(fact: dict, style: str | None = None) -> dict:
+    """Build a curiosity hook strictly from the fact text."""
+    style = style or pick_style(fact)
+    core = _core_claim(fact)
+    core_l = core[0].lower() + core[1:] if core and core[0].isupper() and (len(core) < 2 or not core[1].isupper()) else core
+    number_phrase = _number_phrase(fact)
+
+    if style == "number" and not number_phrase:
+        style = "jangan_skip"
+
+    spoken = ""
+    if style == "nggak_tahu":
+        spoken = f"Kamu pasti nggak tahu, {core_l}."
+    elif style == "ilmuwan":
+        spoken = f"Ilmuwan sampai bingung soal ini: {core_l}."
+    elif style == "jangan_skip":
+        if number_phrase and extract_numbers(number_phrase):
+            num = extract_numbers(number_phrase)[0]
+            spoken = f"Jangan skip, angka {num} ini bikin merinding."
+        else:
+            spoken = f"Jangan skip, fakta ini bikin merinding: {core_l}."
+    elif style == "question":
+        base = core.rstrip(" .?!")
+        if base.endswith("?"):
+            spoken = base if base[0].isupper() else base[0].upper() + base[1:]
+            if not spoken.endswith("?"):
+                spoken += "?"
+        else:
+            spoken = f"Tahukah kamu, {core_l.rstrip(' .?!')}?"
+    elif style == "number":
+        spoken = f"Angkanya bikin merinding: {number_phrase}."
+    else:
+        spoken = f"Kamu pasti nggak tahu, {core_l}."
+        style = "nggak_tahu"
+
+    spoken = normalize(spoken)
+    if word_count(spoken) > 22:
+        words = spoken.split()
+        spoken = " ".join(words[:22]).rstrip(" ,;:") + ("?" if style == "question" else ".")
+    screen = _screen_from_spoken(spoken, style, fact)
+    return {
+        "style": style,
+        "spoken": spoken,
+        "screen": screen,
+        "comment_prompt": fallback_comment_prompt(fact),
+        "source": "fallback",
+    }
+
+
+def _screen_from_spoken(spoken: str, style: str, fact: dict) -> str:
+    text = normalize(spoken).rstrip(" .")
+    # Prefer a tighter on-screen line than the full spoken sentence.
+    if style == "nggak_tahu":
+        text = re.sub(r"(?i)^kamu pasti nggak tahu,?\s*", "Kamu pasti nggak tahu…\n", text)
+        if "\n" not in text:
+            text = "Kamu pasti nggak tahu…\n" + _core_claim(fact)
+    elif style == "ilmuwan":
+        text = "Ilmuwan sampai bingung…\n" + _core_claim(fact)
+    elif style == "jangan_skip":
+        nums = extract_numbers(spoken) or extract_numbers(fact_source_text(fact))
+        if nums:
+            text = f"Jangan skip…\nAngka {nums[0]} bikin merinding"
+        else:
+            text = "Jangan skip…\nFakta ini bikin merinding"
+    elif style == "question":
+        text = spoken
+    elif style == "number":
+        phrase = _number_phrase(fact) or spoken
+        # Keep the number inside a real clause, not a lone digit on line two.
+        text = wrap_screen(phrase)
+    # If the helper already inserted a newline, wrap each line loosely.
+    if "\n" in text:
+        parts: list[str] = []
+        for raw in text.split("\n"):
+            p = normalize(raw)
+            if not p:
+                continue
+            if len(p) > 28:
+                cut = p[:28]
+                if " " in cut:
+                    cut = cut.rsplit(" ", 1)[0]
+                p = cut.rstrip(" ,;:") + "…"
+            parts.append(p)
+            if len(parts) == 2:
+                break
+        return "\n".join(parts)
+    return wrap_screen(text)
+
+
+def hook_is_faithful(hook: dict, fact: dict) -> bool:
+    spoken = normalize(str(hook.get("spoken") or ""))
+    screen = normalize(str(hook.get("screen") or "").replace("\n", " "))
+    if not spoken or not screen:
+        return False
+    if word_count(spoken) < 5 or word_count(spoken) > 24:
+        return False
+    screen_lines = [ln for ln in str(hook.get("screen") or "").splitlines() if ln.strip()]
+    if not screen_lines or len(screen_lines) > 2:
+        return False
+    source = fact_source_text(fact)
+    # Any number used in the hook must already appear in the fact.
+    for blob in (spoken, screen):
+        for num in extract_numbers(blob):
+            if num.lower() not in source.lower():
+                return False
+    tokens = content_tokens(spoken) | content_tokens(screen)
+    if tokens and not (tokens & content_tokens(source)):
+        # Allow style-only wrappers when the core claim is very short, but
+        # still require at least one overlapping stem from the original hook.
+        origin = content_tokens(str(fact.get("hook") or "")) | content_tokens(str(fact.get("title") or ""))
+        if not (tokens & origin):
+            return False
+    # No crude clickbait that promises something the fact does not mention.
+    banned = ("gratis", "klik link", "giveaway", "100%", "dijamin")
+    low = (spoken + " " + screen).lower()
+    if any(b in low for b in banned):
+        return False
+    return True
+
+
+def _looks_like_repeat(hook: dict, history: list[dict]) -> bool:
+    spoken = normalize(str(hook.get("spoken") or "")).lower()
+    for row in history[-8:]:
+        prev = normalize(str(row.get("spoken") or "")).lower()
+        if prev and prev == spoken:
+            return True
+    return False
+
+
+def _parse_llm_json(text: str) -> dict | None:
+    raw = (text or "").strip()
+    if not raw:
+        return None
+    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.I | re.S).strip()
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start < 0 or end <= start:
+        return None
+    try:
+        data = json.loads(raw[start : end + 1])
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(data, dict):
+        return None
+    return data
+
+
+def _llm_prompt(fact: dict, style: str, recent: list[str]) -> str:
+    source = fact_source_text(fact)
+    # Keep the prompt compact so fallback providers stay cheap.
+    return (
+        "Buat hook singkat bahasa Indonesia untuk video Shorts fakta dunia.\n"
+        "Gaya yang diminta: "
+        f"{style}.\n"
+        "Aturan:\n"
+        "- 1 kalimat lisan (8-16 kata) yang bikin penasaran, tanpa berbohong.\n"
+        "- Hook HARUS sesuai fakta di bawah. Jangan menambah angka, nama, atau klaim baru.\n"
+        "- Teks layar maksimal 2 baris, pendek, huruf bisa kapital, tanpa emoji.\n"
+        "- Jangan mengulang template yang baru dipakai: "
+        f"{', '.join(recent) or '(belum ada)'}.\n"
+        "- Tambahkan pertanyaan ajakan komentar yang relevan (contoh: "
+        "'Kamu percaya nggak? Tulis di komentar!').\n"
+        "- Jawaban HANYA JSON: "
+        '{"style":"","spoken":"","screen":"","comment_prompt":""}\n\n'
+        f"Gaya referensi: nggak_tahu = 'Kamu pasti nggak tahu...'; "
+        "ilmuwan = 'Ilmuwan sampai bingung...'; "
+        "jangan_skip = 'Jangan skip, nomor/angka ini bikin merinding'; "
+        "question = pertanyaan; number = menonjolkan angka yang memang ada di fakta.\n\n"
+        f"FAKTA:\n{source[:1200]}"
+    )
+
+
+def _http_json(url: str, payload: dict, headers: dict, timeout: int = 12) -> dict:
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        # Do not include response body; it may echo request metadata.
+        raise RuntimeError(f"LLM HTTP {exc.code}") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise RuntimeError("LLM network error") from exc
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("LLM returned non-JSON") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError("LLM returned unexpected payload")
+    return data
+
+
+def _env_key(*names: str) -> str:
+    for name in names:
+        val = (os.environ.get(name) or "").strip()
+        if val:
+            return val
+    return ""
+
+
+def _gemini_complete(prompt: str) -> str:
+    key = _env_key("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")
+    if not key:
+        raise RuntimeError("no gemini key")
+    models = [
+        os.environ.get("HOOK_GEMINI_MODEL") or "gemini-2.5-flash",
+        "gemini-2.0-flash",
+    ]
+    last = "gemini failed"
+    for model in models:
+        model = (model or "").strip()
+        if not model:
+            continue
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent?key={key}"
+        )
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.8, "maxOutputTokens": 256},
+        }
+        headers = {"Content-Type": "application/json"}
+        try:
+            data = _http_json(url, payload, headers)
+        except RuntimeError as exc:
+            last = str(exc)
+            continue
+        cands = data.get("candidates") or []
+        parts: list[str] = []
+        if cands and isinstance(cands[0], dict):
+            content = cands[0].get("content") or {}
+            for part in content.get("parts") or []:
+                if isinstance(part, dict) and part.get("text"):
+                    parts.append(str(part["text"]))
+        text = "\n".join(parts).strip()
+        if text:
+            return text
+        last = "empty gemini text"
+    raise RuntimeError(last)
+
+
+def _openai_compat_complete(prompt: str, env_name: str, base: str, models_env: str, default_models: str) -> str:
+    key = _env_key(env_name)
+    if not key:
+        raise RuntimeError(f"no {env_name}")
+    models = [m.strip() for m in (os.environ.get(models_env) or default_models).split(",") if m.strip()]
+    last = "compat failed"
+    for model in models:
+        url = base.rstrip("/") + "/chat/completions"
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "Kamu penulis hook Shorts. Jawab JSON saja."},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.8,
+            "max_tokens": 256,
+        }
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {key}",
+        }
+        try:
+            data = _http_json(url, payload, headers)
+        except RuntimeError as exc:
+            last = str(exc)
+            continue
+        choices = data.get("choices") or []
+        if choices and isinstance(choices[0], dict):
+            msg = choices[0].get("message") or {}
+            text = str(msg.get("content") or "").strip()
+            if text:
+                return text
+        last = "empty compat text"
+    raise RuntimeError(last)
+
+
+def llm_hook_text(prompt: str) -> str:
+    """Try Gemini, then Groq, then OpenRouter. Never logs secrets."""
+    errors: list[str] = []
+    try:
+        return _gemini_complete(prompt)
+    except RuntimeError as exc:
+        errors.append(f"gemini:{exc}")
+    try:
+        return _openai_compat_complete(
+            prompt,
+            "GROQ_API_KEY",
+            "https://api.groq.com/openai/v1",
+            "GROQ_MODELS",
+            "openai/gpt-oss-120b,llama-3.3-70b-versatile,openai/gpt-oss-20b",
+        )
+    except RuntimeError as exc:
+        errors.append(f"groq:{exc}")
+    try:
+        return _openai_compat_complete(
+            prompt,
+            "OPENROUTER_API_KEY",
+            "https://openrouter.ai/api/v1",
+            "OPENROUTER_MODELS",
+            "meta-llama/llama-3.3-70b-instruct:free,google/gemini-2.0-flash-exp:free",
+        )
+    except RuntimeError as exc:
+        errors.append(f"openrouter:{exc}")
+    raise RuntimeError("all LLM providers failed: " + "; ".join(errors))
+
+
+def generate_hook(
+    fact: dict,
+    *,
+    history_path: Path | None = None,
+    use_llm: bool = True,
+    record: bool = True,
+) -> dict:
+    """Return spoken/screen hook + comment prompt. Always succeeds via fallback."""
+    history = load_history(history_path)
+    style = pick_style(fact, history)
+    hook: dict | None = None
+    if use_llm:
+        try:
+            raw = llm_hook_text(_llm_prompt(fact, style, recent_styles(history)))
+            data = _parse_llm_json(raw) or {}
+            cand = {
+                "style": str(data.get("style") or style).strip() or style,
+                "spoken": normalize(str(data.get("spoken") or "")),
+                "screen": str(data.get("screen") or "").strip(),
+                "comment_prompt": normalize(str(data.get("comment_prompt") or "")),
+                "source": "llm",
+            }
+            if cand["screen"] and "\n" not in cand["screen"]:
+                cand["screen"] = wrap_screen(cand["screen"])
+            if not cand["comment_prompt"]:
+                cand["comment_prompt"] = fallback_comment_prompt(fact)
+            if hook_is_faithful(cand, fact) and not _looks_like_repeat(cand, history):
+                hook = cand
+        except (RuntimeError, TimeoutError, OSError):
+            hook = None
+    if hook is None:
+        # Try a couple of fallback styles if the first is a recent repeat.
+        tried: set[str] = set()
+        for cand_style in (style, *STYLES):
+            if cand_style in tried:
+                continue
+            tried.add(cand_style)
+            cand = fallback_hook(fact, cand_style)
+            if hook_is_faithful(cand, fact) and not _looks_like_repeat(cand, history):
+                hook = cand
+                break
+        if hook is None:
+            hook = fallback_hook(fact, style)
+    hook["fact_id"] = fact.get("id") or fact.get("topic_id") or ""
+    hook["screen"] = hook.get("screen") or wrap_screen(hook["spoken"])
+    hook["spoken"] = normalize(hook["spoken"])
+    hook["comment_prompt"] = normalize(hook.get("comment_prompt") or fallback_comment_prompt(fact))
+    if record:
+        history.append({
+            "id": hook.get("fact_id"),
+            "style": hook.get("style"),
+            "spoken": hook.get("spoken"),
+            "screen": hook.get("screen"),
+            "source": hook.get("source"),
+            "at": _now_iso(),
+        })
+        save_history(history, history_path)
+    return hook
+
+
+def spoken_cta(platform: str, hook: dict) -> str:
+    """Short energetic end CTA. YouTube uses subscribe; others use follow.
+
+    The comment prompt lives in captions and descriptions so the spoken
+    line stays short enough for the 60s Shorts budget.
+    """
+    if platform == "youtube":
+        return "Kalau kamu penasaran, subscribe, like, dan komen."
+    return "Kalau kamu penasaran, follow, like, dan komen."
+
+
+def opening_cta(platform: str = "youtube") -> str:
+    """Very short mid-intro CTA for long-form (~after the hook)."""
+    if platform == "youtube":
+        return "Sebelum lanjut, subscribe, like, dan komen kalau kamu penasaran."
+    return "Sebelum lanjut, follow, like, dan komen kalau kamu penasaran."
+
+
+def ending_cta(platform: str, hook: dict) -> str:
+    prompt = normalize(str((hook or {}).get("comment_prompt") or "Tulis pendapatmu di komentar!"))
+    if platform == "youtube":
+        lead = "Kalau kamu suka, subscribe, like, dan komen."
+    else:
+        lead = "Kalau kamu suka, follow, like, dan komen."
+    if word_count(lead) + word_count(prompt) <= 24:
+        return f"{lead} {prompt}"
+    return lead
+
+
+def caption_block(
+    hook_line: str,
+    theme_tags: str,
+    *,
+    platform: str,
+    comment_prompt: str = "",
+) -> str:
+    line = normalize(hook_line) or "Rahasia Dunia"
+    if platform == "youtube":
+        cta = "Subscribe, like, dan komen."
+    else:
+        cta = "Follow, like, dan komen."
+    prompt = normalize(comment_prompt)
+    mid = f"{cta} {prompt}".strip()
+    tags = (theme_tags or "#RahasiaDunia").strip()
+    return f"{line}\n\n{mid}\n\n{tags}\n\nVideo: Pixabay\nMusik: FreePD (CC0)"
+
+
+def sticker_label(platform: str) -> str:
+    if platform == "youtube":
+        return "SUBSCRIBE  &  LIKE"
+    return "FOLLOW  &  LIKE"

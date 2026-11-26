@@ -16,7 +16,7 @@ Isi setiap episode:
   1. *Jika kalian belum mengikuti kami, mungkin ini akan jadi terakhir kita bertemu.*
   2. *Tapi jika kalian sudah mengikuti kami, selamat, anda sedang berkembang setiap saat.*
 - **Musik latar** (CC0, sesuai tema) yang selalu ada dan tetap kedengaran di sela narasi
-- **Keterangan Facebook** memakai hook fakta tersebut; judul YouTube memakai hook yang sama plus `#Shorts`
+- **Keterangan Facebook** memakai hook fakta tersebut; judul YouTube memakai hook yang sama plus `#Shorts`. Setiap Short dibuka hook rasa penasaran (teks besar 0–2 detik + narasi Ardi yang sama), lalu ditutup ajakan singkat: di YouTube *subscribe, like, dan komen* plus stiker di layar; di Facebook, Instagram, dan TikTok kata *follow* dipakai sebagai gantinya. Video panjang YouTube menambahkan CTA yang sama setelah hook pembuka dan di outro. Hook dibuat per fakta (LLM dengan cadangan templat) dan tidak boleh menambah klaim yang tidak ada di naskah.
 
 Tema dipilih acak: **space**, **mystery** (sejarah dan tempat), **nature**, **ocean**, **tubuh**, dan **sains**. Klip Pixabay dipilih dari kata kunci khusus tiap fakta (yang paling spesifik dulu), supaya gambar sesuai narasi; fakta tanpa cukup footage yang cocok dilewati. Bank fakta ada di `facts.json`. Topik yang sudah tayang tidak diulang: `ocean-gurita`, `mystery-tentara-terakota`, dan `mystery-petra`. Jika narasi atau musik latar gagal terdengar di hasil mix, proses **dibatalkan** dan tidak ada unggahan. Fakta dan klip yang sudah dipakai tercatat di `posted.json` agar tidak diulang. Tiap hari WITA ada dua slot (pagi 05.00–15.59, malam 16.00–04.59 hari berikutnya). Jika slot itu sudah ada Reel yang sukses, unggahan berikutnya dilewati supaya jadwal GitHub yang telat atau cadangan tidak dobel-posting.
 

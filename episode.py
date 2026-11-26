@@ -197,6 +197,16 @@ FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 )
 
+# Bold sans for the opening hook and CTA sticker (not used for body captions).
+HOOK_FONT_CANDIDATES = (
+    "/usr/share/fonts/truetype/sand-box/google/Bebas Neue/BebasNeue-Regular.ttf",
+    "/usr/share/fonts/truetype/sand-box/google/Be Vietnam Pro/BeVietnamPro-ExtraBold.ttf",
+    "/usr/share/fonts/truetype/sand-box/google/Barlow/Barlow-Black.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+)
+LOGO_DUR_WITH_HOOK = 2.0
+HOOK_ONSCREEN = 2.0
+
 
 def apply_voice_preset(name: str) -> str:
     """Legacy A/B presets. Prefer apply_voice_candidate()."""
@@ -273,6 +283,28 @@ def pick_fact(facts: dict, theme: str, used: set[str]) -> dict:
     if not fresh:
         fresh = pool  # all used; allow a rare repeat rather than failing
     return random.choice(fresh)
+
+
+def find_hook_font() -> str | None:
+    for p in HOOK_FONT_CANDIDATES:
+        if Path(p).is_file():
+            return p
+    return find_font()
+
+
+def hook_font_family(path: str | None) -> str:
+    low = (path or "").lower()
+    if "bebas" in low:
+        return "Bebas Neue"
+    if "vietnam" in low:
+        return "Be Vietnam Pro"
+    if "barlow" in low:
+        return "Barlow"
+    if "dejavu" in low:
+        return "DejaVu Sans"
+    if path:
+        return Path(path).stem.replace("-Regular", "").replace("-ExtraBold", "").replace("_", " ")
+    return "Bebas Neue"
 
 
 def find_font() -> str | None:
@@ -679,6 +711,42 @@ def _make_silence(dest: Path, seconds: float) -> None:
 
 
 
+
+def trim_leading_silence(src: Path, dest: Path, max_trim: float = 0.4) -> float:
+    """Cut dead air at the start of the first spoken take. Returns seconds removed."""
+    r = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-i", str(src),
+            "-af", "silencedetect=noise=-34dB:d=0.08",
+            "-f", "null", "-",
+        ],
+        capture_output=True, text=True, timeout=30,
+    )
+    log = (r.stderr or "") + (r.stdout or "")
+    # If the file starts with silence, silencedetect emits silence_end after the first period.
+    start_trim = 0.0
+    if "silence_start: 0" in log or "silence_start: -0" in log or "silence_start: 0.0" in log:
+        m = re.search(r"silence_end:\s*([0-9.]+)", log)
+        if m:
+            start_trim = float(m.group(1))
+    if start_trim < 0.10:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return 0.0
+    keep_pre = 0.02
+    cut = min(max_trim, max(0.0, start_trim - keep_pre))
+    if cut < 0.10:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return 0.0
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-ss", f"{cut:.3f}", "-i", str(src),
+        "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ])
+    return cut
+
+
 def process_voice(src: Path, dest: Path) -> None:
     """Proximity EQ and a tight, short room; no pitch-down, no hall reverb."""
     af = VOICE_FX or STYLE_FX
@@ -767,6 +835,19 @@ def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]
     is_end = bool(re.search(r"[.!?…]$|\.{3}$", text))
     rate = base_rate
     pitch = base_pitch
+    if kind == "cta":
+        # Same Ardi chain, slightly brighter and faster for the CTA only.
+        rate = base_rate + 8
+        pitch = base_pitch + 10
+        rate = max(-12, min(-5, rate))
+        pitch = max(-6, min(2, pitch))
+        return (f"{rate:+d}%", f"{pitch:+d}Hz")
+    if kind == "hook":
+        rate = base_rate + 4
+        pitch = base_pitch + 5
+        rate = max(-16, min(-8, rate))
+        pitch = max(-14, min(-2, pitch))
+        return (f"{rate:+d}%", f"{pitch:+d}Hz")
     if kind == "punchline":
         rate = base_rate - 5
         pitch = base_pitch - 4
@@ -794,6 +875,13 @@ def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]
 def _gap_after(unit: dict, nxt: dict | None) -> float:
     if nxt is None:
         return 0.0
+    kind = unit.get("kind") or "speech"
+    nxt_kind = nxt.get("kind") or "speech"
+    # Tight hops so the hook starts immediately and the end CTA stays loop-friendly.
+    if kind == "hook":
+        return 0.28
+    if kind == "cta" or nxt_kind == "cta":
+        return 0.32
     if nxt.get("kind") == "punchline":
         return PUNCH_PRE_GAP
     text = str(unit.get("text") or "")
@@ -990,6 +1078,50 @@ def render_outro_audio(
     return dest, cues, timeline, ffprobe_duration(dest)
 
 
+def _shift_events(events: list[dict], offset: float) -> list[dict]:
+    out = []
+    for ev in events:
+        ev = dict(ev)
+        ev["start"] = round(float(ev.get("start") or 0) + offset, 3)
+        ev["end"] = round(float(ev.get("end") or 0) + offset, 3)
+        out.append(ev)
+    return out
+
+
+def _shift_cues(cues: list[tuple[float, float, str]], offset: float) -> list[tuple[float, float, str]]:
+    return [(s + offset, e + offset, tx) for s, e, tx in cues]
+
+
+def _copy_part(src: Path, dest: Path) -> Path:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if src.resolve() != dest.resolve():
+        shutil.copyfile(src, dest)
+    return dest
+
+
+def _render_cached_part(
+    cache: dict | None,
+    key: str,
+    work: Path,
+    render,
+) -> tuple[Path, str, float, list[dict]]:
+    """Reuse a previously rendered hook/fact/outro take when building a second CTA mix."""
+    shared = Path(cache["dir"]) if cache and cache.get("dir") else work
+    rec = (cache or {}).get(key) if cache else None
+    if rec and Path(rec["wav"]).is_file():
+        return Path(rec["wav"]), rec["srt"], float(rec["dur"]), list(rec["timeline"])
+    wav, srt, dur, timeline = render()
+    stored_wav = _copy_part(wav, shared / f"{key}.wav")
+    if cache is not None:
+        cache[key] = {
+            "wav": str(stored_wav),
+            "srt": srt,
+            "dur": dur,
+            "timeline": timeline,
+        }
+    return stored_wav, srt, dur, timeline
+
+
 def synthesize_voice(
     text: str,
     dest_mp3: Path,
@@ -997,15 +1129,30 @@ def synthesize_voice(
     voice: str | None = None,
     include_outro: bool = True,
     include_logo: bool = True,
+    hook: str | None = None,
+    cta: str | None = None,
+    logo_dur: float | None = None,
+    cache: dict | None = None,
 ) -> str:
-    """Generate energetic Indonesian VO, a slightly slower CTA outro, and a logo hold."""
+    """Generate energetic Indonesian VO, a slightly slower CTA outro, and a logo hold.
+
+    Optional `hook` is spoken first (no dead air). Optional `cta` is a short
+    brighter line before the signature outro. Pass a `cache` dict with a `dir`
+    to reuse hook/fact/outro audio when rendering a second platform CTA.
+    """
     fact = _strip_known_outros(text or "")
     fact = PUNCH_RE.sub(lambda m: f" [[{m.group(1).strip()}]] ", fact)
     fact = re.sub(r"\s+", " ", fact).strip()
-    if not fact:
+    hook_text = re.sub(r"\s+", " ", (hook or "").strip())
+    cta_text = re.sub(r"\s+", " ", (cta or "").strip())
+    if hook_text and fact.lower().startswith(hook_text.lower().rstrip(" .")):
+        # Avoid speaking the same opening twice if the script already starts that way.
+        hook_text = ""
+    if not fact and not hook_text:
         raise RuntimeError("Narration text is empty")
     print(
-        f"TTS_SPEED body={VOICE_SPEED} outro={OUTRO_SPEED} include_outro={include_outro}",
+        f"TTS_SPEED body={VOICE_SPEED} outro={OUTRO_SPEED} include_outro={include_outro} "
+        f"hook={int(bool(hook_text))} cta={int(bool(cta_text))}",
         flush=True,
     )
 
@@ -1040,85 +1187,210 @@ def synthesize_voice(
                 )
                 logged_fallback = True
             try:
-                fact_wav, srt_fact, fact_dur, timeline = render_script_with_pauses(
-                    fact, candidate, work, "fact",
-                )
-                if not fact_wav.is_file() or fact_wav.stat().st_size < 1000:
-                    print(f"TTS_EMPTY voice={candidate} candidate={name}", flush=True)
-                    last_exc = RuntimeError(f"empty audio from {candidate}")
-                    continue
-                plain_len = len(PUNCH_RE.sub(r"\1", fact))
-                if fact_dur < 4 and plain_len >= 180:
-                    print(
-                        f"TTS_EMPTY_SHORT voice={candidate} candidate={name} dur={fact_dur:.2f}s",
-                        flush=True,
-                    )
-                    last_exc = RuntimeError(f"audio too short from {candidate}: {fact_dur:.2f}s")
-                    continue
+                parts_wav: list[Path] = []
+                timeline: list[dict] = []
+                cues: list[tuple[float, float, str]] = []
+                cursor = 0.0
+                hook_dur = 0.0
+                fact_dur = 0.0
 
-                parts_wav: list[Path] = [fact_wav]
+                if hook_text:
+                    def _render_hook():
+                        hook_dir = work / "hook"
+                        hook_dir.mkdir(parents=True, exist_ok=True)
+                        return render_script_with_pauses(
+                            hook_text, candidate, hook_dir, "hook", default_kind="hook",
+                        )
+                    hook_wav, hook_srt, hook_dur, hook_tl = _render_cached_part(
+                        cache, f"hook_{candidate}", work, _render_hook,
+                    )
+                    trimmed = work / "hook_trim.wav"
+                    cut = trim_leading_silence(hook_wav, trimmed)
+                    if cut > 0:
+                        hook_wav = trimmed
+                        hook_dur = ffprobe_duration(hook_wav)
+                        hook_srt = _offset_srt(hook_srt, -cut) if hook_srt else hook_srt
+                        hook_tl = _shift_events(hook_tl, -cut)
+                        for ev in hook_tl:
+                            ev["start"] = max(0.0, float(ev["start"]))
+                            ev["end"] = max(ev["start"] + 0.05, float(ev["end"]))
+                        print(f"TTS_HOOK_TRIM cut={cut:.2f}s", flush=True)
+                    parts_wav.append(hook_wav)
+                    timeline.extend(_shift_events(hook_tl, cursor))
+                    cues.extend(_shift_cues(_parse_srt_cues(hook_srt), cursor))
+                    cursor += hook_dur
+                    # Tiny breath only — no dead air after the hook.
+                    gap_h = 0.22
+                    sil_h = work / "hook_gap.wav"
+                    _make_silence(sil_h, gap_h)
+                    parts_wav.append(sil_h)
+                    cursor += gap_h
+
+                if fact:
+                    def _render_fact():
+                        fact_dir = work / "fact"
+                        fact_dir.mkdir(parents=True, exist_ok=True)
+                        return render_script_with_pauses(
+                            fact, candidate, fact_dir, "fact",
+                        )
+                    fact_wav, srt_fact, fact_dur, fact_tl = _render_cached_part(
+                        cache, f"fact_{candidate}", work, _render_fact,
+                    )
+                    if not hook_text:
+                        trimmed = work / "fact_trim.wav"
+                        cut = trim_leading_silence(fact_wav, trimmed)
+                        if cut > 0:
+                            fact_wav = trimmed
+                            fact_dur = ffprobe_duration(fact_wav)
+                            srt_fact = _offset_srt(srt_fact, -cut)
+                            fact_tl = _shift_events(fact_tl, -cut)
+                            for ev in fact_tl:
+                                ev["start"] = max(0.0, float(ev["start"]))
+                                ev["end"] = max(ev["start"] + 0.05, float(ev["end"]))
+                            print(f"TTS_FACT_TRIM cut={cut:.2f}s", flush=True)
+                    if not fact_wav.is_file() or fact_wav.stat().st_size < 1000:
+                        print(f"TTS_EMPTY voice={candidate} candidate={name}", flush=True)
+                        last_exc = RuntimeError(f"empty audio from {candidate}")
+                        continue
+                    plain_len = len(PUNCH_RE.sub(r"\1", fact))
+                    if fact_dur < 4 and plain_len >= 180:
+                        print(
+                            f"TTS_EMPTY_SHORT voice={candidate} candidate={name} dur={fact_dur:.2f}s",
+                            flush=True,
+                        )
+                        last_exc = RuntimeError(f"audio too short from {candidate}: {fact_dur:.2f}s")
+                        continue
+                    parts_wav.append(fact_wav)
+                    timeline.extend(_shift_events(fact_tl, cursor))
+                    cues.extend(_shift_cues(_parse_srt_cues(srt_fact), cursor))
+                    fact_start = cursor
+                    cursor += fact_dur
+                else:
+                    fact_start = cursor
+                    srt_fact = ""
+
                 srt_outro = ""
                 gap = 0.0
                 outro_dur = 0.0
-                cursor = fact_dur
+                cta_dur = 0.0
+
+                if cta_text:
+                    gap_c = 0.30
+                    sil_c = work / "cta_pre_gap.wav"
+                    _make_silence(sil_c, gap_c)
+                    parts_wav.append(sil_c)
+                    cursor += gap_c
+                    cta_dir = work / "cta"
+                    cta_dir.mkdir(parents=True, exist_ok=True)
+                    cta_wav, cta_srt, cta_dur, cta_tl = render_script_with_pauses(
+                        cta_text, candidate, cta_dir, "cta", default_kind="cta",
+                    )
+                    if not cta_wav.is_file() or cta_dur < 0.6:
+                        raise RuntimeError("CTA TTS too short")
+                    parts_wav.append(cta_wav)
+                    timeline.extend(_shift_events(cta_tl, cursor))
+                    cues.extend(_shift_cues(_parse_srt_cues(cta_srt), cursor))
+                    cursor += cta_dur
 
                 if include_outro:
                     gap = OUTRO_GAP / max(OUTRO_SPEED, 0.5)
+                    if cta_text:
+                        gap = min(gap, 0.55)
                     silence = work / "gap.wav"
                     _make_silence(silence, gap)
                     parts_wav.append(silence)
                     cursor += gap
-                    owav, outro_cues, outro_tl, odur = render_outro_audio(
-                        candidate, work / "outro_parts", "outro",
+
+                    def _render_outro():
+                        owav, outro_cues, outro_tl, odur = render_outro_audio(
+                            candidate, work / "outro_parts", "outro",
+                        )
+                        return owav, _format_srt(outro_cues), odur, outro_tl
+
+                    owav, srt_outro, odur, outro_tl = _render_cached_part(
+                        cache, f"outro_{candidate}", work, _render_outro,
                     )
                     parts_wav.append(owav)
-                    for ev in outro_tl:
-                        ev = dict(ev)
-                        ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
-                        ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
-                        timeline.append(ev)
-                    outro_cues = [(s, e, tx) for s, e, tx in outro_cues]
-                    srt_outro = _format_srt(outro_cues)
+                    timeline.extend(_shift_events(outro_tl, cursor))
+                    cues.extend(_shift_cues(_parse_srt_cues(srt_outro), cursor))
                     cursor += odur
-                    outro_dur = cursor - fact_dur
+                    outro_dur = odur + gap
 
                     spoken = cursor
+                    logo_len_guess = (
+                        float(logo_dur) if logo_dur is not None
+                        else (LOGO_DUR_WITH_HOOK if (hook_text or cta_text) else LOGO_DUR)
+                    )
+                    voice_budget = max(8.0, MAX_TOTAL - (logo_len_guess if include_logo else 0.0) - 0.15)
                     # Same gentle squeeze the already-uploaded YT Shorts used to stay
                     # under 60s with a full outro. This is part of the reference pace.
-                    if spoken > VOICE_BUDGET and fact_dur > 8:
-                        target = max(8.0, VOICE_BUDGET - (spoken - fact_dur))
-                        tempo = min(1.15, max(1.01, fact_dur / target))
+                    # Only the fact body is sped; hook, CTA, and outro keep their timing.
+                    if spoken > voice_budget and fact_dur > 8:
+                        overflow = spoken - voice_budget
+                        target = max(8.0, fact_dur - overflow)
+                        # Hook, CTA, and outro stay at the posted Ardi pace.
+                        # Only the fact body is sped, up to ~1.85x, so hook+CTA still fit in 60s.
+                        tempo = min(2.4, max(1.01, fact_dur / target))
                         if tempo > 1.02:
                             sped = work / "fact_sped.wav"
-                            _pcm(fact_wav, sped, extra_af=f"atempo={tempo:.4f}")
-                            parts_wav[0] = sped
-                            fact_dur = ffprobe_duration(sped)
-                            scale = 1.0 / tempo
-                            srt_fact = _scale_srt(srt_fact, scale)
-                            body = [e for e in timeline if e.get("kind") in ("speech", "punchline")]
-                            rest = [e for e in timeline if e.get("kind") not in ("speech", "punchline")]
-                            for e in body:
-                                e["start"] = round(e["start"] * scale, 3)
-                                e["end"] = round(e["end"] * scale, 3)
-                            timeline = body + rest
+                            _pcm(fact_wav, sped, extra_af=_atempo_chain(tempo))
+                            # Replace the fact wav in parts (after optional hook + hook gap).
+                            for i, part in enumerate(parts_wav):
+                                if part == fact_wav:
+                                    parts_wav[i] = sped
+                                    break
+                            new_fact_dur = ffprobe_duration(sped)
+                            delta = new_fact_dur - fact_dur
+                            scale = new_fact_dur / max(fact_dur, 0.01)
+                            # Rescale only events that belong to the fact window.
+                            fact_end = fact_start + fact_dur
+                            for ev in timeline:
+                                st = float(ev.get("start") or 0)
+                                if fact_start - 0.02 <= st < fact_end - 0.02 and ev.get("kind") in ("speech", "punchline"):
+                                    ev["start"] = round(fact_start + (st - fact_start) * scale, 3)
+                                    ev["end"] = round(fact_start + (float(ev.get("end") or st) - fact_start) * scale, 3)
+                                elif st >= fact_end - 0.02:
+                                    ev["start"] = round(st + delta, 3)
+                                    ev["end"] = round(float(ev.get("end") or st) + delta, 3)
+                            new_cues = []
+                            for s, e, tx in cues:
+                                if fact_start - 0.02 <= s < fact_end - 0.02:
+                                    new_cues.append((
+                                        fact_start + (s - fact_start) * scale,
+                                        fact_start + (e - fact_start) * scale,
+                                        tx,
+                                    ))
+                                elif s >= fact_end - 0.02:
+                                    new_cues.append((s + delta, e + delta, tx))
+                                else:
+                                    new_cues.append((s, e, tx))
+                            cues = new_cues
+                            fact_dur = new_fact_dur
+                            cursor = cursor + delta
                             print(
                                 f"TTS_BUDGET_SQUEEZE tempo={tempo:.3f} fact={fact_dur:.2f}s",
                                 flush=True,
                             )
 
+                if not parts_wav:
+                    raise RuntimeError("no narration parts to join")
                 concat_wav = work / "concat.wav"
                 _concat_wavs(parts_wav, concat_wav)
                 spoken_dur = ffprobe_duration(concat_wav)
 
-                if include_logo and LOGO_DUR > 0.2:
+                logo_len = (
+                    float(logo_dur) if logo_dur is not None
+                    else (LOGO_DUR_WITH_HOOK if (hook_text or cta_text) else LOGO_DUR)
+                )
+                if include_logo and logo_len > 0.2:
                     sil = work / "logo_silence.wav"
-                    _make_silence(sil, LOGO_DUR)
+                    _make_silence(sil, logo_len)
                     padded = work / "padded.wav"
                     _concat_wavs([concat_wav, sil], padded)
                     concat_wav = padded
                     timeline.append({
                         "start": round(spoken_dur, 3),
-                        "end": round(spoken_dur + LOGO_DUR, 3),
+                        "end": round(spoken_dur + logo_len, 3),
                         "text": "RAHASIA DUNIA",
                         "kind": "logo",
                     })
@@ -1133,23 +1405,14 @@ def synthesize_voice(
                         str(processed),
                     ])
 
-                cues = _parse_srt_cues(srt_fact)
-                if include_outro and srt_outro:
-                    # Offset outro captions to the first outro event if present.
-                    outro_events = [e for e in timeline if e.get("kind") == "outro"]
-                    offset = outro_events[0]["start"] if outro_events else fact_dur + gap
-                    cues.extend(
-                        (s + offset, e + offset, tx)
-                        for s, e, tx in _parse_srt_cues(srt_outro)
-                    )
                 srt_joined = _format_srt(cues)
                 processed_dur = ffprobe_duration(processed)
                 logo_ev = next((e for e in reversed(timeline) if e.get("kind") == "logo"), None)
                 if processed_dur > MAX_TOTAL + 0.05 and logo_ev:
-                    logo_len = float(logo_ev["end"]) - float(logo_ev["start"])
+                    logo_hold = float(logo_ev["end"]) - float(logo_ev["start"])
                     overflow = processed_dur - MAX_TOTAL
                     # Keep at least 1s of logo; this cuts silence, not speech or the CTA.
-                    if overflow <= max(0.0, logo_len - 1.0) + 0.05:
+                    if overflow <= max(0.0, logo_hold - 1.0) + 0.05:
                         trimmed = work / "logo_trimmed.mp3"
                         _run_ffmpeg([
                             "ffmpeg", "-y", "-i", str(processed),
@@ -1158,7 +1421,7 @@ def synthesize_voice(
                             str(trimmed),
                         ])
                         processed = trimmed
-                        logo_ev["end"] = round(float(logo_ev["start"]) + max(1.0, logo_len - overflow), 3)
+                        logo_ev["end"] = round(float(logo_ev["start"]) + max(1.0, logo_hold - overflow), 3)
                         print(
                             f"TTS_LOGO_TRIM overflow={overflow:.2f}s new_logo={logo_ev['end']-logo_ev['start']:.2f}s",
                             flush=True,
@@ -1184,6 +1447,8 @@ def synthesize_voice(
                 write_timeline(dest_srt.with_suffix(".timeline.json"), timeline)
                 min_vo = 12.0 if include_outro else 6.0
                 assert_narration_audible(dest_mp3, label="TTS voice", min_dur=min_vo)
+                if cache is not None:
+                    cache["voice"] = candidate
                 return candidate
             except Exception as exc:  # noqa: BLE001
                 print(f"TTS_CANDIDATE_FAIL voice={candidate}: {exc}", flush=True)
@@ -1191,7 +1456,9 @@ def synthesize_voice(
                 continue
         raise RuntimeError(f"edge-tts failed: {last_exc}")
     finally:
+        # Keep cached hook/fact/outro wavs if the caller provided a durable dir.
         shutil.rmtree(work, ignore_errors=True)
+
 
 
 
@@ -1486,17 +1753,128 @@ def plan_visual_shots(timeline: list[dict]) -> list[dict]:
     return shots
 
 
-def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "EB Garamond") -> None:
-    """Centered small cream serif captions, ALL CAPS, static phrases; logo at the end."""
+def hook_ass_tags(play_w: int, play_h: int, duration: float = 2.0) -> str:
+    """Pop/zoom-in plus a short shake, parked in the upper third."""
+    x = play_w // 2
+    y = int(play_h * 0.22)
+    fade_out = 180 if duration >= 0.8 else 80
+    return (
+        rf"{{\an8\pos({x},{y})\fad(60,{fade_out})"
+        rf"\fscx55\fscy55"
+        rf"\t(0,180,\fscx114\fscy114)"
+        rf"\t(180,300,\fscx100\fscy100)"
+        rf"\t(300,400,\frz3\fscx104\fscy100)"
+        rf"\t(400,500,\frz-3\fscx100\fscy104)"
+        rf"\t(500,600,\frz0\fscx100\fscy100)}}"
+    )
+
+
+def gather_fonts_dir(dest: Path, *font_paths: str | None) -> Path:
+    """Copy caption and hook fonts into one folder so libass can see them."""
+    dest.mkdir(parents=True, exist_ok=True)
+    for src in font_paths:
+        if not src:
+            continue
+        p = Path(src)
+        if not p.is_file():
+            continue
+        target = dest / p.name
+        if not target.is_file():
+            shutil.copyfile(p, target)
+    return dest
+
+
+def render_cta_sticker(dest: Path, platform: str, width: int = 920, height: int = 220) -> Path:
+    """Original subscribe/follow + like pills (not a platform trademark)."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    dest = Path(dest)
+    width = max(480, int(width))
+    height = max(140, int(height))
+    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font_path = find_hook_font() or find_font()
+    font_sz = max(28, int(height * 0.36))
+    try:
+        font = ImageFont.truetype(font_path, font_sz) if font_path else ImageFont.load_default()
+    except (OSError, ValueError):
+        font = ImageFont.load_default()
+
+    pad = int(height * 0.12)
+    gap = int(width * 0.04)
+    # Subscribe/follow takes ~58% of the row, like takes the rest.
+    mid = int(width * 0.60)
+    left_box = (pad, pad, mid - gap // 2, height - pad)
+    right_box = (mid + gap // 2, pad, width - pad, height - pad)
+
+    def pill(xy, fill, outline, text, text_fill, text_x=None):
+        draw.rounded_rectangle(xy, radius=max(18, height // 5), fill=fill, outline=outline, width=max(3, height // 40))
+        bbox = draw.textbbox((0, 0), text, font=font)
+        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        x0, y0, x1, y1 = xy
+        tx = (text_x if text_x is not None else x0 + (x1 - x0 - tw) / 2) - bbox[0]
+        ty = y0 + (y1 - y0 - th) / 2 - bbox[1]
+        draw.text((tx, ty), text, font=font, fill=text_fill)
+
+    left = "SUBSCRIBE" if platform == "youtube" else "FOLLOW"
+    pill(left_box, (176, 18, 34, 255), (255, 245, 230, 255), left, (255, 245, 230, 255))
+
+    # Geometric original thumbs-up on the left of the LIKE pill.
+    x0, y0, x1, y1 = right_box
+    pill(right_box, (255, 245, 230, 255), (20, 16, 12, 255), "LIKE", (20, 16, 12, 255),
+         text_x=x0 + (x1 - x0) * 0.42)
+    bw = max(16, int((y1 - y0) * 0.28))
+    cx = x0 + int((x1 - x0) * 0.18)
+    cy = (y0 + y1) / 2 + int(height * 0.04)
+    # Fist
+    draw.rounded_rectangle((cx - bw, cy - bw * 0.6, cx + bw * 0.7, cy + bw * 0.85), radius=bw * 0.25, fill=(20, 16, 12, 255))
+    # Thumb
+    draw.rounded_rectangle((cx - bw * 0.15, cy - bw * 1.55, cx + bw * 0.7, cy - bw * 0.2), radius=bw * 0.3, fill=(20, 16, 12, 255))
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.save(dest, "PNG")
+    return dest
+
+
+
+def write_ass(
+    srt: Path,
+    dest: Path,
+    duration: float,
+    font_name: str = "EB Garamond",
+    overlays: dict | None = None,
+    play_res: tuple[int, int] = (1080, 1920),
+) -> None:
+    """Centered small cream serif captions, ALL CAPS, static phrases; logo at the end.
+
+    Optional overlays: hook_text (0-2s pop-in), sticker (end CTA), hook_font,
+    hook_end, cta_start, cta_end.
+    """
+    overlays = overlays or {}
+    play_w, play_h = play_res
     raw = srt.read_text(encoding="utf-8") if srt.is_file() else ""
     timeline = load_timeline(srt)
     events: list[str] = []
-    # Main captions from SRT (already phrase-blocked, may still need uppercase).
+    hook_end = float(overlays.get("hook_end") or 0.0)
+    hook_text = str(overlays.get("hook_text") or "").strip()
+    if hook_text:
+        hook_end = hook_end or HOOK_ONSCREEN
     logo_start = None
+    hook_kinds_end = 0.0
+    cta_start = overlays.get("cta_start")
+    cta_end = overlays.get("cta_end")
+    if cta_start is None or cta_end is None:
+        cta_evs = [e for e in timeline if e.get("kind") == "cta"]
+        if cta_evs:
+            cta_start = float(cta_evs[0]["start"])
+            cta_end = float(cta_evs[-1]["end"])
     for ev in timeline:
-        if ev.get("kind") == "logo":
+        kind = ev.get("kind")
+        if kind == "logo":
             logo_start = float(ev.get("start") or 0)
-            break
+        if kind == "hook":
+            hook_kinds_end = max(hook_kinds_end, float(ev.get("end") or 0))
+    caption_hold_until = max(hook_end, hook_kinds_end) if hook_text else 0.0
     for m in _SRT_BLOCK.finditer(raw):
         text = m.group(4).strip()
         if not text:
@@ -1504,6 +1882,13 @@ def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "EB Garam
         start = _ts_to_sec(m.group(2))
         end = max(_ts_to_sec(m.group(3)), start + 0.2)
         if logo_start is not None and start >= logo_start - 0.05:
+            continue
+        if caption_hold_until and start < caption_hold_until - 0.05:
+            continue
+        if (
+            cta_start is not None and cta_end is not None
+            and start >= float(cta_start) - 0.05 and start <= float(cta_end) + 0.05
+        ):
             continue
         cap = re.sub(r"\s+", " ", text.replace("\\N", " ").replace("\n", " ")).upper()
         style = "Punch" if _is_punch_at(timeline, start) or _is_outro_cue(text) else "Caption"
@@ -1513,18 +1898,46 @@ def write_ass(srt: Path, dest: Path, duration: float, font_name: str = "EB Garam
             f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
             f"{style},,0,0,0,,{{\\an5}}{_ass_escape(cap)}"
         )
-    # Logo fade over the final cinematic hold. No other caption on that shot.
+    if hook_text:
+        hold = min(max(float(hook_end or HOOK_ONSCREEN), 1.2), 2.4)
+        tags = hook_ass_tags(play_w, play_h, hold)
+        events.insert(
+            0,
+            f"Dialogue: 5,0:00:00.00,{_sec_to_ass(hold)},"
+            f"Hook,,0,0,0,,{tags}{_ass_escape(hook_text)}",
+        )
+    sticker = str(overlays.get("sticker") or "").strip()
+    if sticker and cta_start is not None and not overlays.get("skip_ass_sticker", True):
+        st = max(0.0, float(cta_start))
+        en = float(cta_end) if cta_end is not None else st + 4.0
+        if logo_start is not None:
+            en = max(en, float(duration))
+        else:
+            en = min(float(duration), max(en, st + 3.0))
+        sx = play_w // 2
+        sy = int(play_h * 0.82)
+        stag = (
+            f"{{\\an2\\pos({sx},{sy})\\fad(120,160)"
+            f"\\fscx80\\fscy80\\t(0,200,\\fscx108\\fscy108)"
+            f"\\t(200,320,\\fscx100\\fscy100)}}"
+        )
+        events.append(
+            f"Dialogue: 4,{_sec_to_ass(st)},{_sec_to_ass(en)},"
+            f"Sticker,,0,0,0,,{stag}{_ass_escape(sticker)}"
+        )
     if logo_start is not None:
-        lend = max(duration, logo_start + LOGO_DUR)
+        lend = max(duration, logo_start + LOGO_DUR_WITH_HOOK)
         events.append(
             f"Dialogue: 0,{_sec_to_ass(logo_start)},{_sec_to_ass(lend)},"
             f"Logo,,0,0,0,,{{\\an5\\fsp10\\fad(900,400)}}{_ass_escape('RAHASIA DUNIA')}"
         )
-    # Cream / off-white: &H00D2E4EC (BGR). Subtle shadow, no heavy outline.
+    hook_font = str(overlays.get("hook_font") or "Bebas Neue")
+    hook_size = 86 if play_h >= 1600 else 58
+    sticker_size = 42 if play_h >= 1600 else 32
     header = f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: {play_w}
+PlayResY: {play_h}
 WrapStyle: 1
 ScaledBorderAndShadow: yes
 
@@ -1533,11 +1946,14 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Caption,{font_name},40,&H00D2E4EC,&H000000FF,&H64000000,&H80000000,0,0,0,0,100,100,1.2,0,1,0,2,5,80,80,0,1
 Style: Punch,{font_name},48,&H00D2E4EC,&H000000FF,&H40000000,&H80000000,0,0,0,0,100,100,1.8,0,1,1,3,5,80,80,0,1
 Style: Logo,{font_name},68,&H00D2E4EC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,4.0,0,1,3,4,5,80,80,0,1
+Style: Hook,{hook_font},{hook_size},&H0000F5FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,1.0,0,1,8,3,8,50,50,0,1
+Style: Sticker,{hook_font},{sticker_size},&H00FFFFFF,&H000000FF,&H00220FB0,&H80000000,1,0,0,0,100,100,1.6,0,1,5,2,2,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     dest.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+
 
 
 def _is_punch_at(timeline: list[dict], t0: float) -> bool:
@@ -1590,6 +2006,7 @@ def mux_voice_music_captions(
     srt: Path,
     dest: Path,
     font: str | None,
+    overlays: dict | None = None,
 ) -> None:
     """Mix ducked music + VO, burn ASS captions, mux into dest. Multi-step for reliability."""
     vo_dur = ffprobe_duration(voice)
@@ -1619,7 +2036,16 @@ def mux_voice_music_captions(
         font_name = "Liberation Serif"
     elif font:
         font_name = Path(font).stem.replace("-Regular", "").replace("_", " ")
-    write_ass(srt, ass, out_dur, font_name=font_name)
+    overlays = dict(overlays or {})
+    timeline_cta = [e for e in timeline if e.get("kind") == "cta"]
+    if timeline_cta and overlays.get("cta_start") is None:
+        overlays["cta_start"] = float(timeline_cta[0]["start"])
+        overlays["cta_end"] = float(timeline_cta[-1]["end"])
+    hook_font_path = find_hook_font()
+    if hook_font_path and not overlays.get("hook_font"):
+        overlays["hook_font"] = hook_font_family(hook_font_path)
+    write_ass(srt, ass, out_dur, font_name=font_name, overlays=overlays)
+    fontdir = gather_fonts_dir(work / "fonts", font, hook_font_path, find_font())
 
     # 1) Audio mix
     acmd = ["ffmpeg", "-y", "-i", str(voice)]
@@ -1671,10 +2097,8 @@ def mux_voice_music_captions(
 
     # 2) Burn captions (ASS is more reliable than force_style commas)
     ass_arg = str(ass).replace("\\", "\\\\").replace(":", "\\:").replace("'", r"\'")
-    vf = f"ass={ass_arg}"
-    if font:
-        fontdir = str(Path(font).parent).replace("\\", "\\\\").replace(":", "\\:")
-        vf = f"ass={ass_arg}:fontsdir={fontdir}"
+    fonts_arg = str(fontdir).replace("\\", "\\\\").replace(":", "\\:")
+    vf = f"ass={ass_arg}:fontsdir={fonts_arg}"
     pad = max(0.0, out_dur - vid_dur)
     if pad > 0.04:
         vf = vf + f",tpad=stop_mode=clone:stop_duration={pad:.3f}"
@@ -1695,6 +2119,43 @@ def mux_voice_music_captions(
         except RuntimeError:
             # last resort: video without captions
             shutil.copyfile(video, captioned)
+
+    # 2b) Original subscribe/follow + like sticker during the end CTA, held
+    # through the logo so a loop lands on the opening hook more naturally.
+    sticker_png = overlays.get("sticker_png")
+    platform = str(overlays.get("platform") or "")
+    cta_start = overlays.get("cta_start")
+    if cta_start is not None and not sticker_png:
+        try:
+            sticker_png = render_cta_sticker(work / "cta_sticker.png", platform or "youtube")
+        except Exception as exc:  # noqa: BLE001
+            print(f"CTA_STICKER_SKIP={exc}", flush=True)
+            sticker_png = None
+    if sticker_png and Path(sticker_png).is_file() and cta_start is not None:
+        st = max(0.0, float(cta_start))
+        en = float(overlays.get("cta_end") or st + 4.0)
+        en = max(en, out_dur)
+        stamped = work / "stickered.mp4"
+        ov = (
+            f"[1:v]format=rgba,scale=780:-1,"
+            f"fade=t=in:st={st:.3f}:d=0.22:alpha=1,"
+            f"fade=t=out:st={max(st, en-0.25):.3f}:d=0.22:alpha=1[st];"
+            f"[0:v][st]overlay=x=(W-w)/2:y=H-h-280+if(lt(t\\,{st}+0.25)\\,20*(1-(t-{st})/0.25)\\,0)"
+            f":enable='gte(t,{st:.3f})'[v]"
+        )
+        try:
+            _run_ffmpeg([
+                "ffmpeg", "-y", "-i", str(captioned),
+                "-loop", "1", "-t", f"{out_dur:.3f}", "-i", str(sticker_png),
+                "-filter_complex", ov, "-map", "[v]", "-an",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "20",
+                "-pix_fmt", "yuv420p", "-r", "30",
+                str(stamped),
+            ])
+            if stamped.is_file() and stamped.stat().st_size > 1000:
+                captioned = stamped
+        except RuntimeError as exc:
+            print(f"CTA_STICKER_OVERLAY_SKIP={exc}", flush=True)
 
     # 3) Mux
     _run_ffmpeg([

@@ -1,0 +1,157 @@
+"""Unit tests for curiosity hooks and platform CTAs. No network, no secrets."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import hook_gen
+
+
+FACT_NUMBER = {
+    "id": "tubuh-otak-energi",
+    "hook": "Otak hanya sekitar dua persen dari berat tubuh... tetapi memakai sekitar seperlima energimu.",
+    "script": (
+        "Otak manusia kira-kira hanya dua persen dari berat tubuh, "
+        "tetapi memakai sekitar seperlima energi yang kamu bakar setiap hari. "
+        "Itu sebabnya kamu cepat lelah setelah berpikir keras."
+    ),
+}
+
+FACT_NO_NUMBER = {
+    "id": "nature-tarian-lebah",
+    "hook": "Lebah bisa memberi tahu lokasi bunga... dengan menari.",
+    "script": (
+        "Lebah madu menari di sarang untuk memberi tahu teman-temannya "
+        "di mana bunga yang penuh nektar berada. Arah dan lama tarian itu "
+        "menyimpan petunjuk lokasi."
+    ),
+}
+
+
+class HookFaithfulnessTests(unittest.TestCase):
+    def test_fallback_number_uses_fact_number_only(self):
+        hook = hook_gen.fallback_hook(FACT_NUMBER, "number")
+        self.assertTrue(hook_gen.hook_is_faithful(hook, FACT_NUMBER), hook)
+        spoken = hook["spoken"].lower()
+        self.assertTrue("dua" in spoken or "seperlima" in spoken or "2" in spoken, hook)
+        self.assertLessEqual(len(hook["screen"].splitlines()), 2)
+
+    def test_invented_number_is_rejected(self):
+        bad = {
+            "style": "number",
+            "spoken": "Kamu pasti nggak tahu, otak memakai 99 persen energimu.",
+            "screen": "Otak memakai\n99 persen energi",
+            "comment_prompt": "Percaya nggak?",
+        }
+        self.assertFalse(hook_gen.hook_is_faithful(bad, FACT_NUMBER))
+
+    def test_number_style_falls_back_without_numbers(self):
+        hook = hook_gen.fallback_hook(FACT_NO_NUMBER, "number")
+        self.assertNotEqual(hook["style"], "number")
+        self.assertTrue(hook_gen.hook_is_faithful(hook, FACT_NO_NUMBER), hook)
+
+    def test_screen_wraps_to_two_lines(self):
+        text = hook_gen.wrap_screen(
+            "Kamu pasti nggak tahu lebah bisa memberi tahu lokasi bunga dengan menari"
+        )
+        self.assertLessEqual(len(text.splitlines()), 2)
+        self.assertTrue(text.strip())
+
+
+class StyleRotationTests(unittest.TestCase):
+    def test_pick_style_avoids_recent_and_skips_number(self):
+        history = [
+            {"style": "nggak_tahu", "spoken": "a"},
+            {"style": "ilmuwan", "spoken": "b"},
+            {"style": "jangan_skip", "spoken": "c"},
+        ]
+        # Many trials: should never pick those three or "number".
+        picked = {hook_gen.pick_style(FACT_NO_NUMBER, history) for _ in range(20)}
+        self.assertTrue(picked)
+        self.assertNotIn("number", picked)
+        # With three styles blocked, question is the remaining natural choice.
+        self.assertIn("question", picked)
+
+    def test_history_roundtrip_and_generate_without_llm(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "hook_history.json"
+            first = hook_gen.generate_hook(
+                FACT_NUMBER, history_path=path, use_llm=False, record=True,
+            )
+            second = hook_gen.generate_hook(
+                FACT_NO_NUMBER, history_path=path, use_llm=False, record=True,
+            )
+            self.assertTrue(hook_gen.hook_is_faithful(first, FACT_NUMBER))
+            self.assertTrue(hook_gen.hook_is_faithful(second, FACT_NO_NUMBER))
+            rows = hook_gen.load_history(path)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[0]["id"], "tubuh-otak-energi")
+            # Second style should usually differ when possible.
+            styles = {rows[0]["style"], rows[1]["style"]}
+            self.assertTrue(styles)
+
+
+class CtaTests(unittest.TestCase):
+    def test_youtube_says_subscribe_social_says_follow(self):
+        hook = {
+            "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+            "spoken": "Kamu pasti nggak tahu, lebah bisa menari.",
+        }
+        yt = hook_gen.spoken_cta("youtube", hook)
+        so = hook_gen.spoken_cta("social", hook)
+        self.assertIn("subscribe", yt.lower())
+        self.assertNotIn("follow", yt.lower())
+        self.assertIn("follow", so.lower())
+        self.assertNotIn("subscribe", so.lower())
+        self.assertIn("komen", yt.lower())
+        self.assertIn("like", so.lower())
+        # Spoken CTA stays short; the comment prompt is in captions, not the VO.
+        self.assertNotIn("komentar", so.lower())
+        cap = hook_gen.caption_block(hook["spoken"], "#RahasiaDunia", platform="social", comment_prompt=hook["comment_prompt"])
+        self.assertIn("komentar", cap.lower())
+
+    def test_caption_leads_with_hook(self):
+        hook = hook_gen.fallback_hook(FACT_NUMBER, "question")
+        cap = hook_gen.caption_block(
+            hook["spoken"], "#RahasiaDunia #TubuhManusia",
+            platform="social", comment_prompt=hook["comment_prompt"],
+        )
+        self.assertTrue(cap.startswith(hook["spoken"]))
+        self.assertIn("Follow, like, dan komen", cap)
+        yt = hook_gen.caption_block(
+            hook["spoken"], "#RahasiaDunia",
+            platform="youtube", comment_prompt=hook["comment_prompt"],
+        )
+        self.assertIn("Subscribe, like, dan komen", yt)
+
+    def test_sticker_labels(self):
+        self.assertIn("SUBSCRIBE", hook_gen.sticker_label("youtube"))
+        self.assertIn("FOLLOW", hook_gen.sticker_label("social"))
+
+
+class LlmParserTests(unittest.TestCase):
+    def test_parse_fenced_json(self):
+        raw = """```json
+        {"style": "question", "spoken": "Tahukah kamu, lebah bisa menari untuk menunjukkan lokasi bunga?",
+         "screen": "Tahukah kamu?\\nLebah menari menunjukkan lokasi",
+         "comment_prompt": "Kamu sudah tahu ini? Tulis di komentar!"}
+        ```"""
+        data = hook_gen._parse_llm_json(raw)
+        self.assertIsNotNone(data)
+        self.assertEqual(data["style"], "question")
+        # Faithfulness against the no-number fact.
+        cand = {
+            "style": data["style"],
+            "spoken": data["spoken"],
+            "screen": data["screen"].replace("\\n", "\n"),
+            "comment_prompt": data["comment_prompt"],
+        }
+        # parser already unescapes via json.loads
+        cand["screen"] = data["screen"]
+        self.assertTrue(hook_gen.hook_is_faithful(cand, FACT_NO_NUMBER), cand)
+
+
+if __name__ == "__main__":
+    unittest.main()

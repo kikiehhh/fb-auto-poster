@@ -169,7 +169,7 @@ def yt_title(hook: str) -> str:
     return hook[:MAX_TITLE]
 
 
-def yt_description(hook: str, script: str, hashtags: str) -> str:
+def yt_description(hook: str, script: str, hashtags: str, comment_prompt: str | None = None) -> str:
     hook = (hook or "").strip()
     script = re.sub(r"\s+", " ", (script or "").strip())
     # Keep a readable summary, not a wall of text.
@@ -180,7 +180,11 @@ def yt_description(hook: str, script: str, hashtags: str) -> str:
     tags = (hashtags or "#RahasiaDunia").strip()
     if "#Shorts" not in tags and "#shorts" not in tags:
         tags = tags + " #Shorts"
-    parts = [p for p in (hook, script, tags, "Video: Pixabay\nMusik: FreePD (CC0)") if p]
+    cta = "Subscribe, like, dan komen."
+    prompt = (comment_prompt or "").strip()
+    if prompt:
+        cta = f"{cta} {prompt}"
+    parts = [p for p in (hook, cta, script, tags, "Video: Pixabay\nMusik: FreePD (CC0)") if p]
     return "\n\n".join(parts)
 
 
@@ -516,6 +520,7 @@ def publish_youtube_short(
     hook: str,
     script: str,
     hashtags: str,
+    comment_prompt: str | None = None,
 ) -> dict:
     """High-level helper: skip if creds missing, never raise to the caller."""
     try:
@@ -527,7 +532,7 @@ def publish_youtube_short(
         if not access:
             return {"ok": False, "skipped": False, **err}
         title = yt_title(hook)
-        description = yt_description(hook, script, hashtags)
+        description = yt_description(hook, script, hashtags, comment_prompt=comment_prompt)
         result = upload_short(video, title, description, access_token=access)
         return result
     except Exception as exc:  # noqa: BLE001
