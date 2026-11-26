@@ -960,9 +960,11 @@ def write_ass_wide(
             f"{style},,0,0,0,,{{\\an5}}{episode._ass_escape(cap)}"
         )
     hook_font = str(overlays.get("hook_font") or episode.hook_font_family(episode.find_hook_font()))
+    hook_size = episode.hook_font_size(hook_text, HEIGHT) if hook_text else 52
+    hook_lines = len([ln for ln in (hook_text or "").splitlines() if ln.strip()])
     if hook_text:
         hold = min(max(hook_end or 2.0, 1.2), 2.4)
-        tags = episode.hook_ass_tags(WIDTH, HEIGHT, hold)
+        tags = episode.hook_ass_tags(WIDTH, HEIGHT, hold, font_size=hook_size, lines=hook_lines)
         events.insert(
             0,
             f"Dialogue: 5,0:00:00.00,{episode._sec_to_ass(hold)},"
@@ -1004,7 +1006,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Caption,{font_name},36,&H00D2E4EC,&H000000FF,&H64000000,&H80000000,0,0,0,0,100,100,1.0,0,1,0,2,5,70,70,40,1
 Style: Punch,{font_name},44,&H00D2E4EC,&H000000FF,&H40000000,&H80000000,0,0,0,0,100,100,1.5,0,1,1,3,5,70,70,40,1
 Style: Logo,{font_name},58,&H00D2E4EC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,3.0,0,1,3,4,5,70,70,40,1
-Style: Hook,{hook_font},52,&H0000F5FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,1.0,0,1,8,3,8,40,40,0,1
+Style: Hook,{hook_font},{hook_size},&H0000F5FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,1.0,0,1,8,3,8,40,40,0,1
 Style: Sticker,{hook_font},28,&H00FFFFFF,&H000000FF,&H00220FB0,&H80000000,1,0,0,0,100,100,1.4,0,1,5,2,2,40,40,0,1
 
 [Events]

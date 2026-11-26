@@ -91,36 +91,137 @@ def content_tokens(text: str) -> set[str]:
     return {t for t in toks if len(t) >= 4 and t not in _STOP}
 
 
-def wrap_screen(text: str, max_lines: int = 2, max_chars: int = 22) -> str:
-    """Pack hook text into at most two short lines."""
+_FILLERS = {
+    "hanya", "sekitar", "kira-kira", "ternyata", "adalah", "tersebut",
+    "pun", "sih", "dong", "sebuah", "suatu", "memang",
+}
+_DANGLING = {
+    "dari", "yang", "dan", "untuk", "dengan", "atau", "pada", "ke", "di",
+    "oleh", "karena", "saat", "tapi", "tetapi", "hanya", "sekitar",
+    "adalah", "agar", "supaya", "serta", "lalu",
+}
+
+
+def _clean_screen_line(text: str) -> str:
     text = normalize(text)
-    text = text.replace("\n", " ")
+    text = text.replace("…", " ").replace("...", " ")
+    text = re.sub(r"\s+", " ", text).strip(" ,;:")
+    return text
+
+
+def compact_phrase(text: str) -> str:
+    """Drop filler words so a shorter on-screen hook stays a complete phrase."""
+    text = _clean_screen_line(text)
     if not text:
         return ""
-    words = text.split(" ")
+    kept = [w for w in text.split() if w.lower().strip(".,;:!?") not in _FILLERS]
+    if len(kept) < 3:
+        return text
+    return " ".join(kept)
+
+
+_UNITS = {
+    "persen", "percent", "kg", "km", "meter", "detik", "tahun", "hari",
+    "jam", "orang", "kali", "derajat", "juta", "ribu", "miliar", "gram",
+}
+
+
+def _looks_number_word(w: str) -> bool:
+    token = w.lower().strip(".,;:!?")
+    if token.isdigit() or re.fullmatch(r"\d+([.,]\d+)?", token):
+        return True
+    return token in {
+        "nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh",
+        "delapan", "sembilan", "sepuluh", "sebelas", "seratus", "seribu",
+        "seperlima", "sepertiga", "setengah",
+    }
+
+
+def _pack_lines(words: list[str], max_lines: int, max_chars: int) -> list[str]:
     lines: list[str] = []
     buf = ""
     for w in words:
         trial = (buf + " " + w).strip()
         if buf and len(trial) > max_chars and len(lines) < max_lines - 1:
-            lines.append(buf)
-            buf = w
+            parts = buf.split()
+            # Keep "dua persen" together instead of ending a line mid-measure.
+            if (
+                parts
+                and _looks_number_word(parts[-1])
+                and w.lower().strip(".,;:!?") in _UNITS
+                and len(parts) > 1
+            ):
+                lines.append(" ".join(parts[:-1]))
+                buf = parts[-1] + " " + w
+            else:
+                lines.append(buf)
+                buf = w
         else:
             buf = trial
     if buf:
         lines.append(buf)
-    if len(lines) > max_lines:
-        # fold overflow into the last allowed line, then trim.
-        head, rest = lines[: max_lines - 1], " ".join(lines[max_lines - 1 :])
-        lines = head + [rest]
-    lines = lines[:max_lines]
-    # hard trim a runaway last line
-    if lines and len(lines[-1]) > max_chars + 8:
-        cut = lines[-1][: max_chars + 8]
-        if " " in cut:
-            cut = cut.rsplit(" ", 1)[0]
-        lines[-1] = cut.rstrip(" ,;:") + "…"
-    return "\n".join(lines)
+    return lines
+
+
+def _drop_dangling(lines: list[str]) -> list[str]:
+    if not lines:
+        return lines
+    last = lines[-1].split()
+    while last and last[-1].lower().strip(".,;:!?") in _DANGLING:
+        last.pop()
+    if last:
+        lines[-1] = " ".join(last)
+    elif len(lines) > 1:
+        lines = lines[:-1]
+    return lines
+
+
+def _rebalance_dangling(lines: list[str]) -> list[str]:
+    """Move a trailing preposition onto the next line so no line ends mid-phrase."""
+    lines = [ln for ln in lines if ln.strip()]
+    if len(lines) >= 2 and len(lines[-1].split()) == 1:
+        prev = lines[-2].split()
+        if len(prev) >= 2:
+            moved = prev.pop()
+            lines[-2] = " ".join(prev)
+            lines[-1] = (moved + " " + lines[-1]).strip()
+    for i in range(len(lines) - 1):
+        words = lines[i].split()
+        if len(words) >= 2 and words[-1].lower().strip(".,;:!?") in _DANGLING:
+            moved = words.pop()
+            lines[i] = " ".join(words)
+            lines[i + 1] = (moved + " " + lines[i + 1]).strip()
+    return _drop_dangling(lines)
+
+
+def wrap_screen(text: str, max_lines: int = 3, max_chars: int = 24) -> str:
+    """Pack hook text into up to three complete lines. Never mid-phrase ellipsis."""
+    text = normalize(text).replace("\n", " ")
+    if not text:
+        return ""
+
+    def _fits(lines: list[str]) -> bool:
+        return bool(lines) and len(lines) <= max_lines and all(
+            len(ln) <= max_chars + 6 for ln in lines
+        )
+
+    raw = text
+    text = _clean_screen_line(text)
+    candidates = [text, compact_phrase(raw)]
+    for pat in (r"…", r"\.\.\.", r",\s*tetapi\b", r",\s*tapi\b", r"\s+tetapi\s+", r"\s+tapi\s+", r":\s+"):
+        parts = re.split(pat, normalize(raw), maxsplit=1, flags=re.I)
+        if len(parts) == 2 and word_count(parts[0]) >= 4:
+            candidates.append(_clean_screen_line(parts[0]))
+    for cand in candidates:
+        words = compact_phrase(cand).split() if cand else []
+        if not words:
+            continue
+        lines = _rebalance_dangling(_pack_lines(words, max_lines, max_chars))
+        if _fits(lines):
+            return "\n".join(lines)
+    # Last resort: keep complete words that fit, drop a dangling preposition.
+    lines = _rebalance_dangling(_pack_lines(compact_phrase(raw).split(), max_lines, max_chars)[:max_lines])
+    return "\n".join(_clean_screen_line(ln) for ln in lines if ln.strip())
 
 
 def load_history(path: Path | None = None) -> list[dict]:
@@ -191,10 +292,10 @@ def _core_claim(fact: dict) -> str:
         m = re.split(r"(?<=[.!?…])\s+", script)
         raw = m[0] if m else script
     raw = raw.rstrip(" .")
-    # Keep a short, concrete clause.
+    # Keep a short, concrete clause. Never mid-phrase ellipsis.
     words = raw.split()
     if len(words) > 16:
-        raw = " ".join(words[:16]).rstrip(" ,;:") + "…"
+        raw = " ".join(words[:16]).rstrip(" ,;:")
     return raw
 
 
@@ -206,7 +307,7 @@ def _number_phrase(fact: dict) -> str | None:
         if extract_numbers(sent) and 4 <= word_count(sent) <= 28:
             words = sent.split()
             if len(words) > 16:
-                sent = " ".join(words[:16]).rstrip(" ,;:") + "…"
+                sent = " ".join(words[:16]).rstrip(" ,;:")
             return sent.rstrip(" .")
     nums = extract_numbers(source)
     if not nums:
@@ -276,43 +377,32 @@ def fallback_hook(fact: dict, style: str | None = None) -> dict:
 
 
 def _screen_from_spoken(spoken: str, style: str, fact: dict) -> str:
-    text = normalize(spoken).rstrip(" .")
-    # Prefer a tighter on-screen line than the full spoken sentence.
+    """Shorter complete on-screen hook; the full line stays spoken."""
+    spoken_n = normalize(spoken).rstrip(" .")
+    core = compact_phrase(_core_claim(fact))
+    prefix = ""
+    body = spoken_n
     if style == "nggak_tahu":
-        text = re.sub(r"(?i)^kamu pasti nggak tahu,?\s*", "Kamu pasti nggak tahu…\n", text)
-        if "\n" not in text:
-            text = "Kamu pasti nggak tahu…\n" + _core_claim(fact)
+        prefix = "Kamu pasti nggak tahu"
+        body = compact_phrase(re.sub(r"(?i)^kamu pasti nggak tahu,?\s*", "", spoken_n)) or core
     elif style == "ilmuwan":
-        text = "Ilmuwan sampai bingung…\n" + _core_claim(fact)
+        prefix = "Ilmuwan sampai bingung"
+        body = compact_phrase(re.sub(r"(?i)^ilmuwan sampai bingung( soal ini)?:?\s*", "", spoken_n)) or core
     elif style == "jangan_skip":
         nums = extract_numbers(spoken) or extract_numbers(fact_source_text(fact))
-        if nums:
-            text = f"Jangan skip…\nAngka {nums[0]} bikin merinding"
-        else:
-            text = "Jangan skip…\nFakta ini bikin merinding"
+        prefix = "Jangan skip"
+        body = f"Angka {nums[0]} bikin merinding" if nums else "Fakta ini bikin merinding"
     elif style == "question":
-        text = spoken
+        body = compact_phrase(spoken_n)
     elif style == "number":
-        phrase = _number_phrase(fact) or spoken
-        # Keep the number inside a real clause, not a lone digit on line two.
-        text = wrap_screen(phrase)
-    # If the helper already inserted a newline, wrap each line loosely.
-    if "\n" in text:
-        parts: list[str] = []
-        for raw in text.split("\n"):
-            p = normalize(raw)
-            if not p:
-                continue
-            if len(p) > 28:
-                cut = p[:28]
-                if " " in cut:
-                    cut = cut.rsplit(" ", 1)[0]
-                p = cut.rstrip(" ,;:") + "…"
-            parts.append(p)
-            if len(parts) == 2:
-                break
-        return "\n".join(parts)
-    return wrap_screen(text)
+        body = compact_phrase(_number_phrase(fact) or spoken_n)
+    else:
+        body = compact_phrase(spoken_n)
+    if prefix:
+        rest = wrap_screen(body, max_lines=2, max_chars=24)
+        lines = [_clean_screen_line(prefix)] + [_clean_screen_line(ln) for ln in rest.splitlines() if ln.strip()]
+        return "\n".join(ln for ln in lines[:3] if ln)
+    return wrap_screen(body, max_lines=3, max_chars=24)
 
 
 def hook_is_faithful(hook: dict, fact: dict) -> bool:
@@ -323,7 +413,7 @@ def hook_is_faithful(hook: dict, fact: dict) -> bool:
     if word_count(spoken) < 5 or word_count(spoken) > 24:
         return False
     screen_lines = [ln for ln in str(hook.get("screen") or "").splitlines() if ln.strip()]
-    if not screen_lines or len(screen_lines) > 2:
+    if not screen_lines or len(screen_lines) > 3:
         return False
     source = fact_source_text(fact)
     # Any number used in the hook must already appear in the fact.

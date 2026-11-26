@@ -36,7 +36,7 @@ class HookFaithfulnessTests(unittest.TestCase):
         self.assertTrue(hook_gen.hook_is_faithful(hook, FACT_NUMBER), hook)
         spoken = hook["spoken"].lower()
         self.assertTrue("dua" in spoken or "seperlima" in spoken or "2" in spoken, hook)
-        self.assertLessEqual(len(hook["screen"].splitlines()), 2)
+        self.assertLessEqual(len(hook["screen"].splitlines()), 3)
 
     def test_invented_number_is_rejected(self):
         bad = {
@@ -52,12 +52,37 @@ class HookFaithfulnessTests(unittest.TestCase):
         self.assertNotEqual(hook["style"], "number")
         self.assertTrue(hook_gen.hook_is_faithful(hook, FACT_NO_NUMBER), hook)
 
-    def test_screen_wraps_to_two_lines(self):
+    def test_screen_wraps_to_three_lines_max(self):
         text = hook_gen.wrap_screen(
             "Kamu pasti nggak tahu lebah bisa memberi tahu lokasi bunga dengan menari"
         )
-        self.assertLessEqual(len(text.splitlines()), 2)
+        self.assertLessEqual(len(text.splitlines()), 3)
         self.assertTrue(text.strip())
+        self.assertNotIn("…", text)
+
+    def test_screen_never_mid_phrase_ellipsis(self):
+        hook = hook_gen.fallback_hook(FACT_NUMBER, "nggak_tahu")
+        self.assertNotIn("…", hook["screen"])
+        self.assertLessEqual(len(hook["screen"].splitlines()), 3)
+        self.assertTrue(hook_gen.hook_is_faithful(hook, FACT_NUMBER), hook)
+        long_spoken = (
+            "Kamu pasti nggak tahu, otak hanya sekitar dua persen "
+            "dari berat tubuh tetapi memakai sekitar seperlima energimu."
+        )
+        screen = hook_gen._screen_from_spoken(long_spoken, "nggak_tahu", FACT_NUMBER)
+        self.assertNotIn("…", screen)
+        self.assertLessEqual(len(screen.splitlines()), 3)
+        self.assertIn("Kamu pasti nggak tahu", screen)
+        last = screen.splitlines()[-1].lower().rstrip(" .?!")
+        dangling = ("dari", "yang", "dan", "untuk", "dengan", "hanya", "sekitar")
+        self.assertFalse(any(last.endswith(w) for w in dangling), screen)
+        # Three complete lines are allowed and stay faithful.
+        three = "Baris satu pendek\nOtak dua persen tubuh\nMakan seperlima energi"
+        self.assertTrue(hook_gen.hook_is_faithful({
+            "spoken": long_spoken,
+            "screen": three,
+            "style": "nggak_tahu",
+        }, FACT_NUMBER), three)
 
 
 class StyleRotationTests(unittest.TestCase):

@@ -204,7 +204,7 @@ HOOK_FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/sand-box/google/Barlow/Barlow-Black.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 )
-LOGO_DUR_WITH_HOOK = 2.0
+LOGO_DUR_WITH_HOOK = 1.2
 HOOK_ONSCREEN = 2.0
 
 
@@ -1311,6 +1311,7 @@ def synthesize_voice(
                         cache, f"outro_{candidate}", work, _render_outro,
                     )
                     parts_wav.append(owav)
+                    outro_start = cursor
                     timeline.extend(_shift_events(outro_tl, cursor))
                     cues.extend(_shift_cues(_parse_srt_cues(srt_outro), cursor))
                     cursor += odur
@@ -1321,56 +1322,88 @@ def synthesize_voice(
                         float(logo_dur) if logo_dur is not None
                         else (LOGO_DUR_WITH_HOOK if (hook_text or cta_text) else LOGO_DUR)
                     )
+                    min_logo = 0.8 if include_logo else 0.0
                     voice_budget = max(8.0, MAX_TOTAL - (logo_len_guess if include_logo else 0.0) - 0.15)
-                    # Same gentle squeeze the already-uploaded YT Shorts used to stay
-                    # under 60s with a full outro. This is part of the reference pace.
-                    # Only the fact body is sped; hook, CTA, and outro keep their timing.
-                    if spoken > voice_budget and fact_dur > 8:
-                        overflow = spoken - voice_budget
+
+                    def _speed_part(wav_path, start, dur, kinds, tempo, label):
+                        nonlocal timeline, cues, cursor, parts_wav
+                        if tempo <= 1.02 or dur < 4 or wav_path is None:
+                            return dur, wav_path
+                        sped = work / f"{label}_sped.wav"
+                        _pcm(wav_path, sped, extra_af=_atempo_chain(tempo))
+                        for i, part in enumerate(parts_wav):
+                            if part == wav_path:
+                                parts_wav[i] = sped
+                                break
+                        new_dur = ffprobe_duration(sped)
+                        delta = new_dur - dur
+                        scale = new_dur / max(dur, 0.01)
+                        end = start + dur
+                        for ev in timeline:
+                            st = float(ev.get("start") or 0)
+                            if start - 0.02 <= st < end - 0.02 and ev.get("kind") in kinds:
+                                ev["start"] = round(start + (st - start) * scale, 3)
+                                ev["end"] = round(start + (float(ev.get("end") or st) - start) * scale, 3)
+                            elif st >= end - 0.02:
+                                ev["start"] = round(st + delta, 3)
+                                ev["end"] = round(float(ev.get("end") or st) + delta, 3)
+                        new_cues = []
+                        for s, e, tx in cues:
+                            if start - 0.02 <= s < end - 0.02:
+                                new_cues.append((
+                                    start + (s - start) * scale,
+                                    start + (e - start) * scale,
+                                    tx,
+                                ))
+                            elif s >= end - 0.02:
+                                new_cues.append((s + delta, e + delta, tx))
+                            else:
+                                new_cues.append((s, e, tx))
+                        cues = new_cues
+                        cursor = cursor + delta
+                        print(
+                            f"TTS_BUDGET_SQUEEZE part={label} tempo={tempo:.3f} dur={new_dur:.2f}s",
+                            flush=True,
+                        )
+                        return new_dur, sped
+
+                    # Prefer squeezing the fact body. Hook and CTA keep their pace.
+                    if cursor > voice_budget and fact_dur > 8:
+                        overflow = cursor - voice_budget
                         target = max(8.0, fact_dur - overflow)
-                        # Hook, CTA, and outro stay at the posted Ardi pace.
-                        # Only the fact body is sped, up to ~1.85x, so hook+CTA still fit in 60s.
                         tempo = min(2.4, max(1.01, fact_dur / target))
-                        if tempo > 1.02:
-                            sped = work / "fact_sped.wav"
-                            _pcm(fact_wav, sped, extra_af=_atempo_chain(tempo))
-                            # Replace the fact wav in parts (after optional hook + hook gap).
-                            for i, part in enumerate(parts_wav):
-                                if part == fact_wav:
-                                    parts_wav[i] = sped
-                                    break
-                            new_fact_dur = ffprobe_duration(sped)
-                            delta = new_fact_dur - fact_dur
-                            scale = new_fact_dur / max(fact_dur, 0.01)
-                            # Rescale only events that belong to the fact window.
-                            fact_end = fact_start + fact_dur
-                            for ev in timeline:
-                                st = float(ev.get("start") or 0)
-                                if fact_start - 0.02 <= st < fact_end - 0.02 and ev.get("kind") in ("speech", "punchline"):
-                                    ev["start"] = round(fact_start + (st - fact_start) * scale, 3)
-                                    ev["end"] = round(fact_start + (float(ev.get("end") or st) - fact_start) * scale, 3)
-                                elif st >= fact_end - 0.02:
-                                    ev["start"] = round(st + delta, 3)
-                                    ev["end"] = round(float(ev.get("end") or st) + delta, 3)
-                            new_cues = []
-                            for s, e, tx in cues:
-                                if fact_start - 0.02 <= s < fact_end - 0.02:
-                                    new_cues.append((
-                                        fact_start + (s - fact_start) * scale,
-                                        fact_start + (e - fact_start) * scale,
-                                        tx,
-                                    ))
-                                elif s >= fact_end - 0.02:
-                                    new_cues.append((s + delta, e + delta, tx))
-                                else:
-                                    new_cues.append((s, e, tx))
-                            cues = new_cues
-                            fact_dur = new_fact_dur
-                            cursor = cursor + delta
-                            print(
-                                f"TTS_BUDGET_SQUEEZE tempo={tempo:.3f} fact={fact_dur:.2f}s",
-                                flush=True,
-                            )
+                        new_fact, fact_wav = _speed_part(
+                            fact_wav, fact_start, fact_dur, ("speech", "punchline"), tempo, "fact",
+                        )
+                        outro_start = outro_start + (new_fact - fact_dur)
+                        fact_dur = new_fact
+
+                    # If still over, mildly speed only the outro, not the whole track.
+                    if cursor > voice_budget and odur > 6:
+                        overflow = cursor - voice_budget
+                        target = max(6.0, odur - overflow)
+                        otempo = min(1.22, max(1.01, odur / target))
+                        new_odur, owav = _speed_part(
+                            owav, outro_start, odur, ("outro", "speech", "punchline"), otempo, "outro",
+                        )
+                        odur = new_odur
+                        outro_dur = odur + gap
+
+                    # Second fact pass if spoken still will not leave room for a short logo.
+                    tight_budget = max(8.0, MAX_TOTAL - min_logo - 0.15)
+                    if cursor > tight_budget and fact_dur > 8:
+                        overflow = cursor - tight_budget
+                        target = max(8.0, fact_dur - overflow)
+                        tempo = min(2.6, max(1.01, fact_dur / target))
+                        new_fact, fact_wav = _speed_part(
+                            fact_wav, fact_start, fact_dur, ("speech", "punchline"), tempo, "fact2",
+                        )
+                        outro_start = outro_start + (new_fact - fact_dur)
+                        fact_dur = new_fact
+
+                    # Shrink the planned logo rather than speeding hook + CTA.
+                    if include_logo and cursor + logo_len_guess > MAX_TOTAL:
+                        logo_len_guess = max(min_logo, MAX_TOTAL - cursor)
 
                 if not parts_wav:
                     raise RuntimeError("no narration parts to join")
@@ -1382,6 +1415,15 @@ def synthesize_voice(
                     float(logo_dur) if logo_dur is not None
                     else (LOGO_DUR_WITH_HOOK if (hook_text or cta_text) else LOGO_DUR)
                 )
+                # After an outro budget pass, use the possibly shortened logo.
+                if include_outro:
+                    logo_len = logo_len_guess
+                if include_logo:
+                    room = MAX_TOTAL - spoken_dur
+                    if room < 0.25:
+                        logo_len = 0.0
+                    else:
+                        logo_len = min(logo_len, room)
                 if include_logo and logo_len > 0.2:
                     sil = work / "logo_silence.wav"
                     _make_silence(sil, logo_len)
@@ -1408,40 +1450,50 @@ def synthesize_voice(
                 srt_joined = _format_srt(cues)
                 processed_dur = ffprobe_duration(processed)
                 logo_ev = next((e for e in reversed(timeline) if e.get("kind") == "logo"), None)
+                last_speech = max(
+                    (float(e["end"]) for e in timeline if e.get("kind") != "logo"),
+                    default=0.0,
+                )
                 if processed_dur > MAX_TOTAL + 0.05 and logo_ev:
                     logo_hold = float(logo_ev["end"]) - float(logo_ev["start"])
                     overflow = processed_dur - MAX_TOTAL
-                    # Keep at least 1s of logo; this cuts silence, not speech or the CTA.
-                    if overflow <= max(0.0, logo_hold - 1.0) + 0.05:
+                    # Cut logo silence, never hook / CTA / fact speech. Keep >= 0.8s of logo when possible.
+                    new_hold = max(0.8, logo_hold - overflow)
+                    trim_to = min(MAX_TOTAL, float(logo_ev["start"]) + new_hold)
+                    if trim_to + 0.05 >= last_speech and new_hold < logo_hold - 0.02:
                         trimmed = work / "logo_trimmed.mp3"
                         _run_ffmpeg([
                             "ffmpeg", "-y", "-i", str(processed),
-                            "-t", f"{MAX_TOTAL:.3f}",
+                            "-t", f"{trim_to:.3f}",
                             "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
                             str(trimmed),
                         ])
                         processed = trimmed
-                        logo_ev["end"] = round(float(logo_ev["start"]) + max(1.0, logo_hold - overflow), 3)
+                        logo_ev["end"] = round(min(MAX_TOTAL, float(logo_ev["start"]) + new_hold), 3)
                         print(
                             f"TTS_LOGO_TRIM overflow={overflow:.2f}s new_logo={logo_ev['end']-logo_ev['start']:.2f}s",
                             flush=True,
                         )
                         processed_dur = ffprobe_duration(processed)
-                # Same 60s cap the uploaded Shorts used if the take is still long after logo trim.
-                if processed_dur > MAX_TOTAL + 0.4:
+                # Trailing silence only. Never globally speed the whole voice track
+                # (that made the hook and CTA noticeably faster).
+                if processed_dur > MAX_TOTAL + 0.05 and last_speech <= MAX_TOTAL + 0.15:
+                    trimmed = work / "tail_trimmed.mp3"
+                    _run_ffmpeg([
+                        "ffmpeg", "-y", "-i", str(processed),
+                        "-t", f"{MAX_TOTAL:.3f}",
+                        "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
+                        str(trimmed),
+                    ])
+                    processed = trimmed
+                    processed_dur = ffprobe_duration(processed)
+                    print(f"TTS_TAIL_TRIM dur={processed_dur:.2f}s", flush=True)
+                elif processed_dur > MAX_TOTAL + 0.05:
                     print(
-                        f"TTS_SPEED_SQUEEZE last-resort dur={processed_dur:.2f}s > {MAX_TOTAL:.2f}s",
+                        f"TTS_OVER_BUDGET skipped global squeeze dur={processed_dur:.2f}s "
+                        f"speech_end={last_speech:.2f}s",
                         flush=True,
                     )
-                    fitted = work / "fitted.mp3"
-                    processed, srt_joined = fit_voice_budget(
-                        processed, fitted, srt_joined, MAX_TOTAL,
-                    )
-                    scale = MAX_TOTAL / max(timeline[-1]["end"], 0.01) if timeline else 1.0
-                    if abs(scale - 1.0) > 0.01:
-                        for e in timeline:
-                            e["start"] = round(e["start"] * scale, 3)
-                            e["end"] = round(e["end"] * scale, 3)
                 shutil.copyfile(processed, dest_mp3)
                 dest_srt.write_text(srt_joined, encoding="utf-8")
                 write_timeline(dest_srt.with_suffix(".timeline.json"), timeline)
@@ -1753,13 +1805,32 @@ def plan_visual_shots(timeline: list[dict]) -> list[dict]:
     return shots
 
 
-def hook_ass_tags(play_w: int, play_h: int, duration: float = 2.0) -> str:
+def hook_font_size(text: str, play_h: int) -> int:
+    """Shrink the hook font so 2–3 complete lines fit without ellipsis."""
+    lines = [ln for ln in (text or "").splitlines() if ln.strip()]
+    longest = max((len(ln) for ln in lines), default=0)
+    tall = play_h >= 1600
+    if len(lines) >= 3:
+        base = 66 if tall else 46
+    elif len(lines) == 2 and longest > 22:
+        base = 76 if tall else 52
+    else:
+        base = 86 if tall else 58
+    if longest > 26:
+        base -= 8
+    if longest > 32:
+        base -= 8
+    return max(50 if tall else 36, base)
+
+
+def hook_ass_tags(play_w: int, play_h: int, duration: float = 2.0, font_size: int | None = None, lines: int = 2) -> str:
     """Pop/zoom-in plus a short shake, parked in the upper third."""
     x = play_w // 2
-    y = int(play_h * 0.22)
+    y = int(play_h * (0.18 if lines >= 3 else 0.22))
     fade_out = 180 if duration >= 0.8 else 80
+    fs = f"\\fs{int(font_size)}" if font_size else ""
     return (
-        rf"{{\an8\pos({x},{y})\fad(60,{fade_out})"
+        rf"{{\an8\pos({x},{y})\fad(60,{fade_out}){fs}"
         rf"\fscx55\fscy55"
         rf"\t(0,180,\fscx114\fscy114)"
         rf"\t(180,300,\fscx100\fscy100)"
@@ -1898,9 +1969,11 @@ def write_ass(
             f"Dialogue: 0,{_sec_to_ass(start)},{_sec_to_ass(end)},"
             f"{style},,0,0,0,,{{\\an5}}{_ass_escape(cap)}"
         )
+    hook_size = hook_font_size(hook_text, play_h) if hook_text else (86 if play_h >= 1600 else 58)
+    hook_lines = len([ln for ln in (hook_text or "").splitlines() if ln.strip()])
     if hook_text:
         hold = min(max(float(hook_end or HOOK_ONSCREEN), 1.2), 2.4)
-        tags = hook_ass_tags(play_w, play_h, hold)
+        tags = hook_ass_tags(play_w, play_h, hold, font_size=hook_size, lines=hook_lines)
         events.insert(
             0,
             f"Dialogue: 5,0:00:00.00,{_sec_to_ass(hold)},"
@@ -1932,7 +2005,6 @@ def write_ass(
             f"Logo,,0,0,0,,{{\\an5\\fsp10\\fad(900,400)}}{_ass_escape('RAHASIA DUNIA')}"
         )
     hook_font = str(overlays.get("hook_font") or "Bebas Neue")
-    hook_size = 86 if play_h >= 1600 else 58
     sticker_size = 42 if play_h >= 1600 else 32
     header = f"""[Script Info]
 ScriptType: v4.00+
