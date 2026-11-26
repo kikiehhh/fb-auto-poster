@@ -660,5 +660,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 212453,
+    "clip_ids": [
+      212453,
+      175735,
+      165407,
+      8703,
+      96540,
+      379466,
+      212453,
+      175735,
+      165407,
+      8703,
+      96540,
+      379466
+    ],
+    "n_clips": 12,
+    "theme": "sains",
+    "query": "gold jewelry,gold nugget,neutron star,space explosion,gold close up,gold jewelry,gold jewelry,gold jewelry",
+    "fact_id": "sains-emas-bintang",
+    "hook": "Ilmuwan sampai bingung soal ini: emas di perhiasanmu… lahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Menurutmu fakta ini wajar, atau justru aneh? Komen di bawah!",
+    "voice": "id-ID-ArdiNeural",
+    "music": "island-mystery.mp3",
+    "vo_duration": 60.04,
+    "timestamp": "2026-11-27T04:38:52+08:00",
+    "caption": "Ilmuwan sampai bingung soal ini: emas di perhiasanmu… lahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata.\n\nFollow, like, dan komen. Menurutmu fakta ini wajar, atau justru aneh? Komen di bawah!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AHeUH63-CiDp29O49C3A27z\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AHeUH63-CiDp29O49C3A27z\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "LGEvlV9tgJ0",
+      "url": "https://www.youtube.com/shorts/LGEvlV9tgJ0",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7712582018743240710",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

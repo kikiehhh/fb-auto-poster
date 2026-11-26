@@ -1,3 +1,12 @@
 {
-  "hooks": []
+  "hooks": [
+    {
+      "id": "sains-emas-bintang",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan sampai bingung soal ini: emas di perhiasanmu… lahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata.",
+      "screen": "Ilmuwan sampai bingung\nemas di perhiasanmu\nlahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata",
+      "source": "fallback",
+      "at": "2026-11-26T20:32:28+00:00"
+    }
+  ]
 }
