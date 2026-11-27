@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
 import json
 import os
 import random
@@ -17,10 +18,10 @@ import urllib.request
 from pathlib import Path
 
 # Style: fascinating world-fact narration. Never clones a real person.
-# Prefer Gemini TTS (Charon, Indonesian, style follows the sentence) so intonation
-# can rise on questions, emphasize surprises, stay calm on explanations, and land
-# punchlines. Edge TTS id-ID-ArdiNeural is the free fallback, same voice for a
-# whole video, never mixed mid-episode.
+# Always Gemini TTS prebuilt voice Charon (Indonesian), same narrator in every
+# video and every take. One fixed delivery style so timbre/volume/pitch/pace
+# stay consistent. If Gemini quota is exhausted, delay and retry — do not
+# switch to another actor mid-video or mid-channel (Edge only if ROSA_ALLOW_EDGE_TTS=1).
 BASE = Path(__file__).resolve().parent
 NARRATOR_VOICE = "id-ID-ArdiNeural"
 FALLBACK_VOICE = "id-ID-GadisNeural"  # fallback only if Ardi fails
@@ -1111,23 +1112,8 @@ def phrase_role(unit: dict) -> str:
 
 
 def delivery_style(units: list[dict]) -> str:
-    """Short Gemini style note. Persona stays the same narrator throughout."""
-    roles = [phrase_role(u) for u in units] or ["explain"]
-    base = (
-        "same warm Indonesian male narrator, natural conversational speech, "
-        "not theatrical, not robotic, not a different character. "
-        "Speak each sentence in one continuous flow: do not pause between "
-        "words or at commas, only a brief pause after a period or question mark"
-    )
-    if all(r == "punchline" for r in roles):
-        return f"slow down slightly and land the last words thoughtfully, {base}"
-    if "question" in roles and ("emphasis" in roles or "explain" in roles):
-        return f"curious questions that rise, then clear storytelling with a little emphasis on surprising facts, otherwise calm, {base}"
-    if all(r == "question" for r in roles) or roles[0] == "question":
-        return f"curious, let the question rise naturally, {base}"
-    if "emphasis" in roles:
-        return f"a little emphasis on the surprising fact, otherwise calm and clear, {base}"
-    return f"calm, clear, conversational, {base}"
+    """Fixed Gemini style for the whole video — same timbre, pace, and persona."""
+    return NARRATION_STYLE
 
 
 def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]:
@@ -1251,28 +1237,50 @@ def render_script_with_pauses(
         )
         spoken = prepare_tts_text(sent)
         print(f"TTS_INPUT={spoken[:120]}", flush=True)
-        _tts_to(spoken, voice, mp3, srt, rate=rate, pitch=pitch, style=style)
         wav = work / f"{prefix}_{gi}.wav"
-        _pcm(mp3, wav)
-        tight = work / f"{prefix}_{gi}_tight.wav"
-        try:
-            tighten_internal_gaps(
-                wav, tight, max_gap=MAX_SENTENCE_GAP, min_keep=0.03,
-                sentence_breaks=max(0, len(group) - 1),
-            )
-            if tight.is_file() and tight.stat().st_size > 1000:
-                wav = tight
-        except Exception as exc:  # noqa: BLE001
-            print(f"GAP_TIGHTEN_SKIP={exc}", flush=True)
-        edged = work / f"{prefix}_{gi}_edge.wav"
-        try:
-            head, tail = trim_take_edges(wav, edged)
-            if edged.is_file() and edged.stat().st_size > 1000:
-                wav = edged
-                if head > 0.04 or tail > 0.04:
-                    print(f"TTS_EDGE_TRIM i={gi} head={head:.2f}s tail={tail:.2f}s", flush=True)
-        except Exception as exc:  # noqa: BLE001
-            print(f"TTS_EDGE_TRIM_SKIP={exc}", flush=True)
+        cache_model = NARRATION_MODEL or (os.environ.get("ROSA_GEMINI_TTS_MODEL") or "") or GEMINI_TTS_MODELS[0]
+        cache_path = _tts_cache_path(spoken, style, cache_model, GEMINI_TTS_VOICE)
+        used_cache = False
+        if cache_path.is_file() and cache_path.stat().st_size > 1000:
+            shutil.copyfile(cache_path, wav)
+            used_cache = True
+            print(f"TTS_CACHE_HIT i={gi} model={cache_model}", flush=True)
+        else:
+            _tts_to(spoken, voice, mp3, srt, rate=rate, pitch=pitch, style=style)
+            _pcm(mp3, wav)
+            tight = work / f"{prefix}_{gi}_tight.wav"
+            try:
+                tighten_internal_gaps(
+                    wav, tight, max_gap=MAX_SENTENCE_GAP, min_keep=0.03,
+                    sentence_breaks=max(0, len(group) - 1),
+                )
+                if tight.is_file() and tight.stat().st_size > 1000:
+                    wav = tight
+            except Exception as exc:  # noqa: BLE001
+                print(f"GAP_TIGHTEN_SKIP={exc}", flush=True)
+            edged = work / f"{prefix}_{gi}_edge.wav"
+            try:
+                head, tail = trim_take_edges(wav, edged)
+                if edged.is_file() and edged.stat().st_size > 1000:
+                    wav = edged
+                    if head > 0.04 or tail > 0.04:
+                        print(f"TTS_EDGE_TRIM i={gi} head={head:.2f}s tail={tail:.2f}s", flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print(f"TTS_EDGE_TRIM_SKIP={exc}", flush=True)
+            leveled = work / f"{prefix}_{gi}_loud.wav"
+            try:
+                normalize_take_loudness(wav, leveled)
+                if leveled.is_file() and leveled.stat().st_size > 1000:
+                    wav = leveled
+            except Exception as exc:  # noqa: BLE001
+                print(f"TTS_LOUDNORM_SKIP={exc}", flush=True)
+            try:
+                locked_model = NARRATION_MODEL or cache_model
+                dest_cache = _tts_cache_path(spoken, style, locked_model, GEMINI_TTS_VOICE)
+                if wav.is_file() and wav.stat().st_size > 1000:
+                    shutil.copyfile(wav, dest_cache)
+            except Exception as exc:  # noqa: BLE001
+                print(f"TTS_CACHE_STORE_SKIP={exc}", flush=True)
         dur = ffprobe_duration(wav)
         # Map the take across its sentences, proportional to character length,
         # so captions and punchline cuts stay aligned.
@@ -1319,7 +1327,19 @@ GEMINI_TTS_MODELS = (
 )
 GEMINI_TTS_VOICE = "Charon"
 NARRATION_ENGINE: str | None = None  # "gemini" | "edge", locked mid-video
+NARRATION_MODEL: str | None = None  # lock the first successful Gemini TTS model
 _GEMINI_KEY_INDEX = 0
+_QUOTA_BACKOFF_SEC = (8, 16, 28, 45)
+
+# One fixed style for every take in every video — same "actor", same pace.
+NARRATION_STYLE = (
+    "same warm Indonesian male narrator in every line, identical timbre, "
+    "volume, pitch, and speaking pace, same distance from the mic, "
+    "not a different character, not theatrical, not robotic. "
+    "Natural conversational speech. Speak each sentence in one continuous flow: "
+    "do not pause between words or at commas, only a brief pause after a period "
+    "or question mark"
+)
 
 # Lighter chain so Gemini's own intonation is not flattened by heavy EQ/echo.
 GEMINI_FX = (
@@ -1337,9 +1357,46 @@ def using_expressive_tts() -> bool:
 
 
 def reset_narration_engine() -> None:
-    global NARRATION_ENGINE, _GEMINI_KEY_INDEX
+    global NARRATION_ENGINE, NARRATION_MODEL, _GEMINI_KEY_INDEX
     NARRATION_ENGINE = None
+    NARRATION_MODEL = None
     _GEMINI_KEY_INDEX = 0
+
+
+def _edge_fallback_allowed() -> bool:
+    return (os.environ.get("ROSA_ALLOW_EDGE_TTS") or "").strip().lower() in {
+        "1", "true", "yes", "on",
+    }
+
+
+def _tts_quota_wait_budget() -> float:
+    try:
+        return max(30.0, float(os.environ.get("ROSA_TTS_QUOTA_WAIT") or 180))
+    except ValueError:
+        return 180.0
+
+
+def _is_daily_quota_error(message: str) -> bool:
+    """True when a model is out for the day, not just a short per-minute 429."""
+    low = (message or "").lower()
+    if "per day" in low or "requests per day" in low:
+        return True
+    if "retry in" in low and ("h" in low or "hour" in low):
+        return True
+    return False
+
+
+def _tts_cache_dir() -> Path:
+    raw = (os.environ.get("ROSA_TTS_CACHE") or "").strip()
+    dest = Path(raw) if raw else (BASE / ".tts_cache")
+    dest.mkdir(parents=True, exist_ok=True)
+    return dest
+
+
+def _tts_cache_path(text: str, style: str, model: str, voice: str) -> Path:
+    blob = f"{model}|{voice}|{style}|{text}".encode("utf-8")
+    key = hashlib.sha256(blob).hexdigest()[:24]
+    return _tts_cache_dir() / f"{key}.wav"
 
 
 def _gemini_api_keys() -> list[str]:
@@ -1575,6 +1632,17 @@ def trim_take_edges(src: Path, dest: Path, keep: float = 0.04) -> tuple[float, f
     return cut_head, cut_tail
 
 
+
+def normalize_take_loudness(src: Path, dest: Path) -> None:
+    """Match every take to the same loudness so volume does not drift mid-video."""
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-af", "loudnorm=I=-16:TP=-1.5:LRA=8:linear=true",
+        "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ], timeout=60)
+
+
 def detect_low_energy_silences(src: Path, min_dur: float = 0.14) -> list[tuple[float, float]]:
     """Find mid-clip low-energy valleys (comma-like TTS hesitations)."""
     import array
@@ -1743,25 +1811,31 @@ def tighten_internal_gaps(
 
 def _gemini_tts_to(text: str, dest: Path, style: str, voice_name: str = GEMINI_TTS_VOICE) -> None:
     """Render one verbatim transcript with a short style note. Raises on failure."""
-    global _GEMINI_KEY_INDEX
+    global _GEMINI_KEY_INDEX, NARRATION_MODEL
     keys = _gemini_api_keys()
     if not keys:
         raise RuntimeError("no gemini key")
-    models = [
+    preferred = [
         os.environ.get("ROSA_GEMINI_TTS_MODEL") or "",
         *GEMINI_TTS_MODELS,
     ]
-    models = [m.strip() for m in models if m and m.strip()]
-    # de-dupe, keep order
+    preferred = [m.strip() for m in preferred if m and m.strip()]
     seen: set[str] = set()
-    models = [m for m in models if not (m in seen or seen.add(m))]
-    payload_style = (style or "").strip() or (
-        "same warm Indonesian male narrator, natural conversational speech"
-    )
+    preferred = [m for m in preferred if not (m in seen or seen.add(m))]
+    if NARRATION_MODEL:
+        # Prefer the locked model, but keep other Charon models as same-voice fallback
+        # if this one is out of daily quota.
+        models = [NARRATION_MODEL] + [m for m in preferred if m != NARRATION_MODEL]
+    else:
+        models = preferred
+    payload_style = (style or "").strip() or NARRATION_STYLE
     last = "gemini tts failed"
     attempts = 0
+    quota_waits = 0
+    deadline = time.monotonic() + _tts_quota_wait_budget()
     for model in models:
-        for _ in range(max(4, len(keys) + 1)):
+        rounds = max(6, len(keys) * 2)
+        for _ in range(rounds):
             key = keys[_GEMINI_KEY_INDEX % len(keys)]
             url = f"https://generativelanguage.googleapis.com/v1beta/interactions?key={key}"
             payload = {
@@ -1797,7 +1871,20 @@ def _gemini_tts_to(text: str, dest: Path, style: str, voice_name: str = GEMINI_T
                 last = _redact(f"HTTP {exc.code} {body}")
                 if exc.code in (429, 503):
                     _GEMINI_KEY_INDEX += 1
-                    time.sleep(2.5)
+                    # Daily cap on this model: keep Charon, try the next Gemini TTS model.
+                    if _is_daily_quota_error(last):
+                        print(f"TTS_MODEL_DAILY_QUOTA model={model}; trying next Charon model", flush=True)
+                        if NARRATION_MODEL == model:
+                            NARRATION_MODEL = None
+                        break
+                    if time.monotonic() >= deadline and quota_waits >= 2:
+                        raise RuntimeError(
+                            f"gemini quota exhausted after waits; delaying episode: {last}"
+                        ) from exc
+                    wait = _QUOTA_BACKOFF_SEC[min(quota_waits, len(_QUOTA_BACKOFF_SEC) - 1)]
+                    quota_waits += 1
+                    print(f"TTS_QUOTA_WAIT={wait}s model={model} try={attempts}", flush=True)
+                    time.sleep(wait)
                     continue
                 break
             except Exception as exc:  # noqa: BLE001
@@ -1826,6 +1913,7 @@ def _gemini_tts_to(text: str, dest: Path, style: str, voice_name: str = GEMINI_T
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(raw)
             if dest.is_file() and dest.stat().st_size > 2000:
+                NARRATION_MODEL = model
                 print(
                     f"TTS_ENGINE=gemini model={model} voice={voice_name} bytes={dest.stat().st_size}",
                     flush=True,
@@ -1873,15 +1961,20 @@ def _tts_to(text: str, voice: str, mp3: Path, srt: Path,
     want_gemini = NARRATION_ENGINE in (None, "gemini")
     if want_gemini:
         try:
-            _gemini_tts_to(text, mp3, style or "", GEMINI_TTS_VOICE)
+            _gemini_tts_to(text, mp3, style or NARRATION_STYLE, GEMINI_TTS_VOICE)
             NARRATION_ENGINE = "gemini"
             return
         except Exception as exc:  # noqa: BLE001
-            if NARRATION_ENGINE == "gemini":
-                # Do not switch voices mid-video.
-                raise RuntimeError(f"gemini tts failed mid-episode: {exc}") from exc
+            # Never switch actors mid-video. By default also refuse Edge at the
+            # start so every Rosa video stays on Charon; the scheduler retries later.
+            if NARRATION_ENGINE == "gemini" or not _edge_fallback_allowed():
+                raise RuntimeError(
+                    f"gemini tts unavailable (Charon only; delaying episode): {exc}"
+                ) from exc
             print(f"TTS_ENGINE_FALLBACK=edge reason={_redact(str(exc))[:180]}", flush=True)
             NARRATION_ENGINE = "edge"
+    if NARRATION_ENGINE == "gemini":
+        raise RuntimeError("gemini already locked; refusing a different narrator")
     NARRATION_ENGINE = "edge"
     print("TTS_ENGINE=edge", flush=True)
     _edge_tts_to(text, voice, mp3, srt, rate=rate, pitch=pitch)
@@ -2007,14 +2100,18 @@ def synthesize_voice(
     cta: str | None = None,
     logo_dur: float | None = None,
     cache: dict | None = None,
+    reset_engine: bool = True,
 ) -> str:
     """Generate energetic Indonesian VO, a slightly slower CTA outro, and a logo hold.
 
     Optional `hook` is spoken first (no dead air). Optional `cta` is a short
     brighter line before the signature outro. Pass a `cache` dict with a `dir`
     to reuse hook/fact/outro audio when rendering a second platform CTA.
+    Set reset_engine=False when rendering a second mix of the same episode so
+    the locked Charon voice/model is not dropped.
     """
-    reset_narration_engine()
+    if reset_engine:
+        reset_narration_engine()
     fact = _strip_known_outros(text or "")
     fact = PUNCH_RE.sub(lambda m: f" [[{m.group(1).strip()}]] ", fact)
     fact = re.sub(r"\s+", " ", fact).strip()

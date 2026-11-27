@@ -947,13 +947,17 @@ def assemble_episode(
     try:
         # YouTube: hook + fact + logo only (no subscribe CTA, no follow-outro).
         # Social keeps the follow CTA and signature outro. Hook/fact audio is cached.
+        # Reset once so both mixes keep the same locked Charon voice/model.
+        episode.reset_narration_engine()
         voice = episode.synthesize_voice(
             script, vo_yt, srt_yt,
             hook=hook, cta=cta_yt, include_outro=False, cache=voice_cache,
+            reset_engine=False,
         )
         episode.synthesize_voice(
             script, vo, srt,
             hook=hook, cta=cta_social, include_outro=True, cache=voice_cache,
+            reset_engine=False,
         )
     except Exception as exc:
         raise PostError(f"Narasi TTS gagal: {exc}") from exc

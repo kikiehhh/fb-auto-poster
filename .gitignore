@@ -23,3 +23,6 @@ kids_cache/
 kids_out/
 
 platform_failures.txt
+
+# reused Gemini TTS takes (retry after quota)
+.tts_cache/

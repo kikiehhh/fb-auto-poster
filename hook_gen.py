@@ -20,7 +20,7 @@ BASE = Path(__file__).resolve().parent
 HISTORY_PATH = BASE / "hook_history.json"
 HISTORY_LIMIT = 24
 
-STYLES = ("nggak_tahu", "ilmuwan", "jangan_skip", "question", "number")
+STYLES = ("nggak_tahu", "ilmuwan", "question", "number")
 
 # Only distinctive quantities — bare words like "satu" appear in normal
 # Indonesian and must not trigger a "shocking number" hook on their own.
@@ -55,6 +55,22 @@ def normalize(text: str) -> str:
     t = (text or "").replace("...", "…").strip()
     t = re.sub(r"\s+", " ", t)
     return t
+
+
+# Never use clickbait "don't skip" hooks — owner asked these removed 27 Nov 2026.
+_SKIP_HOOK_RE = re.compile(
+    r"(?i)\b(?:"
+    r"jangan\s+skip|jangan\s+di-?skip|jangan\s+dilewati|"
+    r"jangan\s+lewati(?:n)?|jangan\s+dilewatin|"
+    r"don't\s+skip|do\s+not\s+skip|dont\s+skip|"
+    r"do\s+not\s+swipe\s+away"
+    r")\b"
+)
+
+
+def contains_skip_hook(text: str) -> bool:
+    """True if the hook uses 'jangan skip' / 'don't skip' phrasing."""
+    return bool(_SKIP_HOOK_RE.search(text or ""))
 
 
 def fact_source_text(fact: dict, extra: str = "") -> str:
@@ -335,19 +351,13 @@ def fallback_hook(fact: dict, style: str | None = None) -> dict:
     number_phrase = _number_phrase(fact)
 
     if style == "number" and not number_phrase:
-        style = "jangan_skip"
+        style = "question"
 
     spoken = ""
     if style == "nggak_tahu":
         spoken = f"Kamu pasti nggak tahu, {core_l}."
     elif style == "ilmuwan":
         spoken = f"Ilmuwan sampai bingung soal ini: {core_l}."
-    elif style == "jangan_skip":
-        if number_phrase and extract_numbers(number_phrase):
-            num = extract_numbers(number_phrase)[0]
-            spoken = f"Jangan skip, angka {num} ini bikin merinding."
-        else:
-            spoken = f"Jangan skip, fakta ini bikin merinding: {core_l}."
     elif style == "question":
         base = core.rstrip(" .?!")
         if base.endswith("?"):
@@ -388,10 +398,6 @@ def _screen_from_spoken(spoken: str, style: str, fact: dict) -> str:
     elif style == "ilmuwan":
         prefix = "Ilmuwan sampai bingung"
         body = compact_phrase(re.sub(r"(?i)^ilmuwan sampai bingung( soal ini)?:?\s*", "", spoken_n)) or core
-    elif style == "jangan_skip":
-        nums = extract_numbers(spoken) or extract_numbers(fact_source_text(fact))
-        prefix = "Jangan skip"
-        body = f"Angka {nums[0]} bikin merinding" if nums else "Fakta ini bikin merinding"
     elif style == "question":
         body = compact_phrase(spoken_n)
     elif style == "number":
@@ -409,6 +415,8 @@ def hook_is_faithful(hook: dict, fact: dict) -> bool:
     spoken = normalize(str(hook.get("spoken") or ""))
     screen = normalize(str(hook.get("screen") or "").replace("\n", " "))
     if not spoken or not screen:
+        return False
+    if contains_skip_hook(spoken) or contains_skip_hook(screen):
         return False
     if word_count(spoken) < 5 or word_count(spoken) > 24:
         return False
@@ -473,6 +481,8 @@ def _llm_prompt(fact: dict, style: str, recent: list[str]) -> str:
         "Aturan:\n"
         "- 1 kalimat lisan (8-16 kata) yang bikin penasaran, tanpa berbohong.\n"
         "- Hook HARUS sesuai fakta di bawah. Jangan menambah angka, nama, atau klaim baru.\n"
+        "- JANGAN pernah memakai frasa 'jangan skip', 'don't skip', 'jangan dilewati', "
+        "atau ajakan supaya penonton tidak melewati videonya.\n"
         "- Teks layar maksimal 2 baris, pendek, huruf bisa kapital, tanpa emoji.\n"
         "- Jangan mengulang template yang baru dipakai: "
         f"{', '.join(recent) or '(belum ada)'}.\n"
@@ -482,8 +492,8 @@ def _llm_prompt(fact: dict, style: str, recent: list[str]) -> str:
         '{"style":"","spoken":"","screen":"","comment_prompt":""}\n\n'
         f"Gaya referensi: nggak_tahu = 'Kamu pasti nggak tahu...'; "
         "ilmuwan = 'Ilmuwan sampai bingung...'; "
-        "jangan_skip = 'Jangan skip, nomor/angka ini bikin merinding'; "
-        "question = pertanyaan; number = menonjolkan angka yang memang ada di fakta.\n\n"
+        "question = pertanyaan; number = menonjolkan angka yang memang ada di fakta. "
+        "Tidak ada gaya jangan-skip.\n\n"
         f"FAKTA:\n{source[:1200]}"
     )
 

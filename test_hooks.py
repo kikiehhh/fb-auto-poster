@@ -90,13 +90,14 @@ class StyleRotationTests(unittest.TestCase):
         history = [
             {"style": "nggak_tahu", "spoken": "a"},
             {"style": "ilmuwan", "spoken": "b"},
-            {"style": "jangan_skip", "spoken": "c"},
         ]
-        # Many trials: should never pick those three or "number".
+        # Many trials: should never pick those two or "number".
         picked = {hook_gen.pick_style(FACT_NO_NUMBER, history) for _ in range(20)}
         self.assertTrue(picked)
         self.assertNotIn("number", picked)
-        # With three styles blocked, question is the remaining natural choice.
+        self.assertNotIn("jangan_skip", hook_gen.STYLES)
+        self.assertNotIn("jangan_skip", picked)
+        # With two styles blocked, question is the remaining natural choice.
         self.assertIn("question", picked)
 
     def test_history_roundtrip_and_generate_without_llm(self):
@@ -116,6 +117,38 @@ class StyleRotationTests(unittest.TestCase):
             # Second style should usually differ when possible.
             styles = {rows[0]["style"], rows[1]["style"]}
             self.assertTrue(styles)
+
+
+    def test_hooks_never_use_jangan_skip(self):
+        self.assertNotIn("jangan_skip", hook_gen.STYLES)
+        prompt = hook_gen._llm_prompt(FACT_NUMBER, "question", [])
+        self.assertIn("JANGAN pernah", prompt)
+        self.assertIn("jangan skip", prompt.lower())
+        for style in hook_gen.STYLES:
+            hook = hook_gen.fallback_hook(FACT_NUMBER, style)
+            self.assertFalse(hook_gen.contains_skip_hook(hook["spoken"]), hook)
+            self.assertFalse(hook_gen.contains_skip_hook(hook["screen"]), hook)
+            self.assertNotIn("jangan skip", hook["spoken"].lower())
+            self.assertNotEqual(hook["style"], "jangan_skip")
+        # Number style on a fact without a number must not fall back to skip-hooks.
+        hook = hook_gen.fallback_hook(FACT_NO_NUMBER, "number")
+        self.assertNotEqual(hook["style"], "jangan_skip")
+        self.assertFalse(hook_gen.contains_skip_hook(hook["spoken"]))
+        bad = {
+            "style": "question",
+            "spoken": "Jangan skip, angka dua persen ini bikin merinding.",
+            "screen": "Jangan skip\nAngka dua persen",
+            "comment_prompt": "Percaya nggak?",
+        }
+        self.assertTrue(hook_gen.contains_skip_hook(bad["spoken"]))
+        self.assertFalse(hook_gen.hook_is_faithful(bad, FACT_NUMBER))
+        bad_en = {
+            "style": "question",
+            "spoken": "Don't skip this fact about the brain using seperlima energy.",
+            "screen": "Don't skip\nSeperlima energy",
+            "comment_prompt": "Percaya nggak?",
+        }
+        self.assertFalse(hook_gen.hook_is_faithful(bad_en, FACT_NUMBER))
 
 
 class CtaTests(unittest.TestCase):

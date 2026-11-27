@@ -110,7 +110,7 @@ class NarrationPaceTests(unittest.TestCase):
         self.assertLessEqual(episode.OUTRO_GAP, 0.30)
         nxt = {"text": "Lanjut.", "kind": "speech"}
         period = {"text": "Kalimat selesai.", "kind": "speech"}
-        hook = {"text": "Jangan skip.", "kind": "hook"}
+        hook = {"text": "Tahukah kamu.", "kind": "hook"}
         cta = {"text": "Kalau kamu penasaran.", "kind": "cta"}
         gap = episode._gap_after(period, nxt)
         self.assertLessEqual(gap, 0.30)
@@ -171,6 +171,15 @@ class NarrationPaceTests(unittest.TestCase):
         def hz(s):
             return int(str(s).replace("Hz", "").replace("hz", "").replace("+", "").strip() or 0)
         self.assertGreater(hz(q_pitch), hz(e_pitch))
+        # Gemini delivery style is identical for every take (no actor drift).
+        self.assertEqual(
+            episode.delivery_style([{"text": q, "kind": "hook"}]),
+            episode.delivery_style([{"text": e, "kind": "speech"}]),
+        )
+        self.assertEqual(
+            episode.delivery_style([{"text": p, "kind": "punchline"}]),
+            episode.delivery_style([{"text": q, "kind": "speech"}]),
+        )
 
     def test_spoken_polish_keeps_numbers(self) -> None:
         src = "Jika tingginya sekitar dua puluh dua kilometer, tetapi itu hampir tiga kali Everest."
@@ -272,6 +281,57 @@ class NarrationPaceTests(unittest.TestCase):
         self.assertGreater(out_d, 0.55)
         shutil.rmtree(work, ignore_errors=True)
 
+    def test_normalize_take_loudness_levels_a_quiet_clip(self) -> None:
+        import tempfile, subprocess, shutil, array, math
+        from pathlib import Path
+        work = Path(tempfile.mkdtemp(prefix="loud_"))
+        src = work / "in.wav"
+        dest = work / "out.wav"
+        subprocess.check_call([
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "sine=frequency=180:sample_rate=44100:duration=0.8",
+            "-af", "volume=-20dB",
+            "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "1",
+            str(src),
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        episode.normalize_take_loudness(src, dest)
+        self.assertTrue(dest.is_file() and dest.stat().st_size > 1000)
+
+        def rms(path: Path) -> float:
+            raw = subprocess.check_output([
+                "ffmpeg", "-i", str(path), "-ac", "1", "-ar", "16000",
+                "-f", "s16le", "pipe:1",
+            ], stderr=subprocess.DEVNULL)
+            samples = array.array("h")
+            samples.frombytes(raw)
+            acc = sum((s / 32768.0) ** 2 for s in samples) / max(1, len(samples))
+            return math.sqrt(acc)
+
+        self.assertGreater(rms(dest), rms(src) * 1.5)
+        shutil.rmtree(work, ignore_errors=True)
+
+    def test_tts_refuses_edge_fallback_by_default(self) -> None:
+        import os, tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        episode.reset_narration_engine()
+        os.environ.pop("ROSA_ALLOW_EDGE_TTS", None)
+        work = Path(tempfile.mkdtemp(prefix="tts_fb_"))
+        mp3 = work / "a.mp3"
+        srt = work / "a.srt"
+        with patch.object(episode, "_gemini_tts_to", side_effect=RuntimeError("HTTP 429")):
+            with self.assertRaises(RuntimeError) as ctx:
+                episode._tts_to("Halo dunia.", "id-ID-ArdiNeural", mp3, srt)
+        self.assertIn("delaying episode", str(ctx.exception))
+        self.assertIsNone(episode.NARRATION_ENGINE)
+        episode.reset_narration_engine()
+        episode.NARRATION_ENGINE = "gemini"
+        with patch.object(episode, "_gemini_tts_to", side_effect=RuntimeError("HTTP 429")):
+            with patch.dict(os.environ, {"ROSA_ALLOW_EDGE_TTS": "1"}):
+                with self.assertRaises(RuntimeError) as ctx:
+                    episode._tts_to("Halo dunia.", "id-ID-ArdiNeural", mp3, srt)
+        self.assertIn("delaying episode", str(ctx.exception))
+        episode.reset_narration_engine()
 
 
 if __name__ == "__main__":
