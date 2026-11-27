@@ -131,6 +131,28 @@ class NarrationPaceTests(unittest.TestCase):
         self.assertIn("bukan Everest", texts[0])
         self.assertIn("Olympus Mons", texts[1])
 
+    def test_clause_split_skips_short_lists(self) -> None:
+        # Owner example: "aku, anak, kecil" must stay one flowing phrase.
+        units = episode.parse_script_units("Aku, anak, kecil.")
+        self.assertEqual(len(units), 1)
+        self.assertEqual(episode.prepare_tts_text(units[0]["text"]), "Aku anak kecil.")
+        # Real clause / afterthought commas may become short takes.
+        units = episode.parse_script_units(
+            "Di Mars berdiri Olympus Mons, gunung berapi perisai yang tingginya "
+            "sekitar dua puluh dua kilometer, hampir tiga kali Everest."
+        )
+        texts = [u["text"] for u in units]
+        self.assertEqual(len(texts), 3)
+        self.assertTrue(texts[0].startswith("Di Mars"))
+        self.assertTrue(texts[1].lower().startswith("gunung berapi"))
+        self.assertTrue(texts[2].lower().startswith("hampir"))
+        # Punchlines stay one thought even with a mid comma.
+        units = episode.parse_script_units(
+            "[[Gunung tertinggi yang kita kenal, justru tumbuh di dunia yang sekarang sunyi.]]"
+        )
+        self.assertEqual(len(units), 1)
+        self.assertEqual(units[0]["kind"], "punchline")
+
     def test_prosody_follows_content_not_hook_kind(self) -> None:
         q = "Tahukah kamu, puncak tertinggi di tata surya bukan Everest?"
         p = "Gunung tertinggi yang kita kenal, justru tumbuh di dunia yang sekarang sunyi."
@@ -158,6 +180,97 @@ class NarrationPaceTests(unittest.TestCase):
         self.assertIn("dua puluh dua", out)
         self.assertTrue(episode._spoken_is_faithful(src, out))
         self.assertFalse(episode._spoken_is_faithful(src, "Tingginya lima kilometer."))
+
+    def test_prepare_tts_text_drops_mid_phrase_commas(self) -> None:
+        self.assertEqual(
+            episode.prepare_tts_text("Aku, anak, kecil."),
+            "Aku anak kecil.",
+        )
+        self.assertEqual(
+            episode.prepare_tts_text(
+                "Tahukah kamu, puncak tertinggi di tata surya bukan Everest?"
+            ),
+            "Tahukah kamu puncak tertinggi di tata surya bukan Everest?",
+        )
+        # Decimal commas stay; clause commas go. Newlines collapse.
+        self.assertEqual(
+            episode.prepare_tts_text("Suhunya 1,5 derajat, tapi dingin.\nLanjut."),
+            "Suhunya 1,5 derajat tapi dingin. Lanjut.",
+        )
+        self.assertIn("?", episode.prepare_tts_text("Kalau di Bumi, kira-kira berapa lama?"))
+
+    def test_plan_internal_gaps_keeps_only_sentence_breaks(self) -> None:
+        # A single sentence: every mid pause is intra-phrase and must shrink.
+        edits = episode.plan_internal_gap_edits(
+            [(1.0, 1.36), (2.0, 2.20)], duration=4.0, sentence_breaks=0,
+        )
+        self.assertTrue(edits)
+        self.assertTrue(all(new <= 0.08 + 1e-9 for _, _, new in edits))
+        # Two sentences: the longest pause may remain (capped), the comma-pause shrinks.
+        edits = episode.plan_internal_gap_edits(
+            [(1.0, 1.30), (3.0, 3.55)], duration=6.0, sentence_breaks=1,
+        )
+        by_start = {round(st, 2): new for st, _, new in edits}
+        self.assertAlmostEqual(by_start[1.0], 0.08, places=2)
+        self.assertAlmostEqual(by_start[3.0], 0.26, places=2)
+
+    def test_tighten_removes_mid_phrase_silence(self) -> None:
+        import tempfile, subprocess
+        from pathlib import Path
+        work = Path(tempfile.mkdtemp(prefix="gap_"))
+        src = work / "in.wav"
+        # 0.6s tone, 0.35s silence, 0.6s tone — a mid-phrase TTS pause.
+        subprocess.check_call([
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "sine=frequency=180:sample_rate=44100:duration=0.6",
+            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+            "-f", "lavfi", "-i", "sine=frequency=180:sample_rate=44100:duration=0.6",
+            "-filter_complex",
+            "[1]atrim=0:0.35,aformat=sample_fmts=s16:sample_rates=44100:channel_layouts=mono[s];"
+            "[0][s][2]concat=n=3:v=0:a=1[a]",
+            "-map", "[a]", "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "1",
+            str(src),
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        dest = work / "out.wav"
+        runs = episode.detect_low_energy_silences(src)
+        self.assertTrue(any((en - st) >= 0.25 for st, en in runs), runs)
+        episode.tighten_internal_gaps(src, dest, max_gap=0.26, min_keep=0.03, sentence_breaks=0)
+        in_d = episode.ffprobe_duration(src)
+        out_d = episode.ffprobe_duration(dest)
+        self.assertGreater(in_d, 1.4)
+        self.assertLess(out_d, in_d - 0.15)
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
+
+    def test_trim_take_edges_drops_leading_and_trailing_silence(self) -> None:
+        import tempfile, subprocess, shutil
+        from pathlib import Path
+        work = Path(tempfile.mkdtemp(prefix="edge_"))
+        src = work / "in.wav"
+        dest = work / "out.wav"
+        # 0.40s silence, 0.60s tone, 0.40s silence — Gemini padding around a take.
+        subprocess.check_call([
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+            "-f", "lavfi", "-i", "sine=frequency=180:sample_rate=44100:duration=0.6",
+            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+            "-filter_complex",
+            "[0]atrim=0:0.40,aformat=sample_fmts=s16:sample_rates=44100:channel_layouts=mono[a];"
+            "[1]aformat=sample_fmts=s16:sample_rates=44100:channel_layouts=mono[b];"
+            "[2]atrim=0:0.40,aformat=sample_fmts=s16:sample_rates=44100:channel_layouts=mono[c];"
+            "[a][b][c]concat=n=3:v=0:a=1[out]",
+            "-map", "[out]", "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "1",
+            str(src),
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        head, tail = episode.trim_take_edges(src, dest)
+        self.assertGreater(head, 0.25)
+        self.assertGreater(tail, 0.25)
+        in_d = episode.ffprobe_duration(src)
+        out_d = episode.ffprobe_duration(dest)
+        self.assertGreater(in_d, 1.3)
+        self.assertLess(out_d, 0.85)
+        self.assertGreater(out_d, 0.55)
+        shutil.rmtree(work, ignore_errors=True)
 
 
 

@@ -981,6 +981,55 @@ def process_voice(src: Path, dest: Path) -> None:
 PUNCH_RE = re.compile(r"\[\[(.+?)\]\]")
 
 
+_CLAUSE_CONJ_RE = re.compile(
+    r",\s+(?=tapi|jadi|tetapi|namun|karena|sehingga|lalu|"
+    r"kemudian|hampir|yaitu|yakni|termasuk|padahal)\b",
+    re.IGNORECASE,
+)
+
+
+def _word_count(text: str) -> int:
+    return len([w for w in re.split(r"\s+", (text or "").strip()) if w])
+
+
+def split_clause_boundaries(text: str) -> list[str]:
+    """Split only at real clause commas, not short lists like 'aku, anak, kecil'."""
+    raw = re.sub(r"\s+", " ", (text or "").strip())
+    if not raw:
+        return []
+    # First cut before coordinating/following conjunctions.
+    pieces = [p.strip() for p in _CLAUSE_CONJ_RE.split(raw) if p and p.strip()]
+    # Re-attach the conjunction to the following piece (split consumed it via lookahead,
+    # but the comma is removed; the conj stays on the right already because of lookahead).
+    out: list[str] = []
+    for piece in pieces:
+        # Then split remaining commas only when BOTH sides are full clauses.
+        parts = re.split(r",\s+", piece)
+        buf = parts[0].strip() if parts else ""
+        for nxt in parts[1:]:
+            nxt = nxt.strip()
+            if not nxt:
+                continue
+            if _word_count(buf) >= 5 and _word_count(nxt) >= 5:
+                if buf:
+                    out.append(buf)
+                buf = nxt
+            else:
+                buf = f"{buf}, {nxt}" if buf else nxt
+        if buf:
+            out.append(buf)
+    cleaned: list[str] = []
+    for p in out:
+        p = p.strip()
+        if not p:
+            continue
+        p = p[0].upper() + p[1:] if p[0].islower() else p
+        if p[-1] not in ".!?…":
+            p = p + "."
+        cleaned.append(p)
+    return cleaned
+
+
 def parse_script_units(text: str) -> list[dict]:
     """Split a script into spoken units, marking [[punchlines]]."""
     raw = re.sub(r"\s+", " ", (text or "").strip())
@@ -988,7 +1037,6 @@ def parse_script_units(text: str) -> list[dict]:
         return []
     units: list[dict] = []
     parts = re.split(r"(\[\[.+?\]\])", raw)
-    phrase_split = re.compile(r"(?<=[,.!?;:])\s+|(?<=\.\.\.)\s+")
     for part in parts:
         if not part or not part.strip():
             continue
@@ -999,12 +1047,14 @@ def parse_script_units(text: str) -> list[dict]:
                 units.append({"text": inner, "kind": "punchline"})
             continue
         # Sentence-level units so TTS can shape a full thought (a question can
-        # rise, an explanation can stay even). Commas stay inside the sentence.
+        # rise, an explanation can stay even). Long comma-clauses are split
+        # only at real clause boundaries, never word-lists like "aku, anak".
         sentence_split = re.compile(r"(?<=[.!?…])\s+|(?<=\.\.\.)\s+")
         for phrase in sentence_split.split(part):
             phrase = phrase.strip()
             if phrase:
-                units.append({"text": phrase, "kind": "speech"})
+                for piece in split_clause_boundaries(phrase):
+                    units.append({"text": piece, "kind": "speech"})
     return units
 
 
@@ -1065,7 +1115,9 @@ def delivery_style(units: list[dict]) -> str:
     roles = [phrase_role(u) for u in units] or ["explain"]
     base = (
         "same warm Indonesian male narrator, natural conversational speech, "
-        "not theatrical, not robotic, not a different character"
+        "not theatrical, not robotic, not a different character. "
+        "Speak each sentence in one continuous flow: do not pause between "
+        "words or at commas, only a brief pause after a period or question mark"
     )
     if all(r == "punchline" for r in roles):
         return f"slow down slightly and land the last words thoughtfully, {base}"
@@ -1197,16 +1249,30 @@ def render_script_with_pauses(
             f"rate={rate} pitch={pitch} text={sent[:80]}",
             flush=True,
         )
-        _tts_to(sent, voice, mp3, srt, rate=rate, pitch=pitch, style=style)
+        spoken = prepare_tts_text(sent)
+        print(f"TTS_INPUT={spoken[:120]}", flush=True)
+        _tts_to(spoken, voice, mp3, srt, rate=rate, pitch=pitch, style=style)
         wav = work / f"{prefix}_{gi}.wav"
         _pcm(mp3, wav)
         tight = work / f"{prefix}_{gi}_tight.wav"
         try:
-            tighten_internal_gaps(wav, tight, max_gap=MAX_SENTENCE_GAP)
+            tighten_internal_gaps(
+                wav, tight, max_gap=MAX_SENTENCE_GAP, min_keep=0.03,
+                sentence_breaks=max(0, len(group) - 1),
+            )
             if tight.is_file() and tight.stat().st_size > 1000:
                 wav = tight
         except Exception as exc:  # noqa: BLE001
             print(f"GAP_TIGHTEN_SKIP={exc}", flush=True)
+        edged = work / f"{prefix}_{gi}_edge.wav"
+        try:
+            head, tail = trim_take_edges(wav, edged)
+            if edged.is_file() and edged.stat().st_size > 1000:
+                wav = edged
+                if head > 0.04 or tail > 0.04:
+                    print(f"TTS_EDGE_TRIM i={gi} head={head:.2f}s tail={tail:.2f}s", flush=True)
+        except Exception as exc:  # noqa: BLE001
+            print(f"TTS_EDGE_TRIM_SKIP={exc}", flush=True)
         dur = ffprobe_duration(wav)
         # Map the take across its sentences, proportional to character length,
         # so captions and punchline cuts stay aligned.
@@ -1294,23 +1360,12 @@ def _redact(text: str) -> str:
 
 
 def _group_units(units: list[dict]) -> list[list[dict]]:
-    """Keep punchlines alone; merge adjacent same-kind sentences into one take."""
-    groups: list[list[dict]] = []
-    current: list[dict] = []
-    current_kind = None
-    for unit in units:
-        kind = unit.get("kind") or "speech"
-        solo = kind == "punchline"
-        if current and (solo or current_kind == "punchline" or kind != current_kind):
-            groups.append(current)
-            current = [unit]
-            current_kind = kind
-        else:
-            current.append(unit)
-            current_kind = kind
-    if current:
-        groups.append(current)
-    return groups
+    """One spoken sentence per take so mid-clause pauses can be stripped.
+
+    Grouping several sentences into one Gemini request made long apposition
+    pauses look like 'sentence breaks' and they survived tightening.
+    """
+    return [[u] for u in units if str(u.get("text") or "").strip()]
 
 
 _SPOKEN_SWAPS = (
@@ -1425,60 +1480,250 @@ def to_spoken_indonesian(text: str, *, use_llm: bool = True) -> str:
     return ruled
 
 
+# Mid-phrase commas make Gemini/Edge TTS take a breath between words
+# ("aku, anak, kecil"). Strip those from the spoken input only; captions
+# keep the punctuated script. Decimal commas like 1,5 are preserved.
+_DECIMAL_COMMA_RE = re.compile(r"(?<=\d),(?=\d)")
+_PAUSE_PUNCT_RE = re.compile(r"(?<!\d)[,;:](?!\d)")
+
+
+def prepare_tts_text(text: str) -> str:
+    """TTS input: one flowing phrase per sentence, no mid-clause pause marks."""
+    raw = (text or "").replace("\r", " ").replace("\n", " ").replace("\u2028", " ")
+    raw = raw.replace("…", ".")
+    raw = re.sub(r"\.{3,}", ".", raw)
+    # Protect decimal commas, then drop pause punctuation.
+    decimals: list[str] = []
+
+    def _hold(m: re.Match) -> str:
+        decimals.append(m.group(0))
+        return f"__DEC{len(decimals)-1}__"
+
+    raw = _DECIMAL_COMMA_RE.sub(_hold, raw)
+    raw = _PAUSE_PUNCT_RE.sub(" ", raw)
+    for i, token in enumerate(decimals):
+        raw = raw.replace(f"__DEC{i}__", token)
+    raw = re.sub(r"\s+", " ", raw).strip()
+    raw = re.sub(r"\s+([.!?])", r"\1", raw)
+    return raw
+
+
+
+def trim_take_edges(src: Path, dest: Path, keep: float = 0.04) -> tuple[float, float]:
+    """Strip leading/trailing dead air from one TTS take. Returns (cut_head, cut_tail)."""
+    import array
+    import math
+    import statistics
+
+    src = Path(src)
+    dest = Path(dest)
+    raw = src.parent / f"{src.stem}_edge.s16"
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-ac", "1", "-ar", "16000", "-f", "s16le", str(raw),
+    ], timeout=30)
+    try:
+        samples = array.array("h")
+        samples.frombytes(raw.read_bytes())
+    finally:
+        raw.unlink(missing_ok=True)
+    dur = len(samples) / 16000.0
+    if len(samples) < 1600 or dur < 0.30:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return 0.0, 0.0
+    hop = 160  # 10 ms
+    dbs: list[tuple[float, float]] = []
+    for i in range(0, len(samples) - hop + 1, hop):
+        acc = 0.0
+        for j in range(i, i + hop):
+            v = samples[j] / 32768.0
+            acc += v * v
+        rms = math.sqrt(acc / hop) + 1e-12
+        dbs.append((i / 16000.0, 20.0 * math.log10(rms)))
+    voiced = [db for _, db in dbs if db > -45]
+    med = statistics.median(voiced) if voiced else -20.0
+    thresh = max(-36.0, min(-24.0, med - 14.0))
+    first = next((t for t, db in dbs if db >= thresh), None)
+    last = None
+    for t, db in dbs:
+        if db >= thresh:
+            last = t
+    if first is None or last is None or last - first < 0.20:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return 0.0, 0.0
+    start = max(0.0, first - keep)
+    end = min(dur, last + hop / 16000.0 + keep)
+    # Never leave the take shorter than 0.25s of audio.
+    if end - start < 0.25:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return 0.0, 0.0
+    cut_head = start
+    cut_tail = max(0.0, dur - end)
+    if cut_head < 0.04 and cut_tail < 0.04:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return 0.0, 0.0
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-af", f"atrim=start={start:.3f}:end={end:.3f},asetpts=PTS-STARTPTS",
+        "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ])
+    return cut_head, cut_tail
+
+
+def detect_low_energy_silences(src: Path, min_dur: float = 0.14) -> list[tuple[float, float]]:
+    """Find mid-clip low-energy valleys (comma-like TTS hesitations)."""
+    import array
+    import math
+    import statistics
+
+    src = Path(src)
+    raw = src.parent / f"{src.stem}_rms.s16"
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-ac", "1", "-ar", "16000", "-f", "s16le", str(raw),
+    ], timeout=30)
+    try:
+        samples = array.array("h")
+        samples.frombytes(raw.read_bytes())
+    finally:
+        raw.unlink(missing_ok=True)
+    if len(samples) < 1600:
+        return []
+    sr = 16000
+    hop = int(0.01 * sr)
+    dbs: list[tuple[float, float]] = []
+    for i in range(0, len(samples) - hop + 1, hop):
+        acc = 0.0
+        for j in range(i, i + hop):
+            v = samples[j] / 32768.0
+            acc += v * v
+        rms = math.sqrt(acc / hop) + 1e-12
+        dbs.append((i / sr, 20.0 * math.log10(rms)))
+    voiced = [db for _, db in dbs if db > -45]
+    med = statistics.median(voiced) if voiced else -20.0
+    thresh = max(-35.0, min(-22.0, med - 12.0))
+    runs: list[tuple[float, float]] = []
+    start = None
+    end = 0.0
+    for t, db in dbs:
+        if db < thresh:
+            if start is None:
+                start = t
+            end = t + 0.01
+        else:
+            if start is not None and end - start >= min_dur:
+                runs.append((start, end))
+            start = None
+    if start is not None and end - start >= min_dur:
+        runs.append((start, end))
+    return runs
+
+
+def plan_internal_gap_edits(
+    silences: list[tuple[float, float]],
+    duration: float,
+    sentence_breaks: int = 0,
+    intra_max: float = 0.08,
+    sentence_gap: float = 0.26,
+    min_detect: float = 0.12,
+) -> list[tuple[float, float, float]]:
+    """Choose how long each mid-clip silence should become.
+
+    Returns (start, end, new_dur) for silences that must change.
+    Only the longest `sentence_breaks` pauses may stay (capped); all other
+    intra-phrase gaps shrink to intra_max so words in a clause run together.
+    """
+    duration = float(duration)
+    mid: list[tuple[float, float, float]] = []
+    for st, en in silences:
+        if st <= 0.08 or en >= duration - 0.08:
+            continue
+        dur = en - st
+        if dur >= min_detect:
+            mid.append((st, en, dur))
+    if not mid:
+        return []
+    keep = set()
+    n_keep = max(0, int(sentence_breaks))
+    if n_keep:
+        ranked = sorted(mid, key=lambda x: x[2], reverse=True)
+        keep = {(st, en) for st, en, _ in ranked[:n_keep]}
+    edits: list[tuple[float, float, float]] = []
+    for st, en, dur in mid:
+        target = sentence_gap if (st, en) in keep else intra_max
+        if dur > target + 0.02:
+            edits.append((st, en, target))
+    return edits
+
+
 def tighten_internal_gaps(
     src: Path,
     dest: Path,
     max_gap: float = 0.28,
-    min_keep: float = 0.10,
+    min_keep: float = 0.04,
+    sentence_breaks: int = 0,
 ) -> Path:
-    """Shrink mid-clip silences so pauses stay in the 0.2–0.3s band."""
+    """Remove mid-phrase pauses; keep only short gaps at real sentence ends."""
     src = Path(src)
     dest = Path(dest)
-    r = subprocess.run(
-        [
-            "ffmpeg", "-hide_banner", "-i", str(src),
-            "-af", "silencedetect=noise=-34dB:d=0.16",
-            "-f", "null", "-",
-        ],
-        capture_output=True, text=True, timeout=60,
-    )
-    log = (r.stderr or "") + (r.stdout or "")
-    starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", log)]
-    ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", log)]
     dur = ffprobe_duration(src)
-    # Pair starts/ends in order; ignore leading/trailing edge trims here.
-    pairs: list[tuple[float, float]] = []
-    ei = 0
-    for st in starts:
-        while ei < len(ends) and ends[ei] <= st + 0.01:
-            ei += 1
-        if ei < len(ends):
-            en = ends[ei]
-            ei += 1
-            if st > 0.08 and en < dur - 0.08 and (en - st) > max_gap + 0.04:
+    try:
+        pairs = detect_low_energy_silences(src, min_dur=0.14)
+    except Exception:
+        pairs = []
+        r = subprocess.run(
+            [
+                "ffmpeg", "-hide_banner", "-i", str(src),
+                "-af", "silencedetect=noise=-28dB:d=0.08",
+                "-f", "null", "-",
+            ],
+            capture_output=True, text=True, timeout=60,
+        )
+        log = (r.stderr or "") + (r.stdout or "")
+        starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", log)]
+        ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", log)]
+        ei = 0
+        for st in starts:
+            while ei < len(ends) and ends[ei] <= st + 0.01:
+                ei += 1
+            if ei < len(ends):
+                en = ends[ei]
+                ei += 1
                 pairs.append((st, en))
-    if not pairs:
+    sentence_gap = min(MAX_SENTENCE_GAP, max(0.18, float(max_gap)))
+    edits = plan_internal_gap_edits(
+        pairs, dur, sentence_breaks=sentence_breaks,
+        intra_max=min_keep, sentence_gap=sentence_gap, min_detect=0.16,
+    )
+    if not edits:
         if src.resolve() != dest.resolve():
             shutil.copyfile(src, dest)
         return dest
     work = dest.parent
+    tag = dest.stem
     parts: list[Path] = []
     cursor = 0.0
-    for i, (st, en) in enumerate(pairs):
-        speech = work / f"tight_{i}_s.wav"
-        gap = work / f"tight_{i}_g.wav"
-        if st - cursor >= 0.05:
+    for i, (st, en, new_dur) in enumerate(edits):
+        speech = work / f"{tag}_{i}_s.wav"
+        gap = work / f"{tag}_{i}_g.wav"
+        if st - cursor >= 0.04:
             _run_ffmpeg([
                 "ffmpeg", "-y", "-i", str(src),
                 "-ss", f"{cursor:.3f}", "-t", f"{st - cursor:.3f}",
                 "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", str(speech),
             ], timeout=30)
             parts.append(speech)
-        _make_silence(gap, max(min_keep, min(max_gap, 0.26)))
+        keep = max(0.02, min(new_dur, sentence_gap))
+        _make_silence(gap, keep)
         parts.append(gap)
         cursor = en
-    if dur - cursor >= 0.05:
-        tail = work / "tight_tail.wav"
+    if dur - cursor >= 0.04:
+        tail = work / f"{tag}_tail.wav"
         _run_ffmpeg([
             "ffmpeg", "-y", "-i", str(src),
             "-ss", f"{cursor:.3f}",
@@ -1489,7 +1734,7 @@ def tighten_internal_gaps(
         if src.resolve() != dest.resolve():
             shutil.copyfile(src, dest)
         return dest
-    tmp = work / "tight_joined.wav"
+    tmp = work / f"{tag}_joined.wav"
     _concat_wavs(parts, tmp)
     if tmp.resolve() != dest.resolve():
         shutil.copyfile(tmp, dest)
@@ -1838,17 +2083,9 @@ def synthesize_voice(
                     hook_wav, hook_srt, hook_dur, hook_tl = _render_cached_part(
                         cache, f"hook_{candidate}", work, _render_hook,
                     )
-                    trimmed = work / "hook_trim.wav"
-                    cut = trim_leading_silence(hook_wav, trimmed)
-                    if cut > 0:
-                        hook_wav = trimmed
-                        hook_dur = ffprobe_duration(hook_wav)
-                        hook_srt = _offset_srt(hook_srt, -cut) if hook_srt else hook_srt
-                        hook_tl = _shift_events(hook_tl, -cut)
-                        for ev in hook_tl:
-                            ev["start"] = max(0.0, float(ev["start"]))
-                            ev["end"] = max(ev["start"] + 0.05, float(ev["end"]))
-                        print(f"TTS_HOOK_TRIM cut={cut:.2f}s", flush=True)
+                    # Leading/trailing silence is already stripped per-take in
+                    # render_script_with_pauses. A second hook trim was cutting
+                    # the first spoken word ("Jangan") when silencedetect misfired.
                     parts_wav.append(hook_wav)
                     timeline.extend(_shift_events(hook_tl, cursor))
                     cues.extend(_shift_cues(_parse_srt_cues(hook_srt), cursor))
