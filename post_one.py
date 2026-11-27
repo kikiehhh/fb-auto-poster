@@ -116,7 +116,7 @@ HASHTAGS: dict[str, str] = {
 
 MIN_PREF_SEC = 8
 MAX_PREF_SEC = 60
-MAX_OUT_SEC = 60
+MAX_OUT_SEC = 90
 CURL_UA = "fbreels-poster/1.0"
 
 

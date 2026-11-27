@@ -59,11 +59,14 @@ OUTRO_CAPTION = OUTRO_CAPTIONS[0]
 OUTRO_GAP = 1.05
 OUTRO_LINE_GAP = 1.10
 
-# Spoken budget leaves room for a silent cinematic logo hold.
+# Shared 9:16 cap. YouTube Shorts and many Reels now allow up to 3 minutes,
+# but Facebook Reels and some Instagram accounts still cap at 90s, and one
+# file is posted to every platform. Never time-stretch narration to fit;
+# shrink the logo or trim the fact script instead.
 LOGO_DUR = 3.6
-VOICE_BUDGET = 56.2
-MAX_TOTAL = 60.0
+MAX_TOTAL = 90.0
 MIN_TOTAL = 50.0
+VOICE_BUDGET = 88.5  # MAX_TOTAL minus a short logo hold
 MIN_PIECE = 2.0
 MAX_PIECE = 7.0
 TARGET_CLIPS = (4, 8)
@@ -167,10 +170,10 @@ TTS_PITCH = VOICE_CANDIDATES[NARRATOR_CANDIDATE]["pitch"]
 PITCH_RATIO = 1.0
 VOICE_FX = FACT_FX
 
-# No extra atempo on top of the uploaded-Short delivery (Ardi -13% / -10Hz
-# with the gurita phrase gaps). 1.0 keeps all paths — Shorts, FB/IG Reels,
-# TikTok, and long-form — at the same speaking speed as the last public
-# YT Shorts. apply_playback_speed is a no-op at 1.0.
+# Natural gurita delivery (Ardi -13% / -10Hz with phrase gaps). 1.0 keeps
+# Shorts, FB/IG Reels, and TikTok at the opening-hook speaking speed —
+# never a post-TTS atempo squeeze. Long-form listicle speeds stay in yt_long.py.
+# apply_playback_speed is a no-op at 1.0.
 VOICE_SPEED = 1.0
 OUTRO_SPEED = 1.0
 
@@ -586,9 +589,15 @@ def assert_mix_contains_music(mixed: Path, voice: Path, music: Path) -> dict:
             f"voice={vo_low} dB, delta={delta:.1f} dB)"
         )
     # Music must stay audible in phrase gaps. Ignore the final fade-out.
+    # A single 1s dip (a phrase pause in a sparse bed) is not a dropout;
+    # fail only if two consecutive windows are too quiet.
     body = max(8.0, ffprobe_duration(mixed) - 6.0)
     quietest = None
     ss = 0.0
+    quiet_streak = 0
+    quiet_at = 0.0
+    quiet_band = None
+    quiet_window = None
     while ss < body:
         window, _ = _ffmpeg_volume(mixed, ss=ss, dur=1.0)
         if window is not None:
@@ -599,11 +608,19 @@ def assert_mix_contains_music(mixed: Path, voice: Path, music: Path) -> dict:
             band, _ = _ffmpeg_volume(mixed, ss=ss, dur=1.0, extra_af="highpass=f=80,lowpass=f=250")
             level = band if band is not None else window
             if level < -42:
-                raise RuntimeError(
-                    f"Background music drops out around {ss:.0f}s "
-                    f"(low-band={band} dB, mix={window} dB); "
-                    "refusing to render a video whose bed is not clearly audible."
-                )
+                quiet_streak += 1
+                if quiet_streak == 1:
+                    quiet_at = ss
+                    quiet_band = band
+                    quiet_window = window
+                if quiet_streak >= 2:
+                    raise RuntimeError(
+                        f"Background music drops out around {quiet_at:.0f}s "
+                        f"(low-band={quiet_band} dB, mix={quiet_window} dB); "
+                        "refusing to render a video whose bed is not clearly audible."
+                    )
+            else:
+                quiet_streak = 0
         ss += 2.0
     return {
         "mix_low": mix_low,
@@ -689,6 +706,197 @@ def apply_playback_speed(
     factor = (new_dur / old_dur) if old_dur else (1.0 / tempo)
     new_cues = [(s * factor, e * factor, tx) for s, e, tx in cues]
     return dest, new_cues, _scale_timeline(timeline, factor), new_dur
+
+
+
+def _slice_wav(src: Path, dest: Path, start: float, duration: float) -> None:
+    duration = max(0.05, float(duration))
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-ss", f"{max(0.0, start):.3f}", "-t", f"{duration:.3f}",
+        "-i", str(src),
+        "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ])
+
+
+def trim_part_to_budget(
+    wav_path: Path,
+    dest: Path,
+    start: float,
+    dur: float,
+    kinds: tuple[str, ...],
+    max_dur: float,
+    timeline: list[dict],
+    cues: list[tuple[float, float, str]],
+    min_keep: float = 8.0,
+) -> tuple[Path, float, list[dict], list[tuple[float, float, str]], float]:
+    """Shorten a rendered part to max_dur without time-stretching.
+
+    Drops expository sentences from the end of the middle, while keeping the
+    opening sentence, punchlines, and the closing line when possible.
+    Returns dest, new_dur, timeline, cues, cursor_delta.
+    """
+    if wav_path is None or dur <= max_dur + 0.05:
+        return wav_path, dur, timeline, cues, 0.0
+    end = start + dur
+    part_events: list[dict] = []
+    for ev in timeline:
+        st = float(ev.get("start") or 0)
+        en = float(ev.get("end") or st)
+        if ev.get("kind") in kinds and start - 0.02 <= st and en <= end + 0.02:
+            part_events.append(ev)
+    part_events.sort(key=lambda ev: float(ev.get("start") or 0))
+    if len(part_events) < 2:
+        # Single block: hard cut at max_dur.
+        cut = min(dur, max(min_keep, max_dur))
+        _slice_wav(wav_path, dest, 0.0, cut)
+        new_dur = ffprobe_duration(dest)
+        delta = new_dur - dur
+        new_timeline: list[dict] = []
+        for ev in timeline:
+            ev = dict(ev)
+            st = float(ev.get("start") or 0)
+            en = float(ev.get("end") or st)
+            if start - 0.02 <= st and en <= end + 0.02 and ev.get("kind") in kinds:
+                ev["end"] = round(min(en, start + new_dur), 3)
+                if ev["end"] - st < 0.08:
+                    continue
+                new_timeline.append(ev)
+            elif st >= end - 0.02:
+                ev["start"] = round(st + delta, 3)
+                ev["end"] = round(en + delta, 3)
+                new_timeline.append(ev)
+            else:
+                new_timeline.append(ev)
+        new_cues = []
+        for s, e, tx in cues:
+            if start - 0.02 <= s and e <= end + 0.02:
+                if s >= start + new_dur - 0.02:
+                    continue
+                new_cues.append((s, min(e, start + new_dur), tx))
+            elif s >= end - 0.02:
+                new_cues.append((s + delta, e + delta, tx))
+            else:
+                new_cues.append((s, e, tx))
+        return dest, new_dur, new_timeline, new_cues, delta
+
+    n = len(part_events)
+    protected = {0, n - 1}
+    for i, ev in enumerate(part_events):
+        if ev.get("kind") == "punchline":
+            protected.add(i)
+    drop: set[int] = set()
+
+    def region_for(j: int) -> tuple[float, float]:
+        st = start if j == 0 else float(part_events[j]["start"])
+        if j + 1 < n:
+            en = float(part_events[j + 1]["start"])
+        else:
+            en = end
+        return st, en
+
+    def kept_dur() -> float:
+        total = 0.0
+        for j in range(n):
+            if j in drop:
+                continue
+            st, en = region_for(j)
+            total += max(0.0, en - st)
+        return total
+
+    for i in range(n - 1, -1, -1):
+        if i in protected:
+            continue
+        if kept_dur() <= max_dur + 0.05:
+            break
+        drop.add(i)
+
+    if kept_dur() > max_dur + 0.05:
+        for i in range(n - 1):
+            if i in drop:
+                continue
+            if part_events[i].get("kind") == "punchline":
+                continue
+            if kept_dur() <= max_dur + 0.05:
+                break
+            drop.add(i)
+            protected.discard(i)
+
+    if not drop or kept_dur() >= dur - 0.05:
+        return wav_path, dur, timeline, cues, 0.0
+
+    work = dest.parent
+    slices: list[Path] = []
+    kept_shift: list[tuple[int, float]] = []  # event index, abs shift
+    cursor = start
+    for j in range(n):
+        if j in drop:
+            continue
+        st, en = region_for(j)
+        sl = work / f"{dest.stem}_sl{j}.wav"
+        _slice_wav(wav_path, sl, st - start, en - st)
+        slices.append(sl)
+        kept_shift.append((j, cursor - st))
+        cursor += en - st
+    if not slices:
+        return wav_path, dur, timeline, cues, 0.0
+    if len(slices) == 1:
+        shutil.copyfile(slices[0], dest)
+    else:
+        _concat_wavs(slices, dest)
+    new_dur = ffprobe_duration(dest)
+    delta = new_dur - dur
+    shift_by_idx = {j: sh for j, sh in kept_shift}
+
+    new_timeline = []
+    for ev in timeline:
+        ev = dict(ev)
+        st = float(ev.get("start") or 0)
+        en = float(ev.get("end") or st)
+        in_part = start - 0.02 <= st and en <= end + 0.02 and ev.get("kind") in kinds
+        if in_part:
+            match = None
+            for j, evj in enumerate(part_events):
+                if evj is ev or (
+                    ev.get("kind") == evj.get("kind")
+                    and abs(float(evj.get("start") or 0) - st) < 0.04
+                    and str(evj.get("text") or "") == str(ev.get("text") or "")
+                ):
+                    match = j
+                    break
+            if match is None or match in drop or match not in shift_by_idx:
+                continue
+            sh = shift_by_idx[match]
+            ev["start"] = round(st + sh, 3)
+            ev["end"] = round(en + sh, 3)
+            new_timeline.append(ev)
+        elif st >= end - 0.02:
+            ev["start"] = round(st + delta, 3)
+            ev["end"] = round(en + delta, 3)
+            new_timeline.append(ev)
+        else:
+            new_timeline.append(ev)
+
+    new_cues = []
+    for s, e, tx in cues:
+        if start - 0.02 <= s and e <= end + 0.02:
+            kept_cue = False
+            for j, evj in enumerate(part_events):
+                if j in drop or j not in shift_by_idx:
+                    continue
+                evs, eve = float(evj.get("start") or 0), float(evj.get("end") or 0)
+                if s < eve + 0.02 and e > evs - 0.02:
+                    sh = shift_by_idx[j]
+                    new_cues.append((s + sh, e + sh, tx))
+                    kept_cue = True
+                    break
+            if not kept_cue:
+                continue
+        elif s >= end - 0.02:
+            new_cues.append((s + delta, e + delta, tx))
+        else:
+            new_cues.append((s, e, tx))
+    return dest, new_dur, new_timeline, new_cues, delta
 
 
 def _pcm(src: Path, dest: Path, extra_af: str | None = None) -> None:
@@ -1323,85 +1531,63 @@ def synthesize_voice(
                         else (LOGO_DUR_WITH_HOOK if (hook_text or cta_text) else LOGO_DUR)
                     )
                     min_logo = 0.8 if include_logo else 0.0
-                    voice_budget = max(8.0, MAX_TOTAL - (logo_len_guess if include_logo else 0.0) - 0.15)
 
-                    def _speed_part(wav_path, start, dur, kinds, tempo, label):
-                        nonlocal timeline, cues, cursor, parts_wav
-                        if tempo <= 1.02 or dur < 4 or wav_path is None:
-                            return dur, wav_path
-                        sped = work / f"{label}_sped.wav"
-                        _pcm(wav_path, sped, extra_af=_atempo_chain(tempo))
+                    def _swap_part(old_path, new_path):
+                        if old_path is None or new_path is None:
+                            return
                         for i, part in enumerate(parts_wav):
-                            if part == wav_path:
-                                parts_wav[i] = sped
-                                break
-                        new_dur = ffprobe_duration(sped)
-                        delta = new_dur - dur
-                        scale = new_dur / max(dur, 0.01)
-                        end = start + dur
-                        for ev in timeline:
-                            st = float(ev.get("start") or 0)
-                            if start - 0.02 <= st < end - 0.02 and ev.get("kind") in kinds:
-                                ev["start"] = round(start + (st - start) * scale, 3)
-                                ev["end"] = round(start + (float(ev.get("end") or st) - start) * scale, 3)
-                            elif st >= end - 0.02:
-                                ev["start"] = round(st + delta, 3)
-                                ev["end"] = round(float(ev.get("end") or st) + delta, 3)
-                        new_cues = []
-                        for s, e, tx in cues:
-                            if start - 0.02 <= s < end - 0.02:
-                                new_cues.append((
-                                    start + (s - start) * scale,
-                                    start + (e - start) * scale,
-                                    tx,
-                                ))
-                            elif s >= end - 0.02:
-                                new_cues.append((s + delta, e + delta, tx))
-                            else:
-                                new_cues.append((s, e, tx))
-                        cues = new_cues
-                        cursor = cursor + delta
-                        print(
-                            f"TTS_BUDGET_SQUEEZE part={label} tempo={tempo:.3f} dur={new_dur:.2f}s",
-                            flush=True,
-                        )
-                        return new_dur, sped
+                            if part == old_path or Path(part).name == Path(old_path).name:
+                                parts_wav[i] = new_path
+                                return
+                        for i, part in enumerate(parts_wav):
+                            if Path(part).name.startswith("fact"):
+                                parts_wav[i] = new_path
+                                return
 
-                    # Prefer squeezing the fact body. Hook and CTA keep their pace.
-                    if cursor > voice_budget and fact_dur > 8:
-                        overflow = cursor - voice_budget
-                        target = max(8.0, fact_dur - overflow)
-                        tempo = min(2.4, max(1.01, fact_dur / target))
-                        new_fact, fact_wav = _speed_part(
-                            fact_wav, fact_start, fact_dur, ("speech", "punchline"), tempo, "fact",
+                    # Never time-stretch narration to fit the cap. Shrink the logo
+                    # first, then trim the fact body at a sentence boundary.
+                    reserved_after = cursor - (fact_start + fact_dur)
+                    logo_room = (logo_len_guess if include_logo else 0.0)
+                    max_fact = MAX_TOTAL - fact_start - reserved_after - logo_room - 0.15
+                    if fact_dur > max_fact + 0.05 and fact_dur > 8 and fact_wav is not None:
+                        prev_path, prev_dur = fact_wav, fact_dur
+                        fact_wav, fact_dur, timeline, cues, delta = trim_part_to_budget(
+                            fact_wav, work / "fact_budget_trim.wav",
+                            fact_start, prev_dur, ("speech", "punchline"),
+                            max(8.0, max_fact), timeline, cues,
                         )
-                        outro_start = outro_start + (new_fact - fact_dur)
-                        fact_dur = new_fact
+                        if delta:
+                            _swap_part(prev_path, fact_wav)
+                            cursor = cursor + delta
+                            outro_start = outro_start + delta
+                            print(
+                                f"TTS_SCRIPT_TRIM part=fact from={prev_dur:.2f}s "
+                                f"to={fact_dur:.2f}s budget={max_fact:.2f}s",
+                                flush=True,
+                            )
 
-                    # If still over, mildly speed only the outro, not the whole track.
-                    if cursor > voice_budget and odur > 6:
-                        overflow = cursor - voice_budget
-                        target = max(6.0, odur - overflow)
-                        otempo = min(1.22, max(1.01, odur / target))
-                        new_odur, owav = _speed_part(
-                            owav, outro_start, odur, ("outro", "speech", "punchline"), otempo, "outro",
-                        )
-                        odur = new_odur
-                        outro_dur = odur + gap
-
-                    # Second fact pass if spoken still will not leave room for a short logo.
+                    # Still over? Use the tight logo (0.8s) and trim fact again.
                     tight_budget = max(8.0, MAX_TOTAL - min_logo - 0.15)
-                    if cursor > tight_budget and fact_dur > 8:
+                    if cursor > tight_budget and fact_dur > 8 and fact_wav is not None:
                         overflow = cursor - tight_budget
-                        target = max(8.0, fact_dur - overflow)
-                        tempo = min(2.6, max(1.01, fact_dur / target))
-                        new_fact, fact_wav = _speed_part(
-                            fact_wav, fact_start, fact_dur, ("speech", "punchline"), tempo, "fact2",
+                        max_fact2 = max(8.0, fact_dur - overflow)
+                        prev_path, prev_dur = fact_wav, fact_dur
+                        fact_wav, fact_dur, timeline, cues, delta = trim_part_to_budget(
+                            fact_wav, work / "fact_budget_trim2.wav",
+                            fact_start, prev_dur, ("speech", "punchline"),
+                            max_fact2, timeline, cues,
                         )
-                        outro_start = outro_start + (new_fact - fact_dur)
-                        fact_dur = new_fact
+                        if delta:
+                            _swap_part(prev_path, fact_wav)
+                            cursor = cursor + delta
+                            outro_start = outro_start + delta
+                            print(
+                                f"TTS_SCRIPT_TRIM part=fact2 from={prev_dur:.2f}s "
+                                f"to={fact_dur:.2f}s budget={max_fact2:.2f}s",
+                                flush=True,
+                            )
 
-                    # Shrink the planned logo rather than speeding hook + CTA.
+                    # Shrink the planned logo rather than speeding hook, CTA, or fact.
                     if include_logo and cursor + logo_len_guess > MAX_TOTAL:
                         logo_len_guess = max(min_logo, MAX_TOTAL - cursor)
 
@@ -1572,7 +1758,7 @@ def merge_srt(srt: str, max_chars: int = 42, max_dur: float = 2.6) -> str:
 
 
 def allocate_pieces(vo_dur: float, clip_durs: list[float]) -> list[float]:
-    """How many seconds to take from each clip so the film is ~55-60s and close to the VO."""
+    """How many seconds to take from each clip so the film tracks the VO, capped at MAX_TOTAL."""
     target = min(MAX_TOTAL, max(MIN_TOTAL, vo_dur + 0.5))
     usable = [min(MAX_PIECE, max(0.0, d)) for d in clip_durs]
     # drop clips that are too short if we still have at least MIN_CLIPS
@@ -2045,30 +2231,10 @@ def _run_ffmpeg(cmd: list[str], timeout: int = 240) -> None:
 
 
 def fit_voice_budget(src: Path, dest: Path, srt_text: str, budget: float = VOICE_BUDGET) -> tuple[Path, str]:
-    """Speed the finished VO just enough that outros are not cropped at MAX_TOTAL."""
-    dur = ffprobe_duration(src)
-    if dur <= budget + 0.15:
-        if src != dest:
-            shutil.copyfile(src, dest)
-        return dest, srt_text
-    tempo = min(2.0, max(1.01, dur / budget))
-    # atempo accepts 0.5-2.0; chain if we ever need more.
-    filters = []
-    left = tempo
-    while left > 2.0 + 1e-6:
-        filters.append("atempo=2.0")
-        left /= 2.0
-    filters.append(f"atempo={left:.4f}")
-    _run_ffmpeg([
-        "ffmpeg", "-y", "-i", str(src),
-        "-filter:a", ",".join(filters),
-        "-c:a", "libmp3lame", "-q:a", "3", "-ar", "44100", "-ac", "2",
-        str(dest),
-    ])
-    new_dur = ffprobe_duration(dest)
-    scale = (new_dur / dur) if dur else 1.0
-    cues = [(s * scale, e * scale, text) for s, e, text in _parse_srt_cues(srt_text)]
-    return dest, _format_srt(cues)
+    """Kept for compatibility. Never time-stretches narration; just copies the take."""
+    if src != dest:
+        shutil.copyfile(src, dest)
+    return dest, srt_text
 
 
 def mux_voice_music_captions(

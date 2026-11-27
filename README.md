@@ -1,6 +1,6 @@
 # FB Auto-Poster (Rahasia dunia)
 
-Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~55–60 detik)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok dan Instagram Reels bersifat opsional, dimatikan secara default, dan dilewati jika flag-nya belum aktif atau akunnya belum siap.
+Setiap jadwal, aplikasi ini merakit **satu video asli 9:16 (~50–90 detik, kecepatan bicara natural tanpa di-speed up)** lalu mengunggahnya ke **Facebook Reels + Story** halaman **Rahasia dunia**, dan ke **YouTube Shorts** (video yang sama). Unggahan TikTok dan Instagram Reels bersifat opsional, dimatikan secara default, dan dilewati jika flag-nya belum aktif atau akunnya belum siap.
 
 Gaya visual tetap sinematik: klip dengan grade gelap, hard cut, teks serif kapital di tengah, layar hitam pada punchline, lalu outro bicara yang singkat dan bidikan senyap dengan logo RAHASIA DUNIA. Isi episode kembali ke **fakta dunia yang menarik** (hewan, alam, luar angkasa, sejarah, tempat, tubuh manusia, dan sains), dalam nada yang sama dengan video gurita yang sudah tayang.
 
