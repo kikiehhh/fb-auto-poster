@@ -125,10 +125,19 @@ class Rig:
         self.L = L
         h = arm.height
         if c["segs"] == 2:
-            self.l1 = self.l2 = L / 2
-            up = arm.crop((0, 0, arm.width, int(h * 0.6)))
-            lo = arm.crop((0, int(h * 0.42), arm.width, h))
-            self.segs = {"up": (up, (arm.width / 2, h * 0.05)), "lo": (lo, (arm.width / 2, h * 0.08))}
+            # Split at mid-length so the drawn upper/forearm match the IK bones.
+            # A tiny overlap seals the elbow; pivots sit on the joints (not mid-limb).
+            split, overlap = 0.50, 0.055
+            self.l1 = split * L
+            self.l2 = (1.0 - split) * L
+            up_end = max(2, int(h * (split + overlap)))
+            lo_start = min(h - 2, int(h * (split - overlap)))
+            up = arm.crop((0, 0, arm.width, up_end))
+            lo = arm.crop((0, lo_start, arm.width, h))
+            self.segs = {
+                "up": (up, (arm.width / 2, max(1.0, h * 0.03))),
+                "lo": (lo, (arm.width / 2, max(1.0, h * overlap))),
+            }
             self.segs_m = {kk: (ImageOps_mirror(im), (im.width - p[0], p[1])) for kk, (im, p) in self.segs.items()}
         else:
             self.l1, self.l2 = L, 0.0
@@ -160,8 +169,13 @@ class Rig:
             self.body_cache[key] = im.resize((int(im.width * self.s), int(im.height * self.s)), Image.LANCZOS)
         return self.body_cache[key]
 
-    def ik(self, side: int, T: tuple) -> list[tuple]:
-        """Return joint chain [S, E, P] in body px for a target T. side 0 = screen-left, 1 = screen-right."""
+    def ik(self, side: int, T: tuple, max_bend: float = 50.0) -> list[tuple]:
+        """Return joint chain [S, E, P] in body px for a target T. side 0 = screen-left, 1 = screen-right.
+
+        Elbow flexion is capped (degrees from straight). Hands that would need a
+        rubber-hose fold are reached along the same direction with a slight,
+        natural elbow instead.
+        """
         S = self.c["sh"][side]
         sx = -1 if side == 0 else 1
         dx, dy = T[0] - S[0], T[1] - S[1]
@@ -169,13 +183,17 @@ class Rig:
         if self.c["segs"] == 1:
             return [S, (S[0] + dx / d * self.l1, S[1] + dy / d * self.l1)]
         l1, l2 = self.l1, self.l2
-        d = min(max(d, abs(l1 - l2) + 1), l1 + l2 - 0.5)
+        # Interior elbow angle = 180 - max_bend; this is the shortest allowed reach.
+        interior = math.radians(180.0 - max(4.0, min(85.0, max_bend)))
+        d_min = math.sqrt(max(0.0, l1 * l1 + l2 * l2 - 2 * l1 * l2 * math.cos(interior)))
+        d = min(l1 + l2 - 0.5, max(d, d_min, abs(l1 - l2) + 1))
         a = math.atan2(dy, dx)
         al = math.acos(max(-1, min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))))
         best = None
         for sgn in (1, -1):
             E = (S[0] + l1 * math.cos(a + sgn * al), S[1] + l1 * math.sin(a + sgn * al))
-            score = sx * (E[0] - S[0]) + 0.6 * (E[1] - S[1])
+            # Prefer a slight outward elbow; do not reward a deep downward bow.
+            score = sx * (E[0] - S[0]) - 0.15 * abs(E[1] - (S[1] + l1 * math.sin(a)))
             if best is None or score > best[0]:
                 best = (score, E)
         E = best[1]
@@ -196,8 +214,9 @@ class Rig:
         can.alpha_composite(body, (ox, oy))
         for pr in pose.get("body_props", []):
             self._prop(can, pr, P)
+        max_bend = float(pose.get("max_bend", 50.0))
         for side in (0, 1):
-            chain = self.ik(side, pose["targets"][side])
+            chain = self.ik(side, pose["targets"][side], max_bend=max_bend)
             segs = self.segs_m if side == 1 else self.segs
             if len(chain) == 3:
                 S, E, Pp = chain
@@ -243,6 +262,34 @@ def _ease(x):
     return 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, x)))
 
 
+def _reach(S, goal, length, frac=0.92):
+    """Move a close goal out to `frac * length` from the shoulder so the elbow stays moderate."""
+    dx, dy = goal[0] - S[0], goal[1] - S[1]
+    d = math.hypot(dx, dy) or 1e-3
+    want = frac * length
+    if d >= want:
+        return goal
+    return (S[0] + dx / d * want, S[1] + dy / d * want)
+
+
+def _hands_meet(SL, SR, length, frac=0.90, down=True):
+    """A point both hands can reach with only a moderate elbow (intersection of two reach circles)."""
+    r = frac * length
+    x1, y1 = SL
+    x2, y2 = SR
+    dx, dy = x2 - x1, y2 - y1
+    d = math.hypot(dx, dy) or 1e-3
+    if d > 2 * r or d < 1e-3:
+        return ((x1 + x2) / 2, (y1 + y2) / 2 + (r if down else -r * 0.2))
+    a = (r * r - r * r + d * d) / (2 * d)
+    h = math.sqrt(max(0.0, r * r - a * a))
+    mx, my = x1 + a * dx / d, y1 + a * dy / d
+    px, py = -dy / d * h, dx / d * h
+    p_down = (mx + px, my + py)
+    p_up = (mx - px, my - py)
+    return p_down if (p_down[1] > p_up[1]) == down else p_up
+
+
 def pose_for(rig: Rig, action: str, t: float, beat: float, j: int, singing: float) -> dict:
     """Arm targets (body px) + props + body motion for an action at time t."""
     c = rig.c
@@ -256,28 +303,35 @@ def pose_for(rig: Rig, action: str, t: float, beat: float, j: int, singing: floa
     beatn = int(t / beat)
     off = j * 0.37
 
-    def rest(side, amp=0.08):
+    def rest(side, amp=0.05):
         S = c["sh"][side]
         sx = -1 if side == 0 else 1
-        return (S[0] + sx * (0.16 + amp * math.sin(tw * t / (2 * beat) + off + side)) * L, S[1] + 0.92 * L)
+        # Almost-straight hang, only a small outward ease so the elbow stays soft.
+        return (S[0] + sx * (0.08 + amp * math.sin(tw * t / (2 * beat) + off + side)) * L, S[1] + 0.99 * L)
 
     p = {"targets": [rest(0), rest(1)], "hop": 0.5, "tilt": 0.0, "eyes_closed": False, "fx": [], "breath": 0.0,
          "walk": False}
     if action == "wave":
-        p["targets"][1] = (SR[0] + 0.55 * L + 0.22 * L * math.sin(tw * 1.7 * t + off), SR[1] - 0.72 * L)
+        p["targets"][1] = (SR[0] + 0.28 * L + 0.10 * L * math.sin(tw * 1.7 * t + off), SR[1] - 0.94 * L)
         p["tilt"] = 4 * math.sin(tw * t / (2 * beat))
     elif action == "clap":
         k = abs(math.sin(math.pi * t / beat))
+        meet = _hands_meet(SL, SR, L, frac=0.90, down=True)
         for side in (0, 1):
             sx = -1 if side == 0 else 1
-            p["targets"][side] = (cx + sx * (0.03 + 0.26 * k) * Wb, C[1] - 0.02 * Hb)
+            goal = (meet[0] + sx * 0.22 * k * Wb, meet[1])
+            p["targets"][side] = _reach(c["sh"][side], goal, L, 0.90)
         if k < 0.18:
             p["fx"].append(("sparkle", (cx, C[1] - 0.05 * Hb), 1 - k / 0.18))
         p["hop"] = 0.8
     elif action == "brush":
-        x = M[0] + 0.22 * Wb + 0.05 * Wb * math.sin(tw * 4.2 * t + off)
-        p["targets"][1] = (x, M[1] + 0.04 * Hb)
-        p["hand_props"] = {1: {"name": "toothbrush", "ang": 0, "grip": (0.88, 0.6)}}
+        # Hand stays at a moderate-elbow reach; the brush head is aimed at the mouth.
+        goal = (M[0] + 0.28 * Wb + 0.04 * Wb * math.sin(tw * 4.2 * t + off), M[1] + 0.08 * Hb)
+        hand = _reach(SR, goal, L, 0.88)
+        p["targets"][1] = hand
+        # Sprite points left at ang=0; rotate so the head aims at the mouth (image y-down).
+        a_img = math.degrees(math.atan2(M[1] - hand[1], M[0] - hand[0]))
+        p["hand_props"] = {1: {"name": "toothbrush", "ang": 180.0 - a_img, "grip": (0.88, 0.6)}}
         p["fx"].append(("foam", (M[0] + 0.02 * Wb, M[1] + 0.02 * Hb), 0.6 + 0.4 * math.sin(tw * 3 * t)))
         p["hop"] = 0.2
     elif action == "eat":
@@ -287,9 +341,10 @@ def pose_for(rig: Rig, action: str, t: float, beat: float, j: int, singing: floa
         p["targets"][0] = (bowl[0] - 0.02 * Wb, bowl[1] + 0.02 * Hb)
         p["hand_props"] = {0: {"name": "bowl", "dy": -0.03 * Hb, "dx": 0.04 * Wb},
                            1: {"name": "spoon", "grip": (0.9, 0.5), "ang": -10 * s}}
-        a = (bowl[0] + 0.12 * Wb, bowl[1] - 0.04 * Hb)
-        b = (M[0] + 0.17 * Wb, M[1] + 0.03 * Hb)
+        a = _reach(SR, (bowl[0] + 0.12 * Wb, bowl[1] - 0.04 * Hb), L, 0.88)
+        b = _reach(SR, (M[0] + 0.22 * Wb, M[1] + 0.06 * Hb), L, 0.88)
         p["targets"][1] = (a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s)
+        p["targets"][0] = _reach(SL, p["targets"][0], L, 0.88)
         p["hop"] = 0.2
     elif action in ("wash", "bath"):
         if action == "wash":
@@ -320,7 +375,7 @@ def pose_for(rig: Rig, action: str, t: float, beat: float, j: int, singing: floa
             S = c["sh"][side]
             sx = -1 if side == 0 else 1
             k = sw if side == 0 else -sw
-            p["targets"][side] = (S[0] + sx * (0.25 + 0.2 * k) * L, S[1] + (0.85 - 0.15 * abs(k)) * L)
+            p["targets"][side] = (S[0] + sx * (0.16 + 0.14 * k) * L, S[1] + (0.98 - 0.04 * abs(k)) * L)
         p["tilt"] = 4 * sw
         p["walk"] = True
         p["hop"] = 0.6
@@ -343,19 +398,19 @@ def pose_for(rig: Rig, action: str, t: float, beat: float, j: int, singing: floa
     elif action == "count":
         n = beatn % 10 + 1
         bob = 0.04 * L * abs(math.sin(math.pi * t / beat))
-        p["targets"][1] = (SR[0] + 0.35 * L, SR[1] - 0.78 * L - bob)
-        p["targets"][0] = (SL[0] - 0.42 * L, SL[1] + 0.5 * L)
+        p["targets"][1] = (SR[0] + 0.30 * L, SR[1] - 0.90 * L - bob)
+        p["targets"][0] = (SL[0] - 0.22 * L, SL[1] + 0.94 * L)
         p["fx"].append(("number", (SR[0] + 0.35 * L, SR[1] - 1.05 * L), (n, ph)))
         p["hop"] = 0.5
     elif action == "dance":
         k = _ease((ph * 2) % 1.0) if beatn % 2 == 0 else 1 - _ease((ph * 2) % 1.0)
         k = _ease(ph) if beatn % 2 == 0 else 1 - _ease(ph)
-        up = lambda S, sx: (S[0] + sx * 0.35 * L, S[1] - 0.85 * L)
-        out = lambda S, sx: (S[0] + sx * 0.7 * L, S[1] + 0.1 * L)
+        up = lambda S, sx: (S[0] + sx * 0.22 * L, S[1] - 0.96 * L)
+        out = lambda S, sx: (S[0] + sx * 0.78 * L, S[1] + 0.58 * L)
         a0, b0 = up(SL, -1), out(SL, -1)
         a1, b1 = out(SR, 1), up(SR, 1)
-        p["targets"][0] = (a0[0] + (b0[0] - a0[0]) * k, a0[1] + (b0[1] - a0[1]) * k)
-        p["targets"][1] = (a1[0] + (b1[0] - a1[0]) * k, a1[1] + (b1[1] - a1[1]) * k)
+        p["targets"][0] = _reach(SL, (a0[0] + (b0[0] - a0[0]) * k, a0[1] + (b0[1] - a0[1]) * k), L, 0.96)
+        p["targets"][1] = _reach(SR, (a1[0] + (b1[0] - a1[0]) * k, a1[1] + (b1[1] - a1[1]) * k), L, 0.96)
         p["tilt"] = 9 * (k * 2 - 1)
         p["hop"] = 1.0
     elif action == "garden":
@@ -403,6 +458,9 @@ def pose_for(rig: Rig, action: str, t: float, beat: float, j: int, singing: floa
             sx = -1 if side == 0 else 1
             p["targets"][side] = (S[0] + sx * (0.25 + 0.15 * s) * L, S[1] + (0.9 - 1.75 * s) * L)
         p["hop"] = 0.3
+    if action in ("clap", "brush", "eat", "wash", "bath", "sleep", "hug", "drum", "read", "row"):
+        # Hands must still reach the face/chest; cap keeps a clear two-bone elbow, not a rubber hose.
+        p["max_bend"] = 80.0
     return p
 
 
