@@ -913,8 +913,8 @@ def _short_overlays(hook: dict, platform: str, srt: Path) -> dict:
         "hook_font": episode.hook_font_family(episode.find_hook_font()),
         "sticker": hook_gen.sticker_label(platform),
         "platform": platform,
-        "cta_start": cta_start,
-        "cta_end": cta_end,
+        "cta_start": cta_start if hook_gen.sticker_label(platform) else None,
+        "cta_end": cta_end if hook_gen.sticker_label(platform) else None,
     }
 
 
@@ -945,22 +945,27 @@ def assemble_episode(
     srt_yt = workdir / "voice_yt.srt"
     voice_cache = {"dir": str(workdir / "vo_cache")}
     try:
-        # YouTube take first so the visual timeline matches the slightly longer
-        # "subscribe" CTA; the social take reuses hook/fact/outro audio.
+        # YouTube: hook + fact + logo only (no subscribe CTA, no follow-outro).
+        # Social keeps the follow CTA and signature outro. Hook/fact audio is cached.
         voice = episode.synthesize_voice(
             script, vo_yt, srt_yt,
-            hook=hook, cta=cta_yt, cache=voice_cache,
+            hook=hook, cta=cta_yt, include_outro=False, cache=voice_cache,
         )
         episode.synthesize_voice(
             script, vo, srt,
-            hook=hook, cta=cta_social, cache=voice_cache,
+            hook=hook, cta=cta_social, include_outro=True, cache=voice_cache,
         )
     except Exception as exc:
         raise PostError(f"Narasi TTS gagal: {exc}") from exc
     vo_dur = episode.ffprobe_duration(vo_yt)
-    log("INFO", f"TTS voice={voice} rate={episode.TTS_RATE} pitch={episode.TTS_PITCH} duration={vo_dur:.1f}s fact={fact.get('id')}")
-    if vo_dur < 8:
-        raise PostError(f"Voice-over too short ({vo_dur:.1f}s)")
+    vo_dur_social = episode.ffprobe_duration(vo)
+    log(
+        "INFO",
+        f"TTS voice={voice} rate={episode.TTS_RATE} pitch={episode.TTS_PITCH} "
+        f"duration_yt={vo_dur:.1f}s duration_social={vo_dur_social:.1f}s fact={fact.get('id')}",
+    )
+    if vo_dur < 8 or vo_dur_social < 8:
+        raise PostError(f"Voice-over too short (yt={vo_dur:.1f}s social={vo_dur_social:.1f}s)")
     # pick 4-8 matching clips; the most striking shot opens the video.
     n = len(hits)
     if n < episode.MIN_CLIPS:
@@ -976,44 +981,53 @@ def assemble_episode(
         d = duration_of(hit) or episode.ffprobe_duration(raw)
         paths.append(raw)
         durs.append(float(d))
-    timeline = episode.load_timeline(srt_yt)
-    shots = episode.plan_visual_shots(timeline) if timeline else []
-    clip_shots = [s for s in shots if s.get("kind") in ("clip", "logo")]
-    if not shots:
-        pieces = episode.allocate_pieces(vo_dur, durs)
-        kept = [(hit, raw, take) for hit, raw, take in zip(picks, paths, pieces) if take >= (episode.MIN_PIECE - 0.2)]
-        if len(kept) < episode.MIN_CLIPS:
-            raise PostError("Not enough usable clip duration to stitch")
+    def _stitch_from_voice(srt_path: Path, vo_path: Path, label: str) -> tuple[Path, list]:
+        vo_len = episode.ffprobe_duration(vo_path)
+        timeline = episode.load_timeline(srt_path)
+        shots = episode.plan_visual_shots(timeline) if timeline else []
         segs: list[Path] = []
-        used_hits = []
-        for i, (hit, raw, take) in enumerate(kept):
-            seg = workdir / f"seg_{i}.mp4"
-            episode.vertical_segment(raw, seg, take)
-            segs.append(seg)
-            used_hits.append(hit)
-    else:
-        if len(paths) < episode.MIN_CLIPS:
-            raise PostError("Not enough usable clip duration to stitch")
-        segs = []
-        used_hits = []
-        clip_i = 0
-        for i, shot in enumerate(shots):
-            seg = workdir / f"seg_{i}.mp4"
-            kind = shot.get("kind")
-            take = float(shot.get("duration") or episode.MIN_PIECE)
-            if kind == "black":
-                episode.make_black_segment(seg, take)
-            else:
-                raw = paths[clip_i % len(paths)]
-                hit = picks[clip_i % len(picks)]
-                episode.vertical_segment(raw, seg, take, logo=(kind == "logo"))
-                used_hits.append(hit)
-                clip_i += 1
-            segs.append(seg)
-        if not used_hits:
-            raise PostError("Not enough usable clip duration to stitch")
-    stitched = workdir / "stitched.mp4"
-    episode.concat_segments(segs, stitched)
+        used: list = []
+        if not shots:
+            pieces = episode.allocate_pieces(vo_len, durs)
+            kept = [
+                (hit, raw, take)
+                for hit, raw, take in zip(picks, paths, pieces)
+                if take >= (episode.MIN_PIECE - 0.2)
+            ]
+            if len(kept) < episode.MIN_CLIPS:
+                raise PostError("Not enough usable clip duration to stitch")
+            for i, (hit, raw, take) in enumerate(kept):
+                seg = workdir / f"seg_{label}_{i}.mp4"
+                episode.vertical_segment(raw, seg, take, zoom=(i == 0))
+                segs.append(seg)
+                used.append(hit)
+        else:
+            if len(paths) < episode.MIN_CLIPS:
+                raise PostError("Not enough usable clip duration to stitch")
+            clip_i = 0
+            for i, shot in enumerate(shots):
+                seg = workdir / f"seg_{label}_{i}.mp4"
+                kind = shot.get("kind")
+                take = float(shot.get("duration") or episode.MIN_PIECE)
+                if kind == "black":
+                    episode.make_black_segment(seg, take)
+                else:
+                    raw = paths[clip_i % len(paths)]
+                    hit = picks[clip_i % len(picks)]
+                    episode.vertical_segment(
+                        raw, seg, take, logo=(kind == "logo"),
+                        zoom=(i == 0 and kind == "clip"),
+                    )
+                    used.append(hit)
+                    clip_i += 1
+            if not used:
+                raise PostError("Not enough usable clip duration to stitch")
+        stitched_path = workdir / f"stitched_{label}.mp4"
+        episode.concat_segments(segs, stitched_path)
+        return stitched_path, used
+
+    stitched, used_hits = _stitch_from_voice(srt, vo, "social")
+    stitched_yt, _used_yt = _stitch_from_voice(srt_yt, vo_yt, "yt")
     music = pick_music(theme)
     if not music or not music.is_file():
         raise PostError("Musik latar gagal dipilih; video tanpa musik tidak akan dirender.")
@@ -1027,7 +1041,7 @@ def assemble_episode(
                 overlays=_short_overlays(hook_info, "social", srt),
             )
             episode.mux_voice_music_captions(
-                stitched, vo_yt, music, srt_yt, dest_yt, font,
+                stitched_yt, vo_yt, music, srt_yt, dest_yt, font,
                 overlays=_short_overlays(hook_info, "youtube", srt_yt),
             )
         except Exception as exc:

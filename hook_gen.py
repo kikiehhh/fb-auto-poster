@@ -684,29 +684,24 @@ def generate_hook(
 
 
 def spoken_cta(platform: str, hook: dict) -> str:
-    """Short energetic end CTA. YouTube uses subscribe; others use follow.
-
-    The comment prompt lives in captions and descriptions so the spoken
-    line stays short enough for the 60s Shorts budget.
-    """
+    """Short end CTA for social posts. YouTube has no spoken subscribe/like/komen CTA."""
     if platform == "youtube":
-        return "Kalau kamu penasaran, subscribe, like, dan komen."
+        return ""
     return "Kalau kamu penasaran, follow, like, dan komen."
 
 
 def opening_cta(platform: str = "youtube") -> str:
-    """Very short mid-intro CTA for long-form (~after the hook)."""
+    """Optional mid-intro CTA. YouTube long-form has none."""
     if platform == "youtube":
-        return "Sebelum lanjut, subscribe, like, dan komen kalau kamu penasaran."
+        return ""
     return "Sebelum lanjut, follow, like, dan komen kalau kamu penasaran."
 
 
 def ending_cta(platform: str, hook: dict) -> str:
-    prompt = normalize(str((hook or {}).get("comment_prompt") or "Tulis pendapatmu di komentar!"))
     if platform == "youtube":
-        lead = "Kalau kamu suka, subscribe, like, dan komen."
-    else:
-        lead = "Kalau kamu suka, follow, like, dan komen."
+        return ""
+    prompt = normalize(str((hook or {}).get("comment_prompt") or "Tulis pendapatmu di komentar!"))
+    lead = "Kalau kamu suka, follow, like, dan komen."
     if word_count(lead) + word_count(prompt) <= 24:
         return f"{lead} {prompt}"
     return lead
@@ -720,17 +715,22 @@ def caption_block(
     comment_prompt: str = "",
 ) -> str:
     line = normalize(hook_line) or "Rahasia Dunia"
-    if platform == "youtube":
-        cta = "Subscribe, like, dan komen."
-    else:
-        cta = "Follow, like, dan komen."
-    prompt = normalize(comment_prompt)
-    mid = f"{cta} {prompt}".strip()
     tags = (theme_tags or "#RahasiaDunia").strip()
-    return f"{line}\n\n{mid}\n\n{tags}\n\nVideo: Pixabay\nMusik: FreePD (CC0)"
+    if platform == "youtube":
+        # No subscribe / like / komen CTA on YouTube descriptions.
+        mid = ""
+    else:
+        prompt = normalize(comment_prompt)
+        mid = f"Follow, like, dan komen. {prompt}".strip()
+    parts = [line]
+    if mid:
+        parts.append(mid)
+    parts.append(tags)
+    parts.append("Video: Pixabay\nMusik: FreePD (CC0)")
+    return "\n\n".join(parts)
 
 
 def sticker_label(platform: str) -> str:
     if platform == "youtube":
-        return "SUBSCRIBE  &  LIKE"
+        return ""
     return "FOLLOW  &  LIKE"

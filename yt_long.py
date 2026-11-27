@@ -562,9 +562,10 @@ def build_body(theme: str, facts: list[dict]) -> tuple[str, list[str]]:
     return " ".join(parts), ids
 
 
-def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tuple[Path, Path, list[dict], float]:
+def render_listicle_voice(topic: dict, work: Path, item_gap: float | None = None) -> tuple[Path, Path, list[dict], float]:
     """Intro + seven items + shared outro, with pauses between chapters."""
     episode.apply_voice_candidate("v1")
+    episode.reset_narration_engine()
     voice_name = episode.NARRATOR_VOICE
     log(
         "INFO",
@@ -577,6 +578,8 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
     cursor = 0.0
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
+    if item_gap is None:
+        item_gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
 
     def _append(
         text: str,
@@ -593,6 +596,8 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
             text, voice_name, sub, prefix, default_kind=default_kind,
         )
         tempo = LISTICLE_VOICE_SPEED if speed is None else speed
+        if episode.using_expressive_tts():
+            tempo = 1.0
         if tempo and abs(tempo - 1.0) >= 0.01:
             cues_u = episode._parse_srt_cues(srt)
             wav, cues_u, tl, dur = episode.apply_playback_speed(
@@ -627,16 +632,19 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
     spoken_hook = clean_script(str(hook_info.get("spoken") or topic.get("title") or ""))
     if spoken_hook:
         _append(spoken_hook, "hook", default_kind="hook")
+        hook_gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
         sil_h = work / "hook_gap.wav"
-        episode._make_silence(sil_h, 0.22)
+        episode._make_silence(sil_h, hook_gap)
         parts.append(sil_h)
-        cursor += 0.22
-        cta_speed = min(1.65, LISTICLE_VOICE_SPEED * 1.06)
-        _append(hook_gen.opening_cta("youtube"), "cta_open", default_kind="cta", speed=cta_speed)
-        sil_c = work / "cta_open_gap.wav"
-        episode._make_silence(sil_c, 0.28)
-        parts.append(sil_c)
-        cursor += 0.28
+        cursor += hook_gap
+        # YouTube long-form: no opening subscribe/like/komen CTA.
+        open_cta = hook_gen.opening_cta("youtube")
+        if open_cta:
+            _append(open_cta, "cta_open", default_kind="cta")
+            sil_c = work / "cta_open_gap.wav"
+            episode._make_silence(sil_c, hook_gap)
+            parts.append(sil_c)
+            cursor += hook_gap
 
     intro = clean_script(str(topic.get("intro") or ""))
     if not intro:
@@ -658,37 +666,16 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float = 0.45) -> tu
             raise post_one.PostError(f"Naskah kosong pada bagian {i+1}.")
         _append(f"Yang {ordinal}, {title}. {body}", f"item{i}")
 
-    sil_end = work / "cta_end_gap.wav"
-    episode._make_silence(sil_end, 0.35)
-    parts.append(sil_end)
-    cursor += 0.35
-    cta_speed = min(1.65, LISTICLE_VOICE_SPEED * 1.06)
-    _append(
-        hook_gen.ending_cta("youtube", hook_info if isinstance(hook_info, dict) else {}),
-        "cta_end",
-        default_kind="cta",
-        speed=cta_speed,
-    )
-
-    sil = work / "outro_gap.wav"
-    outro_gap = episode.OUTRO_GAP / max(LISTICLE_OUTRO_SPEED, 0.5)
-    episode._make_silence(sil, outro_gap)
-    parts.append(sil)
-    cursor += outro_gap
-    owav, ocues, otl, odur = episode.render_outro_audio(voice_name, work / "outro_parts", "outro")
-    if LISTICLE_OUTRO_SPEED and abs(LISTICLE_OUTRO_SPEED - 1.0) >= 0.01:
-        owav, ocues, otl, odur = episode.apply_playback_speed(
-            owav, ocues, otl, LISTICLE_OUTRO_SPEED,
-        )
-    parts.append(owav)
-    for ev in otl:
-        ev = dict(ev)
-        ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
-        ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
-        timeline.append(ev)
-    for start, end, tx in ocues:
-        cues.append((start + cursor, end + cursor, tx))
-    cursor += odur
+    # YouTube long-form: no ending subscribe/like/komen CTA and no
+    # signature follow-outro, so the voice stays one tone through the logo.
+    end_cta = hook_gen.ending_cta("youtube", hook_info if isinstance(hook_info, dict) else {})
+    if end_cta:
+        end_gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
+        sil_end = work / "cta_end_gap.wav"
+        episode._make_silence(sil_end, end_gap)
+        parts.append(sil_end)
+        cursor += end_gap
+        _append(end_cta, "cta_end", default_kind="cta")
 
     spoken = work / "spoken.wav"
     episode._concat_wavs(parts, spoken)
@@ -821,7 +808,7 @@ def plan_shots(timeline: list[dict]) -> list[dict]:
         episode.MIN_PIECE = old_min
 
 
-def landscape_segment(src: Path, dest: Path, duration: float, logo: bool = False) -> None:
+def landscape_segment(src: Path, dest: Path, duration: float, logo: bool = False, zoom: bool = False) -> None:
     src_dur = episode.ffprobe_duration(src)
     duration = max(0.8, duration)
     start = 0.0
@@ -830,11 +817,12 @@ def landscape_segment(src: Path, dest: Path, duration: float, logo: bool = False
     grade = episode.GRADE_VF
     if logo:
         grade = episode.GRADE_VF + ",eq=brightness=-0.16:contrast=0.92:saturation=0.7,vignette=PI/5"
+    zoom_vf = episode.opening_zoom_filter(WIDTH, HEIGHT) if zoom and not logo else ""
     vf = (
         f"split=2[orig][blur];"
         f"[blur]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},gblur=sigma=20[bg];"
         f"[orig]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease[fg];"
-        f"[bg][fg]overlay=(W-w)/2:(H-h)/2,{grade},format=yuv420p,fps=30"
+        f"[bg][fg]overlay=(W-w)/2:(H-h)/2,{grade},format=yuv420p,fps=30{zoom_vf}"
     )
     cmd = [
         "ffmpeg", "-y",
@@ -880,7 +868,7 @@ def stitch_video(paths: list[Path], timeline: list[dict], work: Path) -> Path:
             make_black(seg, take)
         else:
             raw = paths[clip_i % len(paths)]
-            landscape_segment(raw, seg, take, logo=(kind == "logo"))
+            landscape_segment(raw, seg, take, logo=(kind == "logo"), zoom=(i == 0 and kind != "logo"))
             if kind != "logo":
                 clip_i += 1
         segs.append(seg)
@@ -963,7 +951,7 @@ def write_ass_wide(
     hook_size = episode.hook_font_size(hook_text, HEIGHT) if hook_text else 52
     hook_lines = len([ln for ln in (hook_text or "").splitlines() if ln.strip()])
     if hook_text:
-        hold = min(max(hook_end or 2.0, 1.2), 2.4)
+        hold = min(max(hook_end or 2.0, hook_kinds_end, 1.6), 3.0)
         tags = episode.hook_ass_tags(WIDTH, HEIGHT, hold, font_size=hook_size, lines=hook_lines)
         events.insert(
             0,
@@ -1006,7 +994,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Caption,{font_name},36,&H00D2E4EC,&H000000FF,&H64000000,&H80000000,0,0,0,0,100,100,1.0,0,1,0,2,5,70,70,40,1
 Style: Punch,{font_name},44,&H00D2E4EC,&H000000FF,&H40000000,&H80000000,0,0,0,0,100,100,1.5,0,1,1,3,5,70,70,40,1
 Style: Logo,{font_name},58,&H00D2E4EC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,3.0,0,1,3,4,5,70,70,40,1
-Style: Hook,{hook_font},{hook_size},&H0000F5FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,1.0,0,1,8,3,8,40,40,0,1
+Style: Hook,{hook_font},{hook_size},&H0000F5FF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,1.0,0,1,10,4,8,40,40,0,1
 Style: Sticker,{hook_font},28,&H00FFFFFF,&H000000FF,&H00220FB0,&H80000000,1,0,0,0,100,100,1.4,0,1,5,2,2,40,40,0,1
 
 [Events]
@@ -1069,7 +1057,7 @@ def mux_long(video: Path, voice: Path, music: Path, srt: Path, dest: Path, font:
         hook_info = overlays.get("hook_info") or {}
         if not overlays.get("hook_text"):
             overlays["hook_text"] = str(hook_info.get("screen") or hook_info.get("spoken") or "").strip()
-        if not overlays.get("sticker"):
+        if "sticker" not in overlays:
             overlays["sticker"] = hook_gen.sticker_label("youtube")
         if not overlays.get("hook_font"):
             overlays["hook_font"] = episode.hook_font_family(episode.find_hook_font())
@@ -1092,6 +1080,9 @@ def mux_long(video: Path, voice: Path, music: Path, srt: Path, dest: Path, font:
         ], timeout=600)
 
         try:
+            sticker_label = str(overlays.get("sticker") or "").strip()
+            if not sticker_label:
+                raise RuntimeError("no youtube CTA sticker")
             sticker = episode.render_cta_sticker(work / "cta_sticker.png", "youtube", width=720, height=180)
             timeline = episode.load_timeline(srt)
             ranges: list[tuple[float, float]] = []
@@ -1180,10 +1171,8 @@ def build_description(topic: dict) -> tuple[str, list[str]]:
     heading = build_title(topic)
     hook_info = topic.get("hook_info") if isinstance(topic.get("hook_info"), dict) else {}
     hook_line = str(hook_info.get("spoken") or "").strip()
-    prompt = str(hook_info.get("comment_prompt") or "Tulis pendapatmu di komentar!").strip()
     lines = [
         hook_line or heading,
-        "Subscribe, like, dan komen. " + prompt,
         "Semua kisah dalam video ini disusun dari fakta yang bisa dilacak, dengan narasi berbahasa Indonesia.",
         "",
         "Bagian dalam episode ini:",
@@ -1220,8 +1209,8 @@ def build_description(topic: dict) -> tuple[str, list[str]]:
 
 def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list[dict], float]:
     """Render the fixed 7-item listicle; stretch chapter gaps if slightly short."""
-    # Shorts have no chapter hold — only a period-sized breath (~0.45s) between items.
-    gap = 0.45
+    # Same tight sentence gap as Shorts; do not pad chapters with long holds.
+    gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
     voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap", item_gap=gap)
     log("INFO", f"Narration with gap={gap:.1f}s is {vo_dur:.1f}s")
     if vo_dur < TARGET_MIN and vo_dur >= REFUSE_MIN - 30:
@@ -1229,8 +1218,8 @@ def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list
         need = TARGET_MIN - vo_dur
         # Tiny chapter-gap nudge only; length must come from the script, not silence.
         # Tiny breath only. Length must come from the script, not chapter silences.
-        extra_each = min(0.25, max(0.0, need / 7.0))
-        gap = 0.45 + extra_each
+        extra_each = min(0.04, max(0.0, need / 7.0))
+        gap = min(episode.MAX_SENTENCE_GAP, gap + extra_each)
         log("INFO", f"Narration short of 14:00; retrying with item_gap={gap:.2f}s (no long holds)")
         voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap_pad", item_gap=gap)
         log("INFO", f"Narration after padding is {vo_dur:.1f}s")
@@ -1251,8 +1240,9 @@ def _local_wide_clip() -> Path:
 
 
 def render_cta_excerpt(topic: dict, dest: Path, work: Path) -> dict:
-    """Short 16:9 excerpt: hook + opening CTA + a taste of the intro + ending CTA."""
+    """Short 16:9 excerpt: hook + a taste of the intro, same voice throughout."""
     episode.apply_voice_candidate("v1")
+    episode.reset_narration_engine()
     hook_fact = {
         "id": topic.get("id"),
         "title": topic.get("title"),
@@ -1281,6 +1271,8 @@ def render_cta_excerpt(topic: dict, dest: Path, work: Path) -> dict:
         wav, srt, dur, tl = episode.render_script_with_pauses(
             text, voice_name, sub, prefix, default_kind=kind,
         )
+        if episode.using_expressive_tts():
+            speed = 1.0
         if speed and abs(speed - 1.0) >= 0.01:
             cues_u = episode._parse_srt_cues(srt)
             wav, cues_u, tl, dur = episode.apply_playback_speed(wav, cues_u, tl, speed)
@@ -1296,43 +1288,15 @@ def render_cta_excerpt(topic: dict, dest: Path, work: Path) -> dict:
         cursor += dur
 
     spoken_hook = clean_script(str(hook_info.get("spoken") or topic.get("title") or ""))
+    # Same voice and speed as the body; no YouTube CTA or signature outro.
     add(spoken_hook, "hook", "hook", LISTICLE_VOICE_SPEED)
-    sil = work / "g1.wav"
-    episode._make_silence(sil, 0.22)
-    parts.append(sil)
-    cursor += 0.22
-    cta_speed = min(1.65, LISTICLE_VOICE_SPEED * 1.06)
-    add(hook_gen.opening_cta("youtube"), "cta_open", "cta", cta_speed)
     if teaser:
         sil2 = work / "g2.wav"
-        episode._make_silence(sil2, 0.28)
+        episode._make_silence(sil2, min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP))
         parts.append(sil2)
-        cursor += 0.28
+        cursor += min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
         add(teaser, "teaser", "speech", LISTICLE_VOICE_SPEED)
-    sil3 = work / "g3.wav"
-    episode._make_silence(sil3, 0.35)
-    parts.append(sil3)
-    cursor += 0.35
-    add(hook_gen.ending_cta("youtube", hook_info), "cta_end", "cta", cta_speed)
-    # Signature outro, then a short logo hold.
-    owav, ocues, otl, odur = episode.render_outro_audio(voice_name, work / "outro_parts", "outro")
-    if LISTICLE_OUTRO_SPEED and abs(LISTICLE_OUTRO_SPEED - 1.0) >= 0.01:
-        owav, ocues, otl, odur = episode.apply_playback_speed(
-            owav, ocues, otl, LISTICLE_OUTRO_SPEED,
-        )
-    sil4 = work / "g4.wav"
-    episode._make_silence(sil4, 0.4)
-    parts.append(sil4)
-    cursor += 0.4
-    parts.append(owav)
-    for ev in otl:
-        ev = dict(ev)
-        ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
-        ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
-        timeline.append(ev)
-    for start, end, tx in ocues:
-        cues.append((start + cursor, end + cursor, tx))
-    cursor += odur
+
     spoken = work / "spoken.wav"
     episode._concat_wavs(parts, spoken)
     spoken_dur = episode.ffprobe_duration(spoken)

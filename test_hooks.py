@@ -119,23 +119,25 @@ class StyleRotationTests(unittest.TestCase):
 
 
 class CtaTests(unittest.TestCase):
-    def test_youtube_says_subscribe_social_says_follow(self):
+    def test_youtube_has_no_subscribe_cta_social_says_follow(self):
         hook = {
             "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
             "spoken": "Kamu pasti nggak tahu, lebah bisa menari.",
         }
         yt = hook_gen.spoken_cta("youtube", hook)
         so = hook_gen.spoken_cta("social", hook)
-        self.assertIn("subscribe", yt.lower())
-        self.assertNotIn("follow", yt.lower())
+        self.assertEqual(yt.strip(), "")
+        self.assertNotIn("subscribe", yt.lower())
+        self.assertNotIn("komen", yt.lower())
         self.assertIn("follow", so.lower())
         self.assertNotIn("subscribe", so.lower())
-        self.assertIn("komen", yt.lower())
         self.assertIn("like", so.lower())
         # Spoken CTA stays short; the comment prompt is in captions, not the VO.
         self.assertNotIn("komentar", so.lower())
         cap = hook_gen.caption_block(hook["spoken"], "#RahasiaDunia", platform="social", comment_prompt=hook["comment_prompt"])
         self.assertIn("komentar", cap.lower())
+        self.assertEqual(hook_gen.opening_cta("youtube"), "")
+        self.assertEqual(hook_gen.ending_cta("youtube", hook), "")
 
     def test_caption_leads_with_hook(self):
         hook = hook_gen.fallback_hook(FACT_NUMBER, "question")
@@ -149,10 +151,12 @@ class CtaTests(unittest.TestCase):
             hook["spoken"], "#RahasiaDunia",
             platform="youtube", comment_prompt=hook["comment_prompt"],
         )
-        self.assertIn("Subscribe, like, dan komen", yt)
+        self.assertNotIn("Subscribe", yt)
+        self.assertNotIn("subscribe", yt.lower())
+        self.assertNotIn("komen", yt.lower())
 
     def test_sticker_labels(self):
-        self.assertIn("SUBSCRIBE", hook_gen.sticker_label("youtube"))
+        self.assertEqual(hook_gen.sticker_label("youtube"), "")
         self.assertIn("FOLLOW", hook_gen.sticker_label("social"))
 
 

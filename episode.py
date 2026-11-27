@@ -3,24 +3,31 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
+import os
 import random
 import re
 import shutil
 import tempfile
 import subprocess
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-# Style: fascinating world-fact narration (edge-tts). Never clones a real person.
-# Default narrator matches already-uploaded YT Shorts: id-ID-ArdiNeural at -13% / -10Hz
-# (gurita chain). Phrase-by-phrase rate/pitch variation, not a clone of any real person.
+# Style: fascinating world-fact narration. Never clones a real person.
+# Prefer Gemini TTS (Charon, Indonesian, style follows the sentence) so intonation
+# can rise on questions, emphasize surprises, stay calm on explanations, and land
+# punchlines. Edge TTS id-ID-ArdiNeural is the free fallback, same voice for a
+# whole video, never mixed mid-episode.
 BASE = Path(__file__).resolve().parent
 NARRATOR_VOICE = "id-ID-ArdiNeural"
 FALLBACK_VOICE = "id-ID-GadisNeural"  # fallback only if Ardi fails
 VOICES = (NARRATOR_VOICE, FALLBACK_VOICE)
 
 # Signature two-beat follow-CTA. Exact wording requested 25 Nov 2026.
-# Spoken phrase-by-phrase (commas and periods) so it is not rushed.
+# Spoken phrase-by-phrase (commas and periods) with the same tight gaps as the body.
 OUTRO_LINES = (
     "Jika kalian belum mengikuti kami, mungkin ini akan jadi terakhir kita bertemu.",
     "Tapi jika kalian sudah mengikuti kami, selamat, anda sedang berkembang setiap saat.",
@@ -56,8 +63,8 @@ LEGACY_OUTRO_LINES = (
 )
 OUTRO_LINE_1 = OUTRO_LINES[0]
 OUTRO_CAPTION = OUTRO_CAPTIONS[0]
-OUTRO_GAP = 1.05
-OUTRO_LINE_GAP = 1.10
+OUTRO_GAP = 0.26
+OUTRO_LINE_GAP = 0.26
 
 # Shared 9:16 cap. YouTube Shorts and many Reels now allow up to 3 minutes,
 # but Facebook Reels and some Instagram accounts still cap at 90s, and one
@@ -93,15 +100,16 @@ SIDECHAIN_COMPRESS = (
     "level_sc=1:makeup=1.2:mix=0.82"
 )
 
-# Conversational pauses: a short breath at commas, a beat at periods,
-# a slightly longer hold before a reveal. Outro keeps a slower cadence.
-# Match already-uploaded YT Shorts (e.g. space-lubang-hitam, 25 Nov 2026).
-COMMA_GAP = 0.45
-PERIOD_GAP = 1.00
-PUNCH_PRE_GAP = 1.65
-OUTRO_COMMA_GAP = 0.45
-OUTRO_PERIOD_GAP = 1.00
+# Conversational pauses stay tight so the voice does not stall between
+# sentences. Same gaps for hook, body, punchline, CTA, and outro.
+# Never time-stretch speech to close a gap.
+COMMA_GAP = 0.18
+PERIOD_GAP = 0.26
+PUNCH_PRE_GAP = 0.28
+OUTRO_COMMA_GAP = COMMA_GAP
+OUTRO_PERIOD_GAP = PERIOD_GAP
 SENTENCE_GAP = PERIOD_GAP  # backward-compatible alias
+MAX_SENTENCE_GAP = 0.30
 
 # Exact voice chain from the posted gurita / later YT Shorts
 # (Ardi -13% / -10Hz), including the short room echo.
@@ -208,7 +216,7 @@ HOOK_FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 )
 LOGO_DUR_WITH_HOOK = 1.2
-HOOK_ONSCREEN = 2.0
+HOOK_ONSCREEN = 2.8
 
 
 def apply_voice_preset(name: str) -> str:
@@ -957,7 +965,7 @@ def trim_leading_silence(src: Path, dest: Path, max_trim: float = 0.4) -> float:
 
 def process_voice(src: Path, dest: Path) -> None:
     """Proximity EQ and a tight, short room; no pitch-down, no hall reverb."""
-    af = VOICE_FX or STYLE_FX
+    af = GEMINI_FX if NARRATION_ENGINE == "gemini" else (VOICE_FX or STYLE_FX)
     ratio = float(PITCH_RATIO or 1.0)
     if abs(ratio - 1.0) >= 0.005:
         tempo = 1.0 / ratio
@@ -990,7 +998,10 @@ def parse_script_units(text: str) -> list[dict]:
             if inner:
                 units.append({"text": inner, "kind": "punchline"})
             continue
-        for phrase in phrase_split.split(part):
+        # Sentence-level units so TTS can shape a full thought (a question can
+        # rise, an explanation can stay even). Commas stay inside the sentence.
+        sentence_split = re.compile(r"(?<=[.!?…])\s+|(?<=\.\.\.)\s+")
+        for phrase in sentence_split.split(part):
             phrase = phrase.strip()
             if phrase:
                 units.append({"text": phrase, "kind": "speech"})
@@ -998,7 +1009,7 @@ def parse_script_units(text: str) -> list[dict]:
 
 
 def split_sentences(text: str) -> list[str]:
-    """Break a script into spoken units (commas and periods)."""
+    """Break a script into spoken sentence units (not commas)."""
     return [u["text"] for u in parse_script_units(text)] or (
         [text.strip()] if (text or "").strip() else []
     )
@@ -1028,54 +1039,67 @@ _REVEAL_RE = re.compile(
 )
 
 
-def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]:
-    """Vary rate and pitch around the gurita base so delivery is not monotone.
+_SURPRISE_RE = re.compile(
+    r"(?i)\b(?:ternyata|bahkan|justru|malah|hampir|nyaris|tidak ada yang|"
+    r"yang lebih|tunggu|rahasia|merinding|gila|luar biasa)\b"
+)
 
-    Hook/questions rise slightly; statement endings fall and slow; punchlines
-    are slower with a lower landing pitch. Mid phrases wobble a little.
-    Clamps stay in the same range as the already-uploaded YT Shorts.
+
+def phrase_role(unit: dict) -> str:
+    """Content role that drives intonation. Same rules for hook and body."""
+    text = str(unit.get("text") or "").strip()
+    kind = unit.get("kind") or "speech"
+    if kind == "punchline":
+        return "punchline"
+    if text.endswith("?"):
+        return "question"
+    if _SURPRISE_RE.search(text) or (
+        _NUMBER_RE.search(text) and re.search(r"(?i)\b(?:hampir|kali|hanya|baru|ternyata)\b", text)
+    ):
+        return "emphasis"
+    return "explain"
+
+
+def delivery_style(units: list[dict]) -> str:
+    """Short Gemini style note. Persona stays the same narrator throughout."""
+    roles = [phrase_role(u) for u in units] or ["explain"]
+    base = (
+        "same warm Indonesian male narrator, natural conversational speech, "
+        "not theatrical, not robotic, not a different character"
+    )
+    if all(r == "punchline" for r in roles):
+        return f"slow down slightly and land the last words thoughtfully, {base}"
+    if "question" in roles and ("emphasis" in roles or "explain" in roles):
+        return f"curious questions that rise, then clear storytelling with a little emphasis on surprising facts, otherwise calm, {base}"
+    if all(r == "question" for r in roles) or roles[0] == "question":
+        return f"curious, let the question rise naturally, {base}"
+    if "emphasis" in roles:
+        return f"a little emphasis on the surprising fact, otherwise calm and clear, {base}"
+    return f"calm, clear, conversational, {base}"
+
+
+def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]:
+    """Edge-TTS fallback: mild content-aware rate/pitch, same voice throughout.
+
+    Questions rise a little, surprises get a touch of energy, punchlines land
+    lower and slower, explanations stay near the gurita base. Hook and body
+    use the same rules for the same sentence.
     """
     base_rate = _as_rate_pct(TTS_RATE)
     base_pitch = _as_pitch_hz(TTS_PITCH)
-    text = str(unit.get("text") or "").strip()
-    kind = unit.get("kind") or "speech"
-    is_question = text.endswith("?")
-    is_end = bool(re.search(r"[.!?…]$|\.{3}$", text))
-    rate = base_rate
-    pitch = base_pitch
-    if kind == "cta":
-        # Same Ardi chain, slightly brighter and faster for the CTA only.
-        rate = base_rate + 8
-        pitch = base_pitch + 10
-        rate = max(-12, min(-5, rate))
-        pitch = max(-6, min(2, pitch))
-        return (f"{rate:+d}%", f"{pitch:+d}Hz")
-    if kind == "hook":
-        rate = base_rate + 4
-        pitch = base_pitch + 5
-        rate = max(-16, min(-8, rate))
-        pitch = max(-14, min(-2, pitch))
-        return (f"{rate:+d}%", f"{pitch:+d}Hz")
-    if kind == "punchline":
-        rate = base_rate - 5
-        pitch = base_pitch - 4
-    elif kind == "outro":
-        rate = base_rate - 3
-        pitch = base_pitch - 2
-        if is_end:
-            rate = base_rate - 5
-            pitch = base_pitch - 4
-        elif text.endswith(",") or text.endswith(";"):
-            rate = base_rate - 2
-    elif index == 0 or is_question:
+    role = phrase_role(unit)
+    if role == "question":
         rate = base_rate + 3
-        pitch = base_pitch + 5
-    elif is_end:
-        rate = base_rate - 3
-        pitch = base_pitch - 4
+        pitch = base_pitch + 6
+    elif role == "emphasis":
+        rate = base_rate + 1
+        pitch = base_pitch + 3
+    elif role == "punchline":
+        rate = base_rate - 4
+        pitch = base_pitch - 5
     else:
-        rate = base_rate + (1 if index % 2 == 0 else -1)
-        pitch = base_pitch + ((index % 3) - 1) * 2
+        rate = base_rate
+        pitch = base_pitch
     rate = max(-20, min(-8, rate))
     pitch = max(-18, min(-2, pitch))
     return (f"{rate:+d}%", f"{pitch:+d}Hz")
@@ -1083,25 +1107,16 @@ def phrase_prosody(unit: dict, index: int, units: list[dict]) -> tuple[str, str]
 def _gap_after(unit: dict, nxt: dict | None) -> float:
     if nxt is None:
         return 0.0
-    kind = unit.get("kind") or "speech"
-    nxt_kind = nxt.get("kind") or "speech"
-    # Tight hops so the hook starts immediately and the end CTA stays loop-friendly.
-    if kind == "hook":
-        return 0.28
-    if kind == "cta" or nxt_kind == "cta":
-        return 0.32
-    if nxt.get("kind") == "punchline":
-        return PUNCH_PRE_GAP
     text = str(unit.get("text") or "")
-    outro = (unit.get("kind") == "outro") or (nxt.get("kind") == "outro")
+    # One cadence for the whole video: hook, body, CTA, and outro share
+    # the same tight gaps. Never exceed MAX_SENTENCE_GAP.
+    if nxt.get("kind") == "punchline":
+        return min(MAX_SENTENCE_GAP, PUNCH_PRE_GAP)
     if re.search(r"[.!?…]$|\.{3}$", text) or text.endswith("..."):
-        gap = OUTRO_PERIOD_GAP if outro else PERIOD_GAP
-        if text.endswith("?"):
-            gap += 0.08
-        return gap
+        return min(MAX_SENTENCE_GAP, PERIOD_GAP)
     if text.endswith(",") or text.endswith(";") or text.endswith(":"):
-        return OUTRO_COMMA_GAP if outro else COMMA_GAP
-    return OUTRO_PERIOD_GAP if outro else PERIOD_GAP
+        return min(MAX_SENTENCE_GAP, COMMA_GAP)
+    return min(MAX_SENTENCE_GAP, PERIOD_GAP)
 
 
 def phrase_captions(text: str, start: float, end: float) -> list[tuple[float, float, str]]:
@@ -1156,39 +1171,68 @@ def render_script_with_pauses(
     prefix: str,
     default_kind: str | None = None,
 ) -> tuple[Path, str, float, list[dict]]:
-    """TTS each phrase, join with style gaps. Returns wav, srt, duration, timeline."""
+    """TTS sentence groups with content-aware delivery. Returns wav, srt, duration, timeline."""
     units = parse_script_units(text) or [{"text": (text or "").strip(), "kind": "speech"}]
     if default_kind:
         for unit in units:
             if unit.get("kind") == "speech":
                 unit["kind"] = default_kind
+    groups = _group_units(units)
     wavs: list[Path] = []
     cues: list[tuple[float, float, str]] = []
     timeline: list[dict] = []
     cursor = 0.0
-    for i, unit in enumerate(units):
-        sent = unit["text"]
-        mp3 = work / f"{prefix}_{i}.mp3"
-        srt = work / f"{prefix}_{i}.srt"
-        rate, pitch = phrase_prosody(unit, i, units)
-        print(f"TTS_PHRASE i={i} kind={unit.get('kind') or 'speech'} rate={rate} pitch={pitch} text={sent[:80]}", flush=True)
-        _tts_to(sent, voice, mp3, srt, rate=rate, pitch=pitch)
-        wav = work / f"{prefix}_{i}.wav"
+    flat_index = 0
+    for gi, group in enumerate(groups):
+        sent = " ".join(u["text"] for u in group).strip()
+        if not sent:
+            continue
+        mp3 = work / f"{prefix}_{gi}.mp3"
+        srt = work / f"{prefix}_{gi}.srt"
+        rate, pitch = phrase_prosody(group[0], flat_index, units)
+        style = delivery_style(group)
+        kinds = ",".join(sorted({(u.get("kind") or "speech") for u in group}))
+        print(
+            f"TTS_PHRASE i={gi} kind={kinds} role={phrase_role(group[0])} "
+            f"rate={rate} pitch={pitch} text={sent[:80]}",
+            flush=True,
+        )
+        _tts_to(sent, voice, mp3, srt, rate=rate, pitch=pitch, style=style)
+        wav = work / f"{prefix}_{gi}.wav"
         _pcm(mp3, wav)
+        tight = work / f"{prefix}_{gi}_tight.wav"
+        try:
+            tighten_internal_gaps(wav, tight, max_gap=MAX_SENTENCE_GAP)
+            if tight.is_file() and tight.stat().st_size > 1000:
+                wav = tight
+        except Exception as exc:  # noqa: BLE001
+            print(f"GAP_TIGHTEN_SKIP={exc}", flush=True)
         dur = ffprobe_duration(wav)
-        timeline.append({
-            "start": round(cursor, 3),
-            "end": round(cursor + dur, 3),
-            "text": sent,
-            "kind": unit.get("kind") or "speech",
-        })
-        cues.extend(phrase_captions(sent, cursor, cursor + dur))
+        # Map the take across its sentences, proportional to character length,
+        # so captions and punchline cuts stay aligned.
+        total_chars = sum(max(1, len(u["text"])) for u in group) or 1
+        t0 = cursor
+        for uj, unit in enumerate(group):
+            share = max(1, len(unit["text"])) / total_chars
+            piece = dur * share
+            if uj == len(group) - 1:
+                end = cursor + (t0 + dur - cursor)
+            else:
+                end = cursor + piece
+            timeline.append({
+                "start": round(cursor, 3),
+                "end": round(end, 3),
+                "text": unit["text"],
+                "kind": unit.get("kind") or "speech",
+            })
+            cues.extend(phrase_captions(unit["text"], cursor, end))
+            cursor = end
         wavs.append(wav)
-        cursor += dur
-        nxt = units[i + 1] if i + 1 < len(units) else None
-        gap = _gap_after(unit, nxt)
+        flat_index += len(group)
+        nxt = groups[gi + 1][0] if gi + 1 < len(groups) else None
+        gap = _gap_after(group[-1], nxt)
         if gap > 0.05:
-            sil = work / f"{prefix}_gap_{i}.wav"
+            sil = work / f"{prefix}_gap_{gi}.wav"
             _make_silence(sil, gap)
             wavs.append(sil)
             cursor += gap
@@ -1198,6 +1242,353 @@ def render_script_with_pauses(
     if default_kind != "outro" and VOICE_SPEED and abs(VOICE_SPEED - 1.0) >= 0.01:
         dest, cues, timeline, _ = apply_playback_speed(dest, cues, timeline, VOICE_SPEED)
     return dest, _format_srt(cues), ffprobe_duration(dest), timeline
+
+
+# ---------------------------------------------------------------------------
+# Expressive TTS: Gemini first (one locked voice per video), Edge fallback.
+# ---------------------------------------------------------------------------
+GEMINI_TTS_MODELS = (
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.8-flash-tts",
+)
+GEMINI_TTS_VOICE = "Charon"
+NARRATION_ENGINE: str | None = None  # "gemini" | "edge", locked mid-video
+_GEMINI_KEY_INDEX = 0
+
+# Lighter chain so Gemini's own intonation is not flattened by heavy EQ/echo.
+GEMINI_FX = (
+    "highpass=f=70,"
+    "lowpass=f=12000,"
+    "acompressor=threshold=-22dB:ratio=2.2:attack=15:release=180:makeup=1.5,"
+    "aecho=0.92:0.88:35:0.07,"
+    "alimiter=limit=0.95,"
+    "loudnorm=I=-14:TP=-1.5:LRA=11"
+)
+
+
+def using_expressive_tts() -> bool:
+    return NARRATION_ENGINE == "gemini"
+
+
+def reset_narration_engine() -> None:
+    global NARRATION_ENGINE, _GEMINI_KEY_INDEX
+    NARRATION_ENGINE = None
+    _GEMINI_KEY_INDEX = 0
+
+
+def _gemini_api_keys() -> list[str]:
+    keys: list[str] = []
+    for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        val = (os.environ.get(name) or "").strip()
+        if val and val not in keys:
+            keys.append(val)
+    return keys
+
+
+def _redact(text: str) -> str:
+    out = str(text or "")
+    for key in _gemini_api_keys():
+        if key:
+            out = out.replace(key, "REDACTED")
+    return out
+
+
+def _group_units(units: list[dict]) -> list[list[dict]]:
+    """Keep punchlines alone; merge adjacent same-kind sentences into one take."""
+    groups: list[list[dict]] = []
+    current: list[dict] = []
+    current_kind = None
+    for unit in units:
+        kind = unit.get("kind") or "speech"
+        solo = kind == "punchline"
+        if current and (solo or current_kind == "punchline" or kind != current_kind):
+            groups.append(current)
+            current = [unit]
+            current_kind = kind
+        else:
+            current.append(unit)
+            current_kind = kind
+    if current:
+        groups.append(current)
+    return groups
+
+
+_SPOKEN_SWAPS = (
+    (re.compile(r"\bJika\b"), "Kalau"),
+    (re.compile(r"\bjika\b"), "kalau"),
+    (re.compile(r"\bTetapi\b"), "Tapi"),
+    (re.compile(r"\btetapi\b"), "tapi"),
+    (re.compile(r"\bNamun,\s*"), "Tapi "),
+    (re.compile(r"\bnamun,\s*"), "tapi "),
+    (re.compile(r"(?i)^(Tahukah kamu),(\s*)([a-z])"), lambda m: f"Tahukah kamu?{m.group(2)}{m.group(3).upper()}"),
+    (re.compile(r"(?i)^(Pernahkah kamu)([^?]{8,80}?),\s+"), r"\1\2? "),
+)
+
+
+def _rule_spoken_indonesian(text: str) -> str:
+    raw = re.sub(r"\s+", " ", (text or "").strip())
+    if not raw:
+        return raw
+    out = raw
+    for pat, repl in _SPOKEN_SWAPS:
+        out = pat.sub(repl, out)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _numbers_in(text: str) -> list[str]:
+    return [m.group(0).lower() for m in _NUMBER_RE.finditer(text or "")]
+
+
+def _spoken_is_faithful(original: str, spoken: str) -> bool:
+    if not (spoken or "").strip():
+        return False
+    orig_nums = _numbers_in(original)
+    got = _numbers_in(spoken)
+    # Every original number/word-number must still appear, in any order.
+    remaining = list(got)
+    for n in orig_nums:
+        if n in remaining:
+            remaining.remove(n)
+        else:
+            return False
+    # Do not invent a subscribe CTA, and keep punchline markers if present.
+    low = spoken.lower()
+    if "subscribe" in low or "ikuti kami" in low:
+        return False
+    if "[[" in original and "[[" not in spoken:
+        return False
+    return True
+
+
+def to_spoken_indonesian(text: str, *, use_llm: bool = True) -> str:
+    """Light conversational polish. Never changes facts or numbers."""
+    original = (text or "").strip()
+    if not original:
+        return original
+    ruled = _rule_spoken_indonesian(original)
+    if not use_llm:
+        return ruled
+    keys = _gemini_api_keys()
+    if not keys:
+        return ruled
+    prompt = (
+        "Tulis ulang naskah narasi ini menjadi bahasa Indonesia lisan yang natural, "
+        "seperti sedang bercerita ke teman, bukan gaya tulisan kaku. "
+        "Jangan menambah, menghapus, atau mengubah fakta, angka, nama, atau klaim. "
+        "Boleh ganti kata formal (jika→kalau, tetapi→tapi) dan memecah kalimat panjang. "
+        "Pakai tanda baca yang menuntun intonasi: tanda tanya untuk rasa ingin tahu, "
+        "koma untuk napas alami, elipsis pendek hanya jika jeda itu terasa alami, "
+        "tanda seru hanya jika fakta memang mengejutkan. "
+        "Pertahankan penanda [[punchline]] apa adanya. "
+        "Jangan menambah ajakan subscribe, like, komen, atau follow. "
+        "Balas dengan naskah saja, tanpa penjelasan.\n\n"
+        f"{original}"
+    )
+    models = [
+        os.environ.get("HOOK_GEMINI_MODEL") or "",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-2.5-flash-lite",
+    ]
+    models = [m.strip() for m in models if m.strip()]
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 512},
+    }
+    for model in models:
+        for key in keys:
+            url = (
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model}:generateContent?key={key}"
+            )
+            try:
+                req = urllib.request.Request(
+                    url, data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    data = json.loads(resp.read().decode("utf-8", "replace"))
+            except Exception as exc:  # noqa: BLE001
+                print(f"SPOKEN_POLISH_SKIP={model} {_redact(str(exc))[:120]}", flush=True)
+                continue
+            parts: list[str] = []
+            for cand in data.get("candidates") or []:
+                content = (cand or {}).get("content") or {}
+                for part in content.get("parts") or []:
+                    if isinstance(part, dict) and part.get("text"):
+                        parts.append(str(part["text"]))
+            spoken = re.sub(r"\s+", " ", "\n".join(parts)).strip().strip('"')
+            if spoken and _spoken_is_faithful(original, spoken):
+                print(f"SPOKEN_POLISH=llm model={model}", flush=True)
+                return spoken
+    print("SPOKEN_POLISH=rules", flush=True)
+    return ruled
+
+
+def tighten_internal_gaps(
+    src: Path,
+    dest: Path,
+    max_gap: float = 0.28,
+    min_keep: float = 0.10,
+) -> Path:
+    """Shrink mid-clip silences so pauses stay in the 0.2–0.3s band."""
+    src = Path(src)
+    dest = Path(dest)
+    r = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-i", str(src),
+            "-af", "silencedetect=noise=-34dB:d=0.16",
+            "-f", "null", "-",
+        ],
+        capture_output=True, text=True, timeout=60,
+    )
+    log = (r.stderr or "") + (r.stdout or "")
+    starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", log)]
+    ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", log)]
+    dur = ffprobe_duration(src)
+    # Pair starts/ends in order; ignore leading/trailing edge trims here.
+    pairs: list[tuple[float, float]] = []
+    ei = 0
+    for st in starts:
+        while ei < len(ends) and ends[ei] <= st + 0.01:
+            ei += 1
+        if ei < len(ends):
+            en = ends[ei]
+            ei += 1
+            if st > 0.08 and en < dur - 0.08 and (en - st) > max_gap + 0.04:
+                pairs.append((st, en))
+    if not pairs:
+        if src.resolve() != dest.resolve():
+            shutil.copyfile(src, dest)
+        return dest
+    work = dest.parent
+    parts: list[Path] = []
+    cursor = 0.0
+    for i, (st, en) in enumerate(pairs):
+        speech = work / f"tight_{i}_s.wav"
+        gap = work / f"tight_{i}_g.wav"
+        if st - cursor >= 0.05:
+            _run_ffmpeg([
+                "ffmpeg", "-y", "-i", str(src),
+                "-ss", f"{cursor:.3f}", "-t", f"{st - cursor:.3f}",
+                "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", str(speech),
+            ], timeout=30)
+            parts.append(speech)
+        _make_silence(gap, max(min_keep, min(max_gap, 0.26)))
+        parts.append(gap)
+        cursor = en
+    if dur - cursor >= 0.05:
+        tail = work / "tight_tail.wav"
+        _run_ffmpeg([
+            "ffmpeg", "-y", "-i", str(src),
+            "-ss", f"{cursor:.3f}",
+            "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", str(tail),
+        ], timeout=30)
+        parts.append(tail)
+    if not parts:
+        if src.resolve() != dest.resolve():
+            shutil.copyfile(src, dest)
+        return dest
+    tmp = work / "tight_joined.wav"
+    _concat_wavs(parts, tmp)
+    if tmp.resolve() != dest.resolve():
+        shutil.copyfile(tmp, dest)
+    return dest
+
+
+def _gemini_tts_to(text: str, dest: Path, style: str, voice_name: str = GEMINI_TTS_VOICE) -> None:
+    """Render one verbatim transcript with a short style note. Raises on failure."""
+    global _GEMINI_KEY_INDEX
+    keys = _gemini_api_keys()
+    if not keys:
+        raise RuntimeError("no gemini key")
+    models = [
+        os.environ.get("ROSA_GEMINI_TTS_MODEL") or "",
+        *GEMINI_TTS_MODELS,
+    ]
+    models = [m.strip() for m in models if m and m.strip()]
+    # de-dupe, keep order
+    seen: set[str] = set()
+    models = [m for m in models if not (m in seen or seen.add(m))]
+    payload_style = (style or "").strip() or (
+        "same warm Indonesian male narrator, natural conversational speech"
+    )
+    last = "gemini tts failed"
+    attempts = 0
+    for model in models:
+        for _ in range(max(4, len(keys) + 1)):
+            key = keys[_GEMINI_KEY_INDEX % len(keys)]
+            url = f"https://generativelanguage.googleapis.com/v1beta/interactions?key={key}"
+            payload = {
+                "model": model,
+                "input": [{
+                    "type": "user_input",
+                    "content": [{
+                        "type": "text",
+                        "text": text,
+                        "annotations": [{
+                            "type": "speech_metadata",
+                            "style": payload_style,
+                        }],
+                    }],
+                }],
+                "response_format": {"type": "audio"},
+                "generation_config": {"speech_config": [{"voice": voice_name}]},
+            }
+            attempts += 1
+            try:
+                req = urllib.request.Request(
+                    url, data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    data = json.loads(resp.read().decode("utf-8", "replace"))
+            except urllib.error.HTTPError as exc:
+                body = ""
+                try:
+                    body = exc.read().decode("utf-8", "replace")[:240]
+                except Exception:
+                    body = ""
+                last = _redact(f"HTTP {exc.code} {body}")
+                if exc.code in (429, 503):
+                    _GEMINI_KEY_INDEX += 1
+                    time.sleep(2.5)
+                    continue
+                break
+            except Exception as exc:  # noqa: BLE001
+                last = _redact(str(exc))
+                _GEMINI_KEY_INDEX += 1
+                continue
+            if (data or {}).get("status") != "completed":
+                last = f"status={(data or {}).get('status')}"
+                continue
+            blob = None
+            for step in data.get("steps") or []:
+                for part in (step or {}).get("content") or []:
+                    if isinstance(part, dict) and part.get("type") == "audio" and part.get("data"):
+                        blob = part
+                        break
+                if blob:
+                    break
+            if not blob:
+                last = "no audio blob"
+                continue
+            try:
+                raw = base64.b64decode(blob["data"])
+            except Exception as exc:  # noqa: BLE001
+                last = f"b64 {exc}"
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+            if dest.is_file() and dest.stat().st_size > 2000:
+                print(
+                    f"TTS_ENGINE=gemini model={model} voice={voice_name} bytes={dest.stat().st_size}",
+                    flush=True,
+                )
+                return
+            last = "empty audio file"
+        _GEMINI_KEY_INDEX += 1
+    raise RuntimeError(last)
 
 
 async def _tts_async(text: str, voice: str, mp3: Path, srt: Path,
@@ -1216,9 +1607,39 @@ async def _tts_async(text: str, voice: str, mp3: Path, srt: Path,
     srt.write_text(merge_srt(sub.get_srt()), encoding="utf-8")
 
 
-def _tts_to(text: str, voice: str, mp3: Path, srt: Path,
-            rate: str = TTS_RATE, pitch: str = TTS_PITCH) -> None:
+def _edge_tts_to(text: str, voice: str, mp3: Path, srt: Path,
+                 rate: str = TTS_RATE, pitch: str = TTS_PITCH) -> None:
     asyncio.run(_tts_async(text, voice, mp3, srt, rate=rate, pitch=pitch))
+
+
+def _tts_to(text: str, voice: str, mp3: Path, srt: Path,
+            rate: str = TTS_RATE, pitch: str = TTS_PITCH,
+            style: str | None = None) -> None:
+    """Speak text with the episode's locked engine (Gemini, else Edge)."""
+    global NARRATION_ENGINE
+    text = re.sub(r"\s+", " ", (text or "").strip())
+    if not text:
+        raise RuntimeError("empty TTS text")
+    mp3 = Path(mp3)
+    srt = Path(srt)
+    srt.parent.mkdir(parents=True, exist_ok=True)
+    if not srt.exists():
+        srt.write_text("", encoding="utf-8")
+    want_gemini = NARRATION_ENGINE in (None, "gemini")
+    if want_gemini:
+        try:
+            _gemini_tts_to(text, mp3, style or "", GEMINI_TTS_VOICE)
+            NARRATION_ENGINE = "gemini"
+            return
+        except Exception as exc:  # noqa: BLE001
+            if NARRATION_ENGINE == "gemini":
+                # Do not switch voices mid-video.
+                raise RuntimeError(f"gemini tts failed mid-episode: {exc}") from exc
+            print(f"TTS_ENGINE_FALLBACK=edge reason={_redact(str(exc))[:180]}", flush=True)
+            NARRATION_ENGINE = "edge"
+    NARRATION_ENGINE = "edge"
+    print("TTS_ENGINE=edge", flush=True)
+    _edge_tts_to(text, voice, mp3, srt, rate=rate, pitch=pitch)
 
 
 def write_timeline(path: Path, events: list[dict]) -> None:
@@ -1348,11 +1769,16 @@ def synthesize_voice(
     brighter line before the signature outro. Pass a `cache` dict with a `dir`
     to reuse hook/fact/outro audio when rendering a second platform CTA.
     """
+    reset_narration_engine()
     fact = _strip_known_outros(text or "")
     fact = PUNCH_RE.sub(lambda m: f" [[{m.group(1).strip()}]] ", fact)
     fact = re.sub(r"\s+", " ", fact).strip()
     hook_text = re.sub(r"\s+", " ", (hook or "").strip())
     cta_text = re.sub(r"\s+", " ", (cta or "").strip())
+    if hook_text:
+        hook_text = to_spoken_indonesian(hook_text)
+    if fact:
+        fact = to_spoken_indonesian(fact)
     if hook_text and fact.lower().startswith(hook_text.lower().rstrip(" .")):
         # Avoid speaking the same opening twice if the script already starts that way.
         hook_text = ""
@@ -1360,7 +1786,7 @@ def synthesize_voice(
         raise RuntimeError("Narration text is empty")
     print(
         f"TTS_SPEED body={VOICE_SPEED} outro={OUTRO_SPEED} include_outro={include_outro} "
-        f"hook={int(bool(hook_text))} cta={int(bool(cta_text))}",
+        f"hook={int(bool(hook_text))} cta={int(bool(cta_text))} engine={NARRATION_ENGINE or 'auto'}",
         flush=True,
     )
 
@@ -1687,6 +2113,9 @@ def synthesize_voice(
                 assert_narration_audible(dest_mp3, label="TTS voice", min_dur=min_vo)
                 if cache is not None:
                     cache["voice"] = candidate
+                if NARRATION_ENGINE == "gemini":
+                    print(f"TTS_LOCKED engine=gemini voice={GEMINI_TTS_VOICE}", flush=True)
+                    return f"gemini:{GEMINI_TTS_VOICE}"
                 return candidate
             except Exception as exc:  # noqa: BLE001
                 print(f"TTS_CANDIDATE_FAIL voice={candidate}: {exc}", flush=True)
@@ -1808,7 +2237,77 @@ def allocate_pieces(vo_dur: float, clip_durs: list[float]) -> list[float]:
     return pieces
 
 
-def vertical_segment(src: Path, dest: Path, duration: float, logo: bool = False) -> None:
+def opening_zoom_filter(width: int, height: int, seconds: float = 2.2, amount: float = 0.12) -> str:
+    """Quick zoom-in over the first seconds, then hold. Append after fps=30.
+
+    Expression avoids commas so it is safe inside filter_complex.
+    """
+    seconds = max(0.4, float(seconds))
+    amount = max(0.0, float(amount))
+    # 0..1 ease: t/seconds while t < seconds, else 1.
+    ramp = f"(lt(t,{seconds:.3f})*t/{seconds:.3f}+gte(t,{seconds:.3f}))"
+    return (
+        f",scale="
+        f"w='trunc(iw*(1+{amount}*{ramp})/2)*2':"
+        f"h='trunc(ih*(1+{amount}*{ramp})/2)*2':eval=frame,"
+        f"crop={width}:{height}:(in_w-{width})/2:(in_h-{height})/2"
+    )
+
+
+def render_hook_hit(dest: Path, duration: float = 0.85) -> Path:
+    """Original whoosh + soft impact for the opening. Not a third-party sample."""
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    duration = max(0.5, min(1.4, float(duration)))
+    # Pink-noise whoosh that falls away, plus a short low hit just after t=0.
+    cmd = [
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", "anoisesrc=d=0.55:c=pink:r=44100:a=1",
+        "-f", "lavfi", "-i", "sine=frequency=85:sample_rate=44100:duration=0.28",
+        "-f", "lavfi", "-i", "anoisesrc=d=0.12:c=white:r=44100:a=0.5",
+        "-filter_complex",
+        (
+            "[0]highpass=f=500,lowpass=f=6500,afade=t=in:d=0.03,afade=t=out:st=0.16:d=0.32,volume=0.55[whoosh];"
+            "[1]afade=t=out:st=0.05:d=0.22,volume=0.7,adelay=70|70[thump];"
+            "[2]lowpass=f=900,afade=t=out:st=0.03:d=0.08,volume=0.35,adelay=70|70[click];"
+            "[thump][click]amix=inputs=2:duration=longest:normalize=0[hit];"
+            "[whoosh][hit]amix=inputs=2:duration=longest:normalize=0,"
+            f"atrim=0:{duration:.3f},alimiter=limit=0.89,"
+            "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo[a]"
+        ),
+        "-map", "[a]",
+        "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ]
+    _run_ffmpeg(cmd, timeout=30)
+    if not dest.is_file() or dest.stat().st_size < 1000:
+        raise RuntimeError("Failed to render opening hook hit")
+    return dest
+
+
+def mix_opening_hit(voice_mix: Path, dest: Path, work: Path | None = None) -> Path:
+    """Layer a short whoosh/hit under the first second of an already-mixed bed."""
+    work = Path(work) if work is not None else dest.parent
+    hit = render_hook_hit(work / "hook_hit.m4a")
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(voice_mix), "-i", str(hit),
+        "-filter_complex",
+        (
+            "[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo[base];"
+            "[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,volume=0.42[hit];"
+            "[base][hit]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+            "alimiter=limit=0.95[a]"
+        ),
+        "-map", "[a]",
+        "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ], timeout=60)
+    if dest.is_file() and dest.stat().st_size > 1000:
+        return dest
+    return voice_mix
+
+
+def vertical_segment(src: Path, dest: Path, duration: float, logo: bool = False, zoom: bool = False) -> None:
     """9:16 1080x1920 muted segment, start at a slight offset when the source is longer."""
     src_dur = ffprobe_duration(src)
     duration = max(0.8, duration)
@@ -1819,11 +2318,12 @@ def vertical_segment(src: Path, dest: Path, duration: float, logo: bool = False)
     if logo:
         # Darken the silent logo hold so cream "RAHASIA DUNIA" stays readable.
         grade = GRADE_VF + ",eq=brightness=-0.16:contrast=0.92:saturation=0.7,vignette=PI/5"
+    zoom_vf = opening_zoom_filter(1080, 1920) if zoom and not logo else ""
     vf = (
         "split=2[orig][blur];"
         "[blur]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=25[bg];"
         "[orig]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
-        f"[bg][fg]overlay=(W-w)/2:(H-h)/2,{grade},format=yuv420p,fps=30"
+        f"[bg][fg]overlay=(W-w)/2:(H-h)/2,{grade},format=yuv420p,fps=30{zoom_vf}"
     )
     cmd = [
         "ffmpeg", "-y",
@@ -1997,11 +2497,11 @@ def hook_font_size(text: str, play_h: int) -> int:
     longest = max((len(ln) for ln in lines), default=0)
     tall = play_h >= 1600
     if len(lines) >= 3:
-        base = 66 if tall else 46
+        base = 70 if tall else 48
     elif len(lines) == 2 and longest > 22:
-        base = 76 if tall else 52
+        base = 82 if tall else 56
     else:
-        base = 86 if tall else 58
+        base = 92 if tall else 62
     if longest > 26:
         base -= 8
     if longest > 32:
@@ -2010,19 +2510,19 @@ def hook_font_size(text: str, play_h: int) -> int:
 
 
 def hook_ass_tags(play_w: int, play_h: int, duration: float = 2.0, font_size: int | None = None, lines: int = 2) -> str:
-    """Pop/zoom-in plus a short shake, parked in the upper third."""
+    """Bigger pop/zoom-in plus a short shake, parked in the upper third."""
     x = play_w // 2
     y = int(play_h * (0.18 if lines >= 3 else 0.22))
-    fade_out = 180 if duration >= 0.8 else 80
+    fade_out = 220 if duration >= 0.8 else 80
     fs = f"\\fs{int(font_size)}" if font_size else ""
     return (
-        rf"{{\an8\pos({x},{y})\fad(60,{fade_out}){fs}"
-        rf"\fscx55\fscy55"
-        rf"\t(0,180,\fscx114\fscy114)"
-        rf"\t(180,300,\fscx100\fscy100)"
-        rf"\t(300,400,\frz3\fscx104\fscy100)"
-        rf"\t(400,500,\frz-3\fscx100\fscy104)"
-        rf"\t(500,600,\frz0\fscx100\fscy100)}}"
+        rf"{{\an8\pos({x},{y})\fad(40,{fade_out}){fs}"
+        rf"\fscx48\fscy48\bord10"
+        rf"\t(0,220,\fscx120\fscy120)"
+        rf"\t(220,360,\fscx100\fscy100)"
+        rf"\t(360,460,\frz3\fscx104\fscy100)"
+        rf"\t(460,560,\frz-3\fscx100\fscy104)"
+        rf"\t(560,680,\frz0\fscx100\fscy100)}}"
     )
 
 
@@ -2158,7 +2658,7 @@ def write_ass(
     hook_size = hook_font_size(hook_text, play_h) if hook_text else (86 if play_h >= 1600 else 58)
     hook_lines = len([ln for ln in (hook_text or "").splitlines() if ln.strip()])
     if hook_text:
-        hold = min(max(float(hook_end or HOOK_ONSCREEN), 1.2), 2.4)
+        hold = min(max(float(hook_end or HOOK_ONSCREEN), hook_kinds_end, 1.6), 3.0)
         tags = hook_ass_tags(play_w, play_h, hold, font_size=hook_size, lines=hook_lines)
         events.insert(
             0,
@@ -2204,7 +2704,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Caption,{font_name},40,&H00D2E4EC,&H000000FF,&H64000000,&H80000000,0,0,0,0,100,100,1.2,0,1,0,2,5,80,80,0,1
 Style: Punch,{font_name},48,&H00D2E4EC,&H000000FF,&H40000000,&H80000000,0,0,0,0,100,100,1.8,0,1,1,3,5,80,80,0,1
 Style: Logo,{font_name},68,&H00D2E4EC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,4.0,0,1,3,4,5,80,80,0,1
-Style: Hook,{hook_font},{hook_size},&H0000F5FF,&H000000FF,&H00000000,&H96000000,1,0,0,0,100,100,1.0,0,1,8,3,8,50,50,0,1
+Style: Hook,{hook_font},{hook_size},&H0000F5FF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,1.0,0,1,10,4,8,50,50,0,1
 Style: Sticker,{hook_font},{sticker_size},&H00FFFFFF,&H000000FF,&H00220FB0,&H80000000,1,0,0,0,100,100,1.6,0,1,5,2,2,60,60,0,1
 
 [Events]
