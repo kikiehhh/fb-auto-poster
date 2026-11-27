@@ -7,6 +7,14 @@
       "screen": "Ilmuwan sampai bingung\nemas di perhiasanmu\nlahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata",
       "source": "fallback",
       "at": "2026-11-26T20:32:28+00:00"
+    },
+    {
+      "id": "space-olympus-mons",
+      "style": "jangan_skip",
+      "spoken": "Jangan skip, angka dua kilometer ini bikin merinding.",
+      "screen": "Jangan skip\nAngka dua kilometer\nbikin merinding",
+      "source": "fallback",
+      "at": "2026-11-27T04:31:25+00:00"
     }
   ]
 }

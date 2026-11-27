@@ -717,5 +717,61 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 191254,
+    "clip_ids": [
+      191254,
+      184344,
+      186200,
+      186198,
+      344079,
+      191254,
+      184344,
+      186200,
+      186198,
+      344079,
+      191254
+    ],
+    "n_clips": 11,
+    "theme": "space",
+    "query": "mars planet,volcano,mars landscape,mountain volcano,mars surface,volcano mountain,mars planet,mars planet",
+    "fact_id": "space-olympus-mons",
+    "hook": "Jangan skip, angka dua kilometer ini bikin merinding.",
+    "hook_style": "jangan_skip",
+    "comment_prompt": "Menurutmu fakta ini wajar, atau justru aneh? Komen di bawah!",
+    "voice": "id-ID-ArdiNeural",
+    "music": "ambient-spaced-out.mp3",
+    "vo_duration": 59.85,
+    "timestamp": "2026-11-27T12:42:43+08:00",
+    "caption": "Jangan skip, angka dua kilometer ini bikin merinding.\n\nFollow, like, dan komen. Menurutmu fakta ini wajar, atau justru aneh? Komen di bawah!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A0MkQHN4q0Jzaf4KtuQgn_H\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A0MkQHN4q0Jzaf4KtuQgn_H\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "N4yc4zkLoIo",
+      "url": "https://www.youtube.com/shorts/N4yc4zkLoIo",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7712706696007682055",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
