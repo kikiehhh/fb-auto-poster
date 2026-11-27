@@ -27,6 +27,9 @@ class NarrationPaceTests(unittest.TestCase):
         self.assertAlmostEqual(episode.VOICE_SPEED, 1.0)
         self.assertAlmostEqual(episode.OUTRO_SPEED, 1.0)
         self.assertGreaterEqual(episode.MAX_TOTAL, 90.0)
+        # Shorts slow slightly via per-take tempo, not a global squeeze.
+        self.assertGreaterEqual(episode.SHORTS_SPEAKING_TEMPO, 0.85)
+        self.assertLessEqual(episode.SHORTS_SPEAKING_TEMPO, 0.95)
 
     def test_fit_voice_budget_does_not_speed(self) -> None:
         work = Path(tempfile.mkdtemp(prefix="pace-"))
@@ -180,6 +183,14 @@ class NarrationPaceTests(unittest.TestCase):
             episode.delivery_style([{"text": p, "kind": "punchline"}]),
             episode.delivery_style([{"text": q, "kind": "speech"}]),
         )
+        # Shorts ask for a slightly slower read; long-form keeps the base style.
+        shorts = episode.delivery_style([{"text": e, "kind": "speech"}], pace="shorts")
+        normal = episode.delivery_style([{"text": e, "kind": "speech"}], pace="normal")
+        self.assertEqual(normal, episode.NARRATION_STYLE)
+        self.assertIn("twelve percent slower", shorts)
+        self.assertNotIn("twelve percent slower", normal)
+        self.assertIn("Do not add pauses", shorts)
+        self.assertTrue(shorts.startswith(episode.NARRATION_STYLE))
 
     def test_spoken_polish_keeps_numbers(self) -> None:
         src = "Jika tingginya sekitar dua puluh dua kilometer, tetapi itu hampir tiga kali Everest."

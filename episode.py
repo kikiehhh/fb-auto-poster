@@ -1111,8 +1111,10 @@ def phrase_role(unit: dict) -> str:
     return "explain"
 
 
-def delivery_style(units: list[dict]) -> str:
-    """Fixed Gemini style for the whole video — same timbre, pace, and persona."""
+def delivery_style(units: list[dict], *, pace: str = "normal") -> str:
+    """Fixed Gemini persona. Shorts add a slight slowdown; long-form stays as-is."""
+    if (pace or "normal") in {"shorts", "slightly_slow", "slow"}:
+        return f"{NARRATION_STYLE}. {SHORTS_PACE_NOTE}"
     return NARRATION_STYLE
 
 
@@ -1208,8 +1210,14 @@ def render_script_with_pauses(
     work: Path,
     prefix: str,
     default_kind: str | None = None,
+    pace: str = "normal",
 ) -> tuple[Path, str, float, list[dict]]:
-    """TTS sentence groups with content-aware delivery. Returns wav, srt, duration, timeline."""
+    """TTS sentence groups with content-aware delivery. Returns wav, srt, duration, timeline.
+
+    pace='normal' is the long-form default. Shorts pass pace='shorts' so Charon
+    speaks a little slower without stretching audio or widening gaps.
+    """
+    global NARRATION_ENGINE, NARRATION_MODEL
     units = parse_script_units(text) or [{"text": (text or "").strip(), "kind": "speech"}]
     if default_kind:
         for unit in units:
@@ -1228,11 +1236,11 @@ def render_script_with_pauses(
         mp3 = work / f"{prefix}_{gi}.mp3"
         srt = work / f"{prefix}_{gi}.srt"
         rate, pitch = phrase_prosody(group[0], flat_index, units)
-        style = delivery_style(group)
+        style = delivery_style(group, pace=pace)
         kinds = ",".join(sorted({(u.get("kind") or "speech") for u in group}))
         print(
             f"TTS_PHRASE i={gi} kind={kinds} role={phrase_role(group[0])} "
-            f"rate={rate} pitch={pitch} text={sent[:80]}",
+            f"pace={pace or 'normal'} rate={rate} pitch={pitch} text={sent[:80]}",
             flush=True,
         )
         spoken = prepare_tts_text(sent)
@@ -1244,6 +1252,11 @@ def render_script_with_pauses(
         if cache_path.is_file() and cache_path.stat().st_size > 1000:
             shutil.copyfile(cache_path, wav)
             used_cache = True
+            # Cache is Gemini/Charon audio; don't let a no-API retry report Edge.
+            if NARRATION_ENGINE is None:
+                NARRATION_ENGINE = "gemini"
+            if not NARRATION_MODEL:
+                NARRATION_MODEL = cache_model
             print(f"TTS_CACHE_HIT i={gi} model={cache_model}", flush=True)
         else:
             _tts_to(spoken, voice, mp3, srt, rate=rate, pitch=pitch, style=style)
@@ -1281,6 +1294,15 @@ def render_script_with_pauses(
                     shutil.copyfile(wav, dest_cache)
             except Exception as exc:  # noqa: BLE001
                 print(f"TTS_CACHE_STORE_SKIP={exc}", flush=True)
+        if (pace or "normal") in {"shorts", "slightly_slow", "slow"} and abs(SHORTS_SPEAKING_TEMPO - 1.0) >= 0.01:
+            paced = work / f"{prefix}_{gi}_pace.wav"
+            try:
+                apply_take_tempo(wav, paced, SHORTS_SPEAKING_TEMPO)
+                if paced.is_file() and paced.stat().st_size > 1000:
+                    wav = paced
+                    print(f"TTS_TAKE_TEMPO i={gi} tempo={SHORTS_SPEAKING_TEMPO:.3f}", flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print(f"TTS_TAKE_TEMPO_SKIP={exc}", flush=True)
         dur = ffprobe_duration(wav)
         # Map the take across its sentences, proportional to character length,
         # so captions and punchline cuts stay aligned.
@@ -1331,7 +1353,10 @@ NARRATION_MODEL: str | None = None  # lock the first successful Gemini TTS model
 _GEMINI_KEY_INDEX = 0
 _QUOTA_BACKOFF_SEC = (8, 16, 28, 45)
 
-# One fixed style for every take in every video — same "actor", same pace.
+# One fixed style for every take — same "actor". Shorts ask Charon to speak
+# a little slower (~12%) via the style note, not ffmpeg atempo. Long-form
+# listicles keep the base style (already approved). Measured speaking rate
+# on the 75f7bd9 Olympus Short was 2.815 words/s inside takes.
 NARRATION_STYLE = (
     "same warm Indonesian male narrator in every line, identical timbre, "
     "volume, pitch, and speaking pace, same distance from the mic, "
@@ -1340,6 +1365,16 @@ NARRATION_STYLE = (
     "do not pause between words or at commas, only a brief pause after a period "
     "or question mark"
 )
+SHORTS_PACE_NOTE = (
+    "Speak a little slower than a brisk read, about twelve percent slower, "
+    "unhurried and natural, not drawn out, not sleepy. "
+    "Do not add pauses and do not lengthen silences; only the words themselves "
+    "are slightly more relaxed. Still one continuous flow inside a sentence"
+)
+# Style alone landed ~5% slower (75f7bd9 baseline 2.815 wps → 2.673).
+# A gentle per-take atempo on Shorts only, applied to speech not inserted
+# gaps, brings the combined rate into the 10-15% slower band.
+SHORTS_SPEAKING_TEMPO = 0.92
 
 # Lighter chain so Gemini's own intonation is not flattened by heavy EQ/echo.
 GEMINI_FX = (
@@ -1638,6 +1673,26 @@ def normalize_take_loudness(src: Path, dest: Path) -> None:
     _run_ffmpeg([
         "ffmpeg", "-y", "-i", str(src),
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=8:linear=true",
+        "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2",
+        str(dest),
+    ], timeout=60)
+
+
+
+def apply_take_tempo(src: Path, dest: Path, tempo: float) -> None:
+    """Time-scale one spoken take. Does not touch inter-sentence gap files."""
+    tempo = float(tempo)
+    src = Path(src)
+    dest = Path(dest)
+    if abs(tempo - 1.0) < 0.01:
+        if src != dest:
+            shutil.copyfile(src, dest)
+        return
+    if tempo < 0.5 or tempo > 2.0:
+        raise ValueError(f"atempo out of range: {tempo}")
+    _run_ffmpeg([
+        "ffmpeg", "-y", "-i", str(src),
+        "-af", f"atempo={tempo:.3f}",
         "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2",
         str(dest),
     ], timeout=60)
@@ -2005,6 +2060,7 @@ def render_outro_audio(
     voice: str,
     work: Path,
     prefix: str = "outro",
+    pace: str = "normal",
 ) -> tuple[Path, list[tuple[float, float, str]], list[dict], float]:
     """Speak the signature outro with comma and period pauses, not rushed."""
     parts: list[Path] = []
@@ -2019,7 +2075,7 @@ def render_outro_audio(
             shutil.rmtree(sub, ignore_errors=True)
         sub.mkdir(parents=True)
         wav, srt, dur, tl = render_script_with_pauses(
-            line, voice, sub, f"{prefix}{i}", default_kind="outro",
+            line, voice, sub, f"{prefix}{i}", default_kind="outro", pace=pace,
         )
         if dur < 1.2 or not wav.is_file() or wav.stat().st_size < 1000:
             raise RuntimeError(f"outro line {i+1} TTS too short")
@@ -2101,14 +2157,17 @@ def synthesize_voice(
     logo_dur: float | None = None,
     cache: dict | None = None,
     reset_engine: bool = True,
+    pace: str = "shorts",
 ) -> str:
-    """Generate energetic Indonesian VO, a slightly slower CTA outro, and a logo hold.
+    """Generate Indonesian VO for a Short / Reel / TikTok, plus optional CTA and logo.
 
     Optional `hook` is spoken first (no dead air). Optional `cta` is a short
     brighter line before the signature outro. Pass a `cache` dict with a `dir`
     to reuse hook/fact/outro audio when rendering a second platform CTA.
     Set reset_engine=False when rendering a second mix of the same episode so
     the locked Charon voice/model is not dropped.
+    Default pace='shorts' asks Charon to speak ~12% slower via the style note.
+    Long-form does not use this function.
     """
     if reset_engine:
         reset_narration_engine()
@@ -2128,7 +2187,8 @@ def synthesize_voice(
         raise RuntimeError("Narration text is empty")
     print(
         f"TTS_SPEED body={VOICE_SPEED} outro={OUTRO_SPEED} include_outro={include_outro} "
-        f"hook={int(bool(hook_text))} cta={int(bool(cta_text))} engine={NARRATION_ENGINE or 'auto'}",
+        f"pace={pace} hook={int(bool(hook_text))} cta={int(bool(cta_text))} "
+        f"engine={NARRATION_ENGINE or 'auto'}",
         flush=True,
     )
 
@@ -2176,9 +2236,10 @@ def synthesize_voice(
                         hook_dir.mkdir(parents=True, exist_ok=True)
                         return render_script_with_pauses(
                             hook_text, candidate, hook_dir, "hook", default_kind="hook",
+                            pace=pace,
                         )
                     hook_wav, hook_srt, hook_dur, hook_tl = _render_cached_part(
-                        cache, f"hook_{candidate}", work, _render_hook,
+                        cache, f"hook_{candidate}_{pace}", work, _render_hook,
                     )
                     # Leading/trailing silence is already stripped per-take in
                     # render_script_with_pauses. A second hook trim was cutting
@@ -2199,10 +2260,10 @@ def synthesize_voice(
                         fact_dir = work / "fact"
                         fact_dir.mkdir(parents=True, exist_ok=True)
                         return render_script_with_pauses(
-                            fact, candidate, fact_dir, "fact",
+                            fact, candidate, fact_dir, "fact", pace=pace,
                         )
                     fact_wav, srt_fact, fact_dur, fact_tl = _render_cached_part(
-                        cache, f"fact_{candidate}", work, _render_fact,
+                        cache, f"fact_{candidate}_{pace}", work, _render_fact,
                     )
                     if not hook_text:
                         trimmed = work / "fact_trim.wav"
@@ -2252,6 +2313,7 @@ def synthesize_voice(
                     cta_dir.mkdir(parents=True, exist_ok=True)
                     cta_wav, cta_srt, cta_dur, cta_tl = render_script_with_pauses(
                         cta_text, candidate, cta_dir, "cta", default_kind="cta",
+                        pace=pace,
                     )
                     if not cta_wav.is_file() or cta_dur < 0.6:
                         raise RuntimeError("CTA TTS too short")
@@ -2271,12 +2333,12 @@ def synthesize_voice(
 
                     def _render_outro():
                         owav, outro_cues, outro_tl, odur = render_outro_audio(
-                            candidate, work / "outro_parts", "outro",
+                            candidate, work / "outro_parts", "outro", pace=pace,
                         )
                         return owav, _format_srt(outro_cues), odur, outro_tl
 
                     owav, srt_outro, odur, outro_tl = _render_cached_part(
-                        cache, f"outro_{candidate}", work, _render_outro,
+                        cache, f"outro_{candidate}_{pace}", work, _render_outro,
                     )
                     parts_wav.append(owav)
                     outro_start = cursor
