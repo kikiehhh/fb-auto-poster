@@ -1,6 +1,6 @@
 {
-  "long_cursor": 6,
-  "short_cursor": 7,
+  "long_cursor": 12,
+  "short_cursor": 8,
   "days": {
     "2026-11-26": {
       "long": {
@@ -89,8 +89,112 @@
           "title": "Farm Friends | Original Kids Song #Shorts"
         }
       }
+    },
+    "2026-11-27": {
+      "long": {
+        "id": "jC5QSe4H9_c",
+        "url": "https://www.youtube.com/watch?v=jC5QSe4H9_c",
+        "title": "Lagu Anak Indonesia | Lagu Tidur Bayi, Bus Kecil Jalan Jalan, Beres Beres Mainan | Kids Family",
+        "duration": 783.0,
+        "songs": [
+          "bus-kecil",
+          "beres-beres",
+          "ayo-berbagi",
+          "selamat-tidur-bulan",
+          "ikan-laut-biru",
+          "tepuk-gembira"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "processed",
+          "rejection": null,
+          "duration": "PT13M3S",
+          "title": "Lagu Anak Indonesia | Lagu Tidur Bayi, Bus Kecil Jalan Jalan, Beres Beres Mainan | Kids Family"
+        }
+      },
+      "short": {
+        "id": "DVFb8IY1V1Y",
+        "url": "https://www.youtube.com/shorts/DVFb8IY1V1Y",
+        "title": "Beres Beres Mainan | Lagu Anak Indonesia #Shorts",
+        "duration": 40.0,
+        "songs": [
+          "beres-beres"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "processed",
+          "rejection": null,
+          "duration": "PT41S",
+          "title": "Beres Beres Mainan | Lagu Anak Indonesia #Shorts"
+        }
+      },
+      "long_en": {
+        "id": "QsppqR-GMEk",
+        "url": "https://www.youtube.com/watch?v=QsppqR-GMEk",
+        "title": "Nursery Rhymes & Kids Songs | Toddler Songs, Farm Friends, Splash Splash Bath Time | Kids Family",
+        "duration": 796.4,
+        "songs": [
+          "farm-friends",
+          "splash-splash",
+          "yummy-veggies",
+          "rainy-day",
+          "my-family",
+          "shapes-song"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "processed",
+          "rejection": null,
+          "duration": "PT13M17S",
+          "title": "Nursery Rhymes & Kids Songs | Toddler Songs, Farm Friends, Splash Splash Bath Time | Kids Family"
+        }
+      },
+      "short_en": {
+        "id": "b8JPfdc7BwU",
+        "url": "https://www.youtube.com/shorts/b8JPfdc7BwU",
+        "title": "Splash Splash Bath Time | Kids Songs #Shorts",
+        "duration": 36.7,
+        "songs": [
+          "splash-splash"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "processed",
+          "rejection": null,
+          "duration": "PT37S",
+          "title": "Splash Splash Bath Time | Kids Songs #Shorts"
+        }
+      }
     }
   },
-  "long_cursor_en": 6,
-  "short_cursor_en": 7
+  "long_cursor_en": 12,
+  "short_cursor_en": 8,
+  "playlists": {
+    "id": {
+      "pagi": "PLOGCbLyJwltA",
+      "tidur": "PLZ8SQBNWs1wo",
+      "belajar": "PLWrBmXaHiz1g",
+      "kebiasaan": "PLT8MTooUa9vE",
+      "semua": "PLMoi8MhXI9ME"
+    },
+    "en": {
+      "morning": "PLK96j1OjQKmY",
+      "bedtime": "PLGaQfuYOitfM",
+      "learning": "PLCld2GD-yc4M",
+      "habits": "PLG29ywo7leYI",
+      "all": "PLYgZbpxopZJA"
+    }
+  }
 }
