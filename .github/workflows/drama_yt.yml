@@ -5,11 +5,12 @@ name: Kos Bu Darmi (Pararel Story drama)
 # Kode & data selalu diambil dari branch drama-yt (salinan file ini di main hanya untuk jadwal).
 on:
   schedule:
-    - cron: "30 8 * * *"    # 16:30 WITA  produksi (kuota suara Gemini reset 16:00 WITA): naskah + suara + render
-    - cron: "0 3 * * *"     # 11:00 WITA  upload episode slot 1
-    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel (dipotong dari episode yang sudah tayang)
+    - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA): naskah + suara + render
+    - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan: selesaikan antrean supaya episode jam 06:00 siap
+    - cron: "0 22 * * *"    # 06:00 WITA  upload episode slot 1
+    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel (cuplikan dari episode yang sudah tayang)
     - cron: "0 11 * * *"    # 19:00 WITA  upload episode slot 2
-    - cron: "20 3-6,10-14 * * *"  # catch-up (cron sering telat/terlewat): hanya terbit jika slot sudah lewat & belum terisi
+    - cron: "20 22-23,0-1,10-14 * * *"  # catch-up setelah 06:00 dan setelah 18:00/19:00 (cron sering telat/terlewat)
   push:
     branches: [drama-yt]
     paths:
@@ -53,7 +54,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             TASK="${{ inputs.task }}"; EP="${{ inputs.episode }}"; MODE="${{ inputs.mode }}"
           elif [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "30 8 * * *" ]; then TASK=produce; else TASK=publish; fi
+            if [ "${{ github.event.schedule }}" = "30 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 14 * * *" ]; then TASK=produce; else TASK=publish; fi
           else
             # push of drama_auto/requests/*.json : {"task": "publish"|"produce"|"both", "episode": "ep01"}
             F=$(git diff --name-only HEAD~1 HEAD -- drama_auto/requests | head -1 || true)
