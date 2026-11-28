@@ -183,9 +183,16 @@ def facebook_attempted(record: dict) -> bool:
     story = record.get("story") if isinstance(record.get("story"), dict) else {}
     return bool(story)
 
+# --backfill: extra YouTube Short/TikTok for a slot that was missed earlier. Never touches Facebook/Instagram and is
+# invisible to the slot gates, so the next scheduled slot still posts normally (no double post, no skipped slot).
+BACKFILL = False
+
+
 def records_in_slot(records: list[dict], slot: str) -> list[dict]:
     found: list[dict] = []
     for rec in records:
+        if rec.get('backfill'):
+            continue
         ts = parse_posted_time(rec.get("timestamp"))
         if ts is None:
             continue
@@ -222,7 +229,7 @@ def current_slot_youtube(records: list[dict], now: datetime | None = None) -> di
     slot = post_slot(now or now_wita())
     found: list[dict] = []
     for rec in records:
-        if not successful_youtube_post(rec):
+        if rec.get('backfill') or not successful_youtube_post(rec):
             continue
         ts = parse_posted_time(rec.get("timestamp"))
         if ts is None:
@@ -244,7 +251,7 @@ def current_slot_tiktok(records: list[dict], now: datetime | None = None) -> dic
     slot = post_slot(now or now_wita())
     found: list[dict] = []
     for rec in records:
-        if not successful_tiktok_post(rec):
+        if rec.get('backfill') or not successful_tiktok_post(rec):
             continue
         ts = parse_posted_time(rec.get("timestamp"))
         if ts is None:
@@ -266,7 +273,7 @@ def current_slot_instagram(records: list[dict], now: datetime | None = None) -> 
     slot = post_slot(now or now_wita())
     found: list[dict] = []
     for rec in records:
-        if not successful_instagram_post(rec):
+        if rec.get('backfill') or not successful_instagram_post(rec):
             continue
         ts = parse_posted_time(rec.get("timestamp"))
         if ts is None:
@@ -1714,6 +1721,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Upload an existing video to YouTube only (no Facebook post)",
     )
     p.add_argument("--video", help="Existing mp4 for --youtube-only")
+    p.add_argument("--backfill", action="store_true", help="Extra YouTube Short/TikTok for a missed slot; no Facebook/Instagram, ignores slot gates")
     p.add_argument(
         "--voice-candidate",
         choices=sorted(episode.VOICE_CANDIDATES),
@@ -1874,7 +1882,7 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
     yt_video = Path(meta.get("video_yt") or video)
     if not yt_video.is_file():
         yt_video = video
-    already_yt = current_slot_youtube(load_posted())
+    already_yt = None if BACKFILL else current_slot_youtube(load_posted())
     if already_yt:
         prev = already_yt.get("youtube") or {}
         slot = post_slot(now_wita())
@@ -1903,7 +1911,7 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
             yt.get("error") or "Refresh token Google gagal. Periksa OAuth (youtube.upload, youtube.readonly, gmail.send).",
         )
     title = youtube_upload.yt_title(hook)
-    already_tt = current_slot_tiktok(load_posted())
+    already_tt = None if BACKFILL else current_slot_tiktok(load_posted())
     if already_tt:
         ttk = already_tt.get("tiktok") or {}
         slot = post_slot(now_wita())
@@ -1922,7 +1930,9 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
         tt = tiktok_upload.publish_tiktok(video, title)
 
     already_ig = current_slot_instagram(load_posted())
-    if already_ig:
+    if BACKFILL:
+        ig = {"ok": False, "skipped": True, "kind": "backfill", "error": "Instagram not used for backfill"}
+    elif already_ig:
         prev = already_ig.get("instagram") or {}
         slot = post_slot(now_wita())
         log(
@@ -2044,25 +2054,30 @@ def main(argv: list[str] | None = None) -> int:
         out = Path(args.output).expanduser().resolve() if args.output else None
         return run_dry_run(args.theme, out, fact_id=getattr(args, "fact", None))
 
+    global BACKFILL
+    BACKFILL = bool(getattr(args, "backfill", False))
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-"))
     try:
         fb_preload_error = ""
         token = ""
         try:
+            if BACKFILL:
+                raise PostError("Facebook skipped (backfill)")
             token = load_token()
         except PostError as exc:
             fb_preload_error = str(exc)
             log("ERROR", f"Facebook token unavailable; continuing with other platforms: {exc}")
             try:
                 import mailer
-                mailer.send_alert("Facebook token tidak tersedia", fb_preload_error)
+                if not BACKFILL:
+                    mailer.send_alert("Facebook token tidak tersedia", fb_preload_error)
             except Exception:
                 pass
         api_key = load_pixabay_key()
         records = load_posted()
         slot = post_slot(now_wita())
-        existing_fb = current_slot_post(records)
-        existing_any = current_slot_attempt(records)
+        existing_fb = None if BACKFILL else current_slot_post(records)
+        existing_any = None if BACKFILL else current_slot_attempt(records)
         if existing_fb:
             log(
                 "INFO",
@@ -2130,7 +2145,9 @@ def main(argv: list[str] | None = None) -> int:
                 log("ERROR", "Skipping Facebook Reel/Story; token unavailable")
 
             record = record_from_meta(meta, reel or None, story_result)
-            record["facebook_attempted"] = True
+            record["facebook_attempted"] = not BACKFILL
+            if BACKFILL:
+                record["backfill"] = True
             if fb_error and not successful_facebook_post(record):
                 record["facebook_error"] = fb_error
             try:
@@ -2139,6 +2156,12 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as exc:  # noqa: BLE001
                 log("WARN", f"YouTube/TikTok/Instagram share failed (continuing): {exc}")
             append_record(records, record)
+
+            if BACKFILL:
+                yt_ok = bool((record.get("youtube") or {}).get("ok"))
+                _print_platform_results(record)
+                log("INFO", f"Backfill done fact={record.get('fact_id')} yt={(record.get('youtube') or {}).get('url')} ok={int(yt_ok)}")
+                return 0 if yt_ok else 1
 
             story_ok = bool((record.get("story") or {}).get("ok"))
             fb_ok = successful_facebook_post(record)

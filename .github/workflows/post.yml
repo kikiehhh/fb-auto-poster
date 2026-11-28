@@ -15,6 +15,10 @@ on:
         description: "Render saja, jangan unggah ke Facebook/YouTube/TikTok/Instagram"
         type: boolean
         default: true
+      backfill:
+        description: "Backfill: extra YouTube Short + TikTok for a missed slot (no Facebook/Instagram, ignores slot gates)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -83,7 +87,11 @@ jobs:
           else
             echo "Mode: unggah Reel + Story + YouTube Short (TikTok/Instagram hanya jika flag-nya 1 dan akun siap)"
             git pull --ff-only origin main || true
-            python post_one.py
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.backfill }}" = "true" ]; then
+              python post_one.py --backfill
+            else
+              python post_one.py
+            fi
           fi
 
       - name: Email alert if the poster failed
