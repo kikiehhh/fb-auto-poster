@@ -185,7 +185,7 @@ def tone(freq: float, dur: float, partials: list[tuple[float, float, float]],
         rng = np.random.default_rng((seed ^ int(freq * 10)) & 0xFFFFFFFF)
         nz = rng.uniform(-1, 1, n)
         sig += noise * nz * np.exp(-decay * 2.4 * t)
-    att = max(1, int(SR * attack_ms / 1000))
+    att = min(n, max(1, int(SR * attack_ms / 1000)))  # short notes: attack must not exceed the note
     sig[:att] *= np.linspace(0, 1, att)
     return _fade(sig, min(18, dur * 250))
 
