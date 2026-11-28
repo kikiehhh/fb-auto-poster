@@ -1022,6 +1022,7 @@ def assemble_episode(
                 take = float(shot.get("duration") or episode.MIN_PIECE)
                 if kind == "black":
                     episode.make_black_segment(seg, take)
+                    segs.append(seg)
                 else:
                     raw = paths[clip_i % len(paths)]
                     hit = picks[clip_i % len(picks)]
@@ -1030,6 +1031,7 @@ def assemble_episode(
                         zoom=(i == 0 and kind == "clip"),
                     )
                     used.append(hit)
+                    segs.append(seg)
                     clip_i += 1
             if not used:
                 raise PostError("Not enough usable clip duration to stitch")
