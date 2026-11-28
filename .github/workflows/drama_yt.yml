@@ -5,12 +5,23 @@ name: Kos Bu Darmi (Pararel Story drama)
 # Kode & data selalu diambil dari branch drama-yt (salinan file ini di main hanya untuk jadwal).
 on:
   schedule:
-    - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA): naskah + suara + render
-    - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan: selesaikan antrean supaya episode jam 06:00 siap
+    # Simple one-value crons only. A list-of-ranges like "20 22-23,0-1,10-14 * * *"
+    # can make GitHub drop EVERY schedule in this workflow. Redundant kick:
+    # .github/workflows/drama_schedule.yml (born on main) dispatches this file.
+    - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA)
+    - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan: antrean untuk slot 06:00
     - cron: "0 22 * * *"    # 06:00 WITA  upload episode slot 1
-    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel (cuplikan dari episode yang sudah tayang)
+    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel
     - cron: "0 11 * * *"    # 19:00 WITA  upload episode slot 2
-    - cron: "20 22-23,0-1,10-14 * * *"  # catch-up setelah 06:00 dan setelah 18:00/19:00 (cron sering telat/terlewat)
+    - cron: "20 22 * * *"   # catch-up after 06:00 WITA
+    - cron: "20 23 * * *"
+    - cron: "20 0 * * *"
+    - cron: "20 1 * * *"
+    - cron: "20 10 * * *"   # catch-up after 18:00/19:00 WITA
+    - cron: "20 11 * * *"
+    - cron: "20 12 * * *"
+    - cron: "20 13 * * *"
+    - cron: "20 14 * * *"
   push:
     branches: [drama-yt]
     paths:
@@ -26,6 +37,9 @@ on:
       episode:
         description: "(publish) id episode tertentu, mis. ep02; kosong = berikutnya"
         default: ""
+      gated:
+        description: "true = hormati jam tayang 06:00/18:00/19:00 (dipakai scheduler). false = unggah sekarang."
+        default: "false"
 
 permissions:
   contents: write
@@ -163,6 +177,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EPISODE: ${{ needs.plan.outputs.episode }}
           EVENT: ${{ github.event_name }}
+          GATED: ${{ inputs.gated }}
         run: python drama_auto_publish.py
       - name: Save published.json
         if: always()
