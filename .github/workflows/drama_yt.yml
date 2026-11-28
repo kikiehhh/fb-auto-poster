@@ -8,6 +8,7 @@ on:
     - cron: "30 8 * * *"    # 16:30 WITA  produksi (kuota suara Gemini reset 16:00 WITA): naskah + suara + render
     - cron: "0 3 * * *"     # 11:00 WITA  upload slot 1
     - cron: "0 11 * * *"    # 19:00 WITA  upload slot 2
+    - cron: "20 3-6,11-14 * * *"  # catch-up (cron sering telat/terlewat): hanya terbit jika slot sudah lewat & belum terisi
   push:
     branches: [drama-yt]
     paths:
