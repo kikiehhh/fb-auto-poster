@@ -6,9 +6,10 @@ name: Kos Bu Darmi (Pararel Story drama)
 on:
   schedule:
     - cron: "30 8 * * *"    # 16:30 WITA  produksi (kuota suara Gemini reset 16:00 WITA): naskah + suara + render
-    - cron: "0 3 * * *"     # 11:00 WITA  upload slot 1
-    - cron: "0 11 * * *"    # 19:00 WITA  upload slot 2
-    - cron: "20 3-6,11-14 * * *"  # catch-up (cron sering telat/terlewat): hanya terbit jika slot sudah lewat & belum terisi
+    - cron: "0 3 * * *"     # 11:00 WITA  upload episode slot 1
+    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel (dipotong dari episode yang sudah tayang)
+    - cron: "0 11 * * *"    # 19:00 WITA  upload episode slot 2
+    - cron: "20 3-6,10-14 * * *"  # catch-up (cron sering telat/terlewat): hanya terbit jika slot sudah lewat & belum terisi
   push:
     branches: [drama-yt]
     paths:
@@ -27,6 +28,7 @@ on:
 
 permissions:
   contents: write
+  issues: write      # laporan masalah otomatis (label drama-yt-alert)
 
 concurrency:
   group: drama-kos-bu-darmi
@@ -88,6 +90,22 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-v1
+      - name: Collect Gemini keys (every GEMINI_API_KEY / GEMINI_API_KEY_N secret is picked up automatically)
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          secrets = json.loads(os.environ["ALL_SECRETS"])
+          n = 0
+          with open(os.environ["GITHUB_ENV"], "a") as out:
+              for k, v in secrets.items():
+                  if re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and v and "\n" not in v:
+                      print(f"::add-mask::{v}")
+                      out.write(f"{k}={v}\n")
+                      n += 1
+          print(f"gemini key secrets found: {n}")
+          PY
       - name: Produce episodes (script -> voices -> render -> QA)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -110,10 +128,15 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drama_auto/episodes drama_auto/meta drama_auto/episodes_log.json drama_auto/state.json drama_assets/v3/audio || true
+          git add drama_auto/episodes drama_auto/meta drama_auto/world drama_auto/episodes_log.json drama_auto/state.json drama_assets/v3/audio || true
           git diff --cached --quiet && exit 0
           git commit -m "drama: produce state $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase origin drama-yt && git push origin HEAD:drama-yt && break; sleep 5; done
+      - name: Alert on failure (GitHub issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 drama_auto_alert.py --topic "Job produce gagal" --body "Produksi episode gagal (naskah/suara/render/QA). Lihat log run untuk penyebabnya. Kuota suara habis bukan kegagalan (otomatis ditunda)."
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -150,3 +173,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "drama: record upload"
           for i in 1 2 3; do git pull --rebase origin drama-yt && git push origin HEAD:drama-yt && break; sleep 5; done
+      - name: Alert on failure (GitHub issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 drama_auto_alert.py --topic "Job publish gagal" --body "Upload episode/Short ke Pararel Story gagal. Cek log run (token YouTube, quota API, channel guard)."
