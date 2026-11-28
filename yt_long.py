@@ -41,10 +41,10 @@ REFUSE_MIN = 13 * 60 + 30  # 13:30; do not upload another too-short film
 # the final fit (≈1.32x). Shorts keep episode.VOICE_SPEED=1.0 and the
 # original squeeze path so they stay identical to the posted ones.
 # ROSA_TTS_GROUP_CHARS batches sentences and drops most inter-sentence
-# gaps, so 1.52x landed at ~11:05 (2026-11-28, 7-fenomena-langit) and
-# missed REFUSE_MIN 13:30. 1.18x puts the same scripts near 14:00
-# without burning extra TTS quota on longer naskah.
-LISTICLE_VOICE_SPEED = 1.18
+# gaps, so natural Charon (tempo 1.0) lands at ~11:08 and misses
+# REFUSE_MIN 13:30. Speeding up is skipped for expressive TTS; a slight
+# slow-down (0.79x) stretches the same cached takes to about 14:00.
+LISTICLE_VOICE_SPEED = 0.79
 LISTICLE_OUTRO_SPEED = 1.32
 WIDTH, HEIGHT = 1280, 720
 LONG_MAX_PIECE = 10.0
@@ -600,7 +600,9 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float | None = None
             text, voice_name, sub, prefix, default_kind=default_kind,
         )
         tempo = LISTICLE_VOICE_SPEED if speed is None else speed
-        if episode.using_expressive_tts():
+        # Expressive Charon already has a natural pace; do not speed it up.
+        # A slow-down is kept so batched listicles still reach the 14:00 target.
+        if episode.using_expressive_tts() and tempo > 1.0:
             tempo = 1.0
         if tempo and abs(tempo - 1.0) >= 0.01:
             cues_u = episode._parse_srt_cues(srt)
