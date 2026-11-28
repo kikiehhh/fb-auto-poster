@@ -71,6 +71,14 @@
       "screen": "Kamu pasti nggak tahu\nangkor bukan satu kuil\nmelainkan kota air yang raksasa",
       "source": "fallback",
       "at": "2026-11-28T08:15:12+00:00"
+    },
+    {
+      "id": "nature-pando",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan sampai bingung soal ini: hutan aspen yang tampak seperti banyak pohon… bisa jadi satu makhluk yang sama.",
+      "screen": "Ilmuwan sampai bingung\nhutan aspen yang tampak\nseperti banyak pohon bisa jadi satu makhluk yang sama",
+      "source": "fallback",
+      "at": "2026-11-28T08:23:16+00:00"
     }
   ]
 }
