@@ -165,6 +165,27 @@
       "duration_sec": 843.533,
       "privacy": "public",
       "music": "space-crystals.mp3"
+    },
+    {
+      "timestamp": "2026-11-28T18:32:59+08:00",
+      "date_wita": "2026-11-28",
+      "theme": "mystery",
+      "topic_id": "7-rumah-angker-terkenal",
+      "fact_ids": [
+        "winchester-mystery-house",
+        "pulau-boneka",
+        "poveglia",
+        "hoia-baciu",
+        "myrtles-plantation",
+        "hashima",
+        "pripyat"
+      ],
+      "title": "7 Rumah dan Tempat Angker Paling Terkenal di Dunia",
+      "video_id": "xWLsTGO7NbA",
+      "url": "https://www.youtube.com/watch?v=xWLsTGO7NbA",
+      "duration_sec": 838.095,
+      "privacy": "public",
+      "music": "ambient-anxiety.mp3"
     }
   ]
 }
