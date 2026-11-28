@@ -936,5 +936,65 @@
       "status": "PROCESSING_UPLOAD",
       "creator": "ishh"
     }
+  },
+  {
+    "id": 110865,
+    "clip_ids": [
+      110865,
+      358431,
+      39116,
+      25785,
+      113953,
+      122759,
+      1699,
+      2997,
+      110865,
+      358431,
+      39116,
+      25785,
+      113953,
+      122759,
+      1699
+    ],
+    "n_clips": 15,
+    "theme": "nature",
+    "query": "honey bee,bee close up,bees hive,bee flower,honeybee,flowers bees,honey bee,honey bee",
+    "fact_id": "nature-tarian-lebah",
+    "hook": "Ilmuwan sampai bingung saat tahu lebah bisa memberi tahu lokasi bunga dengan menari.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "when-trees-complain.mp3",
+    "vo_duration": 56.53,
+    "timestamp": "2026-11-29T03:24:14+08:00",
+    "caption": "Ilmuwan sampai bingung saat tahu lebah bisa memberi tahu lokasi bunga dengan menari.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Aswu-1u02fxF7ryd79th2vg\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Aswu-1u02fxF7ryd79th2vg\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "VPu_ktAw6kg",
+      "url": "https://www.youtube.com/shorts/VPu_ktAw6kg",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7713304889908054036",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
