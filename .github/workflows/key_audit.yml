@@ -1,0 +1,17 @@
+name: key_audit
+on: workflow_dispatch
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, hashlib
+          s = json.loads(os.environ["ALL_SECRETS"])
+          for k in sorted(s):
+              if re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and s[k]:
+                  v = s[k].strip()
+                  print(f"{k}: tail={v[-4:]} prefix={v[:3]} hash={hashlib.sha256(v.encode()).hexdigest()[:8]}")
+          PY
