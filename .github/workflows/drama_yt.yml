@@ -40,6 +40,9 @@ on:
       gated:
         description: "true = hormati jam tayang 06:00/18:00/19:00 (dipakai scheduler). false = unggah sekarang."
         default: "false"
+      replace:
+        description: "Kosong, atau ep03 untuk hapus video live lalu unggah ep03_fixed.mp4 (judul sama). Jangan diisi dari cron."
+        default: ""
 
 permissions:
   contents: write
@@ -67,6 +70,7 @@ jobs:
           TASK=none; EP=""; MODE=full
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             TASK="${{ inputs.task }}"; EP="${{ inputs.episode }}"; MODE="${{ inputs.mode }}"
+            if [ -n "${{ inputs.replace }}" ]; then TASK=replace; EP="${{ inputs.replace }}"; fi
           elif [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "${{ github.event.schedule }}" = "30 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 14 * * *" ]; then TASK=produce; else TASK=publish; fi
           else
@@ -162,7 +166,7 @@ jobs:
 
   publish:
     needs: [plan, produce]
-    if: always() && (needs.plan.outputs.task == 'publish' || needs.plan.outputs.task == 'both')
+    if: always() && (needs.plan.outputs.task == 'publish' || needs.plan.outputs.task == 'both' || needs.plan.outputs.task == 'replace')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -178,6 +182,7 @@ jobs:
           EPISODE: ${{ needs.plan.outputs.episode }}
           EVENT: ${{ github.event_name }}
           GATED: ${{ inputs.gated }}
+          REPLACE: ${{ inputs.replace }}
         run: python drama_auto_publish.py
       - name: Save published.json
         if: always()
