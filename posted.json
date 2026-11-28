@@ -826,5 +826,61 @@
       "status": "PROCESSING_UPLOAD",
       "creator": "ishh"
     }
+  },
+  {
+    "id": 115630,
+    "clip_ids": [
+      115630,
+      325219,
+      307184,
+      307222,
+      308897,
+      115630,
+      325219,
+      307184,
+      307222,
+      308897,
+      115630,
+      325219,
+      307184,
+      307222,
+      308897
+    ],
+    "n_clips": 15,
+    "theme": "ocean",
+    "query": "plankton underwater,ocean surface algae,microscopic plankton,underwater particles,blue ocean sunlight,aerial green ocean,phytoplankton,plankton underwater",
+    "fact_id": "ocean-fitoplankton",
+    "hook": "Tahukah kamu kalau separuh oksigen yang kita hirup ternyata berasal dari laut?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "aquatic-city-vanished.mp3",
+    "vo_duration": 53.46,
+    "timestamp": "2026-11-28T17:21:44+08:00",
+    "caption": "Tahukah kamu kalau separuh oksigen yang kita hirup ternyata berasal dari laut?\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Laut #Ocean #Hewan\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "Facebook skipped (backfill)"
+    },
+    "facebook_attempted": false,
+    "backfill": true,
+    "facebook_error": "Facebook skipped (backfill)",
+    "youtube": {
+      "ok": true,
+      "video_id": "sgcxWlJCglA",
+      "url": "https://www.youtube.com/shorts/sgcxWlJCglA",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7713149743937013766",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    }
   }
 ]
