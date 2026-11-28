@@ -122,6 +122,28 @@
       "duration_sec": 838.3,
       "privacy": "public",
       "music": "ambient-anxiety.mp3"
+    },
+    {
+      "timestamp": "2026-11-27T12:17:01+08:00",
+      "date_wita": "2026-11-27",
+      "theme": "nature",
+      "topic_id": "7-pulau-paling-aneh",
+      "fact_ids": [
+        "surtsey",
+        "christmas-island-crab",
+        "rangitoto-atau-vulkanik",
+        "pulau-berpindah-atau-sandbar",
+        "okunoshima",
+        "hashima-again-light",
+        "pulau-tanpa-penduduk-tetap"
+      ],
+      "title": "7 Pulau Paling Aneh di Dunia",
+      "video_id": "aTtPpAY-pvM",
+      "url": "https://www.youtube.com/watch?v=aTtPpAY-pvM",
+      "duration_sec": 896.57,
+      "privacy": "public",
+      "music": "magic-in-the-garden.mp3",
+      "note": "Uploaded 2026-11-27 but YouTube oEmbed later returned 404 (video unavailable). Recorded so this topic is not remade."
     }
   ]
 }

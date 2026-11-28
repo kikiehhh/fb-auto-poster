@@ -40,7 +40,11 @@ REFUSE_MIN = 13 * 60 + 30  # 13:30; do not upload another too-short film
 # unsqueezed body ~64.6s → fitted body 42.48s (≈1.52x); outro only takes
 # the final fit (≈1.32x). Shorts keep episode.VOICE_SPEED=1.0 and the
 # original squeeze path so they stay identical to the posted ones.
-LISTICLE_VOICE_SPEED = 1.52
+# ROSA_TTS_GROUP_CHARS batches sentences and drops most inter-sentence
+# gaps, so 1.52x landed at ~11:05 (2026-11-28, 7-fenomena-langit) and
+# missed REFUSE_MIN 13:30. 1.18x puts the same scripts near 14:00
+# without burning extra TTS quota on longer naskah.
+LISTICLE_VOICE_SPEED = 1.18
 LISTICLE_OUTRO_SPEED = 1.32
 WIDTH, HEIGHT = 1280, 720
 LONG_MAX_PIECE = 10.0

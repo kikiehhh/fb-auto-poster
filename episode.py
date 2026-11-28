@@ -1562,11 +1562,12 @@ def to_spoken_indonesian(text: str, *, use_llm: bool = True) -> str:
         "Balas dengan naskah saja, tanpa penjelasan.\n\n"
         f"{original}"
     )
+    # 2.5/2.0 Flash return 404 on new AI Studio projects (access limited to
+    # prior users). Cheap current models: 3.5 Flash-Lite, then 3.8 Flash.
     models = [
         os.environ.get("HOOK_GEMINI_MODEL") or "",
-        "gemini-2.5-flash",
-        "gemini-2.0-flash",
-        "gemini-2.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
     ]
     models = [m.strip() for m in models if m.strip()]
     payload = {

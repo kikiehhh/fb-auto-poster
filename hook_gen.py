@@ -531,8 +531,8 @@ def _gemini_complete(prompt: str) -> str:
     if not key:
         raise RuntimeError("no gemini key")
     models = [
-        os.environ.get("HOOK_GEMINI_MODEL") or "gemini-2.5-flash",
-        "gemini-2.0-flash",
+        os.environ.get("HOOK_GEMINI_MODEL") or "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
     ]
     last = "gemini failed"
     for model in models:

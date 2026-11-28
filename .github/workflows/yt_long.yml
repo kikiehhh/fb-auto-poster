@@ -132,5 +132,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore: record YouTube long-form upload"
+          # Render can leave untracked/unstaged files that block rebase (this
+          # is why the 27 Nov upload, aTtPpAY-pvM, never got pushed to main).
+          git stash push --include-untracked -m "yt-long-pre-rebase" || true
           git pull --rebase origin main
           git push origin main
+          git stash pop || true
