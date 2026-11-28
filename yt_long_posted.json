@@ -186,6 +186,27 @@
       "duration_sec": 838.095,
       "privacy": "public",
       "music": "ambient-anxiety.mp3"
+    },
+    {
+      "timestamp": "2026-11-28T19:02:24+08:00",
+      "date_wita": "2026-11-28",
+      "theme": "mystery",
+      "topic_id": "7-misteri-alam-belum-terpecahkan",
+      "fact_ids": [
+        "batu-berjalan-death-valley",
+        "bola-petir",
+        "suara-hum",
+        "cahaya-gunung-berapi-tanpa-letusan",
+        "awan-lensa-dan-bentuk-aneh",
+        "lubang-danau-yang-tiba-tiba-muncul",
+        "migrasi-hewan-tanpa-peta"
+      ],
+      "title": "7 Misteri Alam yang Belum Terpecahkan",
+      "video_id": "pgFoieQK1r4",
+      "url": "https://www.youtube.com/watch?v=pgFoieQK1r4",
+      "duration_sec": 837.833,
+      "privacy": "public",
+      "music": "hidden-truth.mp3"
     }
   ]
 }
