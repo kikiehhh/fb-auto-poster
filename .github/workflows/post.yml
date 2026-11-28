@@ -6,6 +6,9 @@ on:
     - cron: "43 22 * * *"
     # ~19:43 WITA, target terbit sebelum 20:00
     - cron: "43 11 * * *"
+    # Catch-ups: GitHub drops/delays crons. post_one skips a slot that already has a post, so these are no-ops unless a slot was missed.
+    - cron: "13 1 * * *"
+    - cron: "13 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -38,12 +41,22 @@ jobs:
       - name: Install Python deps
         run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 
+      - name: Restore Gemini TTS take cache (a retry after quota reset reuses finished takes)
+        uses: actions/cache/restore@v4
+        with:
+          path: .tts_cache
+          key: rosa-tts-post-${{ github.run_id }}
+          restore-keys: |
+            rosa-tts-post-
+
       - name: Run poster
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PAGE_ID: ${{ vars.PAGE_ID || '1541912895665344' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -82,6 +95,13 @@ jobs:
           python daily_report.py --alert \
             --title "Workflow poster gagal" \
             --details "Workflow Post di repositori kikiehhh/fb-auto-poster gagal. Periksa tab Actions. Jika token Facebook atau YouTube bermasalah, perbarui rahasia atau ulangi OAuth (aplikasi Google sudah mode Production; invalid_grant biasanya berarti otorisasi dicabut)."
+
+      - name: Save Gemini TTS take cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .tts_cache
+          key: rosa-tts-post-${{ github.run_id }}
 
       - name: Commit posted.json and keepalive
         # Must still record a failed Facebook attempt so YT/TikTok results are
