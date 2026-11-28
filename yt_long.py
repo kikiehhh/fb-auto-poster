@@ -35,16 +35,13 @@ TARGET_MIN = 14 * 60       # 14:00
 TARGET_MAX = 14 * 60 + 45  # 14:45
 HARD_MAX = 15 * 60 - 1     # 14:59
 REFUSE_MIN = 13 * 60 + 30  # 13:30; do not upload another too-short film
-# Match the effective pace of already-uploaded YT Shorts (gurita -13%/-10Hz
-# after the 60s budget fit). Measured on space-lubang-hitam / ER0iYP9NQTo:
-# unsqueezed body ~64.6s → fitted body 42.48s (≈1.52x); outro only takes
-# the final fit (≈1.32x). Shorts keep episode.VOICE_SPEED=1.0 and the
-# original squeeze path so they stay identical to the posted ones.
-# ROSA_TTS_GROUP_CHARS batches sentences and drops most inter-sentence
-# gaps, so natural Charon (tempo 1.0) lands at ~11:08 and misses
-# REFUSE_MIN 13:30. Speeding up is skipped for expressive TTS; a slight
-# slow-down (0.79x) stretches the same cached takes to about 14:00.
-LISTICLE_VOICE_SPEED = 0.79
+# Voice is the ZxeGzTVE4Bo Short: Gemini Charon, shorts style note, 0.92
+# per-take tempo, GEMINI_FX (see episode.ROSA_PACE). That path alone lands
+# a batched listicle around 12:40 and misses REFUSE_MIN 13:30. A mild extra
+# 0.93x atempo on the listicle body only (not the end CTA) brings the same
+# scripts to about 14:00. Never speed Charon up. Edge fallback stays
+# Ardi -13%/-10Hz (episode v1) so it stays close if Gemini is delayed.
+LISTICLE_VOICE_SPEED = 0.93
 LISTICLE_OUTRO_SPEED = 1.32
 WIDTH, HEIGHT = 1280, 720
 LONG_MAX_PIECE = 10.0
@@ -567,7 +564,7 @@ def assert_longform_cta_clear(path: Path, *, label: str = "long-form CTA") -> di
 
 
 def render_longform_cta_audio(work: Path, voice_name: str) -> tuple[Path, list, list, float]:
-    """Speak the fixed long-form CTA in Charon at natural pace, with volume/hiss QA."""
+    """Speak the fixed long-form CTA in the ZxeGzTVE4Bo Charon voice, with volume/hiss QA."""
     last_err: Exception | None = None
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
@@ -578,6 +575,7 @@ def render_longform_cta_audio(work: Path, voice_name: str) -> tuple[Path, list, 
         sub.mkdir(parents=True)
         wav, srt, dur, tl = episode.render_script_with_pauses(
             episode.YT_LONG_CTA_TEXT, voice_name, sub, "cta", default_kind="cta",
+            pace=episode.ROSA_PACE,
         )
         try:
             if dur < 6.0:
@@ -642,10 +640,11 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float | None = None
         sub.mkdir(parents=True)
         wav, srt, dur, tl = episode.render_script_with_pauses(
             text, voice_name, sub, prefix, default_kind=default_kind,
+            pace=episode.ROSA_PACE,
         )
         tempo = LISTICLE_VOICE_SPEED if speed is None else speed
-        # Expressive Charon already has a natural pace; do not speed it up.
-        # A slow-down is kept so batched listicles still reach the 14:00 target.
+        # Charon already has the ZxeGzTVE4Bo 0.92 take tempo; do not speed it up.
+        # A mild body slow-down is kept so batched listicles still reach 14:00.
         if episode.using_expressive_tts() and tempo > 1.0:
             tempo = 1.0
         if tempo and abs(tempo - 1.0) >= 0.01:
@@ -717,9 +716,10 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float | None = None
         _append(f"Yang {ordinal}, {title}. {body}", f"item{i}")
 
     # Deterministic end CTA, inserted in code after the listicle script
-    # (never via Gemini). Spoken in the same Charon voice at natural pace,
-    # before the RAHASIA DUNIA logo sign-off. Duration is part of vo_dur so
-    # the 14:00 floor / 14:59 cap still apply to the full narration.
+    # (never via Gemini). Spoken in the same ZxeGzTVE4Bo Charon voice
+    # (shorts pace, no extra 0.93 body atempo), before the RAHASIA DUNIA
+    # logo sign-off. Duration is part of vo_dur so the 14:00 floor / 14:59
+    # cap still apply to the full narration.
     end_gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
     sil_end = work / "cta_end_gap.wav"
     episode._make_silence(sil_end, end_gap)
@@ -1359,8 +1359,9 @@ def render_cta_excerpt(topic: dict, dest: Path, work: Path) -> dict:
         sub.mkdir(parents=True)
         wav, srt, dur, tl = episode.render_script_with_pauses(
             text, voice_name, sub, prefix, default_kind=kind,
+            pace=episode.ROSA_PACE,
         )
-        if episode.using_expressive_tts():
+        if episode.using_expressive_tts() and speed > 1.0:
             speed = 1.0
         if speed and abs(speed - 1.0) >= 0.01:
             cues_u = episode._parse_srt_cues(srt)

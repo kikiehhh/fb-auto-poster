@@ -55,6 +55,21 @@ class LongformCtaTextTests(unittest.TestCase):
         self.assertEqual(episode.YT_LONG_CTA_TEXT, EXACT_CTA)
         self.assertEqual(episode.YT_LONG_CTA_SUBSCRIBE, "Ikuti Rahasia Dunia")
 
+    def test_uses_the_posted_short_voice(self):
+        # Long-form body, excerpt, and subscribe CTA all speak like ZxeGzTVE4Bo.
+        body = inspect.getsource(yt_long.render_listicle_voice)
+        cta = inspect.getsource(yt_long.render_longform_cta_audio)
+        excerpt = inspect.getsource(yt_long.render_cta_excerpt)
+        self.assertIn("pace=episode.ROSA_PACE", body)
+        self.assertIn("pace=episode.ROSA_PACE", cta)
+        self.assertIn("pace=episode.ROSA_PACE", excerpt)
+        # Mild body stretch only; not the old 0.79 natural-pace squeeze.
+        self.assertGreaterEqual(yt_long.LISTICLE_VOICE_SPEED, 0.90)
+        self.assertLessEqual(yt_long.LISTICLE_VOICE_SPEED, 0.96)
+        self.assertAlmostEqual(yt_long.LISTICLE_VOICE_SPEED, 0.93)
+        self.assertEqual(episode.ROSA_PACE, "shorts")
+        self.assertEqual(episode.GEMINI_TTS_VOICE, "Charon")
+
     def test_inserted_in_code_after_script_not_via_prompt(self):
         src = inspect.getsource(yt_long.render_listicle_voice)
         self.assertIn("render_longform_cta_audio", src)

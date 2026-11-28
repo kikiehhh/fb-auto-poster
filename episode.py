@@ -1122,7 +1122,11 @@ def phrase_role(unit: dict) -> str:
 
 
 def delivery_style(units: list[dict], *, pace: str = "normal") -> str:
-    """Fixed Gemini persona. Shorts add a slight slowdown; long-form stays as-is."""
+    """Fixed Gemini persona from Short ZxeGzTVE4Bo.
+
+    pace='shorts' (the Rosa default) adds the slight slowdown style note.
+    pace='normal' keeps the base persona only, for tests or explicit opt-out.
+    """
     if (pace or "normal") in {"shorts", "slightly_slow", "slow"}:
         return f"{NARRATION_STYLE}. {SHORTS_PACE_NOTE}"
     return NARRATION_STYLE
@@ -1220,12 +1224,14 @@ def render_script_with_pauses(
     work: Path,
     prefix: str,
     default_kind: str | None = None,
-    pace: str = "normal",
+    pace: str = "shorts",
 ) -> tuple[Path, str, float, list[dict]]:
     """TTS sentence groups with content-aware delivery. Returns wav, srt, duration, timeline.
 
-    pace='normal' is the long-form default. Shorts pass pace='shorts' so Charon
-    speaks a little slower without stretching audio or widening gaps.
+    Default pace='shorts' is the ZxeGzTVE4Bo / Rahasia Dunia voice: Charon
+    speaks a little slower via the style note, then SHORTS_SPEAKING_TEMPO
+    (0.92) is applied per take. Used by Shorts, long-form, and the long-form CTA.
+    Pass pace='normal' only to opt out of that slowdown.
     """
     global NARRATION_ENGINE, NARRATION_MODEL
     units = parse_script_units(text) or [{"text": (text or "").strip(), "kind": "speech"}]
@@ -1364,9 +1370,12 @@ _GEMINI_KEY_INDEX = 0
 _GEMINI_EXHAUSTED: set = set()  # (model, key index) pairs out of daily quota
 _QUOTA_BACKOFF_SEC = (8, 16, 28, 45)
 
-# One fixed style for every take — same "actor". Shorts ask Charon to speak
-# a little slower (~12%) via the style note, not ffmpeg atempo. Long-form
-# listicles keep the base style (already approved). Measured speaking rate
+# Canonical Rosa voice: YouTube Short ZxeGzTVE4Bo (sains-atom-kosong),
+# backfilled 28 Nov 2026 17:35 WITA, Actions run 46130172171, commit fe4988c.
+# Engine Gemini TTS, model gemini-3.8-flash-lite-tts, prebuilt voice Charon.
+# Style + ~12% slower note, then per-take atempo 0.92. GEMINI_FX after that.
+# This is the default for Shorts, long-form, and the subscribe CTA.
+# One fixed style for every take — same "actor". Measured speaking rate
 # on the 75f7bd9 Olympus Short was 2.815 words/s inside takes.
 NARRATION_STYLE = (
     "same warm Indonesian male narrator in every line, identical timbre, "
@@ -1386,6 +1395,8 @@ SHORTS_PACE_NOTE = (
 # A gentle per-take atempo on Shorts only, applied to speech not inserted
 # gaps, brings the combined rate into the 10-15% slower band.
 SHORTS_SPEAKING_TEMPO = 0.92
+# Default delivery for every Rosa Gemini take (Shorts, long-form, CTA).
+ROSA_PACE = "shorts"
 
 # Lighter chain so Gemini's own intonation is not flattened by heavy EQ/echo.
 GEMINI_FX = (

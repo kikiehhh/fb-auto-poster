@@ -183,7 +183,7 @@ class NarrationPaceTests(unittest.TestCase):
             episode.delivery_style([{"text": p, "kind": "punchline"}]),
             episode.delivery_style([{"text": q, "kind": "speech"}]),
         )
-        # Shorts ask for a slightly slower read; long-form keeps the base style.
+        # pace='shorts' (Rosa default, ZxeGzTVE4Bo) asks for a slightly slower read.
         shorts = episode.delivery_style([{"text": e, "kind": "speech"}], pace="shorts")
         normal = episode.delivery_style([{"text": e, "kind": "speech"}], pace="normal")
         self.assertEqual(normal, episode.NARRATION_STYLE)
@@ -191,6 +191,11 @@ class NarrationPaceTests(unittest.TestCase):
         self.assertNotIn("twelve percent slower", normal)
         self.assertIn("Do not add pauses", shorts)
         self.assertTrue(shorts.startswith(episode.NARRATION_STYLE))
+        self.assertEqual(episode.ROSA_PACE, "shorts")
+        self.assertEqual(
+            episode.delivery_style([{"text": e, "kind": "speech"}], pace=episode.ROSA_PACE),
+            shorts,
+        )
 
     def test_spoken_polish_keeps_numbers(self) -> None:
         src = "Jika tingginya sekitar dua puluh dua kilometer, tetapi itu hampir tiga kali Everest."
@@ -343,6 +348,42 @@ class NarrationPaceTests(unittest.TestCase):
                     episode._tts_to("Halo dunia.", "id-ID-ArdiNeural", mp3, srt)
         self.assertIn("delaying episode", str(ctx.exception))
         episode.reset_narration_engine()
+
+
+class CanonicalRosaVoiceTests(unittest.TestCase):
+    """Lock the ZxeGzTVE4Bo Short voice so later edits cannot silently drift."""
+
+    def test_gemini_charon_and_model(self) -> None:
+        self.assertEqual(episode.GEMINI_TTS_VOICE, "Charon")
+        self.assertEqual(episode.GEMINI_TTS_MODELS[0], "gemini-3.8-flash-lite-tts")
+        self.assertAlmostEqual(episode.SHORTS_SPEAKING_TEMPO, 0.92)
+        self.assertEqual(episode.ROSA_PACE, "shorts")
+        self.assertAlmostEqual(episode.VOICE_SPEED, 1.0)
+        self.assertAlmostEqual(episode.OUTRO_SPEED, 1.0)
+
+    def test_style_prompt_matches_the_posted_short(self) -> None:
+        style = episode.delivery_style([{"text": "Fakta.", "kind": "speech"}], pace="shorts")
+        self.assertIn("same warm Indonesian male narrator in every line", style)
+        self.assertIn("twelve percent slower", style)
+        self.assertIn("do not pause between words or at commas", style.lower())
+
+    def test_gemini_fx_matches_the_posted_short(self) -> None:
+        self.assertIn("highpass=f=70", episode.GEMINI_FX)
+        self.assertIn("lowpass=f=12000", episode.GEMINI_FX)
+        self.assertIn("acompressor=threshold=-22dB:ratio=2.2:attack=15:release=180:makeup=1.5", episode.GEMINI_FX)
+        self.assertIn("aecho=0.92:0.88:35:0.07", episode.GEMINI_FX)
+        self.assertIn("loudnorm=I=-14:TP=-1.5:LRA=11", episode.GEMINI_FX)
+
+    def test_edge_fallback_stays_close_to_charon(self) -> None:
+        # v1 Ardi -13%/-10Hz with FACT_FX, the logged Edge params on ZxeGzTVE4Bo.
+        self.assertEqual(episode.NARRATOR_CANDIDATE, "v1")
+        self.assertEqual(episode.NARRATOR_VOICE, "id-ID-ArdiNeural")
+        self.assertEqual(episode.TTS_RATE, "-13%")
+        self.assertEqual(episode.TTS_PITCH, "-10Hz")
+        self.assertEqual(episode.VOICE_CANDIDATES["v1"]["voice"], "id-ID-ArdiNeural")
+        self.assertEqual(episode.FALLBACK_VOICE, "id-ID-GadisNeural")
+        self.assertIn("highpass=f=80", episode.FACT_FX)
+        self.assertIn("aecho=0.9:0.85:40:0.08", episode.FACT_FX)
 
 
 if __name__ == "__main__":
