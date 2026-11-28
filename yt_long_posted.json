@@ -144,6 +144,27 @@
       "privacy": "public",
       "music": "magic-in-the-garden.mp3",
       "note": "Uploaded 2026-11-27 but YouTube oEmbed later returned 404 (video unavailable). Recorded so this topic is not remade."
+    },
+    {
+      "timestamp": "2026-11-28T18:07:40+08:00",
+      "date_wita": "2026-11-28",
+      "theme": "space",
+      "topic_id": "7-fenomena-langit-yang-bisa-disaksikan",
+      "fact_ids": [
+        "aurora",
+        "hujan-meteor",
+        "gerhana",
+        "bulan-purnama-terbit",
+        "bintang-jatuh-sporadis",
+        "halo-dan-tiang-cahaya",
+        "bima-sakti"
+      ],
+      "title": "7 Fenomena Langit yang Bisa Kamu Saksikan",
+      "video_id": "kw1LUeZcSis",
+      "url": "https://www.youtube.com/watch?v=kw1LUeZcSis",
+      "duration_sec": 843.533,
+      "privacy": "public",
+      "music": "space-crystals.mp3"
     }
   ]
 }
