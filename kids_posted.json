@@ -1,6 +1,6 @@
 {
-  "long_cursor": 12,
-  "short_cursor": 8,
+  "long_cursor": 18,
+  "short_cursor": 9,
   "days": {
     "2026-11-26": {
       "long": {
@@ -196,6 +196,49 @@
           "rejection": null,
           "duration": "P0D",
           "title": "Yummy Veggies | Kids Songs #Shorts"
+        }
+      },
+      "long": {
+        "id": "lb_MnCPFU1A",
+        "url": "https://www.youtube.com/watch?v=lb_MnCPFU1A",
+        "title": "Lagu Anak Indonesia | Lagu Belajar Angka, Cuci Tangan Pakai Sabun, Mandi Busa | Kids Family",
+        "duration": 782.9,
+        "songs": [
+          "cuci-tangan",
+          "mandi-busa",
+          "hewan-kebun",
+          "kereta-api",
+          "hujan-turun",
+          "keluargaku"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Lagu Anak Indonesia | Lagu Belajar Angka, Cuci Tangan Pakai Sabun, Mandi Busa | Kids Family"
+        }
+      },
+      "short": {
+        "id": "gsoMh60JZlA",
+        "url": "https://www.youtube.com/shorts/gsoMh60JZlA",
+        "title": "Ayo Berbagi | Lagu Anak Indonesia #Shorts",
+        "duration": 46.4,
+        "songs": [
+          "ayo-berbagi"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Ayo Berbagi | Lagu Anak Indonesia #Shorts"
         }
       }
     }
