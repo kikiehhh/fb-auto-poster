@@ -3,6 +3,12 @@ name: Kids Family daily (YouTube long + Short)
 on:
   schedule:
     - cron: "27 21 * * *"   # 05:27 WITA daily
+    # Catch-ups: GitHub often drops/delays scheduled runs by hours (28 Nov: 05:27 slot started 11:22 WITA).
+    # kids_yt.py skips a lang/kind already posted today (WITA), so these are no-ops unless a slot was missed.
+    - cron: "57 21 * * *"
+    - cron: "27 22 * * *"
+    - cron: "27 0 * * *"
+    - cron: "27 3 * * *"
   workflow_dispatch:
     inputs:
       lang:
