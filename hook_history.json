@@ -63,6 +63,14 @@
       "screen": "Tahukah kamu, daun\nyang tampak diam sedang\nmemecah air dan merakit gula dari cahaya?",
       "source": "fallback",
       "at": "2026-11-28T06:10:57+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu, angkor bukan hanya satu kuil… melainkan sebuah kota air yang raksasa.",
+      "screen": "Kamu pasti nggak tahu\nangkor bukan satu kuil\nmelainkan kota air yang raksasa",
+      "source": "fallback",
+      "at": "2026-11-28T08:15:12+00:00"
     }
   ]
 }
