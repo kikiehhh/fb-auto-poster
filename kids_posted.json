@@ -177,6 +177,27 @@
           "title": "Splash Splash Bath Time | Kids Songs #Shorts"
         }
       }
+    },
+    "2026-11-28": {
+      "short_en": {
+        "id": "nvD5P7vxc7Y",
+        "url": "https://www.youtube.com/shorts/nvD5P7vxc7Y",
+        "title": "Yummy Veggies | Kids Songs #Shorts",
+        "duration": 49.1,
+        "songs": [
+          "yummy-veggies"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Yummy Veggies | Kids Songs #Shorts"
+        }
+      }
     }
   },
   "long_cursor_en": 12,
