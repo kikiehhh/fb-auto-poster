@@ -47,6 +47,22 @@
       "screen": "Ilmuwan sampai bingung\ncincin Saturnus\nyang tampak padat justru sangat tipis",
       "source": "fallback",
       "at": "2026-11-28T04:15:07+00:00"
+    },
+    {
+      "id": "sains-petir-matahari",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu, suhu petir bisa lebih panas… daripada permukaan Matahari.",
+      "screen": "Kamu pasti nggak tahu\nsuhu petir bisa lebih\npanas daripada permukaan Matahari",
+      "source": "fallback",
+      "at": "2026-11-28T06:10:38+00:00"
+    },
+    {
+      "id": "sains-fotosintesis",
+      "style": "question",
+      "spoken": "Tahukah kamu, daun yang tampak diam… sedang memecah air dan merakit gula dari cahaya?",
+      "screen": "Tahukah kamu, daun\nyang tampak diam sedang\nmemecah air dan merakit gula dari cahaya?",
+      "source": "fallback",
+      "at": "2026-11-28T06:10:57+00:00"
     }
   ]
 }
