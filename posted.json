@@ -773,5 +773,58 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 32136,
+    "clip_ids": [
+      32136,
+      245968,
+      14674,
+      145896,
+      347000,
+      32136,
+      245968,
+      14674,
+      145896,
+      347000,
+      32136,
+      245968
+    ],
+    "n_clips": 12,
+    "theme": "ocean",
+    "query": "seahorse,seahorse,seahorse,coral seahorse,seahorse grass,sea horse,seahorse,seahorse",
+    "fact_id": "ocean-kuda-laut-ayah",
+    "hook": "Kamu pasti nggak tahu, pada kuda laut… justru pejantan yang mengandung dan merawat telur.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu sudah tahu ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "aquatic-city-vanished.mp3",
+    "vo_duration": 48.0,
+    "timestamp": "2026-11-28T16:58:35+08:00",
+    "caption": "Kamu pasti nggak tahu, pada kuda laut… justru pejantan yang mengandung dan merawat telur.\n\nFollow, like, dan komen. Kamu sudah tahu ini? Tulis di komentar!\n\n#RahasiaDunia #Laut #Ocean #Hewan\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "Facebook skipped (backfill)"
+    },
+    "facebook_attempted": false,
+    "backfill": true,
+    "facebook_error": "Facebook skipped (backfill)",
+    "youtube": {
+      "ok": true,
+      "video_id": "0KhjpDoHz6U",
+      "url": "https://www.youtube.com/shorts/0KhjpDoHz6U",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7713143888663660564",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    }
   }
 ]

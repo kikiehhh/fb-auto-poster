@@ -79,6 +79,14 @@
       "screen": "Ilmuwan sampai bingung\nhutan aspen yang tampak\nseperti banyak pohon bisa jadi satu makhluk yang sama",
       "source": "fallback",
       "at": "2026-11-28T08:23:16+00:00"
+    },
+    {
+      "id": "ocean-kuda-laut-ayah",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu, pada kuda laut… justru pejantan yang mengandung dan merawat telur.",
+      "screen": "Kamu pasti nggak tahu\npada kuda laut justru\npejantan yang mengandung dan merawat telur",
+      "source": "fallback",
+      "at": "2026-11-28T08:46:34+00:00"
     }
   ]
 }
