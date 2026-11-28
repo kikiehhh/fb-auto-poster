@@ -67,6 +67,16 @@ OUTRO_CAPTION = OUTRO_CAPTIONS[0]
 OUTRO_GAP = 0.26
 OUTRO_LINE_GAP = 0.26
 
+# YouTube long-form end CTA only (inserted by yt_long.py after the script
+# is assembled, never via a Gemini prompt). Never spoken on Shorts, Facebook,
+# or TikTok. Exact wording requested 28 Nov 2026.
+YT_LONG_CTA_TEXT = (
+    "Kalau kamu belum mengikuti Rahasia Dunia, mungkin ini akan jadi yang terakhir kali kita bertemu. "
+    "Tapi jika kamu sudah mengikuti Rahasia Dunia, selamat, kita berkembang setiap hari. "
+    "Ingat, ilmu itu mahal dan akan berguna sepanjang hidup."
+)
+YT_LONG_CTA_SUBSCRIBE = "Ikuti Rahasia Dunia"
+
 # Shared 9:16 cap. YouTube Shorts and many Reels now allow up to 3 minutes,
 # but Facebook Reels and some Instagram accounts still cap at 90s, and one
 # file is posted to every platform. Never time-stretch narration to fit;
@@ -2827,6 +2837,8 @@ def _is_outro_cue(text: str) -> bool:
         or "sudah mengikuti rahasia dunia" in n
         or "kali terakhir kita bertemu" in n
         or "kamu sedang tumbuh" in n
+        or "ilmu itu mahal" in n
+        or "yang terakhir kali kita bertemu" in n
     )
 
 
@@ -2835,7 +2847,7 @@ def _strip_known_outros(text: str) -> str:
     t = (text or "").strip()
     if not t:
         return ""
-    for line in (*OUTRO_LINES, OUTRO_TEXT, *LEGACY_OUTRO_LINES):
+    for line in (*OUTRO_LINES, OUTRO_TEXT, *LEGACY_OUTRO_LINES, YT_LONG_CTA_TEXT):
         t = re.sub(re.escape(line), " ", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" .")
     return t

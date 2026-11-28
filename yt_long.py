@@ -551,6 +551,50 @@ def clean_script(text: str) -> str:
     return t
 
 
+def assert_longform_cta_clear(path: Path, *, label: str = "long-form CTA") -> dict:
+    """CTA must be audible speech, not a quiet or hissy take."""
+    stats = episode.assert_narration_audible(path, label=label, min_dur=6.0)
+    hiss, _ = episode._ffmpeg_volume(path, extra_af="highpass=f=6000")
+    speech = stats.get("speech_band")
+    # Clean Charon keeps 6 kHz+ energy well below the speech band. Hiss
+    # (or a nearly silent take with air noise) closes that gap.
+    if hiss is not None and speech is not None and hiss >= -42 and hiss > speech - 8:
+        raise RuntimeError(
+            f"{label}: high-frequency hiss (hiss={hiss:.1f} dB, speech_band={speech:.1f} dB)"
+        )
+    stats["hiss_band"] = hiss
+    return stats
+
+
+def render_longform_cta_audio(work: Path, voice_name: str) -> tuple[Path, list, list, float]:
+    """Speak the fixed long-form CTA in Charon at natural pace, with volume/hiss QA."""
+    last_err: Exception | None = None
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    for attempt in range(3):
+        sub = work / ("cta_end" if attempt == 0 else f"cta_end_r{attempt}")
+        if sub.exists():
+            shutil.rmtree(sub, ignore_errors=True)
+        sub.mkdir(parents=True)
+        wav, srt, dur, tl = episode.render_script_with_pauses(
+            episode.YT_LONG_CTA_TEXT, voice_name, sub, "cta", default_kind="cta",
+        )
+        try:
+            if dur < 6.0:
+                raise RuntimeError(f"CTA too short ({dur:.1f}s)")
+            stats = assert_longform_cta_clear(wav)
+            log(
+                "INFO",
+                f"Long-form CTA ready duration={dur:.1f}s mean={stats.get('mean')} dB "
+                f"hiss_band={stats.get('hiss_band')}",
+            )
+            return wav, episode._parse_srt_cues(srt), tl, dur
+        except Exception as exc:  # noqa: BLE001
+            last_err = exc
+            log("WARN", f"Long-form CTA take {attempt + 1} failed QA: {exc}")
+    raise post_one.PostError(f"Long-form CTA audio failed QA: {last_err}")
+
+
 def build_body(theme: str, facts: list[dict]) -> tuple[str, list[str]]:
     intro = THEME_INTROS.get(theme) or THEME_INTROS["mystery"]
     parts = [intro]
@@ -672,16 +716,26 @@ def render_listicle_voice(topic: dict, work: Path, item_gap: float | None = None
             raise post_one.PostError(f"Naskah kosong pada bagian {i+1}.")
         _append(f"Yang {ordinal}, {title}. {body}", f"item{i}")
 
-    # YouTube long-form: no ending subscribe/like/komen CTA and no
-    # signature follow-outro, so the voice stays one tone through the logo.
-    end_cta = hook_gen.ending_cta("youtube", hook_info if isinstance(hook_info, dict) else {})
-    if end_cta:
-        end_gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
-        sil_end = work / "cta_end_gap.wav"
-        episode._make_silence(sil_end, end_gap)
-        parts.append(sil_end)
-        cursor += end_gap
-        _append(end_cta, "cta_end", default_kind="cta")
+    # Deterministic end CTA, inserted in code after the listicle script
+    # (never via Gemini). Spoken in the same Charon voice at natural pace,
+    # before the RAHASIA DUNIA logo sign-off. Duration is part of vo_dur so
+    # the 14:00 floor / 14:59 cap still apply to the full narration.
+    end_gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
+    sil_end = work / "cta_end_gap.wav"
+    episode._make_silence(sil_end, end_gap)
+    parts.append(sil_end)
+    cursor += end_gap
+    cta_wav, cta_cues, cta_tl, cta_dur = render_longform_cta_audio(work, voice_name)
+    parts.append(cta_wav)
+    for ev in cta_tl:
+        ev = dict(ev)
+        ev["kind"] = "cta"
+        ev["start"] = round(float(ev.get("start") or 0) + cursor, 3)
+        ev["end"] = round(float(ev.get("end") or 0) + cursor, 3)
+        timeline.append(ev)
+    for start, end, tx in cta_cues:
+        cues.append((start + cursor, end + cursor, tx))
+    cursor += cta_dur
 
     spoken = work / "spoken.wav"
     episode._concat_wavs(parts, spoken)
@@ -944,6 +998,7 @@ def write_ass_wide(
         if hold_until and start < hold_until - 0.05:
             continue
         if in_cta(start):
+            # Spoken CTA is drawn from the timeline below, plus a subscribe card.
             continue
         cap = re.sub(r"\s+", " ", text.replace("\\N", " ").replace("\n", " ")).upper()
         style = "Punch" if episode._is_punch_at(timeline, start) else "Caption"
@@ -963,6 +1018,27 @@ def write_ass_wide(
             0,
             f"Dialogue: 5,0:00:00.00,{episode._sec_to_ass(hold)},"
             f"Hook,,0,0,0,,{tags}{episode._ass_escape(hook_text)}",
+        )
+    # Matching on-screen CTA: spoken lines in the center, subscribe card on top.
+    for ev in timeline:
+        if ev.get("kind") != "cta":
+            continue
+        text = re.sub(r"\s+", " ", str(ev.get("text") or "").replace("\\N", " ")).strip()
+        if not text:
+            continue
+        st, en = float(ev.get("start") or 0), float(ev.get("end") or 0)
+        if en <= st:
+            continue
+        events.append(
+            f"Dialogue: 0,{episode._sec_to_ass(st)},{episode._sec_to_ass(en)},"
+            f"Cta,,0,0,0,,{{\\an5}}{episode._ass_escape(text)}"
+        )
+    for st, en in cta_ranges:
+        en = max(en, st + 2.5)
+        events.append(
+            f"Dialogue: 4,{episode._sec_to_ass(st)},{episode._sec_to_ass(en)},"
+            f"Subscribe,,0,0,0,,{{\\an8\\fad(200,200)}}"
+            f"{episode._ass_escape(episode.YT_LONG_CTA_SUBSCRIBE)}"
         )
     sticker = str(overlays.get("sticker") or hook_gen.sticker_label("youtube"))
     last_i = len(cta_ranges) - 1
@@ -1002,6 +1078,8 @@ Style: Punch,{font_name},44,&H00D2E4EC,&H000000FF,&H40000000,&H80000000,0,0,0,0,
 Style: Logo,{font_name},58,&H00D2E4EC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,3.0,0,1,3,4,5,70,70,40,1
 Style: Hook,{hook_font},{hook_size},&H0000F5FF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,1.0,0,1,10,4,8,40,40,0,1
 Style: Sticker,{hook_font},28,&H00FFFFFF,&H000000FF,&H00220FB0,&H80000000,1,0,0,0,100,100,1.4,0,1,5,2,2,40,40,0,1
+Style: Subscribe,{hook_font},36,&H0000F5FF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,1.2,0,1,6,3,8,40,50,28,1
+Style: Cta,{font_name},34,&H00D2E4EC,&H000000FF,&H64000000,&H80000000,0,0,0,0,100,100,1.0,0,1,1,2,5,80,80,70,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -1214,7 +1292,12 @@ def build_description(topic: dict) -> tuple[str, list[str]]:
 
 
 def render_topic_for_duration(topic: dict, work: Path) -> tuple[Path, Path, list[dict], float]:
-    """Render the fixed 7-item listicle; stretch chapter gaps if slightly short."""
+    """Render the fixed 7-item listicle; stretch chapter gaps if slightly short.
+
+    vo_dur includes the end CTA and logo, so TARGET_MIN / REFUSE_MIN / HARD_MAX
+    already account for that close. Do not trim the end of an over-long mux:
+    that would cut the CTA or the sign-off.
+    """
     # Same tight sentence gap as Shorts; do not pad chapters with long holds.
     gap = min(episode.MAX_SENTENCE_GAP, episode.PERIOD_GAP)
     voice, srt, timeline, vo_dur = render_listicle_voice(topic, work / "voice_gap", item_gap=gap)
@@ -1425,7 +1508,10 @@ def main(argv: list[str] | None = None) -> int:
         log("INFO", f"Using items: {', '.join(used_ids)}")
 
         if vo_dur > HARD_MAX:
-            log("WARN", f"Voice {vo_dur:.1f}s over cap; continuing and trimming the final mux")
+            raise post_one.PostError(
+                f"Narasi {vo_dur:.1f}s melebihi batas 14:59 termasuk CTA; "
+                "perpendek naskah di listicles.json, jangan potong penutup."
+            )
 
         api_key = post_one.load_pixabay_key()
         hits = gather_clips(api_key, chosen)
