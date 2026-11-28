@@ -240,6 +240,31 @@
           "duration": "P0D",
           "title": "Ayo Berbagi | Lagu Anak Indonesia #Shorts"
         }
+      },
+      "long_en": {
+        "id": "Nm6ru9CIQxQ",
+        "url": "https://www.youtube.com/watch?v=Nm6ru9CIQxQ",
+        "title": "Nursery Rhymes & Kids Songs | Beach Day, Dance Party | Kids Family",
+        "duration": 871.9,
+        "songs": [
+          "beach-day",
+          "dance-party",
+          "happy-birthday-friend",
+          "please-thank-you",
+          "tidy-up",
+          "five-little-fish",
+          "garden-grow"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Nursery Rhymes & Kids Songs | Beach Day, Dance Party | Kids Family"
+        }
       }
     }
   },
