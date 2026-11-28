@@ -173,7 +173,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: drama-yt
-      - name: Install ffmpeg (replace only: silence scan before upload)
+      - name: "Install ffmpeg (replace runs only, for the silence scan)"
         if: inputs.replace != ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Upload next episode to Pararel Story
