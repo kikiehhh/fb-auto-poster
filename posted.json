@@ -996,5 +996,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 67538,
+    "clip_ids": [
+      67538,
+      106311,
+      147239,
+      10754,
+      161333,
+      152615,
+      145736,
+      226219,
+      67538,
+      106311,
+      147239,
+      10754,
+      161333
+    ],
+    "n_clips": 13,
+    "theme": "space",
+    "query": "saturn,planet rings,saturn rings,solar system,saturn planet,planet rings,saturn,saturn",
+    "fact_id": "space-cincin-saturnus",
+    "hook": "Cincin Saturnus yang lebarnya ratusan ribu kilometer ternyata tebalnya hanya puluhan meter saja.",
+    "hook_style": "number",
+    "comment_prompt": "Kaget nggak tahu fakta ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "space-explorers.mp3",
+    "vo_duration": 47.94,
+    "timestamp": "2026-11-29T05:48:36+08:00",
+    "caption": "Cincin Saturnus yang lebarnya ratusan ribu kilometer ternyata tebalnya hanya puluhan meter saja.\n\nFollow, like, dan komen. Kaget nggak tahu fakta ini? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Aqo29ZvaVcmTI7KrjrF4R2j\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Aqo29ZvaVcmTI7KrjrF4R2j\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "FZbW97tKcCM",
+      "url": "https://www.youtube.com/shorts/FZbW97tKcCM",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7713342232635394055",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
