@@ -24,6 +24,7 @@ import numpy as np
 
 import kids_audio as ka
 import kids_video2 as kv
+import kids_global as kg
 from kids_songs import SONGS
 from kids_songs_en import SONGS_EN
 
@@ -225,24 +226,35 @@ def channel_check(tok: str) -> dict:
     return {"id": it["id"], "title": it["snippet"]["title"], "handle": it["snippet"].get("customUrl")}
 
 
-def upload(path: Path, title: str, desc: str, tags: list[str], tok: str, privacy: str = "public", lang: str = "id") -> dict:
+def upload(path: Path, title: str, desc: str, tags: list[str], tok: str, privacy: str = "public", lang: str = "id",
+           localizations: dict | None = None, publish_at: str | None = None) -> dict:
+    """publish_at: RFC3339 UTC. Scheduled uploads go private until then, YouTube flips them to public."""
     size = path.stat().st_size
-    for synthetic in (True, False):
+    # (containsSyntheticMedia, localizations): drop optional parts one at a time if the API rejects them.
+    attempts = [(True, True), (False, True), (False, False)] if localizations else [(True, False), (False, False)]
+    for synthetic, with_loc in attempts:
         meta = {
             "snippet": {"title": title[:100], "description": desc[:4900], "tags": tags[:25], "categoryId": "10",
                         "defaultLanguage": lang, "defaultAudioLanguage": lang},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": True, "embeddable": True},
         }
+        if publish_at:
+            meta["status"]["privacyStatus"] = "private"
+            meta["status"]["publishAt"] = publish_at
+        parts = "snippet,status"
+        if with_loc and localizations:
+            meta["localizations"] = localizations
+            parts += ",localizations"
         if synthetic:
             meta["status"]["containsSyntheticMedia"] = True
         req = urllib.request.Request(
-            "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+            f"https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part={parts}",
             data=json.dumps(meta).encode(), method="POST",
             headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
                      "X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"})
         code, body, hdr = _http(req)
-        if code == 400 and synthetic:
-            log(f"init 400 with containsSyntheticMedia, retry without: {body[:200]!r}")
+        if code == 400 and (synthetic or with_loc):
+            log(f"init 400 (synthetic={synthetic}, localizations={with_loc}), retry with fewer options: {body[:200]!r}")
             continue
         if code != 200:
             raise RuntimeError(f"Init upload gagal HTTP {code}: {body[:300]!r}")
@@ -256,7 +268,7 @@ def upload(path: Path, title: str, desc: str, tags: list[str], tok: str, privacy
             code, body, _ = _http(put, timeout=3600)
         if code in (200, 201):
             j = json.loads(body)
-            return {"id": j["id"], "url": f"https://www.youtube.com/watch?v={j['id']}", "synthetic": synthetic}
+            return {"id": j["id"], "url": f"https://www.youtube.com/watch?v={j['id']}", "synthetic": synthetic, "localized": bool(localizations) and with_loc}
         last = (code, body[:300])
         log(f"PUT attempt {attempt + 1} failed: {last}")
         time.sleep(10 * (attempt + 1))
@@ -684,6 +696,46 @@ def sync_existing_playlists(tok: str, st: dict) -> None:
             add_to_playlists(tok, st, lang, songs, rec["id"])
 
 
+def upload_captions(tok: str, vid: str, srt: str, lang: str, name: str) -> str:
+    """Upload one caption track (needs youtube.force-ssl). YouTube offers viewer-side auto-translate of it."""
+    boundary = "kidsfamilycaps7a1c"
+    meta = json.dumps({"snippet": {"videoId": vid, "language": lang, "name": name, "isDraft": False}})
+    body = (f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n"
+            f"--{boundary}\r\nContent-Type: application/octet-stream\r\n\r\n{srt}\r\n--{boundary}--").encode("utf-8")
+    req = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet",
+        data=body, method="POST",
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={boundary}"})
+    code, resp, _ = _http(req)
+    return "ok" if code == 200 else f"HTTP {code}: {resp[:200]!r}"
+
+
+def long_localizations(picks, res) -> dict:
+    songs = [s for s, _, _ in picks]
+    keys = set(playlist_keys_for(songs, "en"))
+    hooks = set()
+    if "habits" in keys and any("brush" in _song_blob(s) or "sikat" in _song_blob(s) for s in songs):
+        hooks.add("brush")
+    if "bedtime" in keys:
+        hooks.add("bed")
+    if "learning" in keys:
+        hooks.add("learn")
+    timeline = [(mmss(seg["t0"]), seg["title"]) for seg in res["segments"] if seg["type"] == "song" and seg.get("title")]
+    return kg.localizations_long(songs, timeline, hooks, CREDIT)
+
+
+def publish_at_utc(hhmm: str | None) -> str | None:
+    """Today's HH:MM WITA as RFC3339 UTC, or None if it is less than 15 min away (then publish immediately)."""
+    if not hhmm:
+        return None
+    h, m = (int(x) for x in hhmm.split(":"))
+    now = datetime.now(WITA)
+    target = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    if target - now < timedelta(minutes=15):
+        return None
+    return target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
 def set_thumbnail(tok: str, vid: str, path: Path) -> str:
     req = urllib.request.Request(
         f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media",
@@ -703,6 +755,8 @@ def main() -> int:
     ap.add_argument("--songs", default="", help="comma-separated song ids (testing)")
     ap.add_argument("--max-seconds", type=float, default=None, help="cut the render (samples only, implies dry run)")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--publish-at", default="", help="HH:MM WITA: upload private and let YouTube publish then "
+                    "(only if >15 min away; otherwise public right away). Applies to long videos in English.")
     ap.add_argument("--sync-playlists", action="store_true",
                     help="create themed playlists and add already-recorded uploads, then exit")
     args = ap.parse_args()
@@ -748,18 +802,31 @@ def main() -> int:
                 res = assemble(kind, picks, out_dir, lang, args.max_seconds)
                 title, desc, tags = long_meta(picks, res, lang) if kind == "long" else short_meta(picks[0][0], lang)
                 log(f"title: {title} | duration {res['duration']:.1f}s | sung={res['sung']} stats={res['stats']}")
+                if kind == "long":
+                    (out_dir / f"kids_long_{lang}.srt").write_text(
+                        kg.srt_from_segments(res["segments"], res["duration"]), encoding="utf-8")
                 if args.dry_run:
                     continue
                 # Refresh just before upload: a long render can outlast the 1-hour access token.
                 tok = access_token()
-                up = upload(res["path"], title, desc, tags, tok, args.privacy, lang)
+                pub = publish_at_utc(args.publish_at) if (args.publish_at and kind == "long" and lang == "en") else None
+                locs = long_localizations(picks, res) if (kind == "long" and lang == "en") else None
+                up = upload(res["path"], title, desc, tags, tok, args.privacy, lang, locs, pub)
                 vs = video_status(tok, up["id"])
-                log(f"UPLOADED {slot}: {up['url']} status={vs}")
+                log(f"UPLOADED {slot}: {up['url']} status={vs} publishAt={pub} localized={up.get('localized')}")
+                if kind == "long":
+                    try:
+                        srt = kg.srt_from_segments(res["segments"], res["duration"])
+                        cname = "English" if lang == "en" else "Indonesia"
+                        log(f"captions {lang}: {upload_captions(tok, up['id'], srt, lang, cname)}")
+                    except Exception as exc:
+                        log(f"WARN captions failed ({type(exc).__name__}: {exc})")
                 if res.get("thumb"):
                     log(f"thumbnail: {set_thumbnail(tok, up['id'], res['thumb'])}")
                 url = up["url"] if kind == "long" else f"https://www.youtube.com/shorts/{up['id']}"
                 day[slot] = {"id": up["id"], "url": url, "title": title, "duration": round(res["duration"], 1),
-                             "songs": [s["id"] for s, _, _ in picks], "sung": res["sung"], "status": vs}
+                             "songs": [s["id"] for s, _, _ in picks], "sung": res["sung"], "status": vs,
+                             "publishAt": pub, "localized": up.get("localized")}
                 st[ck] = (picks[-1][2] if kind == "long" else picks[0][2]) + 1
                 save_state(st)
                 try:
