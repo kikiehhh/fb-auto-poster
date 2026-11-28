@@ -266,6 +266,35 @@
           "title": "Nursery Rhymes & Kids Songs | Beach Day, Dance Party | Kids Family"
         }
       }
+    },
+    "2026-11-29": {
+      "long_en": {
+        "id": "ksIKFeKfh6U",
+        "url": "https://www.youtube.com/watch?v=ksIKFeKfh6U",
+        "title": "Nursery Rhymes & Kids Songs | Beach Day, Dance Party | Kids Family",
+        "duration": 871.9,
+        "songs": [
+          "beach-day",
+          "dance-party",
+          "happy-birthday-friend",
+          "please-thank-you",
+          "tidy-up",
+          "five-little-fish",
+          "garden-grow"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "private",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Nursery Rhymes & Kids Songs | Beach Day, Dance Party | Kids Family"
+        },
+        "publishAt": "2026-11-29T12:30:00.000Z",
+        "localized": true
+      }
     }
   },
   "long_cursor_en": 12,
