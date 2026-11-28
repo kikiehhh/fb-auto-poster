@@ -882,5 +882,59 @@
       "status": "PROCESSING_UPLOAD",
       "creator": "ishh"
     }
+  },
+  {
+    "id": 198117,
+    "clip_ids": [
+      198117,
+      47452,
+      370187,
+      27020,
+      55759,
+      12500,
+      337005,
+      5383,
+      198117,
+      47452,
+      370187,
+      27020,
+      55759
+    ],
+    "n_clips": 13,
+    "theme": "sains",
+    "query": "atoms,atomic structure,particles science,molecule,science laboratory,atoms,atoms,atoms",
+    "fact_id": "sains-atom-kosong",
+    "hook": "Kamu pasti nggak tahu, atom yang menyusun tubuhmu… sebagian besar adalah ruang kosong.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "island-mystery.mp3",
+    "vo_duration": 57.29,
+    "timestamp": "2026-11-28T17:35:50+08:00",
+    "caption": "Kamu pasti nggak tahu, atom yang menyusun tubuhmu… sebagian besar adalah ruang kosong.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "Facebook skipped (backfill)"
+    },
+    "facebook_attempted": false,
+    "backfill": true,
+    "facebook_error": "Facebook skipped (backfill)",
+    "youtube": {
+      "ok": true,
+      "video_id": "ZxeGzTVE4Bo",
+      "url": "https://www.youtube.com/shorts/ZxeGzTVE4Bo",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7713153542575654964",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    }
   }
 ]

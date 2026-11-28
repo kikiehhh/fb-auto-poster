@@ -95,6 +95,14 @@
       "screen": "SEPARUH OKSIGEN\nBERASAL DARI LAUT?",
       "source": "llm",
       "at": "2026-11-28T09:11:40+00:00"
+    },
+    {
+      "id": "sains-atom-kosong",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu, atom yang menyusun tubuhmu… sebagian besar adalah ruang kosong.",
+      "screen": "Kamu pasti nggak tahu\natom yang menyusun\ntubuhmu sebagian besar ruang kosong",
+      "source": "fallback",
+      "at": "2026-11-28T09:23:08+00:00"
     }
   ]
 }
