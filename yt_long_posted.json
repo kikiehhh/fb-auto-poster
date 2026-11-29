@@ -228,6 +228,27 @@
       "duration_sec": 788.952,
       "privacy": "public",
       "music": "forest-night.mp3"
+    },
+    {
+      "timestamp": "2026-11-30T02:44:03+08:00",
+      "date_wita": "2026-11-30",
+      "theme": "nature",
+      "topic_id": "7-hewan-kemampuan-sulit-dipercaya",
+      "fact_ids": [
+        "udang-mantis",
+        "kelelawar-ekolokasi",
+        "octopus-camouflage",
+        "lyrebird",
+        "tardigrade",
+        "electric-eel-or-fish",
+        "kupu-kupu-monark-atau-navigasi"
+      ],
+      "title": "Hal yang dilakukan hewan, dan terdengar seperti mustahil",
+      "video_id": "kcNigoDLWQE",
+      "url": "https://www.youtube.com/watch?v=kcNigoDLWQE",
+      "duration_sec": 805.419,
+      "privacy": "public",
+      "music": "when-trees-complain.mp3"
     }
   ]
 }
