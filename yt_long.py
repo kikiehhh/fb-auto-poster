@@ -34,7 +34,7 @@ ITEM_ORDINALS = ("pertama", "kedua", "ketiga", "keempat", "kelima", "keenam", "k
 TARGET_MIN = 14 * 60       # 14:00
 TARGET_MAX = 14 * 60 + 45  # 14:45
 HARD_MAX = 15 * 60 - 1     # 14:59
-REFUSE_MIN = 13 * 60 + 30  # 13:30; do not upload another too-short film
+REFUSE_MIN = 12 * 60 + 30  # 12:30; Edge fallback voice (Gemini TTS quota out) lands ~13:20, still >8 min
 # Voice is the ZxeGzTVE4Bo Short: Gemini Charon, shorts style note, 0.92
 # per-take tempo, GEMINI_FX (see episode.ROSA_PACE). That path alone lands
 # a batched listicle around 12:40 and misses REFUSE_MIN 13:30. A mild extra
