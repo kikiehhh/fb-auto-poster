@@ -207,6 +207,27 @@
       "duration_sec": 837.833,
       "privacy": "public",
       "music": "hidden-truth.mp3"
+    },
+    {
+      "timestamp": "2026-11-29T13:31:00+08:00",
+      "date_wita": "2026-11-29",
+      "theme": "nature",
+      "topic_id": "7-fakta-tubuh-manusia",
+      "fact_ids": [
+        "otak-mengisi-yang-kosong",
+        "usus-dan-mikroba",
+        "kulit-sebagai-organ",
+        "tidur-bukan-istirahat-kosong",
+        "nyeri-sebagai-sinyal",
+        "jantung-otomatis",
+        "ingatan-yang-bisa-berubah"
+      ],
+      "title": "7 Fakta Tubuh Manusia yang Mengejutkan",
+      "video_id": "rHTgZLBHII0",
+      "url": "https://www.youtube.com/watch?v=rHTgZLBHII0",
+      "duration_sec": 788.952,
+      "privacy": "public",
+      "music": "forest-night.mp3"
     }
   ]
 }
