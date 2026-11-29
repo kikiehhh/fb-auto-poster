@@ -342,6 +342,35 @@
         "publishAt": null,
         "localized": false
       }
+    },
+    "2026-11-30": {
+      "long_en": {
+        "id": "vwseEIwA9a0",
+        "url": "https://www.youtube.com/watch?v=vwseEIwA9a0",
+        "title": "Beach Day and more toddler songs — Kids Family",
+        "duration": 879.1,
+        "songs": [
+          "beach-day",
+          "dance-party",
+          "happy-birthday-friend",
+          "please-thank-you",
+          "tidy-up",
+          "five-little-fish",
+          "garden-grow"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "private",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Beach Day and more toddler songs — Kids Family"
+        },
+        "publishAt": "2026-11-30T12:30:00.000Z",
+        "localized": true
+      }
     }
   },
   "long_cursor_en": 12,
