@@ -1,6 +1,6 @@
 {
-  "long_cursor": 18,
-  "short_cursor": 9,
+  "long_cursor": 24,
+  "short_cursor": 10,
   "days": {
     "2026-11-26": {
       "long": {
@@ -294,6 +294,53 @@
         },
         "publishAt": "2026-11-29T12:30:00.000Z",
         "localized": true
+      },
+      "long": {
+        "id": "dZJRNVFatXY",
+        "url": "https://www.youtube.com/watch?v=dZJRNVFatXY",
+        "title": "Lagu Anak Indonesia | Lagu Belajar Angka, Bentuk Bentuk, Pergi ke Pantai | Kids Family",
+        "duration": 771.8,
+        "songs": [
+          "bentuk-bentuk",
+          "ke-pantai",
+          "pesta-dansa",
+          "ulang-tahun-teman",
+          "kata-ajaib",
+          "sayur-enak"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Lagu Anak Indonesia | Lagu Belajar Angka, Bentuk Bentuk, Pergi ke Pantai | Kids Family"
+        },
+        "publishAt": null,
+        "localized": false
+      },
+      "short": {
+        "id": "s0iiWz7sIHs",
+        "url": "https://www.youtube.com/shorts/s0iiWz7sIHs",
+        "title": "Selamat Tidur Bulan | Lagu Tidur Bayi #Shorts",
+        "duration": 49.1,
+        "songs": [
+          "selamat-tidur-bulan"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Selamat Tidur Bulan | Lagu Tidur Bayi #Shorts"
+        },
+        "publishAt": null,
+        "localized": false
       }
     }
   },
