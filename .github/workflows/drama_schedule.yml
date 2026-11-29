@@ -23,6 +23,10 @@ on:
     - cron: "20 12 * * *"
     - cron: "20 13 * * *"
     - cron: "20 14 * * *"
+    - cron: "20 3 * * *"    # 11:20 WITA late-morning catch-up (06:00 if morning crons were late)
+    - cron: "20 7 * * *"    # 15:20 WITA afternoon catch-up
+    - cron: "20 15 * * *"   # 23:20 WITA late-evening catch-up
+    - cron: "20 16 * * *"   # 00:20 WITA overnight catch-up
   workflow_dispatch:
     inputs:
       task:
