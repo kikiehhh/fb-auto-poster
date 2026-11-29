@@ -127,6 +127,14 @@
       "screen": "PETIR LEBIH PANAS\nDARI MATAHARI?",
       "source": "llm",
       "at": "2026-11-29T08:49:12+00:00"
+    },
+    {
+      "id": "nature-platipus",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau hewan aneh ini bisa berburu mangsa dalam keadaan tertutup.",
+      "screen": "HEWAN DIRAKIT DARI\nBERBAGAI MAKHLUK?",
+      "source": "llm",
+      "at": "2026-11-29T21:42:46+00:00"
     }
   ]
 }

@@ -1112,5 +1112,61 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 263034,
+    "clip_ids": [
+      263034,
+      245991,
+      1287,
+      385696,
+      171604,
+      263034,
+      245991,
+      1287,
+      385696,
+      171604,
+      263034,
+      245991,
+      1287
+    ],
+    "n_clips": 13,
+    "theme": "nature",
+    "query": "platypus,platypus swimming,platypus underwater,australian animal,river mammal,platypus swimming,platypus swimming,platypus swimming",
+    "fact_id": "nature-platipus",
+    "hook": "Kamu pasti nggak tahu kalau hewan aneh ini bisa berburu mangsa dalam keadaan tertutup.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Hewan apa lagi yang bikin bingung? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "when-trees-complain.mp3",
+    "vo_duration": 53.48,
+    "timestamp": "2026-11-30T06:00:25+08:00",
+    "caption": "Kamu pasti nggak tahu kalau hewan aneh ini bisa berburu mangsa dalam keadaan tertutup.\n\nFollow, like, dan komen. Hewan apa lagi yang bikin bingung? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A7rcECvbDPleNwQ85_WT8xR\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A7rcECvbDPleNwQ85_WT8xR\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "_fnBuIMKKJA",
+      "url": "https://www.youtube.com/shorts/_fnBuIMKKJA",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal init unggahan TikTok: The chunk size is invalid",
+      "privacy": "SELF_ONLY"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
