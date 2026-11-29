@@ -119,6 +119,14 @@
       "screen": "CINCIN SATURNUS\nSANGAT TIPIS",
       "source": "llm",
       "at": "2026-11-28T21:42:08+00:00"
+    },
+    {
+      "id": "sains-petir-matahari",
+      "style": "question",
+      "spoken": "Tahu nggak kalau suhu sambaran petir ternyata jauh lebih panas dari permukaan Matahari?",
+      "screen": "PETIR LEBIH PANAS\nDARI MATAHARI?",
+      "source": "llm",
+      "at": "2026-11-29T08:49:12+00:00"
     }
   ]
 }

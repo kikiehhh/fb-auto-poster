@@ -1054,5 +1054,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 9451,
+    "clip_ids": [
+      9451,
+      283428,
+      176918,
+      10851,
+      305,
+      28067,
+      304,
+      41713,
+      9451,
+      283428,
+      176918,
+      10851,
+      305
+    ],
+    "n_clips": 13,
+    "theme": "sains",
+    "query": "lightning,lightning night,thunderstorm,lightning bolt,storm clouds,lightning,lightning,lightning",
+    "fact_id": "sains-petir-matahari",
+    "hook": "Tahu nggak kalau suhu sambaran petir ternyata jauh lebih panas dari permukaan Matahari?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "ambient-anxiety.mp3",
+    "vo_duration": 57.22,
+    "timestamp": "2026-11-29T17:01:12+08:00",
+    "caption": "Tahu nggak kalau suhu sambaran petir ternyata jauh lebih panas dari permukaan Matahari?\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AgbW4Px8uvSiPE-C9PZZymH\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AgbW4Px8uvSiPE-C9PZZymH\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "V4s_RGyIPLc",
+      "url": "https://www.youtube.com/shorts/V4s_RGyIPLc",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7713515885301876737",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
