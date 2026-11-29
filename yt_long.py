@@ -21,7 +21,9 @@ from pathlib import Path
 
 import episode
 import hook_gen
+import human_outro
 import post_one
+import title_pool
 import youtube_upload
 
 BASE = Path(__file__).resolve().parent
@@ -1223,15 +1225,16 @@ def mux_long(video: Path, voice: Path, music: Path, srt: Path, dest: Path, font:
         shutil.rmtree(work, ignore_errors=True)
 
 
-def enforce_duration(video: Path) -> float:
+def enforce_duration(video: Path, cap: float | None = None) -> float:
+    limit = HARD_MAX if cap is None else cap
     dur = episode.ffprobe_duration(video)
-    if dur <= HARD_MAX:
+    if dur <= limit:
         return dur
-    log("WARN", f"Video {dur:.1f}s exceeds 15:00; trimming to {HARD_MAX}s")
+    log("WARN", f"Video {dur:.1f}s exceeds {limit:.1f}s cap; trimming")
     trimmed = video.with_name(video.stem + "_trim.mp4")
     episode._run_ffmpeg([
         "ffmpeg", "-y", "-i", str(video),
-        "-t", f"{HARD_MAX:.3f}",
+        "-t", f"{limit:.3f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
         "-c:a", "aac", "-b:a", "160k",
         "-movflags", "+faststart",
@@ -1244,11 +1247,156 @@ def enforce_duration(video: Path) -> float:
     return dur
 
 
-def build_title(topic: dict) -> str:
-    """YouTube title is the listicle theme only — no 'Rahasia Dunia:' prefix."""
-    title = youtube_upload.strip_channel_title_prefix(str(topic.get("title") or "").strip())
-    title = title or "7 Fakta yang Jarang Disadari"
-    return title[:100]
+def _recent_long_titles(data: dict | None = None) -> list[str]:
+    data = data if data is not None else load_long_posted()
+    return title_pool.recent_from_records(data.get("videos") or [], key="title")
+
+
+def build_title(topic: dict, recent: list[str] | None = None, seed: str = "") -> str:
+    """Pick a YouTube title from the topic's rotating shape pool.
+
+    No 'Rahasia Dunia:' prefix. Avoids repeating the same template three times
+    in a row (the old bank leaned on '7 ... yang ...').
+    """
+    canonical = youtube_upload.strip_channel_title_prefix(str(topic.get("title") or "").strip())
+    variants = list(topic.get("title_variants") or [])
+    if canonical and not any(str(v.get("title") if isinstance(v, dict) else v).strip() == canonical for v in variants):
+        variants = [{"title": canonical}] + variants
+    if not variants:
+        variants = [{"title": canonical or "Fakta yang Jarang Disadari"}]
+    chosen = title_pool.choose_variant(variants, recent or [], seed=seed or str(topic.get("id") or canonical))
+    topic["chosen_title"] = chosen["title"]
+    topic["thumb_text"] = chosen.get("thumb") or title_pool._default_thumb(chosen["title"])
+    topic["title_shape"] = chosen.get("shape")
+    return chosen["title"][:100]
+
+
+def _long_thumb_font(size: int, serif: bool) -> "object":
+    from PIL import ImageFont
+    roots = [
+        BASE / "fonts" / "EBGaramond.ttf",
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ]
+    sans = [
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+        BASE / "fonts" / "EBGaramond.ttf",
+    ]
+    for cand in (roots if serif else sans):
+        if cand.is_file():
+            try:
+                return ImageFont.truetype(str(cand), size)
+            except OSError:
+                continue
+    return ImageFont.load_default()
+
+
+def make_long_thumbnail(topic: dict, title: str, dest: Path, seed: str = "") -> Path:
+    """1280x720 typographic thumbnail with a rotating layout and font."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+    W, H = 1280, 720
+    layout = title_pool.choose_layout(seed or str(topic.get("id") or title), n=4)
+    topic["thumb_layout"] = layout
+    thumb_text = str(topic.get("thumb_text") or title_pool._default_thumb(title))
+    # Atmospheric dark background; no stock photo so the type stays readable.
+    bg = Image.new("RGB", (W, H), (12, 16, 28))
+    d = ImageDraw.Draw(bg, "RGBA")
+    palettes = [
+        ((18, 22, 38), (120, 80, 30), (255, 214, 90)),
+        ((10, 18, 28), (30, 70, 110), (235, 240, 255)),
+        ((20, 12, 16), (110, 40, 40), (255, 220, 170)),
+        ((16, 24, 20), (30, 90, 70), (200, 255, 210)),
+    ]
+    dark, mid, accent = palettes[layout]
+    for y in range(H):
+        t = y / max(H - 1, 1)
+        col = tuple(int(dark[i] * (1 - t) + mid[i] * t * 0.45) for i in range(3))
+        d.line([(0, y), (W, y)], fill=col)
+    # Soft vignette + a faint circle so layouts don't look like a flat card.
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    od.ellipse([-200, 200, 700, 1100], fill=(*mid, 50))
+    od.ellipse([700, -200, 1600, 700], fill=(*accent, 28))
+    bg = Image.alpha_composite(bg.convert("RGBA"), overlay.filter(ImageFilter.GaussianBlur(40))).convert("RGB")
+    d = ImageDraw.Draw(bg)
+
+    def wrapped(text: str, font, max_w: int) -> list[str]:
+        words = text.split()
+        lines, cur = [], ""
+        for w in words:
+            trial = (cur + " " + w).strip()
+            if d.textlength(trial, font=font) <= max_w or not cur:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = w
+        if cur:
+            lines.append(cur)
+        return lines[:3] or [text]
+
+    serif = layout in (0, 2)
+    channel = "RAHASIA DUNIA"
+    small = _long_thumb_font(36, serif=True)
+    if layout == 0:
+        font = _long_thumb_font(92 if len(thumb_text) < 22 else 76, serif=True)
+        lines = wrapped(thumb_text, font, W - 160)
+        d.rounded_rectangle([40, 36, 40 + 340, 100], radius=16, fill=(255, 214, 90), outline=(20, 14, 18), width=3)
+        d.text((210, 68), channel, font=small, fill=(20, 14, 18), anchor="mm")
+        y = (H - len(lines) * 100) // 2 + 20
+        for line in lines:
+            d.text((W / 2 + 3, y + 4), line, font=font, fill=(0, 0, 0), anchor="mt")
+            d.text((W / 2, y), line, font=font, fill=accent, anchor="mt")
+            y += 100
+    elif layout == 1:
+        d.rectangle([0, 0, int(W * 0.58), H], fill=(8, 12, 20))
+        font = _long_thumb_font(68 if len(thumb_text) < 24 else 56, serif=False)
+        lines = wrapped(thumb_text, font, int(W * 0.50) - 60)
+        d.text((48, 48), channel, font=small, fill=accent, anchor="lt")
+        y = 160
+        for line in lines:
+            d.text((48, y), line, font=font, fill=(245, 245, 245), anchor="lt")
+            y += 84
+    elif layout == 2:
+        d.rectangle([0, H - 230, W, H], fill=(10, 10, 16))
+        font = _long_thumb_font(72 if len(thumb_text) < 24 else 58, serif=True)
+        lines = wrapped(thumb_text, font, W - 120)
+        pill_w = 360
+        d.rounded_rectangle([W - pill_w - 40, 36, W - 40, 100], radius=18, fill=(20, 14, 18), outline=accent, width=3)
+        d.text((W - 40 - pill_w / 2, 68), channel, font=small, fill=accent, anchor="mm")
+        y = H - 210
+        for line in lines:
+            d.text((W / 2, y), line, font=font, fill=(255, 255, 255), anchor="mt")
+            y += 90
+    else:
+        font = _long_thumb_font(84 if len(thumb_text) < 22 else 66, serif=False)
+        lines = wrapped(thumb_text, font, W - 180)
+        d.text((W / 2, 48), channel, font=small, fill=accent, anchor="mt")
+        y = 150
+        for i, line in enumerate(lines):
+            fill = accent if i == len(lines) - 1 else (245, 245, 245)
+            d.text((W / 2 + 3, y + 4), line, font=font, fill=(0, 0, 0), anchor="mt")
+            d.text((W / 2, y), line, font=font, fill=fill, anchor="mt")
+            y += 100
+
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    bg.save(dest, quality=92)
+    return dest
+
+
+def append_human_outro(video: Path) -> float:
+    """Add the owner's real cat-outro after the Charon CTA and logo sign-off."""
+    reserved = human_outro.reserved_seconds(BASE)
+    cap = max(60.0, (15 * 60 - 0.4) - reserved)
+    enforce_duration(video, cap=cap)
+    log("INFO", f"Appending human outro after existing ending (reserved={reserved:.1f}s)")
+    human_outro.append_outro(video, video, base=BASE)
+    dur = episode.ffprobe_duration(video)
+    if dur >= 15 * 60:
+        raise post_one.PostError(f"Duration {dur:.1f}s after human outro exceeds 15:00")
+    return dur
 
 
 def build_description(topic: dict) -> tuple[str, list[str]]:
@@ -1501,8 +1649,8 @@ def main(argv: list[str] | None = None) -> int:
         used = used_topic_ids(data)
         topic = pick_listicle(used, getattr(args, "topic", None))
         theme = str(topic.get("music") or "mystery")
-        title = build_title(topic)
-        log("INFO", f"Long-form topic={topic.get('id')} title={title} music={theme}")
+        title = build_title(topic, recent=_recent_long_titles(data), seed=f"{today_wita()}:{topic.get('id')}")
+        log("INFO", f"Long-form topic={topic.get('id')} title={title} shape={topic.get('title_shape')} music={theme}")
         voice, srt, timeline, vo_dur = render_topic_for_duration(topic, work)
         chosen = list(topic.get("items") or [])
         used_ids = [str(it.get("id") or "") for it in chosen if isinstance(it, dict)]
@@ -1527,7 +1675,7 @@ def main(argv: list[str] | None = None) -> int:
         dest = Path(args.output).expanduser().resolve() if args.output else work / "yt_long.mp4"
         dest.parent.mkdir(parents=True, exist_ok=True)
         mux_long(picture, voice, music, srt, dest, font, overlays={"hook_info": topic.get("hook_info") or {}})
-        duration = enforce_duration(dest)
+        duration = append_human_outro(dest)
         print(f"DURATION={duration:.3f}", flush=True)
         print(f"THEME={theme}", flush=True)
         print(f"FACT_IDS={','.join(used_ids)}", flush=True)
@@ -1540,12 +1688,22 @@ def main(argv: list[str] | None = None) -> int:
         description, tags = build_description(topic)
         print(f"YT_TITLE={title}", flush=True)
         print(f"TOPIC_ID={topic.get('id')}", flush=True)
+        thumb_path = dest.with_name(dest.stem + "_thumb.jpg")
+        try:
+            make_long_thumbnail(topic, title, thumb_path, seed=f"{today_wita()}:{topic.get('id')}")
+            print(f"THUMB_PATH={thumb_path}", flush=True)
+            print(f"THUMB_LAYOUT={topic.get('thumb_layout')}", flush=True)
+        except Exception as exc:  # noqa: BLE001
+            log("WARN", f"Long-form thumbnail skipped: {exc}")
+            thumb_path = None
         if args.dry_run:
             log("INFO", "Dry-run: not uploading to YouTube")
             print("DRY_RUN=1", flush=True)
             return 0
 
-        result = youtube_upload.publish_youtube_long(BASE, dest, title, description, tags=tags)
+        result = youtube_upload.publish_youtube_long(
+            BASE, dest, title, description, tags=tags, thumbnail=thumb_path,
+        )
         if not result.get("ok"):
             log("ERROR", f"YouTube long upload failed: {result.get('error') or result}")
             print(f"YT_OK=0", flush=True)

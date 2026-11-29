@@ -22,9 +22,11 @@ from pathlib import Path
 
 import numpy as np
 
+import human_outro
 import kids_audio as ka
 import kids_video2 as kv
 import kids_global as kg
+import title_pool
 from kids_songs import SONGS
 from kids_songs_en import SONGS_EN
 
@@ -422,23 +424,45 @@ def assemble(kind: str, picks: list[tuple[dict, int, int]], out_dir: Path, lang:
     t0 = time.time()
     kv.render_video(W, H, fps, lang, segments, total, env, wav, out, progress=log)
     log(f"{kind}/{lang}: encoded in {time.time() - t0:.0f}s -> {out} ({out.stat().st_size / 1e6:.1f} MB)")
+    if long:
+        # After the bye chant: owner's real handheld outro. Never on Shorts.
+        reserved = human_outro.reserved_seconds(BASE)
+        if total + reserved >= 15 * 60 - 0.4:
+            raise RuntimeError(f"Long video {total:.1f}s leaves no room for the human outro")
+        human_outro.append_outro(out, out, base=BASE)
+        total = human_outro.duration(out)
+        log(f"{kind}/{lang}: human outro appended, now {total:.1f}s")
     thumb = None
     if long:
         thumb = out_dir / f"kids_{kind}_{lang}_thumb.jpg"
-        kv.make_thumbnail(picks[0][0]["theme"], picks[0][0]["title"], lang, thumb)
+        kv.make_thumbnail(picks[0][0]["theme"], picks[0][0]["title"], lang, thumb,
+                          layout=title_pool.choose_layout(f"{lang}:{picks[0][0]['title']}", n=3))
     return {"path": out, "duration": total, "segments": segments, "stats": stats, "sung": sung, "thumb": thumb}
 
 
 CREDIT = "Vocal: Chiaki (DiffSinger voicebank, https://chiaki.ch)"
 
 
+def _recent_kids_long_titles(lang: str) -> list[str]:
+    st = load_state()
+    recs = []
+    days = st.get("days") or {}
+    for day in sorted(days):
+        row = days[day] if isinstance(days[day], dict) else {}
+        key = "long" if lang == "id" else "long_en"
+        item = row.get(key) or {}
+        if isinstance(item, dict) and item.get("title"):
+            recs.append({"title": item["title"]})
+    return title_pool.recent_from_records(recs, key="title")
+
+
 def _long_title(picks, lang: str) -> str:
-    """Honest title under 100 chars, front-loaded with parent search terms that match the songs."""
+    """Honest title under 100 chars, rotating the shape so it is not always 'X | Y | Kids Family'."""
     songs = [s for s, _, _ in picks]
     titles = [s["title"] for s in songs]
     keys = set(playlist_keys_for(songs, lang))
+    named = []
     if lang == "id":
-        head = "Lagu Anak Indonesia"
         hooks = []
         if "kebiasaan" in keys and any("sikat" in _song_blob(s) or "brush" in _song_blob(s) for s in songs):
             hooks.append("Lagu Sikat Gigi Anak")
@@ -446,12 +470,16 @@ def _long_title(picks, lang: str) -> str:
             hooks.append("Lagu Tidur Bayi")
         if "belajar" in keys:
             hooks.append("Lagu Belajar Angka")
-        # Keep at least one real song title so the headline stays specific and honest.
         named = [t for t in titles if t.lower() not in {h.lower() for h in hooks}][:2]
-        mid = ", ".join((hooks + named)[:3])
-        title = f"{head} | {mid} | Kids Family" if mid else f"{head} | Kids Family"
+        mid = ", ".join((hooks + named)[:3]) or "Lagu Anak Ceria"
+        lead = hooks[0] if hooks else (named[0] if named else "Lagu Anak")
+        variants = [
+            {"title": f"Lagu Anak Indonesia | {mid} | Kids Family", "shape": "pipe"},
+            {"title": f"Nyanyi Bareng Loki, Naila, dan Syssi: {mid}", "shape": "nyanyi"},
+            {"title": f"Kumpulan Lagu Anak Ceria: {mid}", "shape": "kumpulan"},
+            {"title": f"{lead} dan lagu anak lainnya — Kids Family", "shape": "plain"},
+        ]
     else:
-        head = "Nursery Rhymes & Kids Songs"
         hooks = []
         if "habits" in keys and any("brush" in _song_blob(s) or "sikat" in _song_blob(s) for s in songs):
             hooks.append("Brush Teeth Song")
@@ -460,11 +488,23 @@ def _long_title(picks, lang: str) -> str:
         if "learning" in keys:
             hooks.append("Toddler Songs")
         named = [t for t in titles if t.lower() not in {h.lower() for h in hooks}][:2]
-        mid = ", ".join((hooks + named)[:3])
-        title = f"{head} | {mid} | Kids Family" if mid else f"{head} | Kids Family"
-    if len(title) > 100:
-        title = title[:97].rsplit(" ", 1)[0] + "…"
-    return title
+        mid = ", ".join((hooks + named)[:3]) or "Kids Songs"
+        lead = hooks[0] if hooks else (named[0] if named else "Kids Songs")
+        variants = [
+            {"title": f"Nursery Rhymes & Kids Songs | {mid} | Kids Family", "shape": "pipe"},
+            {"title": f"Sing Along with Loki, Naila & Syssi: {mid}", "shape": "nyanyi"},
+            {"title": f"Kids Songs for Morning and Bedtime: {mid}", "shape": "kumpulan"},
+            {"title": f"{lead} and more toddler songs — Kids Family", "shape": "plain"},
+        ]
+    # Keep every candidate honest and under 100 chars.
+    trimmed = []
+    for row in variants:
+        title = row["title"]
+        if len(title) > 100:
+            title = title[:97].rsplit(" ", 1)[0] + "…"
+        trimmed.append({"title": title, "shape": row["shape"]})
+    seed = f"{lang}:" + ",".join(s["id"] for s in songs)
+    return title_pool.choose_title(trimmed, _recent_kids_long_titles(lang), seed=seed)
 
 
 def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:

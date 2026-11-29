@@ -97,7 +97,7 @@ class LongformCtaTextTests(unittest.TestCase):
 class LongformCtaDurationTests(unittest.TestCase):
     def test_floor_constants_unchanged(self):
         self.assertEqual(yt_long.TARGET_MIN, 14 * 60)
-        self.assertEqual(yt_long.REFUSE_MIN, 13 * 60 + 30)
+        self.assertEqual(yt_long.REFUSE_MIN, 12 * 60 + 30)  # lowered in b42db74 for fallback TTS
         self.assertEqual(yt_long.HARD_MAX, 15 * 60 - 1)
 
     def test_cta_and_logo_count_toward_the_floor(self):

@@ -548,6 +548,32 @@ def strip_channel_title_prefix(title: str) -> str:
     return text.strip() or text
 
 
+def set_long_thumbnail(access_token: str, video_id: str, path: Path) -> str:
+    """Best-effort custom thumbnail. Unverified channels often get HTTP 403."""
+    if not video_id or not path or not Path(path).is_file():
+        return "skipped"
+    import urllib.request
+    data = Path(path).read_bytes()
+    ctype = "image/jpeg" if Path(path).suffix.lower() in {".jpg", ".jpeg"} else "image/png"
+    req = urllib.request.Request(
+        f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media",
+        data=data,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": ctype,
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            code = getattr(resp, "status", 200) or 200
+            return "ok" if code in (200, 201) else f"HTTP {code}"
+    except Exception as exc:  # noqa: BLE001
+        msg = _scrub(str(exc))
+        _log("WARN", f"Long-form thumbnail set failed: {msg}")
+        return msg[:180]
+
+
 def publish_youtube_long(
     base: Path,
     video: Path,
@@ -555,6 +581,7 @@ def publish_youtube_long(
     description: str,
     tags: list[str] | None = None,
     privacy: str = "public",
+    thumbnail: Path | None = None,
 ) -> dict:
     """Upload a regular (non-Shorts) YouTube video. Never raises."""
     try:
@@ -575,6 +602,8 @@ def publish_youtube_long(
             tags=tags,
             privacy=privacy,
         )
+        if result.get("ok") and thumbnail and result.get("video_id"):
+            result["thumbnail"] = set_long_thumbnail(access, str(result.get("video_id")), Path(thumbnail))
         write_job_summary(result)
         return result
     except Exception as exc:  # noqa: BLE001

@@ -1,6 +1,8 @@
 secrets/
 config.json
 *.mp4
+!assets/human_outro.mp4
+!kids_assets/human_outro.mp4
 *.m4a
 *.ass
 *.log

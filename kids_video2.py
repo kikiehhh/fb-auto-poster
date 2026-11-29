@@ -522,37 +522,76 @@ def render_video(W, H, fps, lang, segments, total, env, audio_wav: Path, out: Pa
         pass
 
 
-def make_thumbnail(theme: str, title: str, lang: str, out: Path) -> Path:
-    """1280x720 thumbnail: scene, the three friends singing, big colorful title."""
+def _thumb_font(size: int, layout: int = 0) -> ImageFont.FreeTypeFont:
+    if layout == 2:
+        for cand in (
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+            Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+            FONT,
+        ):
+            if Path(cand).is_file():
+                try:
+                    return ImageFont.truetype(str(cand), size)
+                except OSError:
+                    continue
+    return _font(size)
+
+
+def make_thumbnail(theme: str, title: str, lang: str, out: Path, layout: int = 0) -> Path:
+    """1280x720 thumbnail: scene, the three friends, rotating layout/font."""
     W, H = 1280, 720
+    layout = int(layout) % 3
     cart = Cartoon(W, H, 24, lang)
     bg = cart.bg(theme)
     f = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H)).convert("RGBA")
     f = Image.blend(f, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.08)
     big = {"bear": 0.74, "bunny": 0.80, "chick": 0.64}
-    xs = {"bear": 0.18, "bunny": 0.5, "chick": 0.82}
+    if layout == 1:
+        xs = {"bear": 0.14, "bunny": 0.38, "chick": 0.26}
+        y_base = 1.05
+    elif layout == 2:
+        xs = {"bear": 0.20, "bunny": 0.50, "chick": 0.80}
+        y_base = 0.92
+    else:
+        xs = {"bear": 0.18, "bunny": 0.5, "chick": 0.82}
+        y_base = 1.03
     for j, n in enumerate(("bear", "chick", "bunny")):
-        rig = kr.Rig(n, H * big[n])
+        rig = kr.Rig(n, H * big[n] * (0.92 if layout == 1 else 1.0))
         pz = kr.pose_for(rig, "wave" if n != "bunny" else "dance", 0.35 + j * 0.2, 0.6, j, 1.0)
         can, (ax, ay) = rig.render(pz, 4, 0, False, _face)
         can = can.rotate({"bear": 5, "bunny": 0, "chick": -5}[n], resample=Image.BICUBIC, center=(ax, ay))
         sh = Image.new("RGBA", can.size, (0, 0, 0, 0))
         sh.putalpha(can.getchannel("A").point(lambda v: v * 0.35))
         sh = sh.filter(ImageFilter.GaussianBlur(10))
-        x, y = int(xs[n] * W - ax), int(H * 1.03 - ay)
+        x, y = int(xs[n] * W - ax), int(H * y_base - ay)
         f.paste(sh, (x + 10, y + 12), sh)
         f.paste(can, (x, y), can)
-    # title band
-    font = _font(118 if len(title) <= 14 else 92)
+
+    font = _thumb_font(118 if len(title) <= 14 else 92, layout)
+    if layout == 1:
+        font = _thumb_font(78 if len(title) <= 18 else 64, layout)
+    elif layout == 2:
+        font = _thumb_font(86 if len(title) <= 18 else 70, layout)
     words = title.split()
-    rows, sp = cart.layout(words, font, int(W * 0.92))
+    max_w = int(W * (0.44 if layout == 1 else 0.92))
+    rows, sp = cart.layout(words, font, max_w)
     lh = int(font.size * 1.05)
     d = ImageDraw.Draw(f)
     ci = 0
-    y = 18
+    if layout == 2:
+        band = Image.new("RGBA", (W, 220), (20, 20, 30, 150))
+        f.alpha_composite(band, (0, H - 220))
+        y = H - 200
+        x_origin_center = True
+    elif layout == 1:
+        y = 36
+        x_origin_center = False
+    else:
+        y = 18
+        x_origin_center = True
     for row in rows[:2]:
         tw = sum(font.getlength(words[i]) for i in row) + sp * (len(row) - 1)
-        x = (W - tw) / 2
+        x = (W - tw) / 2 if x_origin_center else int(W * 0.50)
         for i in row:
             for ch in words[i]:
                 d.text((x + 6, y + 8), ch, font=font, fill=(0, 0, 0, 90), stroke_width=12, stroke_fill=(0, 0, 0, 90))
@@ -562,6 +601,12 @@ def make_thumbnail(theme: str, title: str, lang: str, out: Path) -> Path:
             x += sp
         y += lh
     lg = circle_logo(150)
-    f.alpha_composite(lg, (W - 165, H - 165))
+    if layout == 1:
+        f.alpha_composite(lg, (W - 165, 20))
+    elif layout == 2:
+        f.alpha_composite(lg, (20, 20))
+    else:
+        f.alpha_composite(lg, (W - 165, H - 165))
     f.convert("RGB").save(out, quality=90)
     return out
+
