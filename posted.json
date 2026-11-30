@@ -1168,5 +1168,65 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 244020,
+    "clip_ids": [
+      244020,
+      230496,
+      230494,
+      230495,
+      230493,
+      372787,
+      43348,
+      383293,
+      244020,
+      230496,
+      230494,
+      230495,
+      230493,
+      372787,
+      43348,
+      383293,
+      244020
+    ],
+    "n_clips": 17,
+    "theme": "mystery",
+    "query": "fallen trees,forest destruction,meteor,taiga forest,fallen trees,meteor sky,fallen trees,fallen trees",
+    "fact_id": "mystery-tunguska",
+    "hook": "Ilmuwan sampai saat ini masih meneliti ledakan di Siberia yang meratakan hutan tanpa kawah.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Menurut kamu karena apa? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "hidden-truth.mp3",
+    "vo_duration": 72.54,
+    "timestamp": "2026-11-30T18:11:12+08:00",
+    "caption": "Ilmuwan sampai saat ini masih meneliti ledakan di Siberia yang meratakan hutan tanpa kawah.\n\nFollow, like, dan komen. Menurut kamu karena apa? Tulis di komentar!\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ATf5uhsDkrUpc41FSVicS_1\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ATf5uhsDkrUpc41FSVicS_1\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "lq2ZVfuqDS4",
+      "url": "https://www.youtube.com/shorts/lq2ZVfuqDS4",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal init unggahan TikTok: The chunk size is invalid",
+      "privacy": "SELF_ONLY"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

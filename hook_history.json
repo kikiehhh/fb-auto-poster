@@ -135,6 +135,14 @@
       "screen": "HEWAN DIRAKIT DARI\nBERBAGAI MAKHLUK?",
       "source": "llm",
       "at": "2026-11-29T21:42:46+00:00"
+    },
+    {
+      "id": "mystery-tunguska",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan sampai saat ini masih meneliti ledakan di Siberia yang meratakan hutan tanpa kawah.",
+      "screen": "HUTAN ROBOH\nTANPA KAWAH",
+      "source": "llm",
+      "at": "2026-11-30T09:53:11+00:00"
     }
   ]
 }
