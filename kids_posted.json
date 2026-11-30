@@ -1,6 +1,6 @@
 {
-  "long_cursor": 24,
-  "short_cursor": 10,
+  "long_cursor": 30,
+  "short_cursor": 11,
   "days": {
     "2026-11-26": {
       "long": {
@@ -370,6 +370,53 @@
         },
         "publishAt": "2026-11-30T12:30:00.000Z",
         "localized": true
+      },
+      "long": {
+        "id": "wxt-q5lR7Uo",
+        "url": "https://www.youtube.com/watch?v=wxt-q5lR7Uo",
+        "title": "Lagu Tidur Bayi dan lagu anak lainnya — Kids Family",
+        "duration": 853.7,
+        "songs": [
+          "menanam-biji",
+          "dokter-baik",
+          "tidur-nyenyak",
+          "huruf-abc",
+          "anggota-tubuh",
+          "taman-bermain"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Lagu Tidur Bayi dan lagu anak lainnya — Kids Family"
+        },
+        "publishAt": null,
+        "localized": false
+      },
+      "short": {
+        "id": "ymNHTKDc_co",
+        "url": "https://www.youtube.com/shorts/ymNHTKDc_co",
+        "title": "Ikan di Laut Biru | Lagu Anak Indonesia #Shorts",
+        "duration": 41.1,
+        "songs": [
+          "ikan-laut-biru"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Ikan di Laut Biru | Lagu Anak Indonesia #Shorts"
+        },
+        "publishAt": null,
+        "localized": false
       }
     }
   },
