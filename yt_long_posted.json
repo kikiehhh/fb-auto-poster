@@ -249,6 +249,27 @@
       "duration_sec": 805.419,
       "privacy": "public",
       "music": "when-trees-complain.mp3"
+    },
+    {
+      "timestamp": "2026-12-01T18:35:14+08:00",
+      "date_wita": "2026-12-01",
+      "theme": "ocean",
+      "topic_id": "7-misteri-laut-dalam",
+      "fact_ids": [
+        "zona-hadal",
+        "suara-laut-yang-belum-jelas",
+        "cumi-raksasa",
+        "ventilasi-hidrotermal",
+        "bioluminesensi",
+        "lautan-yang-belum-dipetakan",
+        "kehidupan-di-tekanan-ganas"
+      ],
+      "title": "Kenapa laut dalam masih banyak yang gelap bagi kita?",
+      "video_id": "cx5EQ2Gl_eY",
+      "url": "https://www.youtube.com/watch?v=cx5EQ2Gl_eY",
+      "duration_sec": 807.609,
+      "privacy": "public",
+      "music": "aquatic-city-vanished.mp3"
     }
   ]
 }
