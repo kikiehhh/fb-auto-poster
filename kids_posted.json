@@ -1,6 +1,6 @@
 {
-  "long_cursor": 36,
-  "short_cursor": 12,
+  "long_cursor": 42,
+  "short_cursor": 13,
   "days": {
     "2026-11-26": {
       "long": {
@@ -490,6 +490,55 @@
           "rejection": null,
           "duration": "P0D",
           "title": "Tepuk Tangan Gembira | Lagu Anak Indonesia #Shorts"
+        },
+        "publishAt": null,
+        "localized": false
+      }
+    },
+    "2026-12-02": {
+      "long": {
+        "id": "1Bl6uj7ZKDg",
+        "url": "https://www.youtube.com/watch?v=1Bl6uj7ZKDg",
+        "title": "Lagu Sikat Gigi Anak dan lagu anak lainnya — Kids Family",
+        "duration": 835.7,
+        "songs": [
+          "empat-musim",
+          "perahu-kecil",
+          "lawan-kata",
+          "bulan-dan-aku",
+          "pagi-ceria",
+          "sikat-gigi"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Lagu Sikat Gigi Anak dan lagu anak lainnya — Kids Family"
+        },
+        "publishAt": null,
+        "localized": false
+      },
+      "short": {
+        "id": "muWIVzRliTI",
+        "url": "https://www.youtube.com/shorts/muWIVzRliTI",
+        "title": "Cuci Tangan Pakai Sabun | Lagu Anak Indonesia #Shorts",
+        "duration": 40.0,
+        "songs": [
+          "cuci-tangan"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Cuci Tangan Pakai Sabun | Lagu Anak Indonesia #Shorts"
         },
         "publishAt": null,
         "localized": false
