@@ -151,6 +151,14 @@
       "screen": "WAJAH BULAN\nTERKUNCI",
       "source": "llm",
       "at": "2026-12-01T00:21:42+00:00"
+    },
+    {
+      "id": "sains-gps-waktu",
+      "style": "question",
+      "spoken": "Pernahkah kamu bertanya, bagaimana ponselmu bisa tahu posisi dengan setepat itu?",
+      "screen": "BAGAIMANA GPS TAHU POSISIMU?\nWAKTU DI ORBIT BERBEDA",
+      "source": "llm",
+      "at": "2026-12-01T11:12:18+00:00"
     }
   ]
 }
