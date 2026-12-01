@@ -143,6 +143,14 @@
       "screen": "HUTAN ROBOH\nTANPA KAWAH",
       "source": "llm",
       "at": "2026-11-30T09:53:11+00:00"
+    },
+    {
+      "id": "space-bulan-wajah-sama",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau wajah Bulan yang kita lihat ternyata terkunci.",
+      "screen": "WAJAH BULAN\nTERKUNCI",
+      "source": "llm",
+      "at": "2026-12-01T00:21:42+00:00"
     }
   ]
 }

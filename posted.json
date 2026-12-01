@@ -1228,5 +1228,65 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 326963,
+    "clip_ids": [
+      326963,
+      155895,
+      11721,
+      7093,
+      8972,
+      8983,
+      8979,
+      143019,
+      326963,
+      155895,
+      11721,
+      7093,
+      8972,
+      8983,
+      8979
+    ],
+    "n_clips": 15,
+    "theme": "space",
+    "query": "full moon,moon surface,crescent moon,night sky moon,moon crater,moon night,full moon,full moon",
+    "fact_id": "space-bulan-wajah-sama",
+    "hook": "Kamu pasti nggak tahu kalau wajah Bulan yang kita lihat ternyata terkunci.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "space-explorers.mp3",
+    "vo_duration": 58.79,
+    "timestamp": "2026-12-01T08:32:18+08:00",
+    "caption": "Kamu pasti nggak tahu kalau wajah Bulan yang kita lihat ternyata terkunci.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AEeXByTWSu7jFj9zpeix24B\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AEeXByTWSu7jFj9zpeix24B\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "d2OiKYFGRpc",
+      "url": "https://www.youtube.com/shorts/d2OiKYFGRpc",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7714126852570368001",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
