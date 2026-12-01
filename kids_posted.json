@@ -1,6 +1,6 @@
 {
-  "long_cursor": 30,
-  "short_cursor": 11,
+  "long_cursor": 36,
+  "short_cursor": 12,
   "days": {
     "2026-11-26": {
       "long": {
@@ -446,6 +446,53 @@
         },
         "publishAt": "2026-12-01T12:30:00.000Z",
         "localized": true
+      },
+      "long": {
+        "id": "Gz1iR5l-BkQ",
+        "url": "https://www.youtube.com/watch?v=Gz1iR5l-BkQ",
+        "title": "Lagu Anak Indonesia | Lagu Tidur Bayi, Anak Rajin Membantu, Gelembung Sabun | Kids Family",
+        "duration": 802.0,
+        "songs": [
+          "anak-rajin",
+          "gelembung-sabun",
+          "anak-anjing",
+          "band-musik",
+          "cita-cita",
+          "terima-kasih-hari-ini"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Lagu Anak Indonesia | Lagu Tidur Bayi, Anak Rajin Membantu, Gelembung Sabun | Kids Family"
+        },
+        "publishAt": null,
+        "localized": false
+      },
+      "short": {
+        "id": "a0gv40VAes4",
+        "url": "https://www.youtube.com/shorts/a0gv40VAes4",
+        "title": "Tepuk Tangan Gembira | Lagu Anak Indonesia #Shorts",
+        "duration": 38.6,
+        "songs": [
+          "tepuk-gembira"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Tepuk Tangan Gembira | Lagu Anak Indonesia #Shorts"
+        },
+        "publishAt": null,
+        "localized": false
       }
     }
   },
