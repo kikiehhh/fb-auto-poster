@@ -418,6 +418,35 @@
         "publishAt": null,
         "localized": false
       }
+    },
+    "2026-12-01": {
+      "long_en": {
+        "id": "cYQz8Q5mFzI",
+        "url": "https://www.youtube.com/watch?v=cYQz8Q5mFzI",
+        "title": "Kids Songs for Morning and Bedtime: Beach Day, Dance Party",
+        "duration": 879.1,
+        "songs": [
+          "beach-day",
+          "dance-party",
+          "happy-birthday-friend",
+          "please-thank-you",
+          "tidy-up",
+          "five-little-fish",
+          "garden-grow"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "private",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Kids Songs for Morning and Bedtime: Beach Day, Dance Party"
+        },
+        "publishAt": "2026-12-01T12:30:00.000Z",
+        "localized": true
+      }
     }
   },
   "long_cursor_en": 12,
