@@ -1,0 +1,46 @@
+name: Kelola video YouTube (Loki, atas perintah pemilik)
+
+# Dijalankan Loki v1 hanya setelah pemilik membalas konfirmasi ("ya hapus" / "ya privat").
+# Bisa juga manual: Run workflow -> isi channel, video_id, action.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "rosa | kids | pararel"
+        type: choice
+        options: [pararel, kids, rosa]
+        default: pararel
+      video_id:
+        description: "ID video (11 karakter, mis. dQw4w9WgXcQ)"
+        type: string
+        required: true
+      action:
+        description: "info = cek saja; delete = hapus permanen; private/unlisted/public = ubah privasi"
+        type: choice
+        options: [info, private, unlisted, public, delete]
+        default: info
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yt-manage
+  cancel-in-progress: false
+
+jobs:
+  manage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kelola video
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_KIDS_REFRESH_TOKEN: ${{ secrets.YT_KIDS_REFRESH_TOKEN }}
+          YT_HORROR_REFRESH_TOKEN: ${{ secrets.YT_HORROR_REFRESH_TOKEN }}
+          CH: ${{ inputs.channel }}
+          VID: ${{ inputs.video_id }}
+          ACT: ${{ inputs.action }}
+        run: python3 yt_manage.py --channel "$CH" --video "$VID" --action "$ACT"
