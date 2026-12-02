@@ -1,6 +1,6 @@
 {
-  "long_cursor": 42,
-  "short_cursor": 13,
+  "long_cursor": 48,
+  "short_cursor": 14,
   "days": {
     "2026-11-26": {
       "long": {
@@ -569,6 +569,55 @@
         },
         "publishAt": null,
         "localized": true
+      }
+    },
+    "2026-12-03": {
+      "long": {
+        "id": "kGE6NJqPdjA",
+        "url": "https://www.youtube.com/watch?v=kGE6NJqPdjA",
+        "title": "Kumpulan Lagu Anak Ceria: Lagu Tidur Bayi, Lagu Belajar Angka, Warna Warni Hari Ini",
+        "duration": 831.5,
+        "songs": [
+          "warna-warni",
+          "hitung-bintang",
+          "si-meong",
+          "kebun-sayur",
+          "bus-kecil",
+          "beres-beres"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": true,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Kumpulan Lagu Anak Ceria: Lagu Tidur Bayi, Lagu Belajar Angka, Warna Warni Hari Ini"
+        },
+        "publishAt": null,
+        "localized": false
+      },
+      "short": {
+        "id": "Q1UQF-ogVqs",
+        "url": "https://www.youtube.com/shorts/Q1UQF-ogVqs",
+        "title": "Mandi Busa | Lagu Anak Indonesia #Shorts",
+        "duration": 38.6,
+        "songs": [
+          "mandi-busa"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": true,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Mandi Busa | Lagu Anak Indonesia #Shorts"
+        },
+        "publishAt": null,
+        "localized": false
       }
     }
   },
