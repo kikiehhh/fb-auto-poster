@@ -291,6 +291,27 @@
       "duration_sec": 815.917,
       "privacy": "public",
       "music": "mysterious-lights.mp3"
+    },
+    {
+      "timestamp": "2026-12-03T01:27:38+08:00",
+      "date_wita": "2026-12-03",
+      "theme": "nature",
+      "topic_id": "7-tempat-hampir-tidak-masuk-akal",
+      "fact_ids": [
+        "socotra",
+        "danau-kelimutu-warna",
+        "fly-geyser",
+        "lembah-yueyaquan-atau-oasis",
+        "pantai-pink-dan-batu-aneh",
+        "gunung-tebing-vertikal",
+        "laut-yang-terbelah-saat-surut"
+      ],
+      "title": "Dari danau berwarna-warni sampai jalan laut yang muncul sebentar",
+      "video_id": "3b3fnz9OhPY",
+      "url": "https://www.youtube.com/watch?v=3b3fnz9OhPY",
+      "duration_sec": 805.009,
+      "privacy": "public",
+      "music": "when-trees-complain.mp3"
     }
   ]
 }
