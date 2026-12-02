@@ -1,0 +1,44 @@
+name: Statistik channel (untuk Loki)
+
+# Hanya membaca statistik channel lalu menyimpan stats.json di branch loki-stats. Loki v1 membacanya untuk /statistik & laporan pagi.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 21 * * *"   # 05:30 WITA, sebelum laporan pagi 06:00
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil statistik
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_KIDS_REFRESH_TOKEN: ${{ secrets.YT_KIDS_REFRESH_TOKEN }}
+          YT_HORROR_REFRESH_TOKEN: ${{ secrets.YT_HORROR_REFRESH_TOKEN }}
+        run: python3 yt_stats.py --out /tmp/stats.json
+      - name: Simpan ke branch loki-stats
+        run: |
+          git config user.name "loki-stats"
+          git config user.email "loki-stats@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin loki-stats >/dev/null 2>&1; then
+            git fetch --depth 1 origin loki-stats
+            git checkout -B loki-stats FETCH_HEAD
+          else
+            git checkout --orphan loki-stats
+            git rm -rf -q .
+          fi
+          cp /tmp/stats.json stats.json
+          git add stats.json
+          git diff --cached --quiet || git commit -q -m "stats $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin loki-stats
