@@ -270,6 +270,27 @@
       "duration_sec": 807.609,
       "privacy": "public",
       "music": "aquatic-city-vanished.mp3"
+    },
+    {
+      "timestamp": "2026-12-02T15:46:03+08:00",
+      "date_wita": "2026-12-02",
+      "theme": "mystery",
+      "topic_id": "7-gua-dunia-bawah-tanah",
+      "fact_ids": [
+        "katedral-batu-kapur",
+        "gua-es",
+        "gua-laut",
+        "lukisan-gua",
+        "sistem-gua-terpanjang",
+        "gua-bawah-air",
+        "gua-kehidupan"
+      ],
+      "title": "7 Gua yang Menyimpan Dunia di Bawah Tanah",
+      "video_id": "h8v2O2QHDUk",
+      "url": "https://www.youtube.com/watch?v=h8v2O2QHDUk",
+      "duration_sec": 815.917,
+      "privacy": "public",
+      "music": "mysterious-lights.mp3"
     }
   ]
 }
