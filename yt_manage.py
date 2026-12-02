@@ -89,10 +89,14 @@ def main(argv=None) -> int:
         raise SystemExit("video id tidak valid")
     cid, ref_env = CHANNELS[a.channel]
     tok = access_token(ref_env)
-    st, js = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id={vid}", tok)
+    st, js = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails,processingDetails&id={vid}", tok)
     if st != 200:
         raise SystemExit(f"videos.list gagal ({st}): {err_reason(js)}")
     items = js.get("items") or []
+    if not items and a.action == "info":
+        st2, js2 = http("GET", "https://www.googleapis.com/youtube/v3/search?part=snippet&forMine=true&type=video&maxResults=8&order=date", tok)
+        for r in (js2.get("items") or []):
+            summary(f"  recent {r['id'].get('videoId')} {r['snippet'].get('publishedAt')} {r['snippet'].get('title')}")
     if not items:
         raise SystemExit(f"video {vid} tidak ditemukan (sudah dihapus / bukan milik akun ini)")
     it = items[0]
@@ -102,7 +106,12 @@ def main(argv=None) -> int:
     title = sn.get("title", "")
     link = f"https://youtu.be/{vid}"
     if a.action == "info":
-        summary(f"INFO {a.channel} {link} | {title} | privacy={stt.get('privacyStatus')}")
+        pd, cd = it.get("processingDetails", {}), it.get("contentDetails", {})
+        summary(f"INFO {a.channel} {link} | {title} | privacy={stt.get('privacyStatus')} upload={stt.get('uploadStatus')} "
+                f"rejection={stt.get('rejectionReason')} failure={stt.get('failureReason')} "
+                f"processing={pd.get('processingStatus')} embeddable={stt.get('embeddable')} "
+                f"region={cd.get('regionRestriction')} dur={cd.get('duration')} "
+                f"synthetic={stt.get('containsSyntheticMedia')} madeForKids={stt.get('madeForKids')}")
         return 0
     if a.action == "delete":
         st, js = http("DELETE", f"https://www.googleapis.com/youtube/v3/videos?id={vid}", tok)
