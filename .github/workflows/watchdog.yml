@@ -1,0 +1,31 @@
+name: Penjaga harian (watchdog)
+
+# Pengganti cek pagi/malam Loki. Ringan (~1 menit, tanpa install), 2x sehari.
+on:
+  schedule:
+    - cron: "30 4 * * *"    # 12:30 WITA
+    - cron: "45 15 * * *"   # 23:45 WITA
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  issues: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: watchdog.py
+          sparse-checkout-cone-mode: false
+      - name: Cek upload & jalankan ulang yang terlewat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 watchdog.py
