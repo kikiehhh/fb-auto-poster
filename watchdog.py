@@ -69,15 +69,13 @@ def running(wf: str) -> bool:
 
 
 def failing(wf: str, since: datetime) -> str | None:
-    rc, out, _ = gh("run", "list", "-R", REPO, "-w", wf, "-L", "30", "--json", "conclusion,createdAt,url")
+    """3 run terakhir yang sudah selesai gagal semua = ada masalah yang tidak sembuh sendiri."""
+    rc, out, _ = gh("run", "list", "-R", REPO, "-w", wf, "-L", "15", "--json", "conclusion,createdAt,url")
     if rc != 0:
         return None
-    runs = [r for r in json.loads(out or "[]")
-            if datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")) >= since]
-    ok = [r for r in runs if r["conclusion"] == "success"]
-    bad = [r for r in runs if r["conclusion"] == "failure"]
-    if len(bad) >= 2 and not ok:
-        return f"{wf}: gagal {len(bad)}x dalam 24 jam, belum ada yang sukses. Contoh log: {bad[0]['url']}"
+    done = [r for r in json.loads(out or "[]") if r["conclusion"] in ("success", "failure")][:3]
+    if len(done) == 3 and all(r["conclusion"] == "failure" for r in done):
+        return f"{wf}: 3 run terakhir gagal semua. Lihat log: {done[0]['url']}"
     return None
 
 
