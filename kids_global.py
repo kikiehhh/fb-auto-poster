@@ -79,7 +79,7 @@ def localizations_long(songs: list[dict], timeline: list[tuple[str, str]], hooks
             comps = comps[:-1]
         title = title[:100]
         lines = [t["intro"], "", t["songs"]] + [f"{ts} {name}" for ts, name in timeline]
-        lines += ["", t["orig"], credit, "", t["kids"], "", " ".join(t["tags"])]
+        lines += ["", t["orig"], credit, "", " ".join(t["tags"])]
         out[loc] = {"title": title, "description": "\n".join(lines)[:4900]}
     return out
 

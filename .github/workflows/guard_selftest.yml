@@ -1,0 +1,26 @@
+name: Guard selftest (state branch read/write)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: guard-selftest
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write + read a selftest entry on branch guard-state
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import time, yt_guard as G
+          vid = "selftest" + str(int(time.time()))
+          ok = G.append_entry({"ch": "selftest", "kind": "long", "id": vid, "day": G.today_wita(), "title": "selftest", "desc": "", "tags": []})
+          st, sha = G.load_state()
+          found = any(u.get("id") == vid for u in st["uploads"])
+          print("remote write ok:", ok, "| readback found:", found, "| entries:", len(st["uploads"]), "| sha:", bool(sha))
+          assert ok and found and sha
+          PY

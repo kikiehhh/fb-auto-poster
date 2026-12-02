@@ -120,6 +120,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_KIDS_REFRESH_TOKEN: ${{ secrets.YT_KIDS_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}   # yt_guard state (branch guard-state)
         run: |
           set -euo pipefail
           KIND="${{ needs.pick.outputs.kind }}"; KIND="${KIND:-both}"

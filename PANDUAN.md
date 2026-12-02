@@ -8,7 +8,7 @@ Ditulis Loki, 2 Des 2026 malam (WITA). Semua jam di sini WITA.
 |---|---|---|
 | Rosa / Rahasia Dunia Shorts (YouTube + TikTok, FB/IG) — 2x sehari | GitHub Actions `post.yml` | ✅ jalan sendiri (FB/IG sekarang gagal karena izin token Meta, YouTube & TikTok tetap jalan) |
 | Rosa video panjang ~15 menit — 1x sehari | GitHub Actions `yt_long.yml` | ✅ jalan sendiri |
-| Kids Family (ID long + ID Short + EN long) | GitHub Actions `kids_yt.yml` | ✅ jalan sendiri (madeForKids=true, lagu orisinal) |
+| Kids Family (ID long + ID Short + EN long) | GitHub Actions `kids_yt.yml` | ✅ jalan sendiri (madeForKids=FALSE sejak 3 Des 2026 — audiens umum/keluarga, lagu orisinal) |
 | Pararel Story / Bayu Vlog (2 episode + 1 Short sehari, produksi 16:30 & 22:30) | GitHub Actions `drama_yt.yml` + `drama_schedule.yml` | ✅ jalan sendiri, ada "satpam" QA sebelum upload |
 | **Penjaga harian (pengganti cek pagi Loki)** | GitHub Actions `watchdog.yml` (12:30 & 23:45) | ✅ BARU. Cek tiap channel; kalau ada upload terlewat, dia jalankan ulang workflow-nya dan bikin Issue (GitHub kirim email ke kamu) |
 | Laporan harian email | GitHub Actions `daily_report.yml` | ⚠️ jalan tapi kirim email-nya sering gagal. Pakai Issue penjaga sebagai gantinya |
@@ -104,3 +104,13 @@ Di Back4app / GitHub Actions, fitur shell, browser, dan video berat tidak jalan;
 - Thumbnail custom: tetap butuh verifikasi channel di https://www.youtube.com/verify (sekali saja).
 
 Yang **tetap jalan**: upload Rosa, Kids Family, Pararel Story, penjaga harian, laporan harian — semuanya di GitHub Actions, tidak butuh box atau Grok.
+
+## 9. Pengaman anti "konten massal / tidak orisinal" (3 Des 2026)
+
+Semua upload YouTube (Rosa, Kids Family, Pararel Story) lewat `yt_guard.py`:
+- Judul/deskripsi/tag dibanding 30 upload terakhir (riwayat disimpan di branch `guard-state`, file `guard_state.json`, plus daftar upload channel dari YouTube). Judul mirip diganti varian/dibedakan, deskripsi tipis ditambah ringkasan cerita/lagu, tag diputar.
+- Batas harian per channel (hari WITA): maks 2 video panjang + 2 Shorts, total maks 3 (jadwal sekarang sudah di bawah ini, jadi tidak ada yang berkurang).
+- Sidik jari video + audio: video yang sama / nyaris sama (juga antar channel) tidak diunggah.
+- Jeda acak sebelum upload terjadwal (0-150 detik); Kids EN: menit tayang acak ±20 menit.
+- Semua upload diberi label konten AI/sintetis (`containsSyntheticMedia=true`).
+- Guard gagal-terbuka: kalau GitHub/ffmpeg/YouTube bermasalah, upload tetap jalan (hanya temuan pasti yang memblokir). Matikan jitter: env `YT_GUARD_JITTER_MAX=0`. Batas harian ada di `CAPS` dalam `yt_guard.py`.

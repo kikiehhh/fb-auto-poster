@@ -11,8 +11,15 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import yt_guard
+except Exception:  # noqa: BLE001  guard must never break uploads
+    yt_guard = None
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_INIT = (
@@ -281,6 +288,26 @@ def upload_short(
         cleaned = [str(x).strip() for x in tags if str(x).strip()]
         if cleaned:
             meta["snippet"]["tags"] = cleaned[:25]
+    # Safeguards (anti mass-produced/reused content): unique metadata, daily cap, duplicate video guard.
+    pre = None
+    if yt_guard is not None:
+        try:
+            pre = yt_guard.preflight("rosa", "short" if as_short else "long", video, title, description,
+                                     list(meta["snippet"].get("tags") or []), token=access_token,
+                                     summary="", seed=title)
+            for note in pre.changed + pre.reasons:
+                _log("INFO", f"guard: {note}")
+            if not pre.ok:
+                return {"ok": False, "kind": "guard", "error": "Guard: " + "; ".join(pre.reasons)}
+            meta["snippet"]["title"] = pre.title[:MAX_TITLE]
+            meta["snippet"]["description"] = pre.description
+            if pre.tags:
+                meta["snippet"]["tags"] = pre.tags[:25]
+            yt_guard.jitter_sleep()
+        except Exception as exc:  # noqa: BLE001  fail open
+            _log("WARN", f"guard error ignored: {type(exc).__name__}")
+            pre = None
+    meta["status"]["containsSyntheticMedia"] = True  # AI/synthetic disclosure (AI narration)
     work = Path(tempfile.mkdtemp(prefix="yt_up_"))
     try:
         meta_path = work / "meta.json"
@@ -299,27 +326,34 @@ def upload_short(
         )
         auth_path.chmod(0o600)
         _log("INFO", f"Starting YouTube resumable upload size={size} title_len={len(title)}")
-        init = subprocess.run(
-            [
-                "curl", "-sS", "-A", UA, "-D", str(hdr_path),
-                "-X", "POST", UPLOAD_INIT,
-                "-H", f"@{auth_path}",
-                "--data-binary", f"@{meta_path}",
-            ],
-            capture_output=True, text=True, timeout=60,
-        )
-        headers: dict[str, str] = {}
-        http = 0
-        if hdr_path.is_file():
-            for line in hdr_path.read_text(encoding="utf-8", errors="replace").splitlines():
-                if line.startswith("HTTP/"):
-                    try:
-                        http = int(line.split()[1])
-                    except (IndexError, ValueError):
-                        pass
-                elif ":" in line:
-                    k, v = line.split(":", 1)
-                    headers[k.strip().lower()] = v.strip()
+        for _synth_try in (True, False):
+            init = subprocess.run(
+                [
+                    "curl", "-sS", "-A", UA, "-D", str(hdr_path),
+                    "-X", "POST", UPLOAD_INIT,
+                    "-H", f"@{auth_path}",
+                    "--data-binary", f"@{meta_path}",
+                ],
+                capture_output=True, text=True, timeout=60,
+            )
+            headers: dict[str, str] = {}
+            http = 0
+            if hdr_path.is_file():
+                for line in hdr_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                    if line.startswith("HTTP/"):
+                        try:
+                            http = int(line.split()[1])
+                        except (IndexError, ValueError):
+                            pass
+                    elif ":" in line:
+                        k, v = line.split(":", 1)
+                        headers[k.strip().lower()] = v.strip()
+            if http == 400 and _synth_try and "containsSyntheticMedia" in meta["status"]:
+                _log("WARN", "init 400 with containsSyntheticMedia; retrying without it")
+                meta["status"].pop("containsSyntheticMedia", None)
+                meta_path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+                continue
+            break
         location = headers.get("location") or ""
         if init.returncode != 0 or not location or http not in (0, 200, 201):
             err_body = _scrub((init.stdout or init.stderr or "")[:300])
@@ -373,6 +407,11 @@ def upload_short(
             f"YouTube uploaded id={video_id} privacy={privacy_now or '?'} "
             f"requested={privacy} locked_private={locked}",
         )
+        if pre is not None:
+            try:
+                yt_guard.record(pre, video_id, url)
+            except Exception as exc:  # noqa: BLE001
+                _log("WARN", f"guard record failed: {type(exc).__name__}")
         return {
             "ok": True,
             "video_id": video_id,

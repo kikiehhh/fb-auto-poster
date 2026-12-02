@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kids Family daily pipeline: one long compilation (12-14.5 min, 16:9) and one
 Short (<60 s, 9:16) of ORIGINAL kids songs, uploaded to the kids channel
-(@kidsfamilyinc) with selfDeclaredMadeForKids=true.
+(@kidsfamilyinc) with selfDeclaredMadeForKids=FALSE (owner decision 3 Dec 2026: general/family audience, no longer 'made for kids').
 
 Never touches the Rahasia Dunia token (YT_REFRESH_TOKEN) or its schedule: it
 only reads YT_KIDS_REFRESH_TOKEN.
@@ -27,6 +27,10 @@ import kids_audio as ka
 import kids_video2 as kv
 import kids_global as kg
 import title_pool
+try:
+    import yt_guard
+except Exception:  # noqa: BLE001  guard must never break uploads
+    yt_guard = None
 from kids_songs import SONGS
 from kids_songs_en import SONGS_EN
 
@@ -53,10 +57,10 @@ TXT = {
 CHANNEL_TAGS = {
     "id": ["lagu anak", "lagu anak indonesia", "lagu sikat gigi anak", "lagu tidur bayi", "lagu belajar angka",
            "lagu anak anak", "kids family", "kartun anak", "lagu anak original", "lagu anak terbaru",
-           "lagu anak ceria", "kartun lagu anak", "loki naila syssi"],
+           "lagu anak ceria", "kartun lagu anak", "loki naila syssi", "lagu keluarga"],
     "en": ["nursery rhymes", "kids songs", "toddler songs", "bedtime song", "brush teeth song",
            "songs for kids", "kids family", "cartoon for kids", "original kids songs",
-           "preschool songs", "sing along", "loki naila syssi"],
+           "preschool songs", "sing along", "loki naila syssi", "family songs"],
 }
 
 # Themed playlists, one set per language. Keys are stored in kids_posted.json.
@@ -64,7 +68,7 @@ PLAYLIST_DEFS = {
     "id": [
         ("pagi", "Lagu Pagi | Lagu Anak Indonesia | Kids Family",
          "Kumpulan lagu anak untuk pagi hari dari Kids Family. Nyanyi bareng Loki, Naila, dan Syssi. "
-         "Lagu anak Indonesia original, ceria, dan dibuat untuk anak-anak."),
+         "Lagu anak Indonesia original yang ceria dan aman ditonton seluruh keluarga."),
         ("tidur", "Lagu Tidur Bayi | Lagu Anak Indonesia | Kids Family",
          "Kumpulan lagu tidur bayi dan lagu anak yang lembut dari Kids Family. "
          "Cocok untuk waktu tidur, nyanyi pelan bareng Loki, Naila, dan Syssi. Lagu anak original."),
@@ -73,7 +77,7 @@ PLAYLIST_DEFS = {
          "Lagu anak Indonesia original untuk balita dan anak prasekolah."),
         ("kebiasaan", "Kebiasaan Baik | Lagu Sikat Gigi & Cuci Tangan | Kids Family",
          "Lagu sikat gigi anak, cuci tangan, mandi, dan kebiasaan baik lainnya dari Kids Family. "
-         "Lagu anak Indonesia original, dibuat untuk anak-anak."),
+         "Lagu anak Indonesia original, aman ditonton seluruh keluarga."),
         ("semua", "Semua Lagu Anak Indonesia | Kids Family",
          "Semua lagu anak Indonesia original di channel Kids Family. "
          "Nyanyi bareng Loki, Naila, dan Syssi. Lagu, lirik, dan musik karya Kids Family."),
@@ -81,16 +85,16 @@ PLAYLIST_DEFS = {
     "en": [
         ("morning", "Morning Songs | Nursery Rhymes & Kids Songs | Kids Family",
          "Morning songs and nursery rhymes from Kids Family. Sing along with Loki, Naila, and Syssi. "
-         "Original kids songs and toddler songs, made for kids."),
+         "Original kids songs and toddler songs, family-friendly for everyone."),
         ("bedtime", "Bedtime Songs | Nursery Rhymes & Kids Songs | Kids Family",
          "Gentle bedtime songs and nursery rhymes from Kids Family. "
          "Original kids songs for winding down with Loki, Naila, and Syssi."),
         ("learning", "Learning Numbers & Colors | Kids Songs | Kids Family",
          "Toddler songs about numbers, colors, letters, and shapes from Kids Family. "
-         "Original kids songs and nursery rhymes, made for kids."),
+         "Original kids songs and nursery rhymes, family-friendly for everyone."),
         ("habits", "Good Habits | Brush Teeth Song & More | Kids Family",
          "Brush teeth songs, wash-hands songs, and other good-habits kids songs from Kids Family. "
-         "Original nursery rhymes and toddler songs, made for kids."),
+         "Original nursery rhymes and toddler songs, family-friendly for everyone."),
         ("all", "All Kids Songs | Nursery Rhymes | Kids Family",
          "All original kids songs and nursery rhymes on the Kids Family channel. "
          "Sing along with Loki, Naila, and Syssi."),
@@ -232,13 +236,32 @@ def upload(path: Path, title: str, desc: str, tags: list[str], tok: str, privacy
            localizations: dict | None = None, publish_at: str | None = None) -> dict:
     """publish_at: RFC3339 UTC. Scheduled uploads go private until then, YouTube flips them to public."""
     size = path.stat().st_size
+    pre = None
+    if yt_guard is not None:
+        try:
+            kind = "short" if "#shorts" in title.lower() else "long"
+            pre = yt_guard.preflight("kids", kind, path, title, desc, tags, token=tok, seed=f"{lang}:{title}")
+            for note in pre.changed + pre.reasons:
+                log(f"guard: {note}")
+            if not pre.ok:
+                raise RuntimeError("Guard: " + "; ".join(pre.reasons))
+            title, desc, tags = pre.title, pre.description, pre.tags
+            if not publish_at:
+                yt_guard.jitter_sleep()
+            if localizations and pre.changed and any("judul" in c for c in pre.changed):
+                localizations = {k: v for k, v in localizations.items()}  # localized titles stay as built
+        except RuntimeError:
+            raise
+        except Exception as exc:  # noqa: BLE001  fail open
+            log(f"guard error ignored: {type(exc).__name__}")
+            pre = None
     # (containsSyntheticMedia, localizations): drop optional parts one at a time if the API rejects them.
     attempts = [(True, True), (False, True), (False, False)] if localizations else [(True, False), (False, False)]
     for synthetic, with_loc in attempts:
         meta = {
             "snippet": {"title": title[:100], "description": desc[:4900], "tags": tags[:25], "categoryId": "10",
                         "defaultLanguage": lang, "defaultAudioLanguage": lang},
-            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": True, "embeddable": True},
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True},
         }
         if publish_at:
             meta["status"]["privacyStatus"] = "private"
@@ -270,6 +293,11 @@ def upload(path: Path, title: str, desc: str, tags: list[str], tok: str, privacy
             code, body, _ = _http(put, timeout=3600)
         if code in (200, 201):
             j = json.loads(body)
+            if pre is not None:
+                try:
+                    yt_guard.record(pre, j["id"], f"https://www.youtube.com/watch?v={j['id']}")
+                except Exception as exc:  # noqa: BLE001
+                    log(f"guard record failed: {type(exc).__name__}")
             return {"id": j["id"], "url": f"https://www.youtube.com/watch?v={j['id']}", "synthetic": synthetic, "localized": bool(localizations) and with_loc}
         last = (code, body[:300])
         log(f"PUT attempt {attempt + 1} failed: {last}")
@@ -507,6 +535,15 @@ def _long_title(picks, lang: str) -> str:
     return title_pool.choose_title(trimmed, _recent_kids_long_titles(lang), seed=seed)
 
 
+def song_blurb(song: dict, lang: str) -> str:
+    """Real per-song summary (own original lyrics): theme + first chorus lines. Keeps descriptions unique."""
+    ch = [str(x).strip() for x in (song.get("chorus") or [])][:2]
+    if not ch:
+        return ""
+    q = " / ".join(ch)
+    return (f"Reff \u201c{q}\u201d" if lang == "id" else f"Chorus \u201c{q}\u201d")
+
+
 def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:
     songs = [s for s, _, _ in picks]
     title = _long_title(picks, lang)
@@ -544,10 +581,13 @@ def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:
     for seg in res["segments"]:
         if seg["type"] == "song" and seg.get("title"):
             lines.append(f"{mmss(seg['t0'])} {seg['title']}")
+    blurbs = [f"{x['title']}: {song_blurb(x, lang)}" for x in songs[:4] if song_blurb(x, lang)]
+    if blurbs:
+        lines += ["", ("Cuplikan lirik lagu original kami:" if lang == "id" else "Lyric snippets from our original songs:")] + blurbs
     if lang == "id":
         lines += ["", "Semua lagu, lirik, dan musik di channel ini adalah karya original Kids Family. "
                   "Suara menyanyi dan musik dibuat dengan bantuan komputer/AI, dan tidak memakai lagu orang lain.",
-                  CREDIT, "", "Video ini dibuat untuk anak-anak.", "",
+                  CREDIT, "", "Lagu keluarga yang aman ditonton bersama, dari si kecil sampai orang dewasa.", "",
                   " ".join(["#LaguAnak", "#LaguAnakIndonesia", "#KidsFamily"]
                            + (["#LaguSikatGigiAnak"] if "kebiasaan" in keys else [])
                            + (["#LaguTidurBayi"] if "tidur" in keys else [])
@@ -555,7 +595,7 @@ def long_meta(picks, res, lang: str) -> tuple[str, str, list[str]]:
     else:
         lines += ["", "All songs, lyrics, and music on this channel are original Kids Family works. "
                   "The singing voice and music are made with computer/AI tools and do not use anyone else's songs.",
-                  CREDIT, "", "This video is made for kids.", "",
+                  CREDIT, "", "Family-friendly songs for the whole family to enjoy together.", "",
                   " ".join(["#NurseryRhymes", "#KidsSongs", "#ToddlerSongs", "#KidsFamily"]
                            + (["#BedtimeSong"] if "bedtime" in keys else [])
                            + (["#BrushTeethSong"] if "habits" in keys else []))]
@@ -585,8 +625,9 @@ def short_meta(song: dict, lang: str) -> tuple[str, str, list[str]]:
         title = f"{song['title']} | {hook} #Shorts"
         desc = (f"{song['title']} — lagu anak Indonesia original dari Kids Family. "
                 "Nyanyi bareng Loki, Naila, dan Syssi!\n\n"
+                f"{song_blurb(song, lang)}\n\n"
                 f"{hook}. Lagu, lirik, dan musik original Kids Family (dibuat dengan bantuan komputer/AI).\n{CREDIT}\n"
-                "Video ini dibuat untuk anak-anak.\n\n"
+                "Lagu keluarga yang aman ditonton bersama.\n\n"
                 "#Shorts #LaguAnak #LaguAnakIndonesia #KidsFamily #KartunAnak")
     else:
         hook = "Kids Songs"
@@ -601,8 +642,9 @@ def short_meta(song: dict, lang: str) -> tuple[str, str, list[str]]:
         title = f"{song['title']} | {hook} #Shorts"
         desc = (f"{song['title']} — an original kids song and nursery rhyme from Kids Family. "
                 "Sing along with Loki, Naila, and Syssi!\n\n"
+                f"{song_blurb(song, lang)}\n\n"
                 f"{hook}. Original song, lyrics, and music by Kids Family (made with computer/AI tools).\n{CREDIT}\n"
-                "This video is made for kids.\n\n"
+                "Family-friendly songs for the whole family.\n\n"
                 "#Shorts #KidsSongs #NurseryRhymes #ToddlerSongs #KidsFamily")
     if len(title) > 100:
         title = f"{song['title'][:60]} | {hook} #Shorts"
@@ -768,6 +810,8 @@ def publish_at_utc(hhmm: str | None) -> str | None:
     """Today's HH:MM WITA as RFC3339 UTC, or None if it is less than 15 min away (then publish immediately)."""
     if not hhmm:
         return None
+    if yt_guard is not None:
+        hhmm = yt_guard.jitter_minutes(hhmm, 20)   # randomized publish minute (+/-20 min)
     h, m = (int(x) for x in hhmm.split(":"))
     now = datetime.now(WITA)
     target = now.replace(hour=h, minute=m, second=0, microsecond=0)
