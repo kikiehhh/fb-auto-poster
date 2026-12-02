@@ -167,6 +167,14 @@
       "screen": "mungkin sudah berusia\nribuan tahun",
       "source": "fallback",
       "at": "2026-12-02T09:26:00+00:00"
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "style": "ilmuwan",
+      "spoken": "Arkeolog dibuat terpukau oleh kota batu Inka yang tersimpan di atas awan.",
+      "screen": "KOTA BATU INKA\nDI ATAS AWAN",
+      "source": "llm",
+      "at": "2026-12-02T17:10:13+00:00"
     }
   ]
 }
