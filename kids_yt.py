@@ -813,7 +813,10 @@ def main() -> int:
         tok = access_token()
         ch = channel_check(tok)
         log(f"channel: {ch['title']} {ch['handle']} ({ch['id']})")
-        if ch["handle"] and "kidsfamily" not in ch["handle"].lower():
+        # Pin by channel ID: the handle was renamed (@kidsfamilyinc -> @homestorye on 2 Dec 2026),
+        # the ID never changes. KIDS_CHANNEL_ID env overrides if the channel is ever replaced.
+        want_id = os.environ.get("KIDS_CHANNEL_ID", "UCOkrfk3zUp8NVTrSWPxXfjg")
+        if ch["id"] != want_id:
             raise RuntimeError(f"Token points at the wrong channel: {ch}")
     if args.sync_playlists:
         if not tok:
