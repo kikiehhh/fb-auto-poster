@@ -159,6 +159,14 @@
       "screen": "BAGAIMANA GPS TAHU POSISIMU?\nWAKTU DI ORBIT BERBEDA",
       "source": "llm",
       "at": "2026-12-01T11:12:18+00:00"
+    },
+    {
+      "id": "space-cahaya-masa-lalu",
+      "style": "number",
+      "spoken": "Angkanya bikin merinding: mungkin sudah berusia ribuan tahun.",
+      "screen": "mungkin sudah berusia\nribuan tahun",
+      "source": "fallback",
+      "at": "2026-12-02T09:26:00+00:00"
     }
   ]
 }
