@@ -1404,5 +1404,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 322330,
+    "clip_ids": [
+      322330,
+      44639,
+      41794,
+      129421,
+      119005,
+      247684,
+      5392,
+      322330,
+      44639,
+      41794,
+      129421,
+      119005,
+      247684
+    ],
+    "n_clips": 13,
+    "theme": "tubuh",
+    "query": "fingerprint,human fingers close up,hand close up,finger detail,hands,fingerprint,fingerprint,fingerprint",
+    "fact_id": "tubuh-sidik-jari",
+    "hook": "Kamu pasti nggak tahu kalau kembar identik ternyata punya sidik jari yang berbeda.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu baru tahu fakta ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "magic-in-the-garden.mp3",
+    "vo_duration": 55.64,
+    "timestamp": "2026-12-03T06:57:22+08:00",
+    "caption": "Kamu pasti nggak tahu kalau kembar identik ternyata punya sidik jari yang berbeda.\n\nFollow, like, dan komen. Kamu baru tahu fakta ini? Tulis di komentar!\n\n#RahasiaDunia #TubuhManusia #Sains #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Ab_oozbvku4Zed43fKzirBi\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Ab_oozbvku4Zed43fKzirBi\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "n-pBnsh4lnI",
+      "url": "https://www.youtube.com/shorts/n-pBnsh4lnI",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7714844562455529478",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

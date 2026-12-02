@@ -175,6 +175,14 @@
       "screen": "KOTA BATU INKA\nDI ATAS AWAN",
       "source": "llm",
       "at": "2026-12-02T17:10:13+00:00"
+    },
+    {
+      "id": "tubuh-sidik-jari",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau kembar identik ternyata punya sidik jari yang berbeda.",
+      "screen": "KEMBAR IDENTIK\nBEDA SIDIK JARI",
+      "source": "llm",
+      "at": "2026-12-02T22:45:48+00:00"
     }
   ]
 }
