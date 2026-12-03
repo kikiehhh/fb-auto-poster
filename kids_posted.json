@@ -618,6 +618,54 @@
         },
         "publishAt": null,
         "localized": false
+      },
+      "long_en": {
+        "id": "E8uClPFAzHU",
+        "url": "https://www.youtube.com/watch?v=E8uClPFAzHU",
+        "title": "Kids Songs for Morning and Bedtime: Beach Day, Dance Party",
+        "duration": 879.1,
+        "songs": [
+          "beach-day",
+          "dance-party",
+          "happy-birthday-friend",
+          "please-thank-you",
+          "tidy-up",
+          "five-little-fish",
+          "garden-grow"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": false,
+          "selfDeclared": false,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Kids Songs for Morning and Bedtime: Beach Day, Dance Party"
+        },
+        "publishAt": null,
+        "localized": true
+      },
+      "short_en": {
+        "id": "3oX10ftUHSk",
+        "url": "https://www.youtube.com/shorts/3oX10ftUHSk",
+        "title": "Yummy Veggies | Kids Songs #Shorts",
+        "duration": 49.1,
+        "songs": [
+          "yummy-veggies"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": false,
+          "selfDeclared": false,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Yummy Veggies | Kids Songs #Shorts"
+        },
+        "publishAt": null,
+        "localized": false
       }
     }
   },
