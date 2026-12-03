@@ -373,11 +373,19 @@ def voices_stage(epid, ep, roster, cfg, budget):
     by = lines_by_char(ep)
     # restore archived lines into the working cache
     for cid, items in by.items():
-        for t, _ in items:
+        for t, d_style in items:
             p = G.line_path(cid, t)
             if not p.exists() and (dest / p.name).exists():
                 G.CACHE.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(dest / p.name, p)
+            elif not p.exists():
+                # voice bank: same character + voice + text + style said in another episode -> reuse, no TTS call
+                try:
+                    import drama_voice_bank as VB
+                    if VB.restore(cid, (roster.get(cid) or {}).get("voice", ""), t, d_style, p, audio=AUDIO, exclude_ep=epid):
+                        log(f"  voice bank: reused {cid}: {t[:40]!r}")
+                except Exception as e:  # never break production over the bank
+                    log(f"  voice bank skipped: {e}")
     # ASR re-check of every finished line (BT-40): the wav must say ITS line, not a neighbour's.
     alone = {c for c, _, _ in asr_check(epid, by, dest, G, log)}
     # Voice QA on lines already on disk: reject whisper-bleed, hiss, or too-long takes (never keep bad audio)
@@ -427,6 +435,11 @@ def voices_stage(epid, ep, roster, cfg, budget):
         for t, st, sc in report.get(cid, []):
             if sc is not None and sc < 0.35:
                 low.append(dict(cid=cid, text=t, asr_score=sc))
+    try:  # keep the bank manifest current (committed with audio/ by the workflow's Save step)
+        import drama_voice_bank as VB
+        VB.build()
+    except Exception as e:
+        log(f"  voice bank manifest skipped: {e}")
     # verify the takes made in this run too (gen-time gate already ran; this records asr_verified.json)
     late = asr_check(epid, by, dest, G, log)
     missing_total += len(late)
