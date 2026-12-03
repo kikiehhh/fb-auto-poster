@@ -183,6 +183,14 @@
       "screen": "KEMBAR IDENTIK\nBEDA SIDIK JARI",
       "source": "llm",
       "at": "2026-12-02T22:45:48+00:00"
+    },
+    {
+      "id": "tubuh-tulang-bayi",
+      "style": "question",
+      "spoken": "Kenapa jumlah tulang bayi yang baru lahir bisa lebih banyak dari orang dewasa?",
+      "screen": "JUMLAH TULANG BAYI\nBERBEDA DARI DEWASA?",
+      "source": "llm",
+      "at": "2026-12-03T01:57:44+00:00"
     }
   ]
 }
