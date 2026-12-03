@@ -84,13 +84,14 @@ jobs:
         run: |
           set -euo pipefail
           echo "Mode: YouTube long-form (bukan Shorts)"
+          mkdir -p review_out
           TOPIC="${{ inputs.topic }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             echo "Dry-run: render tanpa unggah"
             if [ -n "$TOPIC" ]; then
-              python yt_long.py --dry-run --topic "$TOPIC"
+              python yt_long.py --dry-run --topic "$TOPIC" --output review_out/yt_long.mp4
             else
-              python yt_long.py --dry-run
+              python yt_long.py --dry-run --output review_out/yt_long.mp4
             fi
           else
             git pull --ff-only origin main || true
@@ -101,8 +102,18 @@ jobs:
             if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$TOPIC" ]; then
               ARGS+=(--topic "$TOPIC")
             fi
-            python yt_long.py "${ARGS[@]}"
+            python yt_long.py "${ARGS[@]}" --output review_out/yt_long.mp4
           fi
+
+      - name: Keep render for Loki review
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosa-long-${{ github.run_id }}
+          path: review_out/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Email alert if long-form failed
         if: failure()
