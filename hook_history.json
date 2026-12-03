@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "space-olympus-mons",
-      "style": "jangan_skip",
-      "spoken": "Jangan skip, angka dua kilometer ini bikin merinding.",
-      "screen": "Jangan skip\nAngka dua kilometer\nbikin merinding",
-      "source": "fallback",
-      "at": "2026-11-27T04:31:25+00:00"
-    },
-    {
       "id": "nature-aurora",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu, aurora bukan sihir langit… melainkan partikel Matahari yang menabrak atmosfer.",
@@ -191,6 +183,14 @@
       "screen": "RIBUAN POHON\nSATU AKAR",
       "source": "llm",
       "at": "2026-12-03T13:51:30+00:00"
+    },
+    {
+      "id": "space-venus-hari",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan mendapati keanehan saat Venus menyelesaikan satu tahun sebelum satu hari penuh berakhir.",
+      "screen": "TAHUN LEBIH CEPAT\nDARI HARI DI VENUS",
+      "source": "llm",
+      "at": "2026-12-03T21:47:44+00:00"
     }
   ]
 }

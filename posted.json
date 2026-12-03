@@ -1519,5 +1519,65 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 157827,
+    "clip_ids": [
+      157827,
+      8947,
+      4077,
+      37695,
+      144423,
+      144478,
+      281915,
+      188507,
+      157827,
+      8947,
+      4077,
+      37695,
+      144423,
+      144478,
+      281915
+    ],
+    "n_clips": 15,
+    "theme": "space",
+    "query": "venus,planet venus,solar system,venus planet,cloudy planet,solar system,venus,venus",
+    "fact_id": "space-venus-hari",
+    "hook": "Ilmuwan mendapati keanehan saat Venus menyelesaikan satu tahun sebelum satu hari penuh berakhir.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Menurutmu, apa rasanya hidup di sana? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "ambient-spaced-out.mp3",
+    "vo_duration": 61.42,
+    "timestamp": "2026-12-04T06:02:14+08:00",
+    "caption": "Ilmuwan mendapati keanehan saat Venus menyelesaikan satu tahun sebelum satu hari penuh berakhir.\n\nFollow, like, dan komen. Menurutmu, apa rasanya hidup di sana? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ASmGmLK0DW6lLw0WF_xFqtA\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ASmGmLK0DW6lLw0WF_xFqtA\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "-YjMz-pY_LQ",
+      "url": "https://www.youtube.com/shorts/-YjMz-pY_LQ",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7715201662138484757",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
