@@ -510,6 +510,41 @@
    "wants": "nendang bola dan masuk vlog Bayu",
    "fears": "bola disita Bu Darmi",
    "personality": "nakal banget, suka nendang bola sembarangan"
+  },
+  "ucil": {
+   "memory": [],
+   "wants": "rencana prank besar yang akhirnya berhasil tanpa kena sapu ijuk dan masuk vlog Bayu",
+   "fears": "sapu ijuk Bu Darmi dan catatan Naya",
+   "personality": "jail level dewa pakai jebakan dan skema bertingkat, selalu bilang percobaan ilmiah, cengengesan kalau gagal",
+   "lives_at": "rumah_pak_harjo"
+  },
+  "naya": {
+   "memory": [],
+   "wants": "jadi ilmuwan dan membuktikan semua orang dewasa salah, dibayar permen",
+   "fears": "nilai 99 (bukan 100) dan kecoak",
+   "personality": "sangat pintar, ngomong baku penuh fakta, hobi koreksi orang dewasa, polos soal perasaan",
+   "lives_at": "rumah_pak_rt"
+  },
+  "bejo": {
+   "memory": [],
+   "wants": "punya ikan peliharaan dan dikasih es lilin gratis",
+   "fears": "gelap dan disuruh berhitung",
+   "personality": "polos, bloon lucu, lambat nyambung, jawabannya nyasar tapi kadang benar tanpa sengaja",
+   "lives_at": "rumah_mbah_sastro"
+  },
+  "sastro": {
+   "memory": [],
+   "wants": "didengar dan dihormati sebagai mantan guru, gorengan tanpa ketahuan",
+   "fears": "Nek Inem dan alat bantu dengarnya mati",
+   "personality": "kakek sering salah dengar, cerita zaman dulu makin ngawur, sok bijak tapi nasihatnya melenceng, sabar dan lucu",
+   "lives_at": "rumah_mbah_sastro"
+  },
+  "inem": {
+   "memory": [],
+   "wants": "jamu laris dan sinetron tamat tanpa gangguan",
+   "fears": "cucunya sakit dan sinyal TV hilang",
+   "personality": "nenek blak-blakan bertangan baja, jual jamu, suka sinetron, sok gaul dengan kata salah pakai, lembut hanya ke cucu",
+   "lives_at": "rumah_mbah_sastro"
   }
  },
  "relations": {
@@ -525,7 +560,20 @@
   "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
   "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu.",
   "bayu|udin": "Partner konten baru; Udin mau ikut asal dibayar cokelat.",
-  "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang."
+  "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang.",
+  "ucil|harjo": "Ucil anak Pak Harjo; Pak Harjo sering ditagih ulah Ucil sambil ngutang kopi",
+  "ucil|ningsih": "Ucil anak Bu Ningsih; kena omel tiap kali jebakannya kena pembeli warung",
+  "ucil|tole": "Beda gaya: Tole nendang bola sembarangan, Ucil ngerjain pakai skema. Kadang kolaborasi, sering saling sabotase",
+  "ucil|naya": "Rival: Naya mencatat semua ulah Ucil; Ucil diam-diam hormat padanya",
+  "naya|bambang": "Naya putri Pak RT Bambang; Pak RT bangga tapi sering dikoreksi anaknya",
+  "naya|bejo": "Naya guru pribadi Bejo yang selalu menyerah",
+  "bejo|ucil": "Sahabat; Bejo korban rencana Ucil tanpa sadar",
+  "bejo|sastro": "Bejo cucu Mbah Sastro; Mbah salah dengar tiap Bejo bicara",
+  "bejo|inem": "Bejo cucu kesayangan Nek Inem",
+  "sastro|inem": "Suami-istri; Nek Inem dominan, curiga Mbah makan gorengan",
+  "sastro|wiryo": "Dua sesepuh: Mbah Wiryo penasehat sungguhan, Mbah Sastro sok bijak yang melenceng",
+  "inem|darmi": "Langganan jamu Bu Darmi; Nek Inem satu-satunya yang tidak takut padanya",
+  "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber"
  },
  "timeline": [
   {

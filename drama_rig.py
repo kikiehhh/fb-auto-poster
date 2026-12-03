@@ -323,6 +323,43 @@ BACKUP_CAST = {
         head_wear="wibu", headset=(28, 28, 32), headset_led=(60, 255, 140), stache="santa", height=1.0, width=0.95,
         desc="Sopir angkot warna-warni ala reggae dengan 2 salon besar. Rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART, kumis putih tebal ala Santa, headset gaming, nyetir ugal-ugalan.",
     ),
+    # --- BT-54 (t848u): 3 anak + kakek-nenek, Pararel (bisa crossover Komplek Diamond)
+    "ucil": dict(
+        name="Ucil", skin=(206, 148, 104), hair=(24, 18, 16), face="young",
+        top="kaos", graphic="stripe", top_c=(70, 170, 90), top_c2=(250, 240, 120), sleeve="short",
+        lower="pants", low_c=(180, 96, 52), shoe=(60, 60, 66), shoe2=(240, 80, 60),
+        head_wear="cap", cap=(214, 56, 48), height=0.76, width=0.84, head_scale=1.2,
+        desc="Anak 9 th, anak Pak Harjo & Bu Ningsih. Jailnya level dewa: jebakan, prank, rencana A sampai Z.",
+    ),
+    "naya": dict(
+        name="Naya", skin=(222, 170, 128), hair=(30, 22, 24), face="oval",
+        top="kaos", graphic="star", top_c=(250, 250, 244), top_c2=(90, 120, 200), sleeve="short",
+        lower="dress", low_c=(70, 96, 170), low_c2=(52, 76, 140), shoe=(250, 250, 248), shoe2=(250, 250, 248),
+        head_wear="bun", glasses=True, glasses_c=(36, 40, 120), blush=True, height=0.78, width=0.84, head_scale=1.18,
+        desc="Anak 8 th, putri Pak RT Bambang. Kacamata tebal, sangat pintar, hobi koreksi orang dewasa.",
+    ),
+    "bejo": dict(
+        name="Bejo", skin=(196, 140, 96), hair=(120, 82, 46), face="wide",
+        top="kaos", graphic="pad", top_c=(250, 214, 60), top_c2=(220, 90, 70), sleeve="short",
+        lower="pants", low_c=(80, 150, 190), shoe=(230, 60, 60), shoe2=(60, 150, 230),
+        head_wear="spiky", blush=True, belly=2.5, height=0.72, width=0.94, head_scale=1.22,
+        desc="Anak 7 th, cucu Mbah Sastro & Nek Inem. Polos, lola, jawabannya selalu nyasar tapi bikin ngakak.",
+    ),
+    "sastro": dict(
+        name="Mbah Sastro", skin=(178, 124, 88), hair=(226, 224, 218), temple=(226, 224, 218), face="long",
+        top="batik", top_c=(120, 84, 52), top_c2=(226, 190, 110), sleeve="short",
+        lower="pants", low_c=(110, 104, 92), shoe=(70, 52, 40),
+        head_wear="short", glasses=True, glasses_c=(60, 44, 36), stache="gray", brow_c=(214, 212, 206), brow_w=1.7,
+        belly=True, height=0.88, width=1.0,
+        desc="Kakek 75 th, pensiunan guru SD. Pendengarannya kurang, salah dengar terus, cerita zaman dulu makin ngawur.",
+    ),
+    "inem": dict(
+        name="Nek Inem", skin=(186, 130, 92), hair=(214, 212, 208), face="wide",
+        top="blouse", top_c=(176, 60, 84), top_c2=(240, 214, 140), sleeve="long",
+        lower="skirt", low_c=(110, 70, 44), low_c2=(214, 180, 110), shoe=(90, 62, 48),
+        head_wear="bun", glasses=True, glasses_c=(150, 110, 60), blush=True, belly=True, height=0.84, width=1.06,
+        desc="Nenek 70 th, penjual jamu gendong. Blak-blakan, tangan baja, hobi sinetron dan bahasa gaul yang salah pakai.",
+    ),
     "kunti": dict(
         name="Hantu Gedung Tua", skin=(226, 234, 238), hair=(8, 6, 10), face="oval", ghost=True,
         top="gamis", top_c=(238, 236, 230), top_c2=(200, 196, 190), sleeve="long",
