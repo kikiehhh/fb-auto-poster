@@ -162,6 +162,7 @@ jobs:
         run: python3 drama_auto_alert.py --topic "Job produce gagal" --body "Produksi episode gagal (naskah/suara/render/QA). Lihat log run untuk penyebabnya. Kuota suara habis bukan kegagalan (otomatis ditunda)."
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: drama-produce-${{ github.run_id }}
           path: drama_out/

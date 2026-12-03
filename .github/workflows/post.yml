@@ -87,7 +87,9 @@ jobs:
           IG_ENABLED: ${{ vars.IG_ENABLED }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           IG_VIDEO_URL: ${{ vars.IG_VIDEO_URL }}
+          REVIEW_OUT: ${{ github.workspace }}/review_out
         run: |
+          mkdir -p "${REVIEW_OUT}"
           set -euo pipefail
           echo "TikTok flags: enabled=${TIKTOK_ENABLED:-} privacy=${TIKTOK_PRIVACY:-} audited=${TIKTOK_AUDITED:-}"
           echo "Instagram flags: enabled=${IG_ENABLED:-}"
@@ -103,6 +105,16 @@ jobs:
               python post_one.py
             fi
           fi
+
+      - name: Keep render for Loki review
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosa-short-${{ github.run_id }}
+          path: review_out/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Email alert if the poster failed
         if: failure()

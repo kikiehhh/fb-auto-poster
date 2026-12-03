@@ -136,11 +136,12 @@ jobs:
           git pull --ff-only origin "${{ github.ref_name }}" || true
           python kids_yt.py "${ARGS[@]}"
 
-      - name: Keep dry-run renders for review
-        if: ${{ always() && inputs.dry_run }}
+      - name: Keep renders for Loki review
+        if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: kids-renders-${{ matrix.lang }}
+          name: kids-renders-${{ matrix.lang }}-${{ github.run_id }}
           path: |
             kids_out/*.mp4
             kids_out/*.jpg

@@ -1698,6 +1698,21 @@ def run_dry_run(theme: str | None = None, output: Path | None = None, fact_id: s
         log("ERROR", f"Unexpected error: {type(exc).__name__}: {exc}")
         return 1
     finally:
+        review = os.environ.get("REVIEW_OUT")
+        if review:
+            try:
+                out = Path(review)
+                out.mkdir(parents=True, exist_ok=True)
+                for src in Path(workdir).rglob("*"):
+                    if not src.is_file():
+                        continue
+                    if src.suffix.lower() not in {".mp4", ".jpg", ".png", ".srt", ".json"}:
+                        continue
+                    if src.stat().st_size < 100:
+                        continue
+                    shutil.copy2(src, out / src.name)
+            except Exception as exc:  # noqa: BLE001
+                log("WARN", f"REVIEW_OUT copy skipped: {exc}")
         shutil.rmtree(workdir, ignore_errors=True)
         log("INFO", "Temp files cleaned")
 
@@ -2205,6 +2220,21 @@ def main(argv: list[str] | None = None) -> int:
             pass
         return 1
     finally:
+        review = os.environ.get("REVIEW_OUT")
+        if review:
+            try:
+                out = Path(review)
+                out.mkdir(parents=True, exist_ok=True)
+                for src in Path(workdir).rglob("*"):
+                    if not src.is_file():
+                        continue
+                    if src.suffix.lower() not in {".mp4", ".jpg", ".png", ".srt", ".json"}:
+                        continue
+                    if src.stat().st_size < 100:
+                        continue
+                    shutil.copy2(src, out / src.name)
+            except Exception as exc:  # noqa: BLE001
+                log("WARN", f"REVIEW_OUT copy skipped: {exc}")
         shutil.rmtree(workdir, ignore_errors=True)
         log("INFO", "Temp files cleaned")
 
