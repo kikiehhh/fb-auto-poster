@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "sains-emas-bintang",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan sampai bingung soal ini: emas di perhiasanmu… lahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata.",
-      "screen": "Ilmuwan sampai bingung\nemas di perhiasanmu\nlahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata",
-      "source": "fallback",
-      "at": "2026-11-26T20:32:28+00:00"
-    },
-    {
       "id": "space-olympus-mons",
       "style": "jangan_skip",
       "spoken": "Jangan skip, angka dua kilometer ini bikin merinding.",
@@ -191,6 +183,14 @@
       "screen": "JUMLAH TULANG BAYI\nBERBEDA DARI DEWASA?",
       "source": "llm",
       "at": "2026-12-03T01:57:44+00:00"
+    },
+    {
+      "id": "nature-pando",
+      "style": "number",
+      "spoken": "Ribuan batang pohon di hutan ini sebenarnya tersambung pada satu sistem akar.",
+      "screen": "RIBUAN POHON\nSATU AKAR",
+      "source": "llm",
+      "at": "2026-12-03T13:51:30+00:00"
     }
   ]
 }
