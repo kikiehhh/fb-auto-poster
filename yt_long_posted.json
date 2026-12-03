@@ -312,6 +312,27 @@
       "duration_sec": 805.009,
       "privacy": "public",
       "music": "when-trees-complain.mp3"
+    },
+    {
+      "timestamp": "2026-12-04T05:47:18+08:00",
+      "date_wita": "2026-12-04",
+      "theme": "nature",
+      "topic_id": "7-kejadian-lucu-terekam-kamera",
+      "fact_ids": [
+        "hewan-mencuri-makanan",
+        "kucing-dan-kotak",
+        "burung-melawan-cermin",
+        "anjing-tertangkap-basah",
+        "kambing-dan-bidang-miring",
+        "burung-mencuri-dari-udara",
+        "hewan-vs-benda-manusia"
+      ],
+      "title": "Kejadian lucu hewan yang terekam kamera",
+      "video_id": "2boLnu24bUc",
+      "url": "https://www.youtube.com/watch?v=2boLnu24bUc",
+      "duration_sec": 808.22,
+      "privacy": "public",
+      "music": "forest-night.mp3"
     }
   ]
 }
