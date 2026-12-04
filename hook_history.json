@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "nature-aurora",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu, aurora bukan sihir langit… melainkan partikel Matahari yang menabrak atmosfer.",
-      "screen": "Kamu pasti nggak tahu\naurora bukan sihir\nlangit melainkan partikel Matahari yang menabrak atmosfer",
-      "source": "fallback",
-      "at": "2026-11-27T20:19:05+00:00"
-    },
-    {
       "id": "nature-bunglon",
       "style": "question",
       "spoken": "Tahukah kamu, bunglon mengubah warna… bukan hanya untuk bersembunyi?",
@@ -191,6 +183,14 @@
       "screen": "TAHUN LEBIH CEPAT\nDARI HARI DI VENUS",
       "source": "llm",
       "at": "2026-12-03T21:47:44+00:00"
+    },
+    {
+      "id": "nature-bunglon",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau warna bunglon bukan cuma buat bersembunyi.",
+      "screen": "WARNA BUNGLON\nBUKAN CUMA KAMUFLASE",
+      "source": "llm",
+      "at": "2026-12-04T11:16:09+00:00"
     }
   ]
 }
