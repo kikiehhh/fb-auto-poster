@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "nature-bunglon",
-      "style": "question",
-      "spoken": "Tahukah kamu, bunglon mengubah warna… bukan hanya untuk bersembunyi?",
-      "screen": "Tahukah kamu, bunglon\nmengubah warna bukan\nuntuk bersembunyi?",
-      "source": "fallback",
-      "at": "2026-11-27T20:19:32+00:00"
-    },
-    {
       "id": "space-cincin-saturnus",
       "style": "number",
       "spoken": "Angkanya bikin merinding: sangat tipis dibanding diameternya yang ratusan ribu kilometer.",
@@ -191,6 +183,14 @@
       "screen": "WARNA BUNGLON\nBUKAN CUMA KAMUFLASE",
       "source": "llm",
       "at": "2026-12-04T11:16:09+00:00"
+    },
+    {
+      "id": "sains-lempeng-benua",
+      "style": "question",
+      "spoken": "Tahukah kamu kalau daratan yang kita pijak sebenarnya sedang bergerak pelan?",
+      "screen": "BENUA BERGESER\nSETIAP TAHUN",
+      "source": "llm",
+      "at": "2026-12-04T21:58:51+00:00"
     }
   ]
 }
