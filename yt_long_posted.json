@@ -333,6 +333,27 @@
       "duration_sec": 808.22,
       "privacy": "public",
       "music": "forest-night.mp3"
+    },
+    {
+      "timestamp": "2026-12-05T02:59:31+08:00",
+      "date_wita": "2026-12-05",
+      "theme": "nature",
+      "topic_id": "7-hutan-penuh-rahasia",
+      "fact_ids": [
+        "wood-wide-web",
+        "hutan-kabut",
+        "hutan-yang-bergerak",
+        "pohon-raksasa-dan-pando",
+        "hutan-yang-menyembunyikan-kota",
+        "suara-hutan",
+        "hutan-yang-terbakar-lalu-tumbuh"
+      ],
+      "title": "Yang terjadi di hutan, jauh dari pandangan kita",
+      "video_id": "nZ6WXCosOCk",
+      "url": "https://www.youtube.com/watch?v=nZ6WXCosOCk",
+      "duration_sec": 812.967,
+      "privacy": "public",
+      "music": "forest-night.mp3"
     }
   ]
 }
