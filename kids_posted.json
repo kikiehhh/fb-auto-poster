@@ -1,6 +1,6 @@
 {
-  "long_cursor": 48,
-  "short_cursor": 14,
+  "long_cursor": 54,
+  "short_cursor": 15,
   "days": {
     "2026-11-26": {
       "long": {
@@ -663,6 +663,55 @@
           "rejection": null,
           "duration": "P0D",
           "title": "Yummy Veggies | Kids Songs #Shorts"
+        },
+        "publishAt": null,
+        "localized": false
+      }
+    },
+    "2026-12-04": {
+      "long": {
+        "id": "r8amRsROa6Y",
+        "url": "https://www.youtube.com/watch?v=r8amRsROa6Y",
+        "title": "Nyanyi Bareng Loki, Naila, dan Syssi: Lagu Tidur Bayi, Ayo Berbagi, Selamat Tidur Bulan",
+        "duration": 822.4,
+        "songs": [
+          "ayo-berbagi",
+          "selamat-tidur-bulan",
+          "ikan-laut-biru",
+          "tepuk-gembira",
+          "cuci-tangan",
+          "mandi-busa"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": false,
+          "selfDeclared": false,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Nyanyi Bareng Loki, Naila, dan Syssi: Lagu Tidur Bayi, Ayo Berbagi, Selamat Tidur Bulan"
+        },
+        "publishAt": null,
+        "localized": false
+      },
+      "short": {
+        "id": "WS-IKzXAUkk",
+        "url": "https://www.youtube.com/shorts/WS-IKzXAUkk",
+        "title": "Hewan di Peternakan | Lagu Anak Indonesia #Shorts",
+        "duration": 44.2,
+        "songs": [
+          "hewan-kebun"
+        ],
+        "sung": true,
+        "status": {
+          "privacy": "public",
+          "madeForKids": null,
+          "selfDeclared": false,
+          "upload": "uploaded",
+          "rejection": null,
+          "duration": "P0D",
+          "title": "Hewan di Peternakan | Lagu Anak Indonesia #Shorts"
         },
         "publishAt": null,
         "localized": false
