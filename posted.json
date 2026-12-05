@@ -1696,5 +1696,65 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 19641,
+    "clip_ids": [
+      19641,
+      215695,
+      315360,
+      270326,
+      204925,
+      133518,
+      192937,
+      131925,
+      19641,
+      215695,
+      315360,
+      270326,
+      204925,
+      133518,
+      192937
+    ],
+    "n_clips": 15,
+    "theme": "space",
+    "query": "spiral galaxy,andromeda,deep space,night sky galaxy,spiral galaxy,galaxies,andromeda,andromeda",
+    "fact_id": "space-andromeda",
+    "hook": "Angkanya bikin merinding: Andromeda dan Bima Sakti tertarik satu sama lain oleh gravitasi, dengan kecepatan sekitar seratus sepuluh kilometer.",
+    "hook_style": "number",
+    "comment_prompt": "Angka ini bikin kaget nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "space-crystals.mp3",
+    "vo_duration": 61.13,
+    "timestamp": "2026-12-06T03:40:17+08:00",
+    "caption": "Angkanya bikin merinding: Andromeda dan Bima Sakti tertarik satu sama lain oleh gravitasi, dengan kecepatan sekitar seratus sepuluh kilometer.\n\nFollow, like, dan komen. Angka ini bikin kaget nggak? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ADfdjThXZ20Ko2prVjRGn9z\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ADfdjThXZ20Ko2prVjRGn9z\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "Jepsu_6ZbcI",
+      "url": "https://www.youtube.com/shorts/Jepsu_6ZbcI",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7715907283846252550",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
