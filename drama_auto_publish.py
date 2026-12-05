@@ -400,7 +400,11 @@ def main() -> int:
         pub = json.loads((A / "published.json").read_text())
     done = {v["episode_id"] for v in pub["videos"]}
     explicit_ep = bool(want) and not want.startswith("short")
-    if _slot_gated(ev) and not explicit_ep:
+    after_production = os.environ.get("AFTER_PRODUCTION", "").lower() == "true"
+    if after_production and not explicit_ep and n_today >= int(cfg.get("episodes_per_day", 2)):
+        print("Daily episode limit reached. Ready episodes remain queued.")
+        return rc_short
+    if _slot_gated(ev) and not explicit_ep and not after_production:
         # Slot-aware catch-up: GitHub cron is often late or dropped, so the workflow also fires hourly.
         # Also applies when drama_schedule.yml dispatches us with GATED=true.
         # Publish only if a configured slot (WITA) has already passed and has no episode yet.
