@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 import drama_keys
+import drama_auto_review as review
 import drama_rig as rig
 import drama_satpam as qa
 import drama_v3_tts as speech
@@ -111,6 +112,34 @@ def render_plan(manifest, preview):
     return scenes
 
 
+def verify_visual_review(plan, compiled, output):
+    """Review frames from every acted scene before the master can be archived."""
+    frames = output.with_name("nd02-visual-review.jpg")
+    for index, (scene, timing) in enumerate(zip(plan, compiled["scenes"], strict=True)):
+        if scene.get("kind") in ("title", "card"):
+            continue
+        start, end = timing["t0"], timing["t1"]
+        times = review.sample_times(start, end, 6)
+        if not review.contact_sheet(output, times, frames):
+            raise SystemExit(f"Visual review could not sample Home scene {index + 1}.")
+        dialogue_text = "\n".join(
+            f"{op[1]}: {op[2]}" for op in scene["beats"] if op[0] == "say"
+        )
+        brief = (f"Home Komplek Diamond, scene {index + 1}, set {scene['bg']}. "
+                 "Check visible character separation, hand placement and continuity. "
+                 "Dialogue about off-screen or past events is not an instruction to animate them.\n"
+                 f"{dialogue_text}")
+        try:
+            report = review.review_scene_sheet(frames, brief, f"nd02-{index}", use_cache=False)
+        except RuntimeError:
+            raise SystemExit(f"Visual review unavailable for Home scene {index + 1}.") from None
+        if report.get("ok") is not True or any(
+            issue.get("severity") in review.SEVERE for issue in report.get("issues", [])
+            if isinstance(issue, dict)
+        ):
+            raise SystemExit(f"Visual review held Home scene {index + 1}.")
+
+
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument('manifest', type=Path)
@@ -170,6 +199,8 @@ def main():
         sys.exit('\n'.join(issues))
     print(stats)
     video.render(compiled,args.out.resolve(),workers=6)
+    if not args.preview:
+        verify_visual_review(plan, compiled, args.out)
     return 0
 
 
