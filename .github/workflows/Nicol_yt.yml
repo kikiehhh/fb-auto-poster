@@ -1,25 +1,95 @@
-name: Nicol Adventure Daily
+name: Home Komplek Diamond
 
 on:
   schedule:
-    - cron: '27 21 * * *'
+    - cron: "27 8 * * *"   # 16.27 WITA
+    - cron: "27 11 * * *"  # 19.27 WITA
+    - cron: "27 14 * * *"  # 22.27 WITA
+    - cron: "27 21 * * *"  # 05.27 WITA
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: home-komplek-diamond
+  cancel-in-progress: false
+
 jobs:
-  build-and-upload:
+  home-episode:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
         with:
-          python-version: '3.10'
-
-      - name: Run Nicol Production & Upload
-        env:
-          YT_KIDS_REFRESH_TOKEN: ${{ secrets.YT_KIDS_REFRESH_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 45b16849fbb26e0199003ecababcd91d16969221
+          path: renderer
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install render dependencies
         run: |
-          python kids_nicol.py
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install -r renderer/drama_auto/requirements.txt requests
+      - name: Load Home production inputs from Drive
+        env:
+          PYTHONPATH: renderer
+          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
+          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
+          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+          HOME_MANIFEST_FILE_ID: ${{ vars.HOME_MANIFEST_FILE_ID }}
+          HOME_VOICE_FILE_ID: ${{ vars.HOME_VOICE_FILE_ID }}
+          HOME_STATE_FOLDER_ID: ${{ vars.HOME_STATE_FOLDER_ID }}
+        run: python home/fetch_inputs.py
+      - name: Continue Home voices and render
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          PYTHONPATH: renderer
+        run: |
+          set -euo pipefail
+          mkdir -p home-state
+          output=home-state/Komplek-Diamond-Eps-02.mp4
+          if [ -s "$output" ] && ffprobe -v error "$output"; then
+            exit 0
+          fi
+          archive=()
+          if [ -f home-inputs/voices.zip ]; then
+            archive+=(--voice-archive home-inputs/voices.zip)
+          fi
+          status=0
+          python home/render_home_ep02.py home-inputs/nd02.json --audio-dir home-state "${archive[@]}" \
+            --generate-voices --out home-state/rendering.tmp.mp4 > home-state/render.log 2>&1 || status=$?
+          case "$status" in
+            0) ffprobe -v error home-state/rendering.tmp.mp4
+               mv home-state/rendering.tmp.mp4 "$output" ;;
+            2) echo "Dialog belum lengkap. Hasil suara disimpan untuk jadwal berikutnya." ;;
+            *) echo "Render atau QA gagal. Log rinci tidak dipublikasikan di repo publik."; exit "$status" ;;
+          esac
+      - name: Save progress to private Drive
+        if: always() && hashFiles('home-inputs/nd02.json') != '' && hashFiles('home-state/*.wav') != ''
+        env:
+          PYTHONPATH: renderer
+          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
+          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
+          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+          HOME_STATE_FOLDER_ID: ${{ vars.HOME_STATE_FOLDER_ID }}
+        run: python home/fetch_inputs.py --save
+      - name: Verify Drive archive and publish to Home
+        env:
+          PYTHONPATH: renderer
+          HOME_APPROVED_SHA256: ${{ vars.HOME_APPROVED_SHA256 }}
+          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
+          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
+          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+          HOME_YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          HOME_YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          HOME_YT_REFRESH_TOKEN: ${{ secrets.HOME_YT_REFRESH_TOKEN || secrets.YT_KIDS_REFRESH_TOKEN }}
+        run: python home/release.py
