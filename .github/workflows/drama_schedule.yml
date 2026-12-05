@@ -30,7 +30,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "produce | publish"
+        description: "produce | publish | both"
         default: "produce"
 
 permissions:
@@ -53,7 +53,7 @@ jobs:
           TASK="${{ inputs.task }}"
           if [ "${{ github.event_name }}" = "schedule" ]; then
             case "${{ github.event.schedule }}" in
-              "30 8 * * *"|"30 14 * * *") TASK=produce ;;
+              "30 8 * * *"|"30 14 * * *") TASK=both ;;
               *) TASK=publish ;;
             esac
           fi
