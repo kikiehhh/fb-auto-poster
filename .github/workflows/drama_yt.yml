@@ -69,12 +69,17 @@ jobs:
           ref: drama-yt
           fetch-depth: 2
       - id: p
+        env:
+          REQUESTED_TASK: ${{ inputs.task }}
+          REQUESTED_EPISODE: ${{ inputs.episode }}
+          REQUESTED_MODE: ${{ inputs.mode }}
+          REQUESTED_REPLACEMENT: ${{ inputs.replace }}
         run: |
           set -euo pipefail
           TASK=none; EP=""; MODE=full
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TASK="${{ inputs.task }}"; EP="${{ inputs.episode }}"; MODE="${{ inputs.mode }}"
-            if [ -n "${{ inputs.replace }}" ]; then TASK=replace; EP="${{ inputs.replace }}"; fi
+            TASK="$REQUESTED_TASK"; EP="$REQUESTED_EPISODE"; MODE="$REQUESTED_MODE"
+            if [ -n "$REQUESTED_REPLACEMENT" ]; then TASK=replace; EP="$REQUESTED_REPLACEMENT"; fi
           elif [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "${{ github.event.schedule }}" = "30 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 14 * * *" ]; then TASK=both; else TASK=publish; fi
           else
@@ -88,6 +93,11 @@ jobs:
           fi
           ON=$(python3 -c "import json;print(str(json.load(open('drama_auto/config.json')).get('enabled',True)).lower())")
           if [ "$ON" != "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then TASK=none; fi
+          case "$TASK" in none|produce|publish|both|replace) ;; *) exit 2 ;; esac
+          if [[ -n "$EP" && ! "$EP" =~ ^(short|((short_)?ep[0-9]+(_[a-z0-9]+)?))$ ]]; then
+            echo "Invalid episode ID." >&2
+            exit 2
+          fi
           case "$MODE" in full|plan|selftest) ;; *) MODE=full ;; esac
           echo "task=$TASK" >> "$GITHUB_OUTPUT"; echo "episode=$EP" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "task=$TASK episode=$EP mode=$MODE event=${{ github.event_name }}"
@@ -113,27 +123,20 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-v1
-      - name: Collect Gemini keys (every GEMINI_API_KEY / GEMINI_API_KEY_N secret is picked up automatically)
-        env:
-          ALL_SECRETS: ${{ toJSON(secrets) }}
-        run: |
-          python3 - <<'PY'
-          import json, os, re
-          secrets = json.loads(os.environ["ALL_SECRETS"])
-          n = 0
-          with open(os.environ["GITHUB_ENV"], "a") as out:
-              for k, v in secrets.items():
-                  if re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and v and "\n" not in v:
-                      print(f"::add-mask::{v}")
-                      out.write(f"{k}={v}\n")
-                      n += 1
-          print(f"gemini key secrets found: {n}")
-          PY
       - name: Produce episodes (script -> voices -> render -> QA)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_10: ${{ secrets.GEMINI_API_KEY_10 }}
+          GEMINI_API_KEY_11: ${{ secrets.GEMINI_API_KEY_11 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GH_TOKEN: ${{ github.token }}
