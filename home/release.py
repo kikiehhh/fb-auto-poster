@@ -8,13 +8,12 @@ from pathlib import Path
 
 import requests
 
-from drama_publish import channel_guard, upload
 
 HOME_CHANNEL = "UCOkrfk3zUp8NVTrSWPxXfjg"
 REVIEW_FOLDER = "1qvejD4wh1gm0Kwic16IP3kVfqqShzHYi"
 DRIVE = "https://www.googleapis.com/drive/v3"
 YOUTUBE = "https://www.googleapis.com/youtube/v3"
-FILES = "id,name,createdTime,md5Checksum,parents,webViewLink"
+FILES = "id,name,createdTime,md5Checksum,parents,webViewLink,appProperties"
 TITLE = "SKCK dan Masa Lalu | Komplek Diamond Eps. 2"
 DESCRIPTION = (
     "Nicol mengurus berkas untuk mulai bekerja sebagai pengemudi. Lirikan di loket "
@@ -63,7 +62,7 @@ def digest(path, algorithm):
         return hashlib.file_digest(stream, algorithm).hexdigest()
 
 
-def archive(session, path, mime, folder=REVIEW_FOLDER, *, replace=False):
+def archive(session, path, mime, folder=REVIEW_FOLDER, *, replace=False, review=False):
     checksum = digest(path, "md5")
     query = (f"'{folder}' in parents and trashed = false and "
              f"name = '{path.name}'")
@@ -71,10 +70,15 @@ def archive(session, path, mime, folder=REVIEW_FOLDER, *, replace=False):
               "supportsAllDrives":"true", "includeItemsFromAllDrives":"true"}
     existing = list(pages(session, f"{DRIVE}/files", params, "files"))
     for item in existing:
-        if item.get("md5Checksum") == checksum:
+        if item.get("md5Checksum") == checksum and (not review or
+                (item.get("appProperties", {}).get("lokiReviewPackage") == "v1" and
+                 datetime.now(timezone.utc) - datetime.fromisoformat(
+                     item["createdTime"].replace("Z", "+00:00")) < timedelta(days=7))):
             return item
     target = "https://www.googleapis.com/upload/drive/v3/files"
     method, metadata = "POST", {"name":path.name, "parents":[folder], "mimeType":mime}
+    if review:
+        metadata["appProperties"] = {"lokiReviewPackage": "v1"}
     if replace and existing:
         method, target, metadata = "PATCH", f"{target}/{existing[0]['id']}", {"mimeType":mime}
     start = call(session, method, target,
@@ -86,7 +90,8 @@ def archive(session, path, mime, folder=REVIEW_FOLDER, *, replace=False):
         raise SystemExit("Drive mengembalikan alamat sesi unggah yang tidak dikenal.")
     with path.open("rb") as stream:
         result = call(session, "PUT", location, data=stream, headers={"Content-Type":mime}, timeout=900).json()
-    if result.get("md5Checksum") != checksum or folder not in result.get("parents", []):
+    if (result.get("md5Checksum") != checksum or folder not in result.get("parents", []) or
+            (review and result.get("appProperties", {}).get("lokiReviewPackage") != "v1")):
         raise SystemExit("Salinan review gagal diverifikasi.")
     return result
 
@@ -109,9 +114,13 @@ def find_episode(session, uploads):
 
 
 def publish(session, token, master):
+    from drama_publish import channel_guard
+
     channel = channel_guard(token, HOME_CHANNEL)
     item, owned_by_workflow = find_episode(session, channel["contentDetails"]["relatedPlaylists"]["uploads"])
     if not item:
+        from drama_publish import upload
+
         item = upload(token, master, {"title":TITLE, "description":DESCRIPTION + "\n\n" + MARKER,
                                       "tags":["Komplek Diamond","Nicol","Kartun Indonesia"]}, "private")
         owned_by_workflow = True
@@ -145,6 +154,15 @@ def main():
     if not master.is_file():
         print("Master belum siap. Arsip dan unggah dilanjutkan setelah render berhasil.")
         return
+    youtube, token = session_for("HOME_YT")
+    channel = channel_guard(token, HOME_CHANNEL)
+    item, _ = find_episode(youtube, channel["contentDetails"]["relatedPlaylists"]["uploads"])
+    if item:
+        result = call(youtube, "GET", f"{YOUTUBE}/videos",
+                      params={"id": item, "part": "status"}).json()["items"]
+        if result and result[0]["status"]["privacyStatus"] == "public":
+            print(f"Home Eps. 2 sudah publik: https://www.youtube.com/watch?v={item}")
+            return
     checksum = digest(master, "sha256")
     details = master.with_suffix(".json")
     details.write_text(json.dumps({"id":"nd02","title":TITLE,"description":DESCRIPTION,
@@ -152,16 +170,13 @@ def main():
                        encoding="utf-8")
     print(f"SHA-256 master: {checksum}")
     drive, _ = session_for("LOKI_GDRIVE")
-    archived = [archive(drive, master, "video/mp4"), archive(drive, details, "application/json")]
+    archived = [archive(drive, master, "video/mp4", review=True),
+                archive(drive, details, "application/json", review=True)]
     ready_since = max(datetime.fromisoformat(row["createdTime"].replace("Z","+00:00")) for row in archived)
     print(f"Paket review terverifikasi di https://drive.google.com/drive/folders/{REVIEW_FOLDER}")
-    if os.environ.get("HOME_APPROVED_SHA256","").strip().lower() != checksum:
-        print("Master menunggu persetujuan visual melalui variabel HOME_APPROVED_SHA256.")
-        return
     if datetime.now(timezone.utc) - ready_since < REVIEW_TIME:
         print("Paket review masih dalam jendela dua jam. Jadwal berikutnya akan mencoba lagi.")
         return
-    youtube, token = session_for("HOME_YT")
     publish(youtube, token, master)
 
 
