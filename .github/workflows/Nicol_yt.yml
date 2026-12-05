@@ -37,12 +37,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           python -m pip install -r renderer/drama_auto/requirements.txt requests
-      - name: Load Home production inputs from Drive
+      - name: Load Home production inputs
         env:
           PYTHONPATH: renderer
           LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
           LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
           LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+          HOME_MANIFEST_JSON: ${{ secrets.HOME_MANIFEST_JSON }}
           HOME_MANIFEST_FILE_ID: ${{ vars.HOME_MANIFEST_FILE_ID }}
           HOME_VOICE_FILE_ID: ${{ vars.HOME_VOICE_FILE_ID }}
           HOME_STATE_FOLDER_ID: ${{ vars.HOME_STATE_FOLDER_ID }}
@@ -91,12 +92,9 @@ jobs:
           LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
           HOME_STATE_FOLDER_ID: ${{ vars.HOME_STATE_FOLDER_ID }}
         run: python home/fetch_inputs.py --save
-      - name: Verify Drive archive and publish to Home
+      - name: Publish verified master to Home
         env:
           PYTHONPATH: renderer
-          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
-          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
-          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
           HOME_YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           HOME_YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           HOME_YT_REFRESH_TOKEN: ${{ secrets.HOME_YT_REFRESH_TOKEN || secrets.YT_KIDS_REFRESH_TOKEN }}
