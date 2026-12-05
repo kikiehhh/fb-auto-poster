@@ -76,7 +76,7 @@ jobs:
             TASK="${{ inputs.task }}"; EP="${{ inputs.episode }}"; MODE="${{ inputs.mode }}"
             if [ -n "${{ inputs.replace }}" ]; then TASK=replace; EP="${{ inputs.replace }}"; fi
           elif [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "30 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 14 * * *" ]; then TASK=produce; else TASK=publish; fi
+            if [ "${{ github.event.schedule }}" = "30 8 * * *" ] || [ "${{ github.event.schedule }}" = "30 14 * * *" ]; then TASK=both; else TASK=publish; fi
           else
             # push of drama_auto/requests/*.json : {"task": "publish"|"produce"|"both", "episode": "ep01"}
             F=$(git diff --name-only HEAD~1 HEAD -- drama_auto/requests | head -1 || true)
@@ -178,7 +178,7 @@ jobs:
 
   publish:
     needs: [plan, produce]
-    if: always() && (needs.plan.outputs.task == 'publish' || needs.plan.outputs.task == 'both' || needs.plan.outputs.task == 'replace')
+    if: always() && (needs.plan.outputs.task == 'publish' || (needs.plan.outputs.task == 'both' && needs.plan.outputs.mode == 'full' && needs.produce.result == 'success') || needs.plan.outputs.task == 'replace')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -222,6 +222,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EPISODE: ${{ needs.plan.outputs.episode }}
           EVENT: ${{ github.event_name }}
+          AFTER_PRODUCTION: ${{ needs.plan.outputs.task == 'both' }}
           GATED: ${{ inputs.gated }}
           REPLACE: ${{ inputs.replace }}
         run: python drama_auto_publish.py
