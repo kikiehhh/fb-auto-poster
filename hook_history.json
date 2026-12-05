@@ -2,14 +2,6 @@
   "hooks": [
     {
       "id": "space-cincin-saturnus",
-      "style": "number",
-      "spoken": "Angkanya bikin merinding: sangat tipis dibanding diameternya yang ratusan ribu kilometer.",
-      "screen": "sangat tipis dibanding\ndiameternya yang ratusan\nribu kilometer",
-      "source": "fallback",
-      "at": "2026-11-28T04:14:37+00:00"
-    },
-    {
-      "id": "space-cincin-saturnus",
       "style": "ilmuwan",
       "spoken": "Ilmuwan sampai bingung soal ini: cincin Saturnus yang tampak padat… justru sangat tipis.",
       "screen": "Ilmuwan sampai bingung\ncincin Saturnus\nyang tampak padat justru sangat tipis",
@@ -191,6 +183,14 @@
       "screen": "BENUA BERGESER\nSETIAP TAHUN",
       "source": "llm",
       "at": "2026-12-04T21:58:51+00:00"
+    },
+    {
+      "id": "nature-aurora",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau aurora lahir dari partikel Matahari yang menabrak atmosfer.",
+      "screen": "AURORA BUKAN SIHIR\nPARTIKEL MATAHARI MENABRAK ATMOSFER",
+      "source": "llm",
+      "at": "2026-12-05T09:40:58+00:00"
     }
   ]
 }
