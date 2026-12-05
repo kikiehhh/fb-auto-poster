@@ -1,4 +1,0 @@
-numpy>=1.26
-pillow>=10.0
-onnxruntime>=1.18
-cmudict>=1.0.13

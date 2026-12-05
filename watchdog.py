@@ -29,14 +29,11 @@ CHANNELS = [
         ("post.yml", {"dry_run": "false"}),
         ("yt_long.yml", {"dry_run": "false"}),
     ]),
-    ("Kids Family", "UCOkrfk3zUp8NVTrSWPxXfjg", 2, [
-        ("kids_yt.yml", {"lang": "both", "kind": "both", "dry_run": "false"}),
-    ]),
     ("Pararel Story (Bayu Vlog)", "UCsYXONkxl1DxkmvkLUdhmnA", 2, [
         ("drama_yt.yml", {"task": "publish", "mode": "full", "gated": "true"}),
     ]),
 ]
-WATCH_WORKFLOWS = ["post.yml", "yt_long.yml", "kids_yt.yml", "drama_yt.yml"]
+WATCH_WORKFLOWS = ["post.yml", "yt_long.yml", "drama_yt.yml"]
 
 
 def gh(*a: str, inp: str | None = None) -> tuple[int, str, str]:
