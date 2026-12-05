@@ -76,3 +76,16 @@ def public_eps_number(epid, num=None, cfg=None, pub=None) -> int:
         return n
     before = sum(1 for w in withdrawn_ids(cfg, pub) if 0 < internal_eps_number(w) < n)
     return n - before
+
+def next_full_episode(pub, cfg=None) -> str:
+    """Return the next serial episode after the latest published full episode."""
+    withdrawn = withdrawn_ids(cfg, pub)
+    published = {
+        base_episode_id(row["episode_id"]) for row in pub.get("videos", [])
+        if not str(row.get("episode_id", "")).startswith("short_")
+        and re.fullmatch(r"ep[0-9]+", base_episode_id(row.get("episode_id")))
+    }
+    number = max(map(internal_eps_number, published), default=0) + 1
+    while f"ep{number:02d}" in withdrawn:
+        number += 1
+    return f"ep{number:02d}"
