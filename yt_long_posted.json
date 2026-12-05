@@ -354,6 +354,27 @@
       "duration_sec": 812.967,
       "privacy": "public",
       "music": "forest-night.mp3"
+    },
+    {
+      "timestamp": "2026-12-06T02:40:16+08:00",
+      "date_wita": "2026-12-06",
+      "theme": "space",
+      "topic_id": "7-misteri-luar-angkasa",
+      "fact_ids": [
+        "materi-gelap",
+        "energi-gelap",
+        "fermi-paradoks",
+        "lubang-hitam-interior",
+        "awal-alam-semesta",
+        "kehidupan-di-tempat-lain",
+        "voyager-dan-tepi"
+      ],
+      "title": "Kenapa langit masih menyimpan pertanyaan yang belum tertutup?",
+      "video_id": "XKFWsOZHNoA",
+      "url": "https://www.youtube.com/watch?v=XKFWsOZHNoA",
+      "duration_sec": 800.224,
+      "privacy": "public",
+      "music": "ambient-spaced-out.mp3"
     }
   ]
 }
