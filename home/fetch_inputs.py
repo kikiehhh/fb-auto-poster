@@ -59,15 +59,28 @@ def checkpoint(session, manifest, save):
 def main():
     directory = Path("home-inputs")
     directory.mkdir(exist_ok=True)
-    session, _ = session_for("LOKI_GDRIVE")
     manifest = directory/"nd02.json"
+    local_manifest = os.environ.get("HOME_MANIFEST_JSON", "")
+    drive_ready = all(os.environ.get(f"LOKI_GDRIVE_{part}") for part in
+                      ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"))
     if len(sys.argv) == 2 and sys.argv[1] == "--save":
-        checkpoint(session, manifest, True)
+        if drive_ready:
+            session, _ = session_for("LOKI_GDRIVE")
+            checkpoint(session, manifest, True)
         return
-    fetch(session, os.environ.get("HOME_MANIFEST_FILE_ID",""), manifest)
+    if local_manifest:
+        manifest.write_text(local_manifest, encoding="utf-8")
+    elif not drive_ready:
+        raise SystemExit("Configure HOME_MANIFEST_JSON in GitHub Actions Secrets or connect Drive.")
+    if drive_ready:
+        session, _ = session_for("LOKI_GDRIVE")
+        if not local_manifest:
+            fetch(session, os.environ.get("HOME_MANIFEST_FILE_ID", ""), manifest)
     data = json.loads((directory/"nd02.json").read_text(encoding="utf-8"))
     if data.get("episode_id") != "nd02" or data.get("channel") != "@homestorye":
         raise SystemExit("Manifest Drive tidak cocok dengan Home Eps. 2.")
+    if not drive_ready:
+        return
     checkpoint(session, manifest, False)
     voice_archive = os.environ.get("HOME_VOICE_FILE_ID","")
     if voice_archive:
