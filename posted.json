@@ -1756,5 +1756,64 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 336183,
+    "clip_ids": [
+      336183,
+      376846,
+      370723,
+      345494,
+      372587,
+      244904,
+      117702,
+      32451,
+      336183,
+      376846,
+      370723,
+      345494,
+      372587,
+      244904
+    ],
+    "n_clips": 14,
+    "theme": "ocean",
+    "query": "blue whale,whale underwater,whale tail,ocean whale,whale underwater,whale surface,blue whale,blue whale",
+    "fact_id": "ocean-paus-biru",
+    "hook": "Ilmuwan dibuat bingung bagaimana paus biru bisa tumbuh sebesar itu hanya dari memakan kril.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "bavarian-seascape.mp3",
+    "vo_duration": 54.63,
+    "timestamp": "2026-12-06T06:04:08+08:00",
+    "caption": "Ilmuwan dibuat bingung bagaimana paus biru bisa tumbuh sebesar itu hanya dari memakan kril.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Laut #Ocean #Hewan\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AqoxxBze5e2umFYpOedBa1q\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AqoxxBze5e2umFYpOedBa1q\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "1y50r32_rz8",
+      "url": "https://www.youtube.com/shorts/1y50r32_rz8",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7715944333001623604",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "sains-petir-matahari",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu, suhu petir bisa lebih panas… daripada permukaan Matahari.",
-      "screen": "Kamu pasti nggak tahu\nsuhu petir bisa lebih\npanas daripada permukaan Matahari",
-      "source": "fallback",
-      "at": "2026-11-28T06:10:38+00:00"
-    },
-    {
       "id": "sains-fotosintesis",
       "style": "question",
       "spoken": "Tahukah kamu, daun yang tampak diam… sedang memecah air dan merakit gula dari cahaya?",
@@ -191,6 +183,14 @@
       "screen": "Andromeda dan Bima Sakti\ntertarik satu sama lain\noleh gravitasi, dengan kecepatan seratus sepuluh kilometer",
       "source": "fallback",
       "at": "2026-12-05T19:30:11+00:00"
+    },
+    {
+      "id": "ocean-paus-biru",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan dibuat bingung bagaimana paus biru bisa tumbuh sebesar itu hanya dari memakan kril.",
+      "screen": "PAUS BIRU LEBIH BESAR\nDARI DINOSAURUS",
+      "source": "llm",
+      "at": "2026-12-05T21:53:16+00:00"
     }
   ]
 }
