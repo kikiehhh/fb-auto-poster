@@ -36,7 +36,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          python -m pip install -r renderer/drama_auto/requirements.txt requests
+          python -m pip install -r renderer/drama_auto/requirements.txt requests cryptography
       - name: Load Home production inputs
         env:
           PYTHONPATH: renderer
@@ -48,6 +48,18 @@ jobs:
           HOME_VOICE_FILE_ID: ${{ vars.HOME_VOICE_FILE_ID }}
           HOME_STATE_FOLDER_ID: ${{ vars.HOME_STATE_FOLDER_ID }}
         run: python home/fetch_inputs.py
+      - name: Restore encrypted Home checkpoint
+        id: home-checkpoint
+        uses: actions/cache/restore@v4
+        with:
+          path: home-checkpoint.bin
+          key: home-nd02-v1-${{ hashFiles('home-inputs/nd02.json', 'home/render_home_ep02.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            home-nd02-v1-${{ hashFiles('home-inputs/nd02.json', 'home/render_home_ep02.py') }}-
+      - name: Open Home checkpoint
+        env:
+          HOME_CHECKPOINT_KEY: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python home/checkpoint.py restore
       - name: Continue Home voices and render
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -80,9 +92,21 @@ jobs:
           case "$status" in
             0) ffprobe -v error home-state/rendering.tmp.mp4
                mv home-state/rendering.tmp.mp4 "$output" ;;
-            2) echo "Dialog belum lengkap. Hasil suara disimpan untuk jadwal berikutnya." ;;
+            2) echo "Dialog belum lengkap. Workflow akan menyimpan progres suara untuk jadwal berikutnya." ;;
             *) echo "Render atau QA gagal. Log rinci tidak dipublikasikan di repo publik."; exit "$status" ;;
           esac
+      - name: Encrypt Home checkpoint
+        id: seal-home
+        if: always() && hashFiles('home-state/line_*.wav', 'home-state/Komplek-Diamond-Eps-02.mp4') != ''
+        env:
+          HOME_CHECKPOINT_KEY: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python home/checkpoint.py save
+      - name: Save encrypted Home checkpoint
+        if: always() && steps.seal-home.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: home-checkpoint.bin
+          key: ${{ steps.home-checkpoint.outputs.cache-primary-key }}
       - name: Save progress to private Drive
         if: always() && hashFiles('home-inputs/nd02.json') != '' && hashFiles('home-state/*.wav') != ''
         env:
