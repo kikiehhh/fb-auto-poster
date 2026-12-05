@@ -1,6 +1,5 @@
-"""Archive a verified Home episode, then release it from the correct YouTube channel."""
+"""Release a verified Home episode from the correct YouTube channel."""
 import hashlib
-import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -21,7 +20,6 @@ DESCRIPTION = (
     "#KomplekDiamond #Nicol #KartunIndonesia"
 )
 MARKER = "[Komplek Diamond: nd02]"
-REVIEW_TIME = timedelta(hours=2)
 
 
 def call(session, method, url, **kwargs):
@@ -119,6 +117,9 @@ def publish(session, token, master):
     channel = channel_guard(token, HOME_CHANNEL)
     item, owned_by_workflow = find_episode(session, channel["contentDetails"]["relatedPlaylists"]["uploads"])
     if not item:
+        if not master.is_file():
+            print("Master belum siap. Workflow akan melanjutkan setelah render berhasil.")
+            return
         from drama_publish import upload
 
         item = upload(token, master, {"title":TITLE, "description":DESCRIPTION + "\n\n" + MARKER,
@@ -151,32 +152,7 @@ def publish(session, token, master):
 
 def main():
     master = Path("home-state/Komplek-Diamond-Eps-02.mp4")
-    if not master.is_file():
-        print("Master belum siap. Arsip dan unggah dilanjutkan setelah render berhasil.")
-        return
     youtube, token = session_for("HOME_YT")
-    channel = channel_guard(token, HOME_CHANNEL)
-    item, _ = find_episode(youtube, channel["contentDetails"]["relatedPlaylists"]["uploads"])
-    if item:
-        result = call(youtube, "GET", f"{YOUTUBE}/videos",
-                      params={"id": item, "part": "status"}).json()["items"]
-        if result and result[0]["status"]["privacyStatus"] == "public":
-            print(f"Home Eps. 2 sudah publik: https://www.youtube.com/watch?v={item}")
-            return
-    checksum = digest(master, "sha256")
-    details = master.with_suffix(".json")
-    details.write_text(json.dumps({"id":"nd02","title":TITLE,"description":DESCRIPTION,
-                                   "channel":"@homestorye","sha256":checksum}, ensure_ascii=False) + "\n",
-                       encoding="utf-8")
-    print(f"SHA-256 master: {checksum}")
-    drive, _ = session_for("LOKI_GDRIVE")
-    archived = [archive(drive, master, "video/mp4", review=True),
-                archive(drive, details, "application/json", review=True)]
-    ready_since = max(datetime.fromisoformat(row["createdTime"].replace("Z","+00:00")) for row in archived)
-    print(f"Paket review terverifikasi di https://drive.google.com/drive/folders/{REVIEW_FOLDER}")
-    if datetime.now(timezone.utc) - ready_since < REVIEW_TIME:
-        print("Paket review masih dalam jendela dua jam. Jadwal berikutnya akan mencoba lagi.")
-        return
     publish(youtube, token, master)
 
 
