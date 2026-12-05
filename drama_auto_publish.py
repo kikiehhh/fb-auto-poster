@@ -419,23 +419,26 @@ def main() -> int:
     ep = os.environ.get("EPISODE", "").strip()
     if ep.startswith("short"):
         ep = ""
-    if ep:
+    priority = EN.next_full_episode(pub, cfg)
+    if ep and ep != priority:
         if ep in done:
-            print(f"{ep} already published."); return 0
-        ready = [ep]
-    else:
-        ready = ready_episode_ids(A / "meta", assets, done)
-        if not ready:
-            print("No ready episode in the queue (produce job has not finished one yet).")
-            if ev == "schedule" and cfg.get("alert_on_failure", True):
-                try:
-                    import drama_auto_alert
-                    drama_auto_alert.alert("Slot upload kosong: tidak ada episode siap",
-                                           "Jam upload sudah lewat tapi antrean drama-queue kosong. Cek job produce "
-                                           "(kuota suara Gemini / render gagal).")
-                except Exception as e:  # noqa
-                    print("alert failed:", type(e).__name__)
+            print(f"{ep} already published.")
             return 0
+        print(f"{ep}: waiting for full episode {priority} to publish first.")
+        return 0
+    ready = [item for item in ready_episode_ids(A / "meta", assets, done)
+             if EN.base_episode_id(item) == priority]
+    if not ready:
+        print("No ready episode in the queue (produce job has not finished one yet).")
+        if ev == "schedule" and cfg.get("alert_on_failure", True):
+            try:
+                import drama_auto_alert
+                drama_auto_alert.alert("Slot upload kosong: tidak ada episode siap",
+                                       "Jam upload sudah lewat tapi antrean drama-queue kosong. Cek job produce "
+                                       "(kuota suara Gemini / render gagal).")
+            except Exception as e:  # noqa
+                print("alert failed:", type(e).__name__)
+        return 0
     first_successful_publish(ready, lambda e: attempt_upload(e, assets, w))
     return 0
 
