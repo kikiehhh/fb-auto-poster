@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from pathlib import Path as _P_
+import drama_auto_number as EN
 import human_outro
 import drama_satpam as SP  # noqa: E402
 import title_pool
@@ -878,36 +879,30 @@ def main():
     if not cfg.get("enabled", True):
         log("config.enabled=false -> nothing to do"); return 0
     pub = jload(A / "published.json", {"videos": []})
-    done = {v["episode_id"] for v in pub["videos"]}
+    next_episode = EN.next_full_episode(pub, cfg)
     assets = queue_assets(a.offline)
     elog = jload(A / "episodes_log.json")
     budget = int(cfg.get("tts_max_requests_per_run", 18))
-    target = int(cfg.get("ready_buffer_target", 3))
     summary = []
-    # Re-render a published episode into *_fixed.mp4 (never touches the live YouTube video).
-    # Auto-repair ep03 once after the voice-QA fix if ep03_fixed is not yet in the queue.
     rerender = (a.rerender or "").strip()
-    if not rerender and not a.plan_only and (EPS / "ep03.json").exists() and "ep03_fixed.mp4" not in assets:
-        rerender = "ep03"
     if rerender and not a.plan_only:
         out_id = (a.output_id or "").strip() or f"{rerender}_fixed"
         rec = repair_episode(rerender, out_id, roster, cfg, a.offline, budget)
         summary.append(rec)
         if rec.get("status") == "ready":
             assets.add(f"{out_id}.mp4")
-    for _ in range(a.max_episodes):
-        ready = [e["id"] for e in elog["episodes"] if e["id"] not in done and f"{e['id']}.mp4" in assets]
-        if len(ready) >= target and not a.plan_only:
-            log(f"buffer full ({len(ready)} ready: {ready})"); break
+    for _ in range(min(a.max_episodes, 1)):
         EPS.mkdir(parents=True, exist_ok=True)
-        pending = sorted(p for p in EPS.glob("ep*.json") if jload(p).get("status") != "ready")
-        if pending:
-            path = pending[0]
+        path = EPS / f"{next_episode}.json"
+        if f"{next_episode}.mp4" in assets and (A / "meta" / path.name).is_file() and not a.plan_only:
+            log(f"{next_episode}: ready, waiting for YouTube publication before producing the next episode.")
+            summary.append(dict(episode=next_episode, status="awaiting_publication"))
+            break
+        if path.is_file():
             ep = jload(path)
             log(f"continuing {path.stem} ({ep.get('status')})")
         else:
-            nums = [int(e["id"][2:]) for e in elog["episodes"]] + [int(p.stem[2:]) for p in EPS.glob("ep*.json")]
-            num = max(nums) + 1
+            num = EN.internal_eps_number(next_episode)
             import drama_auto_writer as Wr
             import drama_world as Wd
             arc, aidx, atotal, alast, astate = Wd.next_arc_slot(num, cfg, log=log, llm_fn=Wr.llm)
@@ -1000,7 +995,9 @@ def main():
                     pass
             break
         ep["status"] = "ready"
+        ep.pop("held_reasons", None)
         jsave(path, ep)
+        elog["episodes"] = [row for row in elog["episodes"] if row["id"] != epid]
         elog["episodes"].append(dict(id=epid, title=ep["yt_title"], status="ready",
                                      cast=list(by), sets=[s["set"] for s in ep["scenes"]], summary=ep["summary"],
                                      cliffhanger=ep.get("cliffhanger", ""), facts=ep.get("facts", [])[:6],
