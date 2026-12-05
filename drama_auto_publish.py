@@ -126,6 +126,36 @@ def drive_archive_check(ep, cfg, video=None):
     return None
 
 
+def archive_review_package(ep, cfg, video, meta):
+    if not cfg.get("drive_archive_from_internal") or EN.internal_eps_number(ep) < cfg["drive_archive_from_internal"]:
+        return None
+    if not all(os.environ.get(f"LOKI_GDRIVE_{part}") for part in ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN")):
+        return drive_archive_check(ep, cfg, video) or "Drive review automation needs LOKI_GDRIVE OAuth"
+    from release import archive, digest, session_for
+
+    try:
+        session, _ = session_for("LOKI_GDRIVE")
+        folder = cfg["drive_archive_folder_id"]
+        rows = {
+            label: archive(session, path, mime, folder, review=True)
+            for label, path, mime in (("video", video, "video/mp4"), ("metadata", meta, "application/json"))
+        }
+        timestamp = max(datetime.fromisoformat(row["createdTime"].replace("Z", "+00:00")) for row in rows.values())
+        if datetime.now(timezone.utc) - timestamp < timedelta(hours=2):
+            return "Drive review package is still in its two-hour review window"
+        receipt = {
+            "folder_id": folder, "archived_at": timestamp.isoformat(),
+            "video": {"drive_id": rows["video"]["id"], "sha256": digest(video, "sha256")},
+            "metadata": {"drive_id": rows["metadata"]["id"], "sha256": digest(meta, "sha256")},
+        }
+        path = A / "drive_archive" / f"{ep}.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(receipt, indent=2) + "\n")
+        return drive_archive_check(ep, cfg, video)
+    except (Exception, SystemExit) as exc:
+        return f"Drive review archive failed ({type(exc).__name__})"
+
+
 def attempt_upload(ep, assets, w, publish_main=None) -> str:
     """Download the queue asset and call drama_publish. Return 'uploaded' or 'skipped'."""
     import drama_publish
@@ -141,10 +171,6 @@ def attempt_upload(ep, assets, w, publish_main=None) -> str:
         cfg = json.loads((A / "config.json").read_text())
     except Exception:
         cfg = {}
-    archive_issue = drive_archive_check(ep, cfg, video)
-    if archive_issue:
-        print(f"{ep}: {archive_issue}; holding public release.")
-        return "awaiting_drive"
     if cfg.get("review_enabled", True):
         import drama_auto_review as RV
         marks = None
@@ -163,7 +189,12 @@ def attempt_upload(ep, assets, w, publish_main=None) -> str:
             RV._alert(f"Peninjau video menahan {ep}",
                       "Peninjau AI menolak episode ini setelah satpam. Tidak di-upload. Cek file *_review.json.", cfg)
             raise SystemExit(f"vision reviewer blocked {ep}; not uploading")
-    args = ["--video", str(video), "--meta", str(A / "meta" / f"{ep}.json")]
+    meta = A / "meta" / f"{ep}.json"
+    archive_issue = archive_review_package(ep, cfg, video, meta)
+    if archive_issue:
+        print(f"{ep}: {archive_issue}; holding public release.")
+        return "awaiting_drive"
+    args = ["--video", str(video), "--meta", str(meta)]
     if (w / f"{ep}_thumb.png").exists():
         args += ["--thumb", str(w / f"{ep}_thumb.png")]
     pub_path = A / "published.json"
@@ -401,10 +432,6 @@ def main() -> int:
                 except Exception as e:  # noqa
                     print("alert failed:", type(e).__name__)
             return 0
-    archive_issue = drive_archive_check(ready[0], cfg)
-    if archive_issue:
-        print(f"{ready[0]}: {archive_issue}; holding public release.")
-        return 0
     first_successful_publish(ready, lambda e: attempt_upload(e, assets, w))
     return 0
 
