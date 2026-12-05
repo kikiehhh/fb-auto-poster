@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T10:45:15Z",
+ "generated": "2026-12-05T02:59:34Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,17 +8,47 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 27,
+   "subs": 33,
    "subs_hidden": false,
-   "views": 21504,
-   "videos": 37,
+   "views": 21589,
+   "videos": 40,
    "recent": [
+    {
+     "id": "E3ng6MeGXA4",
+     "title": "Tahukah kamu kalau daratan yang kita pijak sebenarnya sedang bergerak pelan? #Shorts",
+     "published": "2026-12-04T22:18:33Z",
+     "views": 931,
+     "likes": 9,
+     "comments": 1,
+     "dur": 52,
+     "privacy": "public"
+    },
+    {
+     "id": "nZ6WXCosOCk",
+     "title": "Yang terjadi di hutan, jauh dari pandangan kita",
+     "published": "2026-12-04T19:00:04Z",
+     "views": 24,
+     "likes": 1,
+     "comments": 0,
+     "dur": 813,
+     "privacy": "public"
+    },
+    {
+     "id": "iHi9zktH7o8",
+     "title": "Kamu pasti nggak tahu kalau warna bunglon bukan cuma buat bersembunyi. #Shorts",
+     "published": "2026-12-04T11:29:20Z",
+     "views": 1091,
+     "likes": 13,
+     "comments": 0,
+     "dur": 54,
+     "privacy": "public"
+    },
     {
      "id": "-YjMz-pY_LQ",
      "title": "Ilmuwan mendapati keanehan saat Venus menyelesaikan satu tahun sebelum satu hari penuh bera… #Shorts",
      "published": "2026-12-03T22:03:35Z",
-     "views": 0,
-     "likes": 0,
+     "views": 80,
+     "likes": 3,
      "comments": 0,
      "dur": 62,
      "privacy": "public"
@@ -27,7 +57,7 @@
      "id": "2boLnu24bUc",
      "title": "Kejadian lucu hewan yang terekam kamera",
      "published": "2026-12-03T21:47:55Z",
-     "views": 23,
+     "views": 64,
      "likes": 0,
      "comments": 1,
      "dur": 809,
@@ -37,8 +67,8 @@
      "id": "wXjptzMuBnA",
      "title": "Ribuan batang pohon di hutan ini sebenarnya tersambung pada satu sistem akar. #Shorts",
      "published": "2026-12-03T14:11:10Z",
-     "views": 1453,
-     "likes": 34,
+     "views": 1479,
+     "likes": 33,
      "comments": 0,
      "dur": 63,
      "privacy": "public"
@@ -47,7 +77,7 @@
      "id": "n-pBnsh4lnI",
      "title": "Kamu pasti nggak tahu kalau kembar identik ternyata punya sidik jari yang berbeda. #Shorts",
      "published": "2026-12-02T22:59:17Z",
-     "views": 1145,
+     "views": 1134,
      "likes": 4,
      "comments": 0,
      "dur": 56,
@@ -57,7 +87,7 @@
      "id": "3b3fnz9OhPY",
      "title": "Dari danau berwarna-warni sampai jalan laut yang muncul sebentar",
      "published": "2026-12-02T17:28:18Z",
-     "views": 20,
+     "views": 28,
      "likes": 0,
      "comments": 0,
      "dur": 806,
@@ -87,7 +117,7 @@
      "id": "flpDEeUEPfc",
      "title": "Pernahkah kamu bertanya, bagaimana ponselmu bisa tahu posisi dengan setepat itu? #Shorts",
      "published": "2026-12-01T11:24:03Z",
-     "views": 723,
+     "views": 722,
      "likes": 10,
      "comments": 0,
      "dur": 62,
@@ -102,39 +132,9 @@
      "comments": 0,
      "dur": 808,
      "privacy": "public"
-    },
-    {
-     "id": "d2OiKYFGRpc",
-     "title": "Kamu pasti nggak tahu kalau wajah Bulan yang kita lihat ternyata terkunci. #Shorts",
-     "published": "2026-12-01T00:32:49Z",
-     "views": 1380,
-     "likes": 23,
-     "comments": 0,
-     "dur": 59,
-     "privacy": "public"
-    },
-    {
-     "id": "lq2ZVfuqDS4",
-     "title": "Ilmuwan sampai saat ini masih meneliti ledakan di Siberia yang meratakan hutan tanpa kawah. #Shorts",
-     "published": "2026-11-30T10:11:47Z",
-     "views": 1326,
-     "likes": 24,
-     "comments": 0,
-     "dur": 73,
-     "privacy": "public"
-    },
-    {
-     "id": "_fnBuIMKKJA",
-     "title": "Kamu pasti nggak tahu kalau hewan aneh ini bisa berburu mangsa dalam keadaan tertutup. #Shorts",
-     "published": "2026-11-29T22:01:01Z",
-     "views": 1266,
-     "likes": 13,
-     "comments": 1,
-     "dur": 54,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 187.5,
+   "hours_365_est": 210.2,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -147,9 +147,20 @@
    "subs": 1,
    "subs_hidden": false,
    "views": 0,
-   "videos": 0,
-   "recent": [],
-   "hours_365_est": 0.0,
+   "videos": 1,
+   "recent": [
+    {
+     "id": "0glbTdpXPGQ",
+     "title": "Udin Ajak Mantan Preman Nge-Gojek Mobil! Malah Nawar Penumpang Nyasar",
+     "published": "2026-12-05T01:40:51Z",
+     "views": 5,
+     "likes": 2,
+     "comments": 3,
+     "dur": 371,
+     "privacy": "public"
+    }
+   ],
+   "hours_365_est": 0.2,
    "hours_source": "perkiraan"
   },
   "pararel": {
@@ -159,18 +170,28 @@
    "handle": "@pararelstory",
    "token_channel": "UCsYXONkxl1DxkmvkLUdhmnA",
    "match": true,
-   "subs": 21,
+   "subs": 22,
    "subs_hidden": false,
-   "views": 9256,
-   "videos": 16,
+   "views": 10610,
+   "videos": 17,
    "recent": [
+    {
+     "id": "8Xn-I5Qtx3w",
+     "title": "Pocong Incar Es Lilin Kos?! | Bayu Vlog Eps. 8 #Shorts",
+     "published": "2026-12-04T10:53:33Z",
+     "views": 1137,
+     "likes": 4,
+     "comments": 0,
+     "dur": 21,
+     "privacy": "public"
+    },
     {
      "id": "sgSOCWWVYI8",
      "title": "Naik Angkot Sopir Wibu, Lagunya Salah Terus Sampai Semua Teriak | Bayu Vlog Eps. 11",
      "published": "2026-12-03T12:14:55Z",
-     "views": 71,
-     "likes": 2,
-     "comments": 1,
+     "views": 87,
+     "likes": 4,
+     "comments": 5,
      "dur": 259,
      "privacy": "public"
     },
@@ -178,7 +199,7 @@
      "id": "omAuF75WCKM",
      "title": "Penonton Live Naik Karena Hantu?! | Bayu Vlog Eps. 7 #Shorts",
      "published": "2026-12-03T12:13:45Z",
-     "views": 1204,
+     "views": 1063,
      "likes": 9,
      "comments": 0,
      "dur": 17,
@@ -188,7 +209,7 @@
      "id": "0uhTwhP1d-w",
      "title": "Anak Kos Baru Ini Selalu Ketiduran Tiap Diajak Ngomong Serius | Bayu Vlog Eps. 10",
      "published": "2026-12-02T18:40:17Z",
-     "views": 368,
+     "views": 369,
      "likes": 2,
      "comments": 1,
      "dur": 288,
@@ -198,7 +219,7 @@
      "id": "FzXRsfHz0FM",
      "title": "Ibu Kos Larang Uji Nyali! | Bayu Vlog Eps. 6 #Shorts",
      "published": "2026-12-02T10:57:45Z",
-     "views": 1438,
+     "views": 1440,
      "likes": 9,
      "comments": 0,
      "dur": 25,
@@ -208,7 +229,7 @@
      "id": "0wYOttIDvX8",
      "title": "Bikin Geger Kosan! Penunggu Bioskop Tua Malah Jadi Sahabat Bu Darmi | Bayu Vlog Eps. 9",
      "published": "2026-12-01T11:55:22Z",
-     "views": 294,
+     "views": 295,
      "likes": 3,
      "comments": 5,
      "dur": 235,
@@ -218,7 +239,7 @@
      "id": "Q0-lu4DTK24",
      "title": "Unboxing Paket Empat Juta! | Bayu Vlog Eps. 5 #Shorts",
      "published": "2026-12-01T10:19:21Z",
-     "views": 1376,
+     "views": 1331,
      "likes": 10,
      "comments": 1,
      "dur": 30,
@@ -228,7 +249,7 @@
      "id": "93fyO-oOSOw",
      "title": "Ada Tamu Gaib Numpang Sembunyi di Kos Bu Darmi | Bayu Vlog Eps. 8",
      "published": "2026-12-01T00:06:52Z",
-     "views": 600,
+     "views": 602,
      "likes": 4,
      "comments": 0,
      "dur": 246,
@@ -268,24 +289,14 @@
      "id": "WEX0MloON3k",
      "title": "Komisi Bayu Dipotong?! | Bayu Vlog Eps. 3 #Shorts",
      "published": "2026-11-29T12:58:35Z",
-     "views": 1223,
+     "views": 1224,
      "likes": 6,
      "comments": 0,
      "dur": 22,
      "privacy": "public"
-    },
-    {
-     "id": "IvzzvBm3uHo",
-     "title": "UNBOXING PAKET COD 4,7 JUTA PAK HARJO! ISINYA BIKIN SATU GANG KETAWA! | Bayu Vlog Eps. 5",
-     "published": "2026-11-29T12:56:28Z",
-     "views": 220,
-     "likes": 2,
-     "comments": 0,
-     "dur": 261,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 114.0,
+   "hours_365_est": 117.2,
    "hours_source": "perkiraan"
   }
  }
