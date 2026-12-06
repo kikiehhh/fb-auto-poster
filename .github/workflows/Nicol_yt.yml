@@ -26,7 +26,8 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 45b16849fbb26e0199003ecababcd91d16969221
+          # Pin the same shared cast and renderer used by Pararel.
+          ref: 747eb6eb2b8788270dc7d3d80216a8d63b25e89f
           path: renderer
           persist-credentials: false
       - uses: actions/setup-python@v5
