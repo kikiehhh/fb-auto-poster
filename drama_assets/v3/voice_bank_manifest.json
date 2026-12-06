@@ -1,0 +1,5691 @@
+{
+ "entries": {
+  "0015d5d1793b1e7887af": {
+   "character": "harjo",
+   "duration": 5.25,
+   "emotion": "worried",
+   "files": [
+    "ep05/line_aa949090c2a6effc.wav"
+   ],
+   "legacy_file": "line_aa949090c2a6effc.wav",
+   "style": "membela diri dengan ngotot",
+   "text": "Loh, Bapak kan sudah bilang dari episode satu, Bapak ndak pernah beli barang gaib!",
+   "uses": [
+    "ep05#s3"
+   ],
+   "voice": "Iapetus"
+  },
+  "00d6d970338db24d781d": {
+   "character": "suzuki",
+   "duration": 4.04,
+   "emotion": "shock",
+   "files": [
+    "ep13/line_72d8890a3fd8946a.wav"
+   ],
+   "legacy_file": "line_72d8890a3fd8946a.wav",
+   "style": "panik, keras, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "Ma'! Salah lagu! Ini lagu kawinan tetangga, Cong!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "00fc8ca5361fa4568d1d": {
+   "character": "bayu",
+   "duration": 1.66,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_953e870907018713.wav"
+   ],
+   "legacy_file": "line_953e870907018713.wav",
+   "style": "santai sok bijak",
+   "text": "Tenang, Mbak. Konten kreatif itu butuh pengorbanan.",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "010e272b42cca2458bd5": {
+   "character": "darmi",
+   "duration": 4.18,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_60145bb9cd3a844c.wav"
+   ],
+   "legacy_file": "line_60145bb9cd3a844c.wav",
+   "style": "membentak tegas",
+   "text": "BAYUUU! Kamu mau bikin kos-kosan ini bubar jalan apa gimana?!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "0186668d8941f84573b6": {
+   "character": "bayu",
+   "duration": 3.84,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_7370a7a55598ebcd.wav"
+   ],
+   "legacy_file": "line_7370a7a55598ebcd.wav",
+   "style": "terengah-engah sambil mengatur napas",
+   "text": "Aman, Wi! Kita sudah sampai peradaban!",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "01ff8a655cdec4990c59": {
+   "character": "bayu",
+   "duration": 3.25,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_67e35d695810b2ad.wav"
+   ],
+   "legacy_file": "line_67e35d695810b2ad.wav",
+   "style": "merayu sok akrab",
+   "text": "Bu, saya juga keluarga, kan? Keluarga besar Kos Darmi?",
+   "uses": [
+    "ep12#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "025d66b257008e3cad64": {
+   "character": "karto",
+   "duration": 4.94,
+   "emotion": "normal",
+   "files": [
+    "ep08/line_4d1c1f8cd9348b70.wav"
+   ],
+   "legacy_file": "line_4d1c1f8cd9348b70.wav",
+   "style": "menasihati santai sambil cuci gelas",
+   "text": "Sabar to, Le... Makanya kalau malam itu tidur, bukan malah kelayapan.",
+   "uses": [
+    "ep08#s4"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "03300c64767289009c33": {
+   "character": "dewi",
+   "duration": 3.34,
+   "emotion": "worried",
+   "files": [
+    "ep03/line_fec49c91b138af9b.wav"
+   ],
+   "legacy_file": "line_fec49c91b138af9b.wav",
+   "style": "panik menunjuk pintu",
+   "text": "Pengorbanan kepala kamu! Tuh denger langkah kakinya di tangga!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "034e80a27b51a89e5b64": {
+   "character": "dewi",
+   "duration": 4.34,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_57e27016b3b63937.wav"
+   ],
+   "legacy_file": "line_57e27016b3b63937.wav",
+   "style": "membongkar kedok",
+   "text": "Tuh kan! Bayu cuma manfaatin kita demi taruhan pribadinya!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Laomedeia"
+  },
+  "03ae84c71adb540c6373": {
+   "character": "darmi",
+   "duration": 4.8,
+   "emotion": "worried",
+   "files": [
+    "ep04/line_6c647429b34536f8.wav"
+   ],
+   "legacy_file": "line_6c647429b34536f8.wav",
+   "style": "mengeluh sewot",
+   "text": "Gara-gara video viral kamu, usaha es lilin kita disuruh urus izin resmi!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "05d52068290beed78c95": {
+   "character": "bayu",
+   "duration": 6.42,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_93ebf62833d89df8.wav"
+   ],
+   "legacy_file": "line_93ebf62833d89df8.wav",
+   "style": "heboh dramatis ala unboxer",
+   "text": "Tiga, dua, satu! Gunting masuk lakban, dan kita buka kardus kutukan ini, guys!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "060fef65d9e49fdc5ede": {
+   "character": "bayu",
+   "duration": 5.05,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_0653e6daa3e7e8c3.wav"
+   ],
+   "legacy_file": "line_0653e6daa3e7e8c3.wav",
+   "style": "pamer heboh",
+   "text": "Guys, kita sudah di depan gedung tua! Penonton sepuluh! Ini sudah kayak konser!",
+   "uses": [
+    "ep13#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "06dba7ded1c9624693eb": {
+   "character": "suzuki",
+   "duration": 3.76,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_17a908c3de4dd360.wav"
+   ],
+   "legacy_file": "line_17a908c3de4dd360.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, bangga, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "DJ SUZUKI OFFICIAL! SUBSCRIBERNYA TIGA RIBU, LA!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "0748347287aadec9d86d": {
+   "character": "bayu",
+   "duration": 4.7,
+   "emotion": "angry",
+   "files": [
+    "ep13/line_d29a87017833704f.wav"
+   ],
+   "legacy_file": "line_d29a87017833704f.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang",
+   "text": "TUA! BUKAN SATE! T U A!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "075150962f3ddfadc1da": {
+   "character": "gondo",
+   "duration": 5.25,
+   "emotion": "happy",
+   "files": [
+    "ep11/line_b8ad6b0523087efb.wav"
+   ],
+   "legacy_file": "line_b8ad6b0523087efb.wav",
+   "style": "promosi bersemangat",
+   "text": "Mulus wangi melati! Diskon separuh harga buat bulan pertama!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Algenib"
+  },
+  "07db980d29d4338f5f2a": {
+   "character": "bayu",
+   "duration": 3.34,
+   "emotion": "happy",
+   "files": [
+    "ep14/line_8bc5ff7a5bf8c2b2.wav"
+   ],
+   "legacy_file": "line_8bc5ff7a5bf8c2b2.wav",
+   "style": "girang",
+   "text": "Tuh kan! Partner konten paling berguna se-Indonesia!",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "0874d36a7164e421b8a0": {
+   "character": "bayu",
+   "duration": 3.65,
+   "emotion": "scared",
+   "files": [
+    "ep14/line_23ea631cb80b5f61.wav"
+   ],
+   "legacy_file": "line_23ea631cb80b5f61.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer, belum sadar",
+   "text": "Efek apa? Aku nggak pakai efek. Ini konten murni!",
+   "uses": [
+    "ep14#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "090bf30be83c6dbe5490": {
+   "character": "suzuki",
+   "duration": 3.59,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_d337278261578177.wav"
+   ],
+   "legacy_file": "line_d337278261578177.wav",
+   "style": "bangga ngawur, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "Yang ini drop-nya cuma dua detik. Mahal, Cong, mahal!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "09bfdbfb4cd4d03353c3": {
+   "character": "bayu",
+   "duration": 4.1,
+   "emotion": "smug",
+   "files": [
+    "ep08/line_342be384d587ed51.wav"
+   ],
+   "legacy_file": "line_342be384d587ed51.wav",
+   "style": "percaya diri sok gagah",
+   "text": "Riset konten masa depan kosan ini, Pak Karto! Berani menembus batas!",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "0a66ffc1e92ac96076fa": {
+   "character": "dewi",
+   "duration": 5.01,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_c5cf87c8ee590585.wav"
+   ],
+   "legacy_file": "line_c5cf87c8ee590585.wav",
+   "style": "kesal menodong kertas",
+   "text": "Taktis apanya! Terus ini kenapa tagihan kamarku jadi delapan ratus ribu?",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Laomedeia"
+  },
+  "0acb805932acb78176b9": {
+   "character": "bayu",
+   "duration": 3.19,
+   "emotion": "shock",
+   "files": [
+    "ep07/line_b7a78807c0ea126d.wav"
+   ],
+   "legacy_file": "line_b7a78807c0ea126d.wav",
+   "style": "kaget campur heran",
+   "text": "Loh, hantunya malah sembunyi di balik tiang gara-gara kecoak?!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "0af6c2eb9f1fe63164ca": {
+   "character": "rara",
+   "duration": 5.86,
+   "emotion": "sad",
+   "files": [
+    "ep10/line_c64cff8c1def04de.wav"
+   ],
+   "legacy_file": "line_c64cff8c1def04de.wav",
+   "style": "dramatis dengan tangan gemetar",
+   "text": "Kran air di wastafel patah! Airnya muncrat kayak air mancur istana megah!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Autonoe"
+  },
+  "0b628757e179d84885fc": {
+   "character": "udin",
+   "duration": 1.94,
+   "emotion": "sad",
+   "files": [
+    "ep12/line_4ffa7de328f9489a.wav"
+   ],
+   "legacy_file": "line_4ffa7de328f9489a.wav",
+   "style": "lambat, mengantuk",
+   "text": "Udin ngantuk, Bang.",
+   "uses": [
+    "ep12#s10"
+   ],
+   "voice": "Alnilam"
+  },
+  "0c131159bec3e0b422f3": {
+   "character": "bayu",
+   "duration": 2,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_72ca7b9fdf5cc3fd.wav"
+   ],
+   "legacy_file": "line_72ca7b9fdf5cc3fd.wav",
+   "style": "panik tapi tetep merekam",
+   "text": "Waduh! Kamera tetep nyala, ini bakalan jadi konten kabur terbaik!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "0cffea6d1d55c0ac70df": {
+   "character": "bayu",
+   "duration": 3.35,
+   "emotion": "shock",
+   "files": [
+    "ep10/line_3cb954aca83b5140.wav"
+   ],
+   "legacy_file": "line_3cb954aca83b5140.wav",
+   "style": "pasrah dan frustrasi",
+   "text": "Aduh, token listrik meteran depan malah ikutan bunyi tit tit lagi!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "0f3b5ab759633b2d6b63": {
+   "character": "karto",
+   "duration": 5.55,
+   "emotion": "normal",
+   "files": [
+    "ep10/line_ab759a49638518f2.wav"
+   ],
+   "legacy_file": "line_ab759a49638518f2.wav",
+   "style": "santai menyeruput kopi",
+   "text": "Sabar to, Bu. Anak muda kalau ngomong memang suka setinggi jemuran lantai atas.",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "0f7ccea1926f7d33f493": {
+   "character": "bayu",
+   "duration": 1.34,
+   "emotion": "angry",
+   "files": [
+    "ep13/line_39f5db35de62726a.wav"
+   ],
+   "legacy_file": "line_39f5db35de62726a.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang",
+   "text": "GEDUNG TUAAA!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "0ff674c84ddaad1e5bc8": {
+   "character": "bayu",
+   "duration": 3.75,
+   "emotion": "normal",
+   "files": [
+    "ep07/line_0d061124eab80751.wav"
+   ],
+   "legacy_file": "line_0d061124eab80751.wav",
+   "style": "meremehkan sambil menoleh perlahan",
+   "text": "Halah paling cuma spanduk bioskop copot kena angin malam...",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "1138727d44fd048759b9": {
+   "character": "darmi",
+   "duration": 6.23,
+   "emotion": "angry",
+   "files": [
+    "ep12/line_8130aba4aff9c354.wav"
+   ],
+   "legacy_file": "line_8130aba4aff9c354.wav",
+   "style": "galak, logat Jawa",
+   "text": "Bayu! Taruhan jadi ibu kos sudah selesai. Hasilnya seri. Kembalikan kuncinya!",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "1188482a7cdd0d1d883b": {
+   "character": "udin",
+   "duration": 4.35,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_a5d477ff7901667c.wav"
+   ],
+   "legacy_file": "line_a5d477ff7901667c.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, polos bangga",
+   "text": "BANG, UDIN JUGA ORGANIK. UDIN MAKAN SAYUR.",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Alnilam"
+  },
+  "11e31331a750cfc7ea9f": {
+   "character": "bayu",
+   "duration": 6.18,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_936db5be1dd8a3da.wav"
+   ],
+   "legacy_file": "line_936db5be1dd8a3da.wav",
+   "style": "semangat di depan kamera",
+   "text": "Halo guys! Hari bersejarah, surat izin PIRT es lilin kita akhirnya resmi keluar!",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "126c0b317a4b20c0050e": {
+   "character": "sumi",
+   "duration": 5.96,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_344999d03b2074f6.wav"
+   ],
+   "legacy_file": "line_344999d03b2074f6.wav",
+   "style": "heboh menceritakan",
+   "text": "Itu lho, video Bayu! Katanya es lilin Pak Karto rasanya enak banget sampai bikin ketagihan!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "12d138fbfd689a946edf": {
+   "character": "bayu",
+   "duration": 2.94,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_21e7f7e2245d2a49.wav"
+   ],
+   "legacy_file": "line_21e7f7e2245d2a49.wav",
+   "style": "pasang badan menghalangi",
+   "text": "Pak Gondo ngapain masuk pekarangan orang tanpa izin tertulis?!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "15484836d83b8b71367b": {
+   "character": "sumi",
+   "duration": 5.93,
+   "emotion": "worried",
+   "files": [
+    "ep06/line_a3e7a1b8dc585de1.wav"
+   ],
+   "legacy_file": "line_a3e7a1b8dc585de1.wav",
+   "style": "mendramatisir cerita",
+   "text": "Katanya lho ya, hantunya bulat putih kayak sprei kasur, matanya gede suka melotot!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "15ce0c04aee60e997c3a": {
+   "character": "dewi",
+   "duration": 3.43,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_fbd09ba9288b0f23.wav"
+   ],
+   "legacy_file": "line_fbd09ba9288b0f23.wav",
+   "style": "bisik menatap curiga ke dalam kamar",
+   "text": "Bay, kamu beneran bawa sesuatu dari bioskop itu ya?",
+   "uses": [
+    "ep08#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "163501f56c798bc770b3": {
+   "character": "bayu",
+   "duration": 3.37,
+   "emotion": "shock",
+   "files": [
+    "ep10/line_e6df0e7dafb51b0c.wav"
+   ],
+   "legacy_file": "line_e6df0e7dafb51b0c.wav",
+   "style": "panik tersiram semprotan air",
+   "text": "Waduh! Airnya dingin banget! Mana lap pel, mana ember cucian?!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "1641cadb3b7adfa6ed41": {
+   "character": "karto",
+   "duration": 4.9,
+   "emotion": "worried",
+   "files": [
+    "ep05/line_f8f7f30130b0f670.wav"
+   ],
+   "legacy_file": "line_f8f7f30130b0f670.wav",
+   "style": "agak cemas melirik belakang",
+   "text": "Tapi Bayu, kardus di gudang semalam joget lagi. Dengungnya bikin tandon air getar.",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "16846116ee7d09cbb06b": {
+   "character": "bayu",
+   "duration": 4.54,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_493fedb1a815d6a5.wav"
+   ],
+   "legacy_file": "line_493fedb1a815d6a5.wav",
+   "style": "sorak gembira",
+   "text": "Sponsor langsung cair dua juta rupiah! Sewa kamar kos bulan ini lunas!",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "17ec8131aeac226cc198": {
+   "character": "darmi",
+   "duration": 3.98,
+   "emotion": "angry",
+   "files": [
+    "ep03/line_f15123f61f83fd15.wav"
+   ],
+   "legacy_file": "line_f15123f61f83fd15.wav",
+   "style": "pelit kumat lagi",
+   "text": "Enak saja! Bayar lima ratus perak! Nggak ada yang gratis!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "17f9565f611835940aa1": {
+   "character": "rara",
+   "duration": 4.47,
+   "emotion": "sad",
+   "files": [
+    "ep11/line_8abeb5ca300d3406.wav"
+   ],
+   "legacy_file": "line_8abeb5ca300d3406.wav",
+   "style": "meratap dramatis",
+   "text": "Aku tuh nggak kuat, tau nggak?! Aku mau boikot bayar uang kos!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Autonoe"
+  },
+  "184e21c15602044d24b6": {
+   "character": "karto",
+   "duration": 2.69,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_3a6e3d0187336a4c.wav"
+   ],
+   "legacy_file": "line_3a6e3d0187336a4c.wav",
+   "style": "kaget menunjuk meteran",
+   "text": "Walah... token listriknya bunyi maneh, Bu!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "19557355d379fbe2803e": {
+   "character": "bayu",
+   "duration": 4.34,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_e54787648886167d.wav"
+   ],
+   "legacy_file": "line_e54787648886167d.wav",
+   "style": "solutif dan bangga",
+   "text": "Tenang pemirsa! Saya ada file fotonya di hape, bisa langsung diprint di sebelah!",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "1971034856f73c7d9ca9": {
+   "character": "bayu",
+   "duration": 4.33,
+   "emotion": "smug",
+   "files": [
+    "ep04/line_11cf1f3a2aa4bd78.wav"
+   ],
+   "legacy_file": "line_11cf1f3a2aa4bd78.wav",
+   "style": "bersemangat mengambil kardus",
+   "text": "Biar saya yang bawa ke gudang! Sekalian kita adakan konten unboxing eksklusif!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "198b7929cf9d1a38c0f0": {
+   "character": "bayu",
+   "duration": 4.42,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_8384adcb465fbfac.wav"
+   ],
+   "legacy_file": "line_8384adcb465fbfac.wav",
+   "style": "puas tersenyum santai",
+   "text": "Sama-sama, Pak! Yang penting nama baik Bapak bersih dan Bu Ningsih ndak cemberut lagi.",
+   "uses": [
+    "ep05#s8"
+   ],
+   "voice": "Fenrir"
+  },
+  "19aeeeb39681684c07f4": {
+   "character": "dewi",
+   "duration": 4.12,
+   "emotion": "shock",
+   "files": [
+    "ep06/line_79c0ffa5406c69e2.wav"
+   ],
+   "legacy_file": "line_79c0ffa5406c69e2.wav",
+   "style": "panik menegur",
+   "text": "Bayu! Kamu jangan gila ya, bioskop tua ujung gang itu kan angker banget!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "1a565de188718b6bee25": {
+   "character": "darmi",
+   "duration": 6.22,
+   "emotion": "worried",
+   "files": [
+    "ep05/line_bf6e7a343d5aa2fd.wav"
+   ],
+   "legacy_file": "line_bf6e7a343d5aa2fd.wav",
+   "style": "panik waspada",
+   "text": "Awas ada ular pitonnya, Bayu! Mundur dikit, jangan dekat-dekat meteran listrik!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "1a95a046d5e0d6ab202a": {
+   "character": "bayu",
+   "duration": 4.71,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_e9d7f5129b7a1db4.wav"
+   ],
+   "legacy_file": "line_e9d7f5129b7a1db4.wav",
+   "style": "antusias berapi-api",
+   "text": "Nah! Hari ini juga kita panggil Pak Harjo sama Bu Ningsih buat buka kardus itu live!",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "1acda6455af166de5af4": {
+   "character": "bayu",
+   "duration": 3.77,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_34dc627d6d477c49.wav"
+   ],
+   "legacy_file": "line_34dc627d6d477c49.wav",
+   "style": "pamer sombong",
+   "text": "Sembilan, Din! Bentar lagi aku jadi artis nasional!",
+   "uses": [
+    "ep12#s10"
+   ],
+   "voice": "Fenrir"
+  },
+  "1ae21aca716a163ceaa0": {
+   "character": "darmi",
+   "duration": 4.33,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_5392d0cd9235fff2.wav"
+   ],
+   "legacy_file": "line_5392d0cd9235fff2.wav",
+   "style": "tertawa lebar",
+   "text": "Nah begitu dong! Itu baru anak kos kebanggaan Bu Darmi!",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "1c0b6f4b29c1ada67479": {
+   "character": "ujang",
+   "duration": 4.65,
+   "emotion": "worried",
+   "files": [
+    "ep04/line_e1ce89dda8edcc90.wav"
+   ],
+   "legacy_file": "line_e1ce89dda8edcc90.wav",
+   "style": "ngos-ngosan mengeluh",
+   "text": "Punten Bu Darmi! Tolongin saya, paket COD Pak Harjo mau ditaruh mana ini!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Puck"
+  },
+  "1d3f0c079e1b73ff8992": {
+   "character": "bayu",
+   "duration": 3.38,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_2fa4582b7becedc3.wav"
+   ],
+   "legacy_file": "line_2fa4582b7becedc3.wav",
+   "style": "sok keren",
+   "text": "Gedung tua ujung jalan, Mas. Kami mau live uji nyali.",
+   "uses": [
+    "ep13#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "1d60513c2edaccfaa7bb": {
+   "character": "dewi",
+   "duration": 3.81,
+   "emotion": "shock",
+   "files": [
+    "ep08/line_6639e54919623b40.wav"
+   ],
+   "legacy_file": "line_6639e54919623b40.wav",
+   "style": "panik menunjuk ke arah jalan gang",
+   "text": "Sumpah ya Bay, kakiku gemetaran parah gara-gara tangga reot tadi!",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Laomedeia"
+  },
+  "1dafd343e34ee832fcac": {
+   "character": "darmi",
+   "duration": 5.82,
+   "emotion": "angry",
+   "files": [
+    "ep08/line_d197f1e09c09eb29.wav"
+   ],
+   "legacy_file": "line_d197f1e09c09eb29.wav",
+   "style": "menatap galak meteran listrik",
+   "text": "Jangan aneh-aneh kamu! Token listrik bunyi terus, uang iuran malah belum beres!",
+   "uses": [
+    "ep08#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "1edc5ece5d4f3174dc3f": {
+   "character": "bayu",
+   "duration": 3.53,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_8bd24b9431a501ef.wav"
+   ],
+   "legacy_file": "line_8bd24b9431a501ef.wav",
+   "style": "menagih hak",
+   "text": "Bu, kan saya manajer pemasaran digitalnya. Komisi saya mana?",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Fenrir"
+  },
+  "200404d8116f17639cd0": {
+   "character": "sumi",
+   "duration": 5.24,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_382d8f2687df03cf.wav"
+   ],
+   "legacy_file": "line_382d8f2687df03cf.wav",
+   "style": "kepo bersemangat",
+   "text": "Permisi! Eh, Jeng Darmi! Benar di sini tempat es lilin viral yang di TikTok itu?",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "2071532da2143a47343b": {
+   "character": "bayu",
+   "duration": 3.08,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_4a919f9d8abc4ac8.wav"
+   ],
+   "legacy_file": "line_4a919f9d8abc4ac8.wav",
+   "style": "panik kecil",
+   "text": "Jangan dibilang, Din! Bilang demi persahabatan.",
+   "uses": [
+    "ep13#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "21544c048bd110304e56": {
+   "character": "rara",
+   "duration": 4.71,
+   "emotion": "worried",
+   "files": [
+    "ep10/line_5f53cb5ec4ec58f1.wav"
+   ],
+   "legacy_file": "line_5f53cb5ec4ec58f1.wav",
+   "style": "meratap memelas",
+   "text": "Cepat Mas, kamarku bisa tenggelam beserta semua skincare kesayanganku!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Autonoe"
+  },
+  "21abba663df80389d487": {
+   "character": "darmi",
+   "duration": 3.31,
+   "emotion": "shock",
+   "files": [
+    "ep04/line_b64ed6b32d3ebd63.wav"
+   ],
+   "legacy_file": "line_b64ed6b32d3ebd63.wav",
+   "style": "heran",
+   "text": "Loh, kok malah dibawa ke kos saya to, Bu Ningsih?",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "21e8ba15d70441ea96dc": {
+   "character": "bayu",
+   "duration": 3.12,
+   "emotion": "talk",
+   "files": [
+    "ep09/line_9ed1162ba71a0633.wav"
+   ],
+   "legacy_file": "line_9ed1162ba71a0633.wav",
+   "style": "alasan cepat",
+   "text": "Itu gara-gara saya edit video uji nyali bioskop tua semalaman, Bu!",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "2249c687947b1d6de1d9": {
+   "character": "karto",
+   "duration": 5.83,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_e20c35e35c01e100.wav"
+   ],
+   "legacy_file": "line_e20c35e35c01e100.wav",
+   "style": "ragu-ragu melangkah mundur keluar",
+   "text": "Beneran ya? Kalau sampai es lilinnya berkurang, Bu Darmi bisa ngamuk!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "22859fc72c2ec145d599": {
+   "character": "dewi",
+   "duration": 4.46,
+   "emotion": "talk",
+   "files": [
+    "ep08/line_9d6b70f71c5d59eb.wav"
+   ],
+   "legacy_file": "line_9d6b70f71c5d59eb.wav",
+   "style": "mengompori sambil membawa cucian",
+   "text": "Bohong, Bu! Dari tadi malam Bayu ngomong sendiri kayak lagi wawancara lemari!",
+   "uses": [
+    "ep08#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "240b28fe6ddfed0a3f83": {
+   "character": "darmi",
+   "duration": 3.77,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_6bbfb568b9d43543.wav"
+   ],
+   "legacy_file": "line_6bbfb568b9d43543.wav",
+   "style": "ceria menghitung uang",
+   "text": "Mantap! Enam puluh persen buat saya, empat puluh persen buat Bapak!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "25412dcffa0d630879b2": {
+   "character": "bayu",
+   "duration": 4.17,
+   "emotion": "smug",
+   "files": [
+    "ep14/line_50ee9837e1e929e6.wav"
+   ],
+   "legacy_file": "line_50ee9837e1e929e6.wav",
+   "style": "sok berani",
+   "text": "Tenang, Din. Ada aku. Aku sudah sering uji nyali. Sekali.",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "2644587e8f92ab165936": {
+   "character": "suzuki",
+   "duration": 4.05,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_5a39d5bcd6bdf9a1.wav"
+   ],
+   "legacy_file": "line_5a39d5bcd6bdf9a1.wav",
+   "style": "santai tapi heboh, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "Biar konsentrasi, Cong. Pegangan ya, engkok nyetirnya agak ngebut, la!",
+   "uses": [
+    "ep13#s2"
+   ],
+   "voice": "Sadachbia"
+  },
+  "267c1b0ca6bce2ffec61": {
+   "character": "bayu",
+   "duration": 4.58,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_a1501a8ca06e7358.wav"
+   ],
+   "legacy_file": "line_a1501a8ca06e7358.wav",
+   "style": "mata berbinar senang",
+   "text": "Wah kardus empat juta tujuh ratus ribu legendaris akhirnya mendarat di kos kita!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "2782bb6829de92127cde": {
+   "character": "bayu",
+   "duration": 3.46,
+   "emotion": "happy",
+   "files": [
+    "ep07/line_5b66331425f3ed6e.wav"
+   ],
+   "legacy_file": "line_5b66331425f3ed6e.wav",
+   "style": "heboh kegirangan",
+   "text": "Gila kamu, penonton live tiba-tiba lonjak jadi lima belas orang!",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "27ceb543c3bbeef9a3bc": {
+   "character": "karto",
+   "duration": 4.78,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_0b9a32a231ade4ae.wav"
+   ],
+   "legacy_file": "line_0b9a32a231ade4ae.wav",
+   "style": "santai menenangkan",
+   "text": "Sabar to, Bu... Ngopi dulu biar emosinya adem.",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "28ee1471caedfa3a30a0": {
+   "character": "dewi",
+   "duration": 3.02,
+   "emotion": "worried",
+   "files": [
+    "ep07/line_1acda4af505806bf.wav"
+   ],
+   "legacy_file": "line_1acda4af505806bf.wav",
+   "style": "menjerit menarik jaket Bayu",
+   "text": "Nggak usah dibahas jenis fobianya Bayu, ayo lari sekarang!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "28f2bfde12698a4d0103": {
+   "character": "udin",
+   "duration": 5.36,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_326625644d029870.wav"
+   ],
+   "legacy_file": "line_326625644d029870.wav",
+   "style": "berbisik ragu ke Bayu, lambat",
+   "text": "Bang... sopirnya pakai headset game.",
+   "uses": [
+    "ep13#s2"
+   ],
+   "voice": "Alnilam"
+  },
+  "297e41ede3aff796ce89": {
+   "character": "karto",
+   "duration": 4.08,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_bf540a2c0cf722d3.wav"
+   ],
+   "legacy_file": "line_bf540a2c0cf722d3.wav",
+   "style": "mengajak kumpul",
+   "text": "Wis wis, mari syukuran ngopi karo mangan es lilin kabeh!",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "2c4449f075f50131dd0d": {
+   "character": "bayu",
+   "duration": 4.8,
+   "emotion": "smug",
+   "files": [
+    "ep10/line_109f24e41a4f34d5.wav"
+   ],
+   "legacy_file": "line_109f24e41a4f34d5.wav",
+   "style": "percaya diri menghadap kamera",
+   "text": "Lihat saja, Bu Darmi! Hari ini Kos Darmi bakal tertib di bawah komando Mas Bayu!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "2c8460d101a8ea1081b9": {
+   "character": "karto",
+   "duration": 3.24,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_c4b56d24fab672ce.wav"
+   ],
+   "legacy_file": "line_c4b56d24fab672ce.wav",
+   "style": "gemetaran merapatkan badan ke dinding",
+   "text": "Pocong es lilin, Yu! Dia mau ngambil sirup melon kita!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "2c9c5fa1cb937abe3e9a": {
+   "character": "harjo",
+   "duration": 6.1,
+   "emotion": "sad",
+   "files": [
+    "ep05/line_bca87a9c409691b9.wav"
+   ],
+   "legacy_file": "line_bca87a9c409691b9.wav",
+   "style": "mata berkaca-kaca terharu",
+   "text": "Ya ampun, si Rian anak Lanang... Dia ingat ulang tahun bapaknya minggu lalu.",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Iapetus"
+  },
+  "2cc7d77fc5b2df79cccb": {
+   "character": "dewi",
+   "duration": 4.22,
+   "emotion": "worried",
+   "files": [
+    "ep06/line_98c3af08cbe50e49.wav"
+   ],
+   "legacy_file": "line_98c3af08cbe50e49.wav",
+   "style": "merinding ngeri",
+   "text": "Aman dari mana? Kata Bu Ningsih sering ada suara mendesah di lorong bioskop!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "2da6d22fcf9df1adc75f": {
+   "character": "darmi",
+   "duration": 4.33,
+   "emotion": "angry",
+   "files": [
+    "ep09/line_edbb04b7afe0dcc8.wav"
+   ],
+   "legacy_file": "line_edbb04b7afe0dcc8.wav",
+   "style": "mengancam tegas",
+   "text": "Pokoknya kalau ada barang aneh-aneh di kamar, saya sita buat bayar kos!",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "2e2c5ddc6f0d280b443e": {
+   "character": "rara",
+   "duration": 6.2,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_5549b88d04e422d7.wav"
+   ],
+   "legacy_file": "line_5549b88d04e422d7.wav",
+   "style": "histeris lebay",
+   "text": "Ya ampun, hidup aku hancur! Airnya jadi bau karet mentah, Mas!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Autonoe"
+  },
+  "2e44b13ad6347c342b1d": {
+   "character": "darmi",
+   "duration": 3.5,
+   "emotion": "normal",
+   "files": [
+    "ep12/line_7e7cddcf97fc98d6.wav"
+   ],
+   "legacy_file": "line_7e7cddcf97fc98d6.wav",
+   "style": "tegas, logat Jawa",
+   "text": "Udin, ini kuitansi uang kos bulan ini. Kamar empat.",
+   "uses": [
+    "ep12#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "2edcb507c112ab901bf2": {
+   "character": "dewi",
+   "duration": 4.2,
+   "emotion": "worried",
+   "files": [
+    "ep07/line_2a7426e444f61c45.wav"
+   ],
+   "legacy_file": "line_2a7426e444f61c45.wav",
+   "style": "takut gemetar melirik pintu",
+   "text": "Bayu, hawanya dingin banget, pintunya juga nutup sendiri tadi!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Laomedeia"
+  },
+  "2ee92a3e8f9ab3c11a79": {
+   "character": "bayu",
+   "duration": 4.68,
+   "emotion": "talk",
+   "files": [
+    "ep04/line_a8576ed7afca8ac2.wav"
+   ],
+   "legacy_file": "line_a8576ed7afca8ac2.wav",
+   "style": "bicara ke kardus dan kamera",
+   "text": "Aman Kang Ujang! Rahasia isi kardus ini bakal jadi misteri terbesar Gang Kenari!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "2f7c7b007035a809928d": {
+   "character": "suzuki",
+   "duration": 4.64,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_3e64be53ed5f40bd.wav"
+   ],
+   "legacy_file": "line_3e64be53ed5f40bd.wav",
+   "style": "malu tapi heboh, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "Aduh, salah lagi! Ini lagu senam ibu-ibu kompleks, la!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "310cd46621c079bc4e32": {
+   "character": "bayu",
+   "duration": 2.17,
+   "emotion": "happy",
+   "files": [
+    "ep08/line_1ac9b9f6f0cbac34.wav"
+   ],
+   "legacy_file": "line_1ac9b9f6f0cbac34.wav",
+   "style": "tersenyum lega sambil menutup pintu",
+   "text": "Aman, Pak, serahkan pada duta es lilin!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "32019da856dbd725a42a": {
+   "character": "dewi",
+   "duration": 4.26,
+   "emotion": "angry",
+   "files": [
+    "ep09/line_ab32ac712d4f59e5.wav"
+   ],
+   "legacy_file": "line_ab32ac712d4f59e5.wav",
+   "style": "berbisik kesal",
+   "text": "Lagian kamu nekat banget bawa hantu bioskop tua ke kamar, Bay!",
+   "uses": [
+    "ep09#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "3223c5396952da4c0415": {
+   "character": "karto",
+   "duration": 4.28,
+   "emotion": "worried",
+   "files": [
+    "ep04/line_91fa5eb72df96b88.wav"
+   ],
+   "legacy_file": "line_91fa5eb72df96b88.wav",
+   "style": "merasa bersalah",
+   "text": "Walah, kayaknya malah kebawa di dompet yang di atas kulkas...",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "3307af4784e50daa0122": {
+   "character": "sumi",
+   "duration": 5.44,
+   "emotion": "normal",
+   "files": [
+    "ep06/line_99422e9224d44a41.wav"
+   ],
+   "legacy_file": "line_99422e9224d44a41.wav",
+   "style": "geleng kepala heran",
+   "text": "Aduh, anak muda zaman sekarang, demi konten setan pun diajak kolaborasi!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "33ae4001dece76395ded": {
+   "character": "ningsih",
+   "duration": 3.9,
+   "emotion": "angry",
+   "files": [
+    "ep05/line_c67b00d4144c03aa.wav"
+   ],
+   "legacy_file": "line_c67b00d4144c03aa.wav",
+   "style": "teriak melengking menuntut penjelasan",
+   "text": "Tapi kenapa tagihan kurirnya sampai empat juta tujuh ratus ribu rupiah?!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Kore"
+  },
+  "34b6945c32f0db6149a8": {
+   "character": "darmi",
+   "duration": 4.77,
+   "emotion": "angry",
+   "files": [
+    "ep12/line_ceb2d861bfe8cfc6.wav"
+   ],
+   "legacy_file": "line_ceb2d861bfe8cfc6.wav",
+   "style": "ngomel cepat",
+   "text": "Viral apanya. Tagihan dobel, anak kos hampir pindah semua!",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "34c34076b707db2eeaa2": {
+   "character": "rara",
+   "duration": 3.28,
+   "emotion": "shock",
+   "files": [
+    "ep11/line_38becea5f0727425.wav"
+   ],
+   "legacy_file": "line_38becea5f0727425.wav",
+   "style": "mata berbinar penuh harap",
+   "text": "Beneran, Pak? Kamar mandinya nggak ada aroma karet sandal?",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Autonoe"
+  },
+  "34ee9026d7b1b42b2022": {
+   "character": "bayu",
+   "duration": 1.94,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_7d12c04ab3fb87da.wav"
+   ],
+   "legacy_file": "line_7d12c04ab3fb87da.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang",
+   "text": "MAS! TUJUANNYA GEDUNG TUA YA!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "34f4e9cdb5a4559589d2": {
+   "character": "dewi",
+   "duration": 3.18,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_e1296375f53bb629.wav"
+   ],
+   "legacy_file": "line_e1296375f53bb629.wav",
+   "style": "menunjuk ke arah jalanan",
+   "text": "Eh, lihat tuh di depan gang! Ada bapak-bapak bawa surat besar!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Laomedeia"
+  },
+  "356b574935a08b29cb33": {
+   "character": "bayu",
+   "duration": 4.26,
+   "emotion": "talk",
+   "files": [
+    "ep05/line_5149ed8e875958ec.wav"
+   ],
+   "legacy_file": "line_5149ed8e875958ec.wav",
+   "style": "mengajak mendesak",
+   "text": "Kang Ujang kurir sudah setuju saksiin lewat video call. Ayo ke teras kos sekarang!",
+   "uses": [
+    "ep05#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "357d77e29072c8486666": {
+   "character": "karto",
+   "duration": 6.12,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_637f9962c774ab56.wav"
+   ],
+   "legacy_file": "line_637f9962c774ab56.wav",
+   "style": "mengelus dada sok bijak",
+   "text": "Sing sabar, Bayu. Bakul es lilin iku pancen kudu kuwat atine.",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "359cb6e779d08924d6a0": {
+   "character": "bayu",
+   "duration": 4.17,
+   "emotion": "worried",
+   "files": [
+    "ep03/line_838a65932682d2c8.wav"
+   ],
+   "legacy_file": "line_838a65932682d2c8.wav",
+   "style": "gemetaran mundur",
+   "text": "Sabar, Bu Darmi! Ini demi kemajuan UMKM dan branding kos kita!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "37762547bc11abe94946": {
+   "character": "bayu",
+   "duration": 5.12,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_59a1fd3e25854b4d.wav"
+   ],
+   "legacy_file": "line_59a1fd3e25854b4d.wav",
+   "style": "ceria bersemangat",
+   "text": "Halo guys! Rekaman uji nyali kemarin meledak! Penontonku tembus sepuluh ribu!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "37c936479f82fe10b41a": {
+   "character": "rara",
+   "duration": 4.62,
+   "emotion": "worried",
+   "files": [
+    "ep10/line_b97534819db0e5c8.wav"
+   ],
+   "legacy_file": "line_b97534819db0e5c8.wav",
+   "style": "panik memperingatkan",
+   "text": "Mas Bayu jangan asal putar! Itu bautnya udah karatan dari jaman batu!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Autonoe"
+  },
+  "380fcd058156c5bfd3d2": {
+   "character": "darmi",
+   "duration": 4.18,
+   "emotion": "angry",
+   "files": [
+    "ep04/line_850b46df2e07c850.wav"
+   ],
+   "legacy_file": "line_850b46df2e07c850.wav",
+   "style": "kesal menunggu",
+   "text": "Dari tadi layarnya masih di angka tiga puluh satu, pegawainya ke mana to!",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "39ccce661559f76b24db": {
+   "character": "bayu",
+   "duration": 3.8,
+   "emotion": "worried",
+   "files": [
+    "ep04/line_5542b355dc72a1a4.wav"
+   ],
+   "legacy_file": "line_5542b355dc72a1a4.wav",
+   "style": "meringis beralasan",
+   "text": "Aduh Bu, ini demi legalitas bisnis es lilin seratus biji sehari!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "3a96b7d718f2854b16dd": {
+   "character": "bayu",
+   "duration": 3.43,
+   "emotion": "smug",
+   "files": [
+    "ep07/line_5ee805cafdd98d31.wav"
+   ],
+   "legacy_file": "line_5ee805cafdd98d31.wav",
+   "style": "sok akrab menyapa santai",
+   "text": "Halo Mbak Hantu, kenalin nama saya Bayu, vlogger Gang Kenari!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "3ba22e4225458397b21f": {
+   "character": "bayu",
+   "duration": 4.61,
+   "emotion": "talk",
+   "files": [
+    "ep10/line_e75abd8b3e2c49b8.wav"
+   ],
+   "legacy_file": "line_e75abd8b3e2c49b8.wav",
+   "style": "sok sigap menenangkan",
+   "text": "Tenang, Dek Rara! Ibu kos pengganti siap sedia! Ada masalah apa di kamar lima?",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "3beda98727179f9a357a": {
+   "character": "udin",
+   "duration": 6.34,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_a68fa62829b56a34.wav"
+   ],
+   "legacy_file": "line_a68fa62829b56a34.wav",
+   "style": "polos",
+   "text": "Demi persahabatan... dan cokelat tiga.",
+   "uses": [
+    "ep13#s1"
+   ],
+   "voice": "Alnilam"
+  },
+  "3bfa25d53f675aed5686": {
+   "character": "bayu",
+   "duration": 9.34,
+   "emotion": "happy",
+   "files": [
+    "ep14/line_701d13a6cd35d028.wav"
+   ],
+   "legacy_file": "line_701d13a6cd35d028.wav",
+   "style": "membaca komentar, tertawa sombong",
+   "text": "Ada komentar masuk. Dari akun tanpa nama: di belakangmu. Hahaha, penonton suka bercanda!",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "3c371534933829e3f3b1": {
+   "character": "bayu",
+   "duration": 4.5,
+   "emotion": "scared",
+   "files": [
+    "ep14/line_a485cd4292e5fab8.wav"
+   ],
+   "legacy_file": "line_a485cd4292e5fab8.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, pamer walau ngos-ngosan",
+   "text": "Guys, lihat! Penontonnya masih sepuluh! Mereka setia sampai mati!",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Fenrir"
+  },
+  "3d592123a175611b7ef0": {
+   "character": "ningsih",
+   "duration": 4.9,
+   "emotion": "talk",
+   "files": [
+    "ep04/line_86e76ea85708b7e6.wav"
+   ],
+   "legacy_file": "line_86e76ea85708b7e6.wav",
+   "style": "memberi alasan",
+   "text": "Pak Harjo masih gengsi belum mau bayar, taruh gudang kos dulu biar aman!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Kore"
+  },
+  "3f3e8d62cb0efb65eda8": {
+   "character": "dewi",
+   "duration": 3.1,
+   "emotion": "worried",
+   "files": [
+    "ep07/line_5f5d882e7e9720d0.wav"
+   ],
+   "legacy_file": "line_5f5d882e7e9720d0.wav",
+   "style": "berbisik panik menarik lengan Bayu",
+   "text": "Ayo Bayu buruan jalan sebelum Bu Darmi ambil sapu ijuk!",
+   "uses": [
+    "ep07#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "3f6c97d93ac314ed7436": {
+   "character": "bayu",
+   "duration": 4.71,
+   "emotion": "happy",
+   "files": [
+    "ep10/line_c694666a865267fc.wav"
+   ],
+   "legacy_file": "line_c694666a865267fc.wav",
+   "style": "sok tahu dan sok berani",
+   "text": "Kran induk doang mah kecil! Ikut saya ke dapur, kita atasi pakai ilmu mekanik!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "404dacca893272948d48": {
+   "character": "bayu",
+   "duration": 2.54,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_70641901e75f27d6.wav"
+   ],
+   "legacy_file": "line_70641901e75f27d6.wav",
+   "style": "kebingungan heran",
+   "text": "Lho, tadi katanya mau mukul pakai sapu ijuk, Bu?",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "40ae1e0505e8471fc61c": {
+   "character": "bayu",
+   "duration": 2.62,
+   "emotion": "angry",
+   "files": [
+    "ep13/line_f327251a2f8f1a83.wav"
+   ],
+   "legacy_file": "line_f327251a2f8f1a83.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, kesal",
+   "text": "BUKAN SAYUR, MAS! ASLI!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "443a11658218f4cd2214": {
+   "character": "bayu",
+   "duration": 3.45,
+   "emotion": "happy",
+   "files": [
+    "ep14/line_210967d1836845d6.wav"
+   ],
+   "legacy_file": "line_210967d1836845d6.wav",
+   "style": "yakin ngawur",
+   "text": "Angkat kepalamu, Din. Mohawk kamu itu antena alami!",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "451cea8b678b1097ad77": {
+   "character": "bayu",
+   "duration": 3.54,
+   "emotion": "angry",
+   "files": [
+    "ep13/line_8d020b4665efb2ac.wav"
+   ],
+   "legacy_file": "line_8d020b4665efb2ac.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, gengsi",
+   "text": "ITU PASTI BELI SUBSCRIBER! AKU MAH ORGANIK!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "4532cf00f2510877fc2c": {
+   "character": "darmi",
+   "duration": 4.41,
+   "emotion": "normal",
+   "files": [
+    "ep12/line_06c1a1c3b82a8a02.wav"
+   ],
+   "legacy_file": "line_06c1a1c3b82a8a02.wav",
+   "style": "lebih tenang",
+   "text": "Sudah, sudah. Sebentar lagi ada anak kos baru datang. Anaknya Pak Karto.",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "46a855375cd2db208b15": {
+   "character": "bayu",
+   "duration": 4.47,
+   "emotion": "shock",
+   "files": [
+    "ep05/line_f81d7689a665b1fe.wav"
+   ],
+   "legacy_file": "line_f81d7689a665b1fe.wav",
+   "style": "tercengang mengangkat speaker",
+   "text": "Ini radio karaoke portabel merek Kenari Star! Tombol demo pabriknya kepencet!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "475056fdf8f2eb8b5b91": {
+   "character": "dewi",
+   "duration": 3.5,
+   "emotion": "angry",
+   "files": [
+    "ep06/line_d407c9ec31100390.wav"
+   ],
+   "legacy_file": "line_d407c9ec31100390.wav",
+   "style": "protes panik",
+   "text": "Ih, kok bawa-bawa aku terus sih? Aku belum tanda tangan kontrak lho!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Laomedeia"
+  },
+  "475749479a357a2efc13": {
+   "character": "bayu",
+   "duration": 6.28,
+   "emotion": "worried",
+   "files": [
+    "ep09/line_154c17e6c50a7737.wav"
+   ],
+   "legacy_file": "line_154c17e6c50a7737.wav",
+   "style": "hampir keleposan",
+   "text": "Aman Pak Karto! Es lilin mah disuka siapa saja, termasuk... eh tidak jadi.",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "47767cc3694aab212ff6": {
+   "character": "dewi",
+   "duration": 3.73,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_cc4f6102d6f0dce2.wav"
+   ],
+   "legacy_file": "line_cc4f6102d6f0dce2.wav",
+   "style": "merinding melangkah masuk",
+   "text": "Terserah! Aku mau masuk kamar, hawa di punggungku masih dingin banget nih!",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Laomedeia"
+  },
+  "48586df67ea664d268f6": {
+   "character": "bayu",
+   "duration": 2.6,
+   "emotion": "talk",
+   "files": [
+    "ep07/line_ecf2969c9b61eac1.wav"
+   ],
+   "legacy_file": "line_ecf2969c9b61eac1.wav",
+   "style": "teriak buru-buru sambil lari kencang",
+   "text": "Mbak Hantu pamit dulu ya, jangan lupa subscribe Bayu Vlog!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "4b03525290d99ea5fd57": {
+   "character": "dewi",
+   "duration": 4.91,
+   "emotion": "worried",
+   "files": [
+    "ep09/line_83df926dedba1c2e.wav"
+   ],
+   "legacy_file": "line_83df926dedba1c2e.wav",
+   "style": "meratap pasrah",
+   "text": "Aduh, kalau Bu Darmi tahu, kita berdua bisa diusir dari kosan hari ini juga!",
+   "uses": [
+    "ep09#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "4c629008dc6bc0aafda3": {
+   "character": "bayu",
+   "duration": 5.86,
+   "emotion": "talk",
+   "files": [
+    "ep08/line_8b77e9896314e9cd.wav"
+   ],
+   "legacy_file": "line_8b77e9896314e9cd.wav",
+   "style": "bisik memanggil sosok putih",
+   "text": "Ssst! Hei hantu lucu, jangan berisik, ikut aku ke kamar tiga sekarang!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "4d4a779b2e4c15682370": {
+   "character": "suzuki",
+   "duration": 6.47,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_48a4658d9b2dd813.wav"
+   ],
+   "legacy_file": "line_48a4658d9b2dd813.wav",
+   "style": "bangga, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "Gedung tua? Berani juga bâ'na. Tenang, engkok Suzuki, sopir sekaligus DJ jalanan!",
+   "uses": [
+    "ep13#s2"
+   ],
+   "voice": "Sadachbia"
+  },
+  "4d520c4cc277b6e601c8": {
+   "character": "dewi",
+   "duration": 2.79,
+   "emotion": "angry",
+   "files": [
+    "ep07/line_ffa64daaaa8176d2.wav"
+   ],
+   "legacy_file": "line_ffa64daaaa8176d2.wav",
+   "style": "sewot berbisik tajam",
+   "text": "Mereka cuma nunggu kita pingsan dimakan wewe gombel!",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "4d7162c7c540908c2d56": {
+   "character": "darmi",
+   "duration": 5.38,
+   "emotion": "shock",
+   "files": [
+    "ep09/line_1ed9679b138ec6c1.wav"
+   ],
+   "legacy_file": "line_1ed9679b138ec6c1.wav",
+   "style": "ternganga heran",
+   "text": "Hantuuu?! Katanya penunggu bioskop tua menyeramkan, kok pipinya merah begini?!",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "4de7b8ddd8ec91cd6fd4": {
+   "character": "bayu",
+   "duration": 3.47,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_f521744944f42d00.wav"
+   ],
+   "legacy_file": "line_f521744944f42d00.wav",
+   "style": "mata berbinar semangat",
+   "text": "Belum kebuka?! Nanti kita bongkar bareng, Mbak. Itu konten emas!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "4e0755952d9326500200": {
+   "character": "dewi",
+   "duration": 3.5,
+   "emotion": "worried",
+   "files": [
+    "ep09/line_9a04ced1c44e3e63.wav"
+   ],
+   "legacy_file": "line_9a04ced1c44e3e63.wav",
+   "style": "menghalangi panik",
+   "text": "BU DARMI JANGANKAN DIPUKUL PAKAI SAPU! DIA BAIK KOK!",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "4f6f5dad6282d65a58c4": {
+   "character": "bayu",
+   "duration": 2.41,
+   "emotion": "shock",
+   "files": [
+    "ep08/line_f243bca6cfb08e32.wav"
+   ],
+   "legacy_file": "line_f243bca6cfb08e32.wav",
+   "style": "kaget menatap pintu gudang",
+   "text": "Loh, dengar suara gubrak di gudang nggak barusan, Pak?",
+   "uses": [
+    "ep08#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "5027fcab4070a678323a": {
+   "character": "bayu",
+   "duration": 4.18,
+   "emotion": "shock",
+   "files": [
+    "ep13/line_b5bf0240626a9814.wav"
+   ],
+   "legacy_file": "line_b5bf0240626a9814.wav",
+   "style": "kagum",
+   "text": "Nah, itu angkotnya datang. Angkot paling terkenal se-Gang Kenari!",
+   "uses": [
+    "ep13#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "504aea9d242d0b96f010": {
+   "character": "dewi",
+   "duration": 3.5,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_8e2eeca49dbbbc3b.wav"
+   ],
+   "legacy_file": "line_8e2eeca49dbbbc3b.wav",
+   "style": "mengingatkan sambil iseng",
+   "text": "Jangan lupa, kardus Pak Harjo juga masih nunggu dibuka, lho!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Laomedeia"
+  },
+  "50d3336a5257bce89dcc": {
+   "character": "karto",
+   "duration": 6.78,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_07bc7186cf5f0e87.wav"
+   ],
+   "legacy_file": "line_07bc7186cf5f0e87.wav",
+   "style": "kalem, logat Jawa",
+   "text": "Mas Bayu, kenalkan. Ini Udin, anak saya, baru datang dari kampung.",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "512c9577453250f9d9c3": {
+   "character": "dewi",
+   "duration": 3.46,
+   "emotion": "angry",
+   "files": [
+    "ep07/line_14fd62fecfbbdaa9.wav"
+   ],
+   "legacy_file": "line_14fd62fecfbbdaa9.wav",
+   "style": "marah putus asa langsung kabur",
+   "text": "Malah kenalan! Bodo amat, aku tinggal kamu sendirian di sini!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "52442152d10fa492aa29": {
+   "character": "bayu",
+   "duration": 3.58,
+   "emotion": "sad",
+   "files": [
+    "ep11/line_14d6654c2852c2a5.wav"
+   ],
+   "legacy_file": "line_14d6654c2852c2a5.wav",
+   "style": "merengek putus asa",
+   "text": "Jangan dong, Mbak! Nanti konten vlog saya siapa yang nonton!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "5253d09353fa024e362d": {
+   "character": "bayu",
+   "duration": 4.1,
+   "emotion": "worried",
+   "files": [
+    "ep09/line_19ad3f45f13fd28c.wav"
+   ],
+   "legacy_file": "line_19ad3f45f13fd28c.wav",
+   "style": "pasrah memohon",
+   "text": "Ampun Bu! Ini Hantu Kenari penunggu bioskop tua yang kemaren!",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "525e994da6466516e493": {
+   "character": "dewi",
+   "duration": 4.09,
+   "emotion": "angry",
+   "files": [
+    "ep06/line_1fd18983736cc0ea.wav"
+   ],
+   "legacy_file": "line_1fd18983736cc0ea.wav",
+   "style": "menolak tegas",
+   "text": "Kita? Enak aja! Aku nggak mau nemenin kamu ketemu hantu beneran!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "53d9b12c4d7ac8844634": {
+   "character": "udin",
+   "duration": 3.66,
+   "emotion": "worried",
+   "files": [
+    "ep12/line_fcb1aa631f3e0afb.wav"
+   ],
+   "legacy_file": "line_fcb1aa631f3e0afb.wav",
+   "style": "menolak polos",
+   "text": "Nggak mau, Bang. Bapak bilang jangan ikut orang aneh.",
+   "uses": [
+    "ep12#s9"
+   ],
+   "voice": "Alnilam"
+  },
+  "557297e31b3bd68b7cbe": {
+   "character": "bayu",
+   "duration": 1.02,
+   "emotion": "scared",
+   "files": [
+    "ep14/line_77da052955c889b9.wav"
+   ],
+   "legacy_file": "line_77da052955c889b9.wav",
+   "style": "berteriak panik sekeras-kerasnya",
+   "text": "LARIII!",
+   "uses": [
+    "ep14#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "55dd1c702ef5f4e2f379": {
+   "character": "darmi",
+   "duration": 3.31,
+   "emotion": "angry",
+   "files": [
+    "ep06/line_85bd6ffcc4f85374.wav"
+   ],
+   "legacy_file": "line_85bd6ffcc4f85374.wav",
+   "style": "melarang tegas membentak",
+   "text": "Gedung tua itu wingit! Jangan aneh-aneh kamu Bayu, nanti ketempelan jurig!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "57d37991dda20b765141": {
+   "character": "bayu",
+   "duration": 3.97,
+   "emotion": "smug",
+   "files": [
+    "ep11/line_f6d4d6d18200d96d.wav"
+   ],
+   "legacy_file": "line_f6d4d6d18200d96d.wav",
+   "style": "asal ceplas-ceplos",
+   "text": "Dua ratus ribu itu biaya beban mental karena kamu sering nunggak, Mbak.",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "5818ba47734d41c24b50": {
+   "character": "bayu",
+   "duration": 4.11,
+   "emotion": "smug",
+   "files": [
+    "ep10/line_cf335b1d5b90dfdb.wav"
+   ],
+   "legacy_file": "line_cf335b1d5b90dfdb.wav",
+   "style": "percaya diri memegang pipa",
+   "text": "Tinggal diputar ke kanan dikit baut sambungannya, beres deh masalah sepele begini!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "584729bce571158c3bbc": {
+   "character": "bayu",
+   "duration": 7.66,
+   "emotion": "talk",
+   "files": [
+    "ep14/line_76e2f10a662b79f0.wav"
+   ],
+   "legacy_file": "line_76e2f10a662b79f0.wav",
+   "style": "pelan, dramatis, panjang",
+   "text": "Lalu suatu malam, pemutaran film terakhir berhenti di tengah jalan, dan penontonnya tidak pernah pulang...",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "587d4530b0178b3c3e24": {
+   "character": "bayu",
+   "duration": 1.2,
+   "emotion": "shock",
+   "files": [
+    "ep13/line_431a3e1ef6d582ec.wav"
+   ],
+   "legacy_file": "line_431a3e1ef6d582ec.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, syok, harga dirinya jatuh",
+   "text": "TIGA RIBU?!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "587ea86164dd5c82c3b9": {
+   "character": "bayu",
+   "duration": 1.81,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_c78a6e2d930c1567.wav"
+   ],
+   "legacy_file": "line_c78a6e2d930c1567.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, meremehkan",
+   "text": "CHANNEL MAS APA NAMANYA?",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "58e889070439ec7c8a45": {
+   "character": "bayu",
+   "duration": 5.36,
+   "emotion": "happy",
+   "files": [
+    "ep06/line_f60b718bca228019.wav"
+   ],
+   "legacy_file": "line_f60b718bca228019.wav",
+   "style": "semangat tinggi ceria",
+   "text": "Halo guys, balik lagi sama Bayu! Hari ini mimpi satu juta subscriber di depan mata!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "59ad4431b5f61262ed65": {
+   "character": "udin",
+   "duration": 6.06,
+   "emotion": "normal",
+   "files": [
+    "ep13/line_48b7042a79786d13.wav"
+   ],
+   "legacy_file": "line_48b7042a79786d13.wav",
+   "style": "polos, lambat, suara berat",
+   "text": "Halo, penonton. Udin cuma ikut karena cokelat.",
+   "uses": [
+    "ep13#s1"
+   ],
+   "voice": "Alnilam"
+  },
+  "5a0f69db895d9386ab57": {
+   "character": "sumi",
+   "duration": 4.63,
+   "emotion": "talk",
+   "files": [
+    "ep06/line_67b97e2720b52199.wav"
+   ],
+   "legacy_file": "line_67b97e2720b52199.wav",
+   "style": "bisik bersemangat gosip",
+   "text": "Eh, eh, udah denger belum? Bioskop tua itu ada penunggu kain putihnya lho!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "5a683c8bf551a6b6a037": {
+   "character": "bayu",
+   "duration": 5.22,
+   "emotion": "happy",
+   "files": [
+    "ep06/line_329eb3b37ed82e3d.wav"
+   ],
+   "legacy_file": "line_329eb3b37ed82e3d.wav",
+   "style": "pede keras kepala",
+   "text": "Batal gimana, dp sponsor udah dibeliin ring light baru! Maju terus pantang mundur!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "5cfd56a7bbccd63b580a": {
+   "character": "darmi",
+   "duration": 4.54,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_d437169bd92f583d.wav"
+   ],
+   "legacy_file": "line_d437169bd92f583d.wav",
+   "style": "perhitungan",
+   "text": "Anak ya anak, kamar ya kamar. Diskon keluarga sepuluh persen.",
+   "uses": [
+    "ep12#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "5df0dbe41944a67bdaaa": {
+   "character": "bayu",
+   "duration": 3.76,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_5c3496146c755011.wav"
+   ],
+   "legacy_file": "line_5c3496146c755011.wav",
+   "style": "tutup vlog pede",
+   "text": "Jangan lupa subscribe guys, demi masa depan hantu lucu kita!",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "5e59e6e76d91ed4f2e05": {
+   "character": "bayu",
+   "duration": 4.02,
+   "emotion": "sad",
+   "files": [
+    "ep05/line_f338d85de6c786e7.wav"
+   ],
+   "legacy_file": "line_f338d85de6c786e7.wav",
+   "style": "meringis kecewa",
+   "text": "Aduh, Bu Darmi mah hitung-hitungannya tajam banget kayak silet warung.",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "5ebc7ce8f984500543dd": {
+   "character": "darmi",
+   "duration": 5.53,
+   "emotion": "angry",
+   "files": [
+    "ep04/line_78dfa5c60daf204e.wav"
+   ],
+   "legacy_file": "line_78dfa5c60daf204e.wav",
+   "style": "melarang keras",
+   "text": "Jangan coba-coba dibuka! Itu barang titipan orang, awas kalau lecet!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "5ecddb67ebcf0aefa511": {
+   "character": "dewi",
+   "duration": 3.47,
+   "emotion": "angry",
+   "files": [
+    "ep07/line_d4b5dc579a9a8757.wav"
+   ],
+   "legacy_file": "line_d4b5dc579a9a8757.wav",
+   "style": "panik setengah menangis",
+   "text": "Estetik matamu! Kalau kita diculik ke alam gaib gimana?!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "5eeec6e06d820b6f519b": {
+   "character": "darmi",
+   "duration": 3.42,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_59fe354c521d8eee.wav"
+   ],
+   "legacy_file": "line_59fe354c521d8eee.wav",
+   "style": "lega campur heran",
+   "text": "Tumben kamu berguna, Bayu! Cepat urus sana ke tempat fotokopi!",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "613ea2cc57b2b9fa8f61": {
+   "character": "karto",
+   "duration": 6.38,
+   "emotion": "normal",
+   "files": [
+    "ep06/line_fb6771449e32b9a0.wav"
+   ],
+   "legacy_file": "line_fb6771449e32b9a0.wav",
+   "style": "santai sambil seruput kopi",
+   "text": "Sabar to, Bu. Bioskop tua itu sejuk lho, cocok buat kulakan es lilin.",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "6156f9d9682b0ccfb8e2": {
+   "character": "bayu",
+   "duration": 3.56,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_f60e8a41842eb8d2.wav"
+   ],
+   "legacy_file": "line_f60e8a41842eb8d2.wav",
+   "style": "merayu memohon ampun",
+   "text": "Siap, Bu! Nanti siang cair royalti iklan es lilin langsung saya lunasi!",
+   "uses": [
+    "ep08#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "61cc2ca9409057c1f2ea": {
+   "character": "bayu",
+   "duration": 4.08,
+   "emotion": "smug",
+   "files": [
+    "ep14/line_d1ec32fb80bdd494.wav"
+   ],
+   "legacy_file": "line_d1ec32fb80bdd494.wav",
+   "style": "genit sok artis",
+   "text": "Wah, penonton cewek! Hai, Kak! Jangan lupa subscribe!",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "623fa06bfbc40cecaf5a": {
+   "character": "bayu",
+   "duration": 3.73,
+   "emotion": "smug",
+   "files": [
+    "ep06/line_5b03c687b86e64ad.wav"
+   ],
+   "legacy_file": "line_5b03c687b86e64ad.wav",
+   "style": "santai meyakinkan",
+   "text": "Tenang, kamu pegang senter sama baca komentar live. Aman terkendali!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "62acb06b72dcfd5afcd3": {
+   "character": "sumi",
+   "duration": 3.63,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_5d40c20f03a882c8.wav"
+   ],
+   "legacy_file": "line_5d40c20f03a882c8.wav",
+   "style": "antusias pesan banyak",
+   "text": "Saya mau borong lima puluh biji buat arisan RT sore ini! Ada nggak?",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "6353cadd8c3245069502": {
+   "character": "bayu",
+   "duration": 7.34,
+   "emotion": "smug",
+   "files": [
+    "ep10/line_b25f09915f1f966e.wav"
+   ],
+   "legacy_file": "line_b25f09915f1f966e.wav",
+   "style": "meremehkan sambil tersenyum lebar",
+   "text": "Santai dulu, Bu! Jadi ibu kos kan gampang, cuma duduk, ngomel, nagih duit tiap awal bulan!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "647277f704c3596bdc41": {
+   "character": "darmi",
+   "duration": 6.92,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_150f2af752a9dae4.wav"
+   ],
+   "legacy_file": "line_150f2af752a9dae4.wav",
+   "style": "mengultimatum",
+   "text": "Inovasi gundulmu! Ingat perjanjian kita, kalau jam enam sore gagal, sewa dobel!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "64f959a32b2cb0e283bc": {
+   "character": "dewi",
+   "duration": 3.01,
+   "emotion": "shock",
+   "files": [
+    "ep07/line_7c9e1ffa8bedfbab.wav"
+   ],
+   "legacy_file": "line_7c9e1ffa8bedfbab.wav",
+   "style": "histeris gemetaran",
+   "text": "Bukan spanduk bego, kainnya punya mata gede banget!",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "65602c135281db7879ae": {
+   "character": "dewi",
+   "duration": 4.62,
+   "emotion": "shock",
+   "files": [
+    "ep10/line_da97db1e1c445e56.wav"
+   ],
+   "legacy_file": "line_da97db1e1c445e56.wav",
+   "style": "kaget lalu mencibir",
+   "text": "Loh, kok kamu yang nagih? Mana amplop bonus es lilin yang kemarin dijanjikan?",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Laomedeia"
+  },
+  "65b139913b7ca1311b4c": {
+   "character": "bayu",
+   "duration": 3.81,
+   "emotion": "happy",
+   "files": [
+    "ep07/line_5e7f827ad119166d.wav"
+   ],
+   "legacy_file": "line_5e7f827ad119166d.wav",
+   "style": "malah kegirangan mengarahkan kamera",
+   "text": "Bentar dulu Wi, pipinya merah, ini hantu paling estetik sedunia!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "65c54f903bac0f10fd5f": {
+   "character": "dewi",
+   "duration": 4.61,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_19505ef204ed4bc4.wav"
+   ],
+   "legacy_file": "line_19505ef204ed4bc4.wav",
+   "style": "menepuk jidat",
+   "text": "Masalahnya, rahasia es lilin sama kelakuan Bu Darmi kesebar semua!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "665ca6c10fa41dffa76b": {
+   "character": "bayu",
+   "duration": 4.74,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_26d81eb8f8677d1f.wav"
+   ],
+   "legacy_file": "line_26d81eb8f8677d1f.wav",
+   "style": "semangat pamer",
+   "text": "Guys, malam ini kita berangkat uji nyali! Partner baru saya, Udin!",
+   "uses": [
+    "ep13#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "673ef4f87f2d4d81db94": {
+   "character": "dewi",
+   "duration": 3.54,
+   "emotion": "talk",
+   "files": [
+    "ep11/line_3ad9174c3d0c3d3f.wav"
+   ],
+   "legacy_file": "line_3ad9174c3d0c3d3f.wav",
+   "style": "sengaja membalas dendam",
+   "text": "Lumayan juga sih, Bay. Daripada dipalak denda beban mental!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Laomedeia"
+  },
+  "676032c0398448d07dd2": {
+   "character": "darmi",
+   "duration": 4.71,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_e3584cde9dfdad3e.wav"
+   ],
+   "legacy_file": "line_e3584cde9dfdad3e.wav",
+   "style": "melempar alasan telak",
+   "text": "Komisi kamu itu dipotong tunggakan uang kos bulan lalu!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "68e4518b0d00cc1e07eb": {
+   "character": "bayu",
+   "duration": 2.69,
+   "emotion": "talk",
+   "files": [
+    "ep08/line_b9aa4ebd1f5bd0eb.wav"
+   ],
+   "legacy_file": "line_b9aa4ebd1f5bd0eb.wav",
+   "style": "heran menyindir logikanya",
+   "text": "Tikus zaman sekarang nggak makan es batu, Pak Karto.",
+   "uses": [
+    "ep08#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "6ad3c92522aed94a81c0": {
+   "character": "bayu",
+   "duration": 4.93,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_85e7a7e93731d66e.wav"
+   ],
+   "legacy_file": "line_85e7a7e93731d66e.wav",
+   "style": "bangga membela diri",
+   "text": "Kenapa sih, Mbak Dewi? Ini sejarah baru channel Bayu Vlog!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "6cc63d70571fdbd8e79e": {
+   "character": "darmi",
+   "duration": 1.77,
+   "emotion": "angry",
+   "files": [
+    "ep10/line_3ad2259a7c91d826.wav"
+   ],
+   "legacy_file": "line_3ad2259a7c91d826.wav",
+   "style": "tersinggung berat",
+   "text": "Sembarangan kamu ngomong! Kamu pikir ngatur lima kamar kos ini gampang, heh?!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "6cfefb568e7b9663a0b1": {
+   "character": "karto",
+   "duration": 5.33,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_c549aa2495527060.wav"
+   ],
+   "legacy_file": "line_c549aa2495527060.wav",
+   "style": "senang bukan main",
+   "text": "Mantap Bu! Nanti tak kasih komisi es lilin gratis tiap sore.",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "6d61a2f2e2a5983930a8": {
+   "character": "bayu",
+   "duration": 3.46,
+   "emotion": "shock",
+   "files": [
+    "ep04/line_d5afd3b20526a961.wav"
+   ],
+   "legacy_file": "line_d5afd3b20526a961.wav",
+   "style": "mundur panik",
+   "text": "Iya Bu ampun! Jangan emosi, rating kelurahan ini bintang lima kok!",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "6ed8f7f81b8a0001b446": {
+   "character": "gondo",
+   "duration": 5.32,
+   "emotion": "happy",
+   "files": [
+    "ep11/line_1ccf7ee9ffae500c.wav"
+   ],
+   "legacy_file": "line_1ccf7ee9ffae500c.wav",
+   "style": "manis dibuat-buat",
+   "text": "Permisi anak-anak muda! Ada yang butuh tempat tinggal beradab?",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Algenib"
+  },
+  "6f217dd26cd2665dc233": {
+   "character": "ningsih",
+   "duration": 5.01,
+   "emotion": "angry",
+   "files": [
+    "ep05/line_81a24227388d61b3.wav"
+   ],
+   "legacy_file": "line_81a24227388d61b3.wav",
+   "style": "ketus melotot ke suaminya",
+   "text": "Baguslah! Warung saya sudah tenang sejak kardus itu pindah, jangan dibawa balik!",
+   "uses": [
+    "ep05#s3"
+   ],
+   "voice": "Kore"
+  },
+  "6f77824c266ad123d4d4": {
+   "character": "darmi",
+   "duration": 4.8,
+   "emotion": "angry",
+   "files": [
+    "ep09/line_a2759a9c1b6b6860.wav"
+   ],
+   "legacy_file": "line_a2759a9c1b6b6860.wav",
+   "style": "makin berkacak pinggang",
+   "text": "Pak Karto diam dulu! Token listrik kamar tiga meloncat drastis semalam!",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "6f89224e5881ba6a3583": {
+   "character": "bayu",
+   "duration": 4.95,
+   "emotion": "talk",
+   "files": [
+    "ep04/line_3ea4b4392f9dc88c.wav"
+   ],
+   "legacy_file": "line_3ea4b4392f9dc88c.wav",
+   "style": "bicara pelan ke layar",
+   "text": "Guys, kita sudah sampai di pusat birokrasi, nomor antrean kita kosong empat dua!",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "6fe04e620512946cdc5e": {
+   "character": "bayu",
+   "duration": 3.51,
+   "emotion": "happy",
+   "files": [
+    "ep06/line_d1b61f93621e52e7.wav"
+   ],
+   "legacy_file": "line_d1b61f93621e52e7.wav",
+   "style": "menyepelekan sambil ajak keluar",
+   "text": "Palingan kucing kejepit speaker lama. Yuk kita izin Bu Darmi dulu!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "712a6676da2c9a1e3c06": {
+   "character": "bayu",
+   "duration": 3.62,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_6aaa09a724e53b84.wav"
+   ],
+   "legacy_file": "line_6aaa09a724e53b84.wav",
+   "style": "membongkar rahasia",
+   "text": "Jangan percaya, Ra! Wifi Kos Gondo itu nyolong sinyal pos ronda!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "720afb67ad7958781e29": {
+   "character": "bayu",
+   "duration": 2.42,
+   "emotion": "happy",
+   "files": [
+    "ep08/line_1508f9682f49f3fd.wav"
+   ],
+   "legacy_file": "line_1508f9682f49f3fd.wav",
+   "style": "antusias menyalakan lampu ponsel",
+   "text": "Bentar, saya siapkan kamera buat barang bukti!",
+   "uses": [
+    "ep08#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "7316cc1133ede4817041": {
+   "character": "darmi",
+   "duration": 8.12,
+   "emotion": "smug",
+   "files": [
+    "ep05/line_5365c71cfafe4ee6.wav"
+   ],
+   "legacy_file": "line_5365c71cfafe4ee6.wav",
+   "style": "bangga berkacak pinggang",
+   "text": "Namanya paten, Es Lilin Darmi Karto! Higienis, terdaftar, dan legal se-RT nol lima!",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "74a8655a0f19cd917666": {
+   "character": "suzuki",
+   "duration": 2.23,
+   "emotion": "normal",
+   "files": [
+    "ep13/line_a702c6db0e246e34.wav"
+   ],
+   "legacy_file": "line_a702c6db0e246e34.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, bingung, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "ORGANIK? KAYAK SAYUR, CONG?",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "75367dd6d4f68d9e0d8d": {
+   "character": "udin",
+   "duration": 2.23,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_06674a13b11ef907.wav"
+   ],
+   "legacy_file": "line_06674a13b11ef907.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, takut ditinggal, suara berat",
+   "text": "Bang, Mas Suzuki nggak nungguin kita?",
+   "uses": [
+    "ep13#s7"
+   ],
+   "voice": "Alnilam"
+  },
+  "755838c215ff70508c47": {
+   "character": "darmi",
+   "duration": 8.54,
+   "emotion": "angry",
+   "files": [
+    "ep06/line_f0262e8b9a057005.wav"
+   ],
+   "legacy_file": "line_f0262e8b9a057005.wav",
+   "style": "nada tinggi menginterogasi",
+   "text": "Uji nyali apa lagi?! Kemarin di gudang bikin heboh, sekarang mau kelayapan ke mana?",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "759a961745dc7010b7df": {
+   "character": "darmi",
+   "duration": 5.12,
+   "emotion": "smug",
+   "files": [
+    "ep03/line_909c16e08c1567ee.wav"
+   ],
+   "legacy_file": "line_909c16e08c1567ee.wav",
+   "style": "mendadak baik dan berbisik",
+   "text": "Bayu... video tadi jangan dihapus ya. Edit dikit biar tambah rame!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "7654a79f60a0153100d9": {
+   "character": "karto",
+   "duration": 4.8,
+   "emotion": "normal",
+   "files": [
+    "ep08/line_060d73e2a6990d24.wav"
+   ],
+   "legacy_file": "line_060d73e2a6990d24.wav",
+   "style": "terkekeh meremehkan",
+   "text": "Halah, bayangan sprei kena angin itu paling. Jangan bikin heboh to.",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "76eeb116108552adfea7": {
+   "character": "darmi",
+   "duration": 2.66,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_aa9a9f04938a9f6d.wav"
+   ],
+   "legacy_file": "line_aa9a9f04938a9f6d.wav",
+   "style": "bingung mendadak",
+   "text": "Hah? Es lilin viral apa, Jeng Sumi?",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "77534d9ed7fc4d8625af": {
+   "character": "bayu",
+   "duration": 3.69,
+   "emotion": "scared",
+   "files": [
+    "ep14/line_2667cc4e41d9fe55.wav"
+   ],
+   "legacy_file": "line_2667cc4e41d9fe55.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, sok ramah, belum sadar itu hantu",
+   "text": "Eh, Kak! Kakak yang komentar tadi? Boleh minta wawancara eksklusif?",
+   "uses": [
+    "ep14#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "7882c95f67ad7d965d8f": {
+   "character": "bayu",
+   "duration": 4.93,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_0e6097fb20b80dca.wav"
+   ],
+   "legacy_file": "line_0e6097fb20b80dca.wav",
+   "style": "pamer bangga",
+   "text": "Dan sebagai manajer digital, saya dinobatkan jadi Duta Es Lilin Kos Darmi!",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "7888b325ea8db966f24d": {
+   "character": "bayu",
+   "duration": 3.87,
+   "emotion": "smug",
+   "files": [
+    "ep07/line_3d1c201d24328e88.wav"
+   ],
+   "legacy_file": "line_3d1c201d24328e88.wav",
+   "style": "meremehkan sok pemberani",
+   "text": "Itu efek pendingin alami gedung tua, Wi, jangan parnoan gitu ah!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "78ab79225c491cedc360": {
+   "character": "udin",
+   "duration": 1.7,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_34514d6b2dbf0b37.wav"
+   ],
+   "legacy_file": "line_34514d6b2dbf0b37.wav",
+   "style": "polos sekali",
+   "text": "Mikir makan malam, Bang.",
+   "uses": [
+    "ep12#s7"
+   ],
+   "voice": "Alnilam"
+  },
+  "7a26ec114af468dbdb1b": {
+   "character": "udin",
+   "duration": 3,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_db16b7426aea2dda.wav"
+   ],
+   "legacy_file": "line_db16b7426aea2dda.wav",
+   "style": "polos, penuh harap",
+   "text": "Bu, bayarnya pakai es lilin boleh?",
+   "uses": [
+    "ep12#s5"
+   ],
+   "voice": "Alnilam"
+  },
+  "7ad89ee5d003df31a60d": {
+   "character": "dewi",
+   "duration": 4.19,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_a8eeb98b8499b601.wav"
+   ],
+   "legacy_file": "line_a8eeb98b8499b601.wav",
+   "style": "menolak tegas",
+   "text": "Sembarangan! Bu Darmi saja tidak pernah bikin aturan sepihak begini!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Laomedeia"
+  },
+  "7aef710dff21c7d08b24": {
+   "character": "bayu",
+   "duration": 4.85,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_4a7a4633d3df998b.wav"
+   ],
+   "legacy_file": "line_4a7a4633d3df998b.wav",
+   "style": "bangga",
+   "text": "Mantap! Besok malam kita berangkat. Naik angkot paling kencang se-Gang Kenari!",
+   "uses": [
+    "ep12#s10"
+   ],
+   "voice": "Fenrir"
+  },
+  "7b6858b40872c95d8af4": {
+   "character": "bayu",
+   "duration": 4.45,
+   "emotion": "smug",
+   "files": [
+    "ep04/line_28847393fb858815.wav"
+   ],
+   "legacy_file": "line_28847393fb858815.wav",
+   "style": "pede meyakinkan",
+   "text": "Tenang Bu Darmi, manajer pemasaran digital siap mengawal sampai tuntas!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "7bc4893e52f55fe26b20": {
+   "character": "bayu",
+   "duration": 4.46,
+   "emotion": "smug",
+   "files": [
+    "ep06/line_79d28ca4e3e0d176.wav"
+   ],
+   "legacy_file": "line_79d28ca4e3e0d176.wav",
+   "style": "tertawa meremehkan",
+   "text": "Hantu sprei? Malah lucu dong, mirip karakter kartun di kulkas!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "7cb2dc71aa57a6f4a6c0": {
+   "character": "dewi",
+   "duration": 4.08,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_7f686c2ae257ffd1.wav"
+   ],
+   "legacy_file": "line_7f686c2ae257ffd1.wav",
+   "style": "mengadu langsung",
+   "text": "Keluargaan apa, Bu Darmi! Kita malah dipajaki biaya mental!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "7dabb624b512fb9a17e4": {
+   "character": "karto",
+   "duration": 5.64,
+   "emotion": "talk",
+   "files": [
+    "ep06/line_4cf948a3ccaa9bf0.wav"
+   ],
+   "legacy_file": "line_4cf948a3ccaa9bf0.wav",
+   "style": "nasihat polos konyol",
+   "text": "Jangan lupa bawa senter cadangan, Bayu. Takutnya baterainya kesedot mahluk halus.",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "7dce4add959430f4bdf6": {
+   "character": "bayu",
+   "duration": 2.44,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_3b52599b3b92f6c8.wav"
+   ],
+   "legacy_file": "line_3b52599b3b92f6c8.wav",
+   "style": "pamit heboh penutup video",
+   "text": "Tulis di kolom komentar ya! JANGAN LUPA SUBSCRIBE!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Fenrir"
+  },
+  "7e28ff232afde1eac580": {
+   "character": "dewi",
+   "duration": 4.18,
+   "emotion": "talk",
+   "files": [
+    "ep10/line_c599c31b55277684.wav"
+   ],
+   "legacy_file": "line_c599c31b55277684.wav",
+   "style": "memanas-manasi situasi",
+   "text": "Nah loh! Bu Darmi biasanya langsung putar kran induk tandon air di belakang!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Laomedeia"
+  },
+  "7e6d99aaec3e412cf02c": {
+   "character": "bayu",
+   "duration": 7.04,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_6244e34e94cc7be0.wav"
+   ],
+   "legacy_file": "line_6244e34e94cc7be0.wav",
+   "style": "ceria dan bangga sekali, seperti sedang konser",
+   "text": "Halo guys, balik lagi sama Bayu! Hari ini live ditonton dua orang. Rekor baru!",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "7e77632cd010b80a6694": {
+   "character": "bayu",
+   "duration": 4.86,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_80544dabcf9750d6.wav"
+   ],
+   "legacy_file": "line_80544dabcf9750d6.wav",
+   "style": "sok tenang lalu salah ngomong",
+   "text": "Nanti, tiga sekaligus, kalau kita keluar hidup-hidup. Eh, maksudnya kalau kontennya sukses.",
+   "uses": [
+    "ep13#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "7e892bcc1217bbb58711": {
+   "character": "harjo",
+   "duration": 8.29,
+   "emotion": "worried",
+   "files": [
+    "ep05/line_0d6779af88efc6ca.wav"
+   ],
+   "legacy_file": "line_0d6779af88efc6ca.wav",
+   "style": "berbisik misterius memancing rasa penasaran",
+   "text": "Iya, tapi dengar-dengar gedung bioskop tua di ujung jalan tadi sore ada suara gamelan loh.",
+   "uses": [
+    "ep05#s8"
+   ],
+   "voice": "Iapetus"
+  },
+  "7fd85346bbb1792e3357": {
+   "character": "suzuki",
+   "duration": 1.7,
+   "emotion": "shock",
+   "files": [
+    "ep13/line_25c88fb84fcd34ee.wav"
+   ],
+   "legacy_file": "line_25c88fb84fcd34ee.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "HAH? GEDUNG APA, CONG?",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "804730035409a71c68f8": {
+   "character": "sumi",
+   "duration": 3.63,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_3db2995184e9cced.wav"
+   ],
+   "legacy_file": "line_3db2995184e9cced.wav",
+   "style": "tertawa pamit",
+   "text": "Siap, Jeng! Jangan lupa persenan viewer TikTok-nya ya, Bayu!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "815f92e4052712a07f13": {
+   "character": "bayu",
+   "duration": 4.33,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_5a33861833604da7.wav"
+   ],
+   "legacy_file": "line_5a33861833604da7.wav",
+   "style": "semangat ke kamera",
+   "text": "Siap laksanakan! Jangan lupa like dan subscribe perjalanan dinas kami, guys!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "81e1d5b5bf08e56703da": {
+   "character": "bayu",
+   "duration": 4.75,
+   "emotion": "worried",
+   "files": [
+    "ep09/line_7ca0dca79746ceb0.wav"
+   ],
+   "legacy_file": "line_7ca0dca79746ceb0.wav",
+   "style": "berbisik panik",
+   "text": "Pelan-pelan jalannya, Wi. Bu Darmi lagi nyapu di teras depan tuh.",
+   "uses": [
+    "ep09#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "827b5369f8acda0f2d77": {
+   "character": "karto",
+   "duration": 4.1,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_dec80a367f84c342.wav"
+   ],
+   "legacy_file": "line_dec80a367f84c342.wav",
+   "style": "cemas memikirkan dagangannya",
+   "text": "Waduh! Jangan-jangan tikus mau nyolong es lilin kacang ijo di freezer!",
+   "uses": [
+    "ep08#s4"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "84bd45c346f6fd86871a": {
+   "character": "darmi",
+   "duration": 4.16,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_8463dd583524516e.wav"
+   ],
+   "legacy_file": "line_8463dd583524516e.wav",
+   "style": "memberi syarat",
+   "text": "Boleh tinggal di kamar tiga, asal bantu Pak Karto promosi es lilin!",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "85070335ccc85640f012": {
+   "character": "bayu",
+   "duration": 5.67,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_63e07f231ba4b0e9.wav"
+   ],
+   "legacy_file": "line_63e07f231ba4b0e9.wav",
+   "style": "pamer",
+   "text": "Halo, Udin! Kenalin, aku Bayu, kreator konten. Subscriber tujuh!",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "872b1880c556530d8267": {
+   "character": "darmi",
+   "duration": 5.59,
+   "emotion": "talk",
+   "files": [
+    "ep10/line_f8b23666eae3d102.wav"
+   ],
+   "legacy_file": "line_f8b23666eae3d102.wav",
+   "style": "memberikan buku catatan",
+   "text": "Nih, pegang buku tagihan sama kunci cadangan! Jangan nangis minta ampun nanti sore!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "87821d2f1b33dbfd62f7": {
+   "character": "ujang",
+   "duration": 3.33,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_b9eda4ddacd1a147.wav"
+   ],
+   "legacy_file": "line_b9eda4ddacd1a147.wav",
+   "style": "pamit buru-buru",
+   "text": "Hatur nuhun Bu Darmi! Jangan dibuka sebelum Pak Harjo bayar ya!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Puck"
+  },
+  "87c395ad209d9d9baf8e": {
+   "character": "bayu",
+   "duration": 4.33,
+   "emotion": "happy",
+   "files": [
+    "ep07/line_8abb98fd3330c8d0.wav"
+   ],
+   "legacy_file": "line_8abb98fd3330c8d0.wav",
+   "style": "heboh menyapa kamera ponsel",
+   "text": "Halo guys! Balik lagi sama Bayu di lokasi paling angker se-kecamatan!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "880f97af5338aa962851": {
+   "character": "bayu",
+   "duration": 5.84,
+   "emotion": "smug",
+   "files": [
+    "ep07/line_06e2685064f8a5ee.wav"
+   ],
+   "legacy_file": "line_06e2685064f8a5ee.wav",
+   "style": "semangat berapi-api tapi setengah berbisik",
+   "text": "Senter aman, baterai cadangan penuh, mental juara sudah siap!",
+   "uses": [
+    "ep07#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "88611f83d60c6c46f5d1": {
+   "character": "dewi",
+   "duration": 2.78,
+   "emotion": "shock",
+   "files": [
+    "ep10/line_0c9655eaf2b0019d.wav"
+   ],
+   "legacy_file": "line_0c9655eaf2b0019d.wav",
+   "style": "berteriak histeris",
+   "text": "Awas Bayu! Pipa paralonnya malah patah dua!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "88811aa6e30430102bfb": {
+   "character": "darmi",
+   "duration": 3.67,
+   "emotion": "shock",
+   "files": [
+    "ep04/line_b53379d9f096a7a3.wav"
+   ],
+   "legacy_file": "line_b53379d9f096a7a3.wav",
+   "style": "mata melotot",
+   "text": "Karto! KTP kamu fotokopiannya mana? Jangan bilang ketinggalan!",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "89762dc5b538bbcbb4b6": {
+   "character": "udin",
+   "duration": 5.11,
+   "emotion": "sad",
+   "files": [
+    "ep13/line_c2f966917bb1b4aa.wav"
+   ],
+   "legacy_file": "line_c2f966917bb1b4aa.wav",
+   "style": "memelas, lambat",
+   "text": "Bang, cokelatnya satu dulu aja. Buat keberanian.",
+   "uses": [
+    "ep13#s7"
+   ],
+   "voice": "Alnilam"
+  },
+  "897c1ee234a0d4a3ac1c": {
+   "character": "bayu",
+   "duration": 3.76,
+   "emotion": "happy",
+   "files": [
+    "ep07/line_8a4662f509489c80.wav"
+   ],
+   "legacy_file": "line_8a4662f509489c80.wav",
+   "style": "bangga pamer layar",
+   "text": "Tahan dulu Wi, cek kolom komentar, penonton live sudah tembus sepuluh!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "8997b562a900ce43ce2b": {
+   "character": "bayu",
+   "duration": 4.01,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_c18526dbc302bfc1.wav"
+   ],
+   "legacy_file": "line_c18526dbc302bfc1.wav",
+   "style": "bangga",
+   "text": "Itu namanya konten, Bu. Tujuh subscriber saya puas semua.",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "8b1960d6a001b10bff1b": {
+   "character": "darmi",
+   "duration": 2.44,
+   "emotion": "angry",
+   "files": [
+    "ep12/line_b8f6d8f3093c172b.wav"
+   ],
+   "legacy_file": "line_b8f6d8f3093c172b.wav",
+   "style": "frustrasi, logat Jawa",
+   "text": "Es lilin itu punya Bapakmu, Udin!",
+   "uses": [
+    "ep12#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "8b8b9bf507fc2739439c": {
+   "character": "bayu",
+   "duration": 4.38,
+   "emotion": "smug",
+   "files": [
+    "ep06/line_011ad97456a9288d.wav"
+   ],
+   "legacy_file": "line_011ad97456a9288d.wav",
+   "style": "pede membusungkan dada",
+   "text": "Ada sponsor minuman energi nawarin tantangan horor semalam suntuk di bioskop tua!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "8d6b863e0579957c370d": {
+   "character": "bayu",
+   "duration": 3.88,
+   "emotion": "happy",
+   "files": [
+    "ep06/line_c549b8f3149ba62b.wav"
+   ],
+   "legacy_file": "line_c549b8f3149ba62b.wav",
+   "style": "merayu manis",
+   "text": "Bu Darmi yang jelita, duta es lilin kos pamit syuting uji nyali malam ini!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "8d84f0f68ea71e4cd1b1": {
+   "character": "bayu",
+   "duration": 4.7,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_782824419bc92b6f.wav"
+   ],
+   "legacy_file": "line_782824419bc92b6f.wav",
+   "style": "ceria, gaya vlogger",
+   "text": "Halo guys! Pagi ini ada surat bersegel resmi buat ibu kos kita tercinta!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "8dcdefc18d8d9fac1a09": {
+   "character": "bayu",
+   "duration": 4.44,
+   "emotion": "talk",
+   "files": [
+    "ep06/line_30aeeec43c21272b.wav"
+   ],
+   "legacy_file": "line_30aeeec43c21272b.wav",
+   "style": "beralasan meyakinkan",
+   "text": "Cuma sampai jam satu pagi kok, Bu. Dewi saksinya, aman lahir batin!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "8e6e1735361baada6835": {
+   "character": "bayu",
+   "duration": 3.7,
+   "emotion": "happy",
+   "files": [
+    "ep08/line_0283f7e4b759e363.wav"
+   ],
+   "legacy_file": "line_0283f7e4b759e363.wav",
+   "style": "sombong menepuk dada",
+   "text": "Betul kata Pak Karto. Bayu mana pernah takut sama makhluk halus!",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "8e763a274bcc7ccf7904": {
+   "character": "karto",
+   "duration": 4.12,
+   "emotion": "normal",
+   "files": [
+    "ep07/line_9dfcb768d464d5d1.wav"
+   ],
+   "legacy_file": "line_9dfcb768d464d5d1.wav",
+   "style": "santai menengahi sambil seruput kopi",
+   "text": "Sabar to, Bu, anak muda mau cari angin kok ya dilarang.",
+   "uses": [
+    "ep07#s1"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "90ade445fa5773f4397d": {
+   "character": "bayu",
+   "duration": 3.17,
+   "emotion": "smug",
+   "files": [
+    "ep09/line_b3f538208c51acee.wav"
+   ],
+   "legacy_file": "line_b3f538208c51acee.wav",
+   "style": "merayu pelan",
+   "text": "Jadi... boleh numpang tinggal di kamar tiga kan, Bu?",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "913f0d9c819e6f611190": {
+   "character": "bayu",
+   "duration": 4.07,
+   "emotion": "smug",
+   "files": [
+    "ep05/line_48681e2adc9ac394.wav"
+   ],
+   "legacy_file": "line_48681e2adc9ac394.wav",
+   "style": "mata berbinar menatap kamera",
+   "text": "Bioskop tua berhantu? Wah, calon konten uji nyali sejuta penonton nih guys!",
+   "uses": [
+    "ep05#s8"
+   ],
+   "voice": "Fenrir"
+  },
+  "9141aec8104ce381bc73": {
+   "character": "bayu",
+   "duration": 4.54,
+   "emotion": "happy",
+   "files": [
+    "ep10/line_466b4647c5ad0ebb.wav"
+   ],
+   "legacy_file": "line_466b4647c5ad0ebb.wav",
+   "style": "mengerahkan tenaga penuh",
+   "text": "Percaya sama vlogger serba bisa! Satu, dua, tiga, putaaar!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "9369284b4ed11d191d46": {
+   "character": "dewi",
+   "duration": 3.58,
+   "emotion": "worried",
+   "files": [
+    "ep06/line_dec7bbfb391adc00.wav"
+   ],
+   "legacy_file": "line_dec7bbfb391adc00.wav",
+   "style": "mengadu cepat",
+   "text": "Ke gedung bioskop lama depan jalan besar, Bu! Tuh kan nekat banget!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Laomedeia"
+  },
+  "94acc40d49a9dc3c88d0": {
+   "character": "bayu",
+   "duration": 2.08,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_ccd8984ad51c152e.wav"
+   ],
+   "legacy_file": "line_ccd8984ad51c152e.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, sopan, agak takut",
+   "text": "Mas, nggak usah musik juga nggak apa-apa...",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "954f3be874b8b3cba280": {
+   "character": "bayu",
+   "duration": 4.84,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_717ef7e61b3801cd.wav"
+   ],
+   "legacy_file": "line_717ef7e61b3801cd.wav",
+   "style": "membaca isi kartu dengan haru",
+   "text": "Selamat ulang tahun Bapak dari Rian di rantau. Semoga suka karaoke lagu lawas!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "95bbce03c824b071d929": {
+   "character": "karto",
+   "duration": 5.18,
+   "emotion": "normal",
+   "files": [
+    "ep12/line_5294277f36a9f831.wav"
+   ],
+   "legacy_file": "line_5294277f36a9f831.wav",
+   "style": "menasihati, melirik Bayu",
+   "text": "Din, Bapak titip pesan. Jangan ikut-ikutan orang aneh, ya.",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "95db408310e09cad75d1": {
+   "character": "dewi",
+   "duration": 4.52,
+   "emotion": "angry",
+   "files": [
+    "ep08/line_958191c936f90837.wav"
+   ],
+   "legacy_file": "line_958191c936f90837.wav",
+   "style": "membongkar aib dengan nada kesal",
+   "text": "Alasan! Dia tadi yang paling kencang teriak pas ada bayangan putih melayang!",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Laomedeia"
+  },
+  "96a83636d9826b50bc97": {
+   "character": "bayu",
+   "duration": 4.96,
+   "emotion": "talk",
+   "files": [
+    "ep10/line_21ed7aa134ff5258.wav"
+   ],
+   "legacy_file": "line_21ed7aa134ff5258.wav",
+   "style": "menirukan suara sok berwibawa",
+   "text": "Ehem! Mbak Dewi kamar dua, jatuh tempo sewa hari ini, mohon kerja samanya ya!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "975444d93662645fb2d1": {
+   "character": "bayu",
+   "duration": 4.58,
+   "emotion": "smug",
+   "files": [
+    "ep10/line_6796774c97434a2e.wav"
+   ],
+   "legacy_file": "line_6796774c97434a2e.wav",
+   "style": "menepuk buku catatan",
+   "text": "Saya kepala pengurus kos resmi hari ini! Urusan bisnis es lilin pisah buku, Mbak!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "97a83aff34592935b02a": {
+   "character": "bayu",
+   "duration": 3.98,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_189193c464ce9923.wav"
+   ],
+   "legacy_file": "line_189193c464ce9923.wav",
+   "style": "bicara ke kamera vlog",
+   "text": "Guys, kira-kira surat itu kabar baik atau musibah baru buat Kos Darmi?",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Fenrir"
+  },
+  "97ab9963765b67918e65": {
+   "character": "karto",
+   "duration": 4,
+   "emotion": "shock",
+   "files": [
+    "ep08/line_7f3cc92237b302e5.wav"
+   ],
+   "legacy_file": "line_7f3cc92237b302e5.wav",
+   "style": "panik setengah berteriak mundur selangkah",
+   "text": "Astaghfirullah! Bayu, itu apa putih-putih nempel di atas freezer?!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "987bdb71229b8b73c734": {
+   "character": "bayu",
+   "duration": 2.66,
+   "emotion": "worried",
+   "files": [
+    "ep07/line_175e12105c72312e.wav"
+   ],
+   "legacy_file": "line_175e12105c72312e.wav",
+   "style": "panik mendadak sadar ditinggal",
+   "text": "Eh Dewi tungguin! Sumpah jangan tinggalin kameramenmu!",
+   "uses": [
+    "ep07#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "987d629f9e730ddc882c": {
+   "character": "bayu",
+   "duration": 5.53,
+   "emotion": "shock",
+   "files": [
+    "ep12/line_5d45cad41134631d.wav"
+   ],
+   "legacy_file": "line_5d45cad41134631d.wav",
+   "style": "kaget lalu girang berlebihan",
+   "text": "Nanti, kalau kontennya sukses. Eh, lihat! Subscriber nambah dua. Sembilan!",
+   "uses": [
+    "ep12#s10"
+   ],
+   "voice": "Fenrir"
+  },
+  "988fcbcec2c80263a38d": {
+   "character": "rara",
+   "duration": 5.42,
+   "emotion": "shock",
+   "files": [
+    "ep10/line_75c5aed745fd842c.wav"
+   ],
+   "legacy_file": "line_75c5aed745fd842c.wav",
+   "style": "histeris panik berlari masuk",
+   "text": "Tolong! Mas Bayu, tolongin! Ini bencana paling mengerikan dalam hidup aku!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Autonoe"
+  },
+  "98f3a285506584725e02": {
+   "character": "gondo",
+   "duration": 4.68,
+   "emotion": "smug",
+   "files": [
+    "ep11/line_0c74c58a74b75493.wav"
+   ],
+   "legacy_file": "line_0c74c58a74b75493.wav",
+   "style": "tidak tahu malu",
+   "text": "Hitung-hitungan itu penting! Yang penting gratis dan lancar!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Algenib"
+  },
+  "98f90806e5bf7af9118a": {
+   "character": "suzuki",
+   "duration": 2.55,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_25afc8890c29e4fa.wav"
+   ],
+   "legacy_file": "line_25afc8890c29e4fa.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "OH, GEDUNG SATE? JAUH ITU, CONG!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "99239790c0f726a10f82": {
+   "character": "bayu",
+   "duration": 3.25,
+   "emotion": "smug",
+   "files": [
+    "ep07/line_c61121dead5ae25a.wav"
+   ],
+   "legacy_file": "line_c61121dead5ae25a.wav",
+   "style": "sok teoritis konten kreator",
+   "text": "Bagus, itu namanya retensi penonton tingkat tinggi!",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "99fe5a5f3c725318a845": {
+   "character": "bayu",
+   "duration": 7.41,
+   "emotion": "shock",
+   "files": [
+    "ep07/line_51b7bd95e6db598b.wav"
+   ],
+   "legacy_file": "line_51b7bd95e6db598b.wav",
+   "style": "panik mencari alasan konyol",
+   "text": "Eh Bu Darmi, ini cuma ronda malam sambil cari angin segar, Bu!",
+   "uses": [
+    "ep07#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "9a6e8407b706f6325136": {
+   "character": "bayu",
+   "duration": 4.09,
+   "emotion": "smug",
+   "files": [
+    "ep03/line_c62658507535b852.wav"
+   ],
+   "legacy_file": "line_c62658507535b852.wav",
+   "style": "pede tingkat dewa",
+   "text": "Lho, kan bagus! Kos Darmi jadi terkenal, aku calon jutawan subscriber!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "9aad1b4621ef31c23197": {
+   "character": "darmi",
+   "duration": 5.16,
+   "emotion": "angry",
+   "files": [
+    "ep04/line_c62c11c71d12f201.wav"
+   ],
+   "legacy_file": "line_c62c11c71d12f201.wav",
+   "style": "suara meninggi",
+   "text": "Dua ribu perak mau dipotong ke sejuta! Berangkat sekarang atau saya sabet!",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "9ae982089d6116e0777e": {
+   "character": "darmi",
+   "duration": 6.97,
+   "emotion": "angry",
+   "files": [
+    "ep05/line_b9f9e931bded43dc.wav"
+   ],
+   "legacy_file": "line_b9f9e931bded43dc.wav",
+   "style": "tegas tanpa ampun",
+   "text": "Duta boleh, tapi komisi tetap saya potong buat nyicil tunggakan kamarmu dua bulan!",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "9bd2143a47a4a9fa33a8": {
+   "character": "suzuki",
+   "duration": 3.06,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_cbc805eca903ecb0.wav"
+   ],
+   "legacy_file": "line_cbc805eca903ecb0.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+   "text": "PENUMPANG DELAPAN? BAYAR SEMUA YA, CONG!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "9c3ab723a563ce8a40a3": {
+   "character": "bayu",
+   "duration": 4.33,
+   "emotion": "worried",
+   "files": [
+    "ep11/line_aa08b8b3339fc71b.wav"
+   ],
+   "legacy_file": "line_aa08b8b3339fc71b.wav",
+   "style": "memohon keringanan waktu",
+   "text": "Tenang, Bu! Sebelum matahari terbenam, saya jamin semua lunas tertib!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "9c5a47714c63dc22cd60": {
+   "character": "bayu",
+   "duration": 2.55,
+   "emotion": "angry",
+   "files": [
+    "ep14/line_5603a996141acd54.wav"
+   ],
+   "legacy_file": "line_5603a996141acd54.wav",
+   "style": "frustrasi",
+   "text": "Bukan macet, Din! Mereka hilang!",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "9cfb67c2a2bf393d2a45": {
+   "character": "darmi",
+   "duration": 2.6,
+   "emotion": "angry",
+   "files": [
+    "ep12/line_599ee2b731ad9528.wav"
+   ],
+   "legacy_file": "line_599ee2b731ad9528.wav",
+   "style": "mengancam sambil pergi",
+   "text": "Jangan diracuni konten! Awas kamu, Bayu.",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "9d35e4f4b2474e4f3d52": {
+   "character": "bayu",
+   "duration": 4.45,
+   "emotion": "talk",
+   "files": [
+    "ep12/line_e916b5759cde1627.wav"
+   ],
+   "legacy_file": "line_e916b5759cde1627.wav",
+   "style": "sok serius",
+   "text": "Din, duduk. Aku mau jelasin hal serius soal masa depan konten kita.",
+   "uses": [
+    "ep12#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "9df5fdc2b5cfea920dca": {
+   "character": "bayu",
+   "duration": 4.13,
+   "emotion": "talk",
+   "files": [
+    "ep09/line_f0ab3f333024e6f1.wav"
+   ],
+   "legacy_file": "line_f0ab3f333024e6f1.wav",
+   "style": "membela diri",
+   "text": "Mana saya tahu dia ngintilin sampai kosan! Dia cuma mau nonton ponselku!",
+   "uses": [
+    "ep09#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "9e82f38a2a14b8e646dd": {
+   "character": "bayu",
+   "duration": 4.66,
+   "emotion": "shock",
+   "files": [
+    "ep11/line_9e122e5a87f23802.wav"
+   ],
+   "legacy_file": "line_9e122e5a87f23802.wav",
+   "style": "banyak alasan",
+   "text": "Itu inovasi bisnis modern, Bu! Namanya diferensiasi layanan!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "9ea874d2ce8ceb1a843a": {
+   "character": "harjo",
+   "duration": 6.11,
+   "emotion": "sad",
+   "files": [
+    "ep05/line_91d2f9f304a4df52.wav"
+   ],
+   "legacy_file": "line_91d2f9f304a4df52.wav",
+   "style": "menghela napas pasrah",
+   "text": "Walah Bu, boro-boro akik, megang uang seratus ribu aja Bapak ndak pernah megah.",
+   "uses": [
+    "ep05#s3"
+   ],
+   "voice": "Iapetus"
+  },
+  "9f2ac71c58d38b23f8fb": {
+   "character": "bayu",
+   "duration": 2.65,
+   "emotion": "angry",
+   "files": [
+    "ep13/line_4fde7ac072f982ef.wav"
+   ],
+   "legacy_file": "line_4fde7ac072f982ef.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang",
+   "text": "PENONTON, MAS! BUKAN PENUMPANG!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "9fe360be5585cdd2fcc3": {
+   "character": "dewi",
+   "duration": 5.11,
+   "emotion": "angry",
+   "files": [
+    "ep10/line_35f159b57d0dfcd1.wav"
+   ],
+   "legacy_file": "line_35f159b57d0dfcd1.wav",
+   "style": "menolak tegas",
+   "text": "Dih, gayanya kayak juragan tanah! Minta tempo tiga hari atau aku lapor Pak RT!",
+   "uses": [
+    "ep10#s4"
+   ],
+   "voice": "Laomedeia"
+  },
+  "a126b283002f65b84139": {
+   "character": "darmi",
+   "duration": 6.72,
+   "emotion": "shock",
+   "files": [
+    "ep05/line_d28aea7438179854.wav"
+   ],
+   "legacy_file": "line_d28aea7438179854.wav",
+   "style": "geleng-geleng kepala tertawa",
+   "text": "Oalah Gusti! Empat puluh tujuh ribu jadi empat juta gara-gara admin olshop ngantuk!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "a143d4eace710e8ea5a6": {
+   "character": "bayu",
+   "duration": 3.09,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_c6fb2909f994ebe8.wav"
+   ],
+   "legacy_file": "line_c6fb2909f994ebe8.wav",
+   "style": "pelan merayu, penuh percaya diri",
+   "text": "Aku kasih Chocolatos. Tiga biji.",
+   "uses": [
+    "ep12#s9"
+   ],
+   "voice": "Fenrir"
+  },
+  "a29ec8b26c6f71b5d919": {
+   "character": "karto",
+   "duration": 4.1,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_4ea746b6e7715e9a.wav"
+   ],
+   "legacy_file": "line_4ea746b6e7715e9a.wav",
+   "style": "tersenyum bangga",
+   "text": "Wong es lilin kacang ijo sama ketan hitam ready banyak kok, Jeng.",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "a2ea023468e31dcd51d8": {
+   "character": "dewi",
+   "duration": 3.18,
+   "emotion": "shock",
+   "files": [
+    "ep06/line_c7be7d2967f62a88.wav"
+   ],
+   "legacy_file": "line_c7be7d2967f62a88.wav",
+   "style": "makin histeris takut",
+   "text": "Tuh kan Bayu! Tuh kan! Bu Sumi aja tahu ada hantunya!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "a3bfc61ce6767206d9da": {
+   "character": "udin",
+   "duration": 4.66,
+   "emotion": "shock",
+   "files": [
+    "ep12/line_e21df21ca4617ba6.wav"
+   ],
+   "legacy_file": "line_e21df21ca4617ba6.wav",
+   "style": "kaget polos, suara berat",
+   "text": "Lho, Bu. Udin kan anak Bapak. Masa bayar?",
+   "uses": [
+    "ep12#s5"
+   ],
+   "voice": "Alnilam"
+  },
+  "a3fb8b6a3d78f5c79c6d": {
+   "character": "udin",
+   "duration": 0.98,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_c084e70fa3320227.wav"
+   ],
+   "legacy_file": "line_c084e70fa3320227.wav",
+   "style": "mantap, suara berat",
+   "text": "Deal, Bang.",
+   "uses": [
+    "ep12#s9"
+   ],
+   "voice": "Alnilam"
+  },
+  "a732e0b70d2c76591490": {
+   "character": "udin",
+   "duration": 1.5,
+   "emotion": "shock",
+   "files": [
+    "ep12/line_ff05bb407529778f.wav"
+   ],
+   "legacy_file": "line_ff05bb407529778f.wav",
+   "style": "kagum polos",
+   "text": "Tujuh ribu, Bang?",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Alnilam"
+  },
+  "a7e186e4d307122f001d": {
+   "character": "bayu",
+   "duration": 3.9,
+   "emotion": "talk",
+   "files": [
+    "ep07/line_bb064c8e0220fb36.wav"
+   ],
+   "legacy_file": "line_bb064c8e0220fb36.wav",
+   "style": "bisik-bisik penasaran",
+   "text": "Dengar nggak Wi? Ada suara kresek-kresek dari lantai dua!",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "a7f3053e67386dffccd3": {
+   "character": "dewi",
+   "duration": 3.27,
+   "emotion": "angry",
+   "files": [
+    "ep07/line_995be44e5102c5f8.wav"
+   ],
+   "legacy_file": "line_995be44e5102c5f8.wav",
+   "style": "kesal setengah merinding",
+   "text": "Hangat gundulmu, ini bulu kudukku sudah berdiri semua tau!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Laomedeia"
+  },
+  "a94d755dab15a0391ed8": {
+   "character": "dewi",
+   "duration": 4.87,
+   "emotion": "talk",
+   "files": [
+    "ep09/line_182fbd2cf397e550.wav"
+   ],
+   "legacy_file": "line_182fbd2cf397e550.wav",
+   "style": "menjelaskan polos",
+   "text": "Dia kesepian di bioskop kosong Bu. Terus dia ketagihan nonton vlog Bayu.",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "aa8f0e3788c9d1ebab89": {
+   "character": "udin",
+   "duration": 3.47,
+   "emotion": "normal",
+   "files": [
+    "ep13/line_cfa952978e91d793.wav"
+   ],
+   "legacy_file": "line_cfa952978e91d793.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, polos",
+   "text": "BANG, MAS SUZUKI LEBIH ARTIS DARI ABANG.",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Alnilam"
+  },
+  "aae93a9ed0d3fc73bdc3": {
+   "character": "karto",
+   "duration": 2.83,
+   "emotion": "angry",
+   "files": [
+    "ep08/line_6f39b60666585c5f.wav"
+   ],
+   "legacy_file": "line_6f39b60666585c5f.wav",
+   "style": "panik melangkah duluan",
+   "text": "Ayo cek! Itu modal usaha Bapak sama Bu Darmi!",
+   "uses": [
+    "ep08#s4"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "ab3076cab62193e71471": {
+   "character": "ujang",
+   "duration": 3.83,
+   "emotion": "worried",
+   "files": [
+    "ep04/line_ffa5c0f79f46bbfc.wav"
+   ],
+   "legacy_file": "line_ffa5c0f79f46bbfc.wav",
+   "style": "memohon sopan",
+   "text": "Iya Bu, daripada saya kena pinalti kantor, tolong ditampung dulu nya!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Puck"
+  },
+  "abc1de9ca53e01043b19": {
+   "character": "karto",
+   "duration": 5.01,
+   "emotion": "normal",
+   "files": [
+    "ep04/line_802e63ea2ffefd32.wav"
+   ],
+   "legacy_file": "line_802e63ea2ffefd32.wav",
+   "style": "santai",
+   "text": "Lagi jam makan siang, Bu. Sabar, sing penting berkasnya komplit.",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "acbea044f980cfc560c1": {
+   "character": "dewi",
+   "duration": 2.75,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_172b07c4c4ac0118.wav"
+   ],
+   "legacy_file": "line_172b07c4c4ac0118.wav",
+   "style": "panik setengah berbisik",
+   "text": "Bayu! Kamu masih sempat-sempatnya bikin intro vlog?!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "ad128795e8485a0f36b1": {
+   "character": "bayu",
+   "duration": 3.71,
+   "emotion": "shock",
+   "files": [
+    "ep08/line_5f04197ef874e444.wav"
+   ],
+   "legacy_file": "line_5f04197ef874e444.wav",
+   "style": "bisik tercekat menahan napas",
+   "text": "Waduh, itu kan hantu yang di bioskop tua tadi!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "ad15a9fd9e9188bfb7ee": {
+   "character": "udin",
+   "duration": 2.76,
+   "emotion": "worried",
+   "files": [
+    "ep13/line_cbe2e51032eb6b26.wav"
+   ],
+   "legacy_file": "line_cbe2e51032eb6b26.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, suara berat",
+   "text": "BANG! PERUT UDIN GOYANG SENDIRI!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Alnilam"
+  },
+  "ad50070a540d1791a445": {
+   "character": "bayu",
+   "duration": 3.8,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_d92a9e9119507448.wav"
+   ],
+   "legacy_file": "line_d92a9e9119507448.wav",
+   "style": "girang",
+   "text": "Anak Pak Karto? Wah, calon penonton setia nomor delapan!",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "ae6b8ee79be9259003c7": {
+   "character": "rara",
+   "duration": 5.84,
+   "emotion": "sad",
+   "files": [
+    "ep10/line_a529f4818a02cb84.wav"
+   ],
+   "legacy_file": "line_a529f4818a02cb84.wav",
+   "style": "teriak heboh sambil lari",
+   "text": "Air mancur masuk dapur! Tolooong! Kosan kita kebanjiran bandang!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Autonoe"
+  },
+  "ae78704b2f1c18c64841": {
+   "character": "dewi",
+   "duration": 3.09,
+   "emotion": "shock",
+   "files": [
+    "ep07/line_e5030bd65dbac204.wav"
+   ],
+   "legacy_file": "line_e5030bd65dbac204.wav",
+   "style": "teriak tertahan bola mata melotot",
+   "text": "Bayu awas! Di belakangmu ada kain putih melayang sendiri!",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "aea9b852f0896cc26981": {
+   "character": "udin",
+   "duration": 3.39,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_51e16ba4528d93b3.wav"
+   ],
+   "legacy_file": "line_51e16ba4528d93b3.wav",
+   "style": "polos, senang",
+   "text": "Konten kita, Bang? Udin ikut masuk YouTube?",
+   "uses": [
+    "ep12#s7"
+   ],
+   "voice": "Alnilam"
+  },
+  "aee9ace62980f15788ad": {
+   "character": "bayu",
+   "duration": 6.79,
+   "emotion": "talk",
+   "files": [
+    "ep12/line_dcfa132bcf8b58cd.wav"
+   ],
+   "legacy_file": "line_dcfa132bcf8b58cd.wav",
+   "style": "panjang dan serius seperti dosen",
+   "text": "Jadi begini. Algoritma itu suka konten yang bikin penasaran, bikin tegang, dan bikin orang komentar.",
+   "uses": [
+    "ep12#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "af1c16f89b4ee91c9a8f": {
+   "character": "bayu",
+   "duration": 4.03,
+   "emotion": "worried",
+   "files": [
+    "ep11/line_8cac6fa41ce932f4.wav"
+   ],
+   "legacy_file": "line_8cac6fa41ce932f4.wav",
+   "style": "keceplosan panik",
+   "text": "Eh jangan boikot! Nanti utang sewa saya yang dua bulan batal dihapus!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "af351a1bd2bde0a5a50f": {
+   "character": "darmi",
+   "duration": 5.71,
+   "emotion": "angry",
+   "files": [
+    "ep08/line_209a7db8735b3f2a.wav"
+   ],
+   "legacy_file": "line_209a7db8735b3f2a.wav",
+   "style": "menggedor pintu dengan galak",
+   "text": "BAYUUU! Buka pintunya! Suara apa yang geradak-geruduk semalam?!",
+   "uses": [
+    "ep08#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "af4d8d49c316e6b917dd": {
+   "character": "darmi",
+   "duration": 2.53,
+   "emotion": "smug",
+   "files": [
+    "ep10/line_94c2dde66ea8d5c2.wav"
+   ],
+   "legacy_file": "line_94c2dde66ea8d5c2.wav",
+   "style": "tegas penuh jebakan",
+   "text": "Oke! Sehari ini kamu yang jadi ibu kos! Kalau sukses, utang kosmu lunas!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "b206f38cb57ab1034ed5": {
+   "character": "bayu",
+   "duration": 3.79,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_785e1341f3c4299f.wav"
+   ],
+   "legacy_file": "line_785e1341f3c4299f.wav",
+   "style": "tersinggung tapi pede",
+   "text": "Pak, saya ini bukan orang aneh. Saya panutan anak muda!",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "b28b7d8aa323195e2916": {
+   "character": "dewi",
+   "duration": 3.12,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_b203e065fbd51f96.wav"
+   ],
+   "legacy_file": "line_b203e065fbd51f96.wav",
+   "style": "kabur duluan",
+   "text": "Aku nggak ikut-ikut ya! Selamat berjuang, calon jutawan!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "b3d700eea1be8d6baa3f": {
+   "character": "karto",
+   "duration": 5.79,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_069fc6683674108e.wav"
+   ],
+   "legacy_file": "line_069fc6683674108e.wav",
+   "style": "polos mendukung",
+   "text": "Nah betul itu, Bayu kan sarjana konten, pasti paham urusan stempel.",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "b3d83a6315f06c988bc9": {
+   "character": "bayu",
+   "duration": 3.1,
+   "emotion": "talk",
+   "files": [
+    "ep08/line_a2b3a60206d8ba17.wav"
+   ],
+   "legacy_file": "line_a2b3a60206d8ba17.wav",
+   "style": "mengeluh sambil menuang air kendi",
+   "text": "Tenggorokan kering kerontang gara-gara lari seratus meter.",
+   "uses": [
+    "ep08#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "b3da2f5d3af4307e794f": {
+   "character": "dewi",
+   "duration": 3.33,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_0a883a09b29340e7.wav"
+   ],
+   "legacy_file": "line_0a883a09b29340e7.wav",
+   "style": "senyum ceria",
+   "text": "Hantu bioskop tua sekarang resmi jadi penonton setia Bayu Vlog!",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "b4064ac7611f72c9ae45": {
+   "character": "karto",
+   "duration": 4.86,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_57253386d3849edc.wav"
+   ],
+   "legacy_file": "line_57253386d3849edc.wav",
+   "style": "bersyukur sambil kipas-kipas",
+   "text": "Alhamdulillah, es lilin hari ini laku seratus biji, Bu.",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "b433c65578a03d8737ae": {
+   "character": "bayu",
+   "duration": 4.03,
+   "emotion": "happy",
+   "files": [
+    "ep06/line_1fc6f17741904ec4.wav"
+   ],
+   "legacy_file": "line_1fc6f17741904ec4.wav",
+   "style": "membujuk girang",
+   "text": "Ini konten, Wi! Seratus ribu penonton langsung di tangan kalau kita live di sana!",
+   "uses": [
+    "ep06#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "b4fbcc42287bfd5b6251": {
+   "character": "harjo",
+   "duration": 4.7,
+   "emotion": "talk",
+   "files": [
+    "ep05/line_584a7769d071341e.wav"
+   ],
+   "legacy_file": "line_584a7769d071341e.wav",
+   "style": "penasaran menunjuk amplop",
+   "text": "Ada suratnya itu di dalam gabus! Coba baca, Bayu, kacamata Bapak ketinggalan.",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Iapetus"
+  },
+  "b549313248c10f474af9": {
+   "character": "darmi",
+   "duration": 4.5,
+   "emotion": "talk",
+   "files": [
+    "ep08/line_5414d9b20434b7cb.wav"
+   ],
+   "legacy_file": "line_5414d9b20434b7cb.wav",
+   "style": "berpaling sambil membawa baskom",
+   "text": "Awas ya kalau bohong! Ibu mau jemur sprei di atas dulu!",
+   "uses": [
+    "ep08#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "b58851c4d63e6ea74565": {
+   "character": "bayu",
+   "duration": 4.34,
+   "emotion": "smug",
+   "files": [
+    "ep05/line_d220ae8494222e40.wav"
+   ],
+   "legacy_file": "line_d220ae8494222e40.wav",
+   "style": "tersenyum yakin pada kamera",
+   "text": "Tenang Pak, netizen saya sudah siap nonton momen unboxing paling menegangkan ini!",
+   "uses": [
+    "ep05#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "b64f62a511d909824dd3": {
+   "character": "sumi",
+   "duration": 4.75,
+   "emotion": "angry",
+   "files": [
+    "ep06/line_ed7148b3db8bd95b.wav"
+   ],
+   "legacy_file": "line_ed7148b3db8bd95b.wav",
+   "style": "memperingatkan serius",
+   "text": "Hush! Sembrono kamu Bayu! Katanya hantu itu suka nonton orang lewat!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Callirrhoe"
+  },
+  "b66eb15f0a52b2f4fc29": {
+   "character": "darmi",
+   "duration": 3.9,
+   "emotion": "angry",
+   "files": [
+    "ep06/line_ac92579bad8c5d0d.wav"
+   ],
+   "legacy_file": "line_ac92579bad8c5d0d.wav",
+   "style": "gemas pada suami",
+   "text": "Pak Karto! Hantu mana doyan es lilin kacang ijo?! Pokoknya Ibu nggak izinkan!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "b79c600129aeb612139e": {
+   "character": "suzuki",
+   "duration": 4.42,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_68e61fc7588e94d5.wav"
+   ],
+   "legacy_file": "line_68e61fc7588e94d5.wav",
+   "style": "energik, keras, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "Naik, naik, Cong! Angkot Goyang la siap berangkat! Mau ke mana, Cong?",
+   "uses": [
+    "ep13#s2"
+   ],
+   "voice": "Sadachbia"
+  },
+  "b7f31e647a44936cddc8": {
+   "character": "karto",
+   "duration": 3.67,
+   "emotion": "talk",
+   "files": [
+    "ep08/line_d0c5cab9e2ddde42.wav"
+   ],
+   "legacy_file": "line_d0c5cab9e2ddde42.wav",
+   "style": "santai memegang cangkir kopi",
+   "text": "Loh, kok jam segini baru pulang kayak maling jemuran?",
+   "uses": [
+    "ep08#s2"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "b87038b5b74ebc88199d": {
+   "character": "bayu",
+   "duration": 3.81,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_c9750f3c23e33a84.wav"
+   ],
+   "legacy_file": "line_c9750f3c23e33a84.wav",
+   "style": "semangat sekali",
+   "text": "Din! Aku dapat ide. Live uji nyali di gedung tua ujung jalan!",
+   "uses": [
+    "ep12#s9"
+   ],
+   "voice": "Fenrir"
+  },
+  "b8b12fcce83ac368b8f4": {
+   "character": "darmi",
+   "duration": 4.29,
+   "emotion": "angry",
+   "files": [
+    "ep07/line_fea78ac301ffba71.wav"
+   ],
+   "legacy_file": "line_fea78ac301ffba71.wav",
+   "style": "suara melengking galak",
+   "text": "Heh! Jam segini masih grasak-grusuk di teras mau ke mana kalian?!",
+   "uses": [
+    "ep07#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "b8d11e2e039a8e348235": {
+   "character": "suzuki",
+   "duration": 3.27,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_3207f44b915d0832.wav"
+   ],
+   "legacy_file": "line_3207f44b915d0832.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "BÂ'NA YOUTUBER? SUBSCRIBE CHANNEL ENGKOK JUGA, CONG!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "b91108b3016ff81e06e8": {
+   "character": "harjo",
+   "duration": 5.3,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_b8714b5832e72296.wav"
+   ],
+   "legacy_file": "line_b8714b5832e72296.wav",
+   "style": "ramah tersenyum tulus",
+   "text": "Matur nuwun ya Yu, speaker hadiah Rian sekarang dipakai Pak Karto setel lagu es lilin.",
+   "uses": [
+    "ep05#s8"
+   ],
+   "voice": "Iapetus"
+  },
+  "b98851957710ad697a69": {
+   "character": "bayu",
+   "duration": 5.49,
+   "emotion": "talk",
+   "files": [
+    "ep10/line_d0612343ba4c349b.wav"
+   ],
+   "legacy_file": "line_d0612343ba4c349b.wav",
+   "style": "menantang dengan nada yakin",
+   "text": "Gampang banget, Bu! Kasih saya sehari pegang kosan ini, dijamin beres tanpa ngomel!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "ba2bfaae0ba2e88b02fa": {
+   "character": "dewi",
+   "duration": 3.38,
+   "emotion": "shock",
+   "files": [
+    "ep09/line_353c71131803fa6c.wav"
+   ],
+   "legacy_file": "line_353c71131803fa6c.wav",
+   "style": "celingukan bingung",
+   "text": "Terus sekarang dia di mana? Kok nggak kelihatan dari tadi?",
+   "uses": [
+    "ep09#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "bb3c5725e732d79a5974": {
+   "character": "dewi",
+   "duration": 1.94,
+   "emotion": "worried",
+   "files": [
+    "ep03/line_b13d2ebd010ffa84.wav"
+   ],
+   "legacy_file": "line_b13d2ebd010ffa84.wav",
+   "style": "ketakutan membocorkan",
+   "text": "Bu Darmi lagi nyari kamu bawa sapu ijuk! Video gudang kemarin viral di mana-mana!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "bb8cc477a7f8fdf31bd6": {
+   "character": "dewi",
+   "duration": 3.77,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_123b81512faa6bc3.wav"
+   ],
+   "legacy_file": "line_123b81512faa6bc3.wav",
+   "style": "pamer layar hp",
+   "text": "Lagian video uji nyali Bayu viral tembus lima puluh ribu views lho!",
+   "uses": [
+    "ep09#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "bc5e0e97a6358ab50db5": {
+   "character": "gondo",
+   "duration": 5.05,
+   "emotion": "happy",
+   "files": [
+    "ep11/line_17ff6de5e490529f.wav"
+   ],
+   "legacy_file": "line_17ff6de5e490529f.wav",
+   "style": "tersenyum licik",
+   "text": "Brosurnya saya taruh bangku ya. Silakan dipikirkan sambil beres-beres koper!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Algenib"
+  },
+  "bed87e227c64dfa2148b": {
+   "character": "dewi",
+   "duration": 3.13,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_2d967b5392d2d863.wav"
+   ],
+   "legacy_file": "line_2d967b5392d2d863.wav",
+   "style": "merengek minta gratisan",
+   "text": "Bu Darmi, aku minta bagian es lilin kacang ijo gratis dong!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Laomedeia"
+  },
+  "bfed78b7a84dcedca537": {
+   "character": "karto",
+   "duration": 4.58,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_69c6be949cec0798.wav"
+   ],
+   "legacy_file": "line_69c6be949cec0798.wav",
+   "style": "menyindir santai",
+   "text": "Nggih, panutan yang utangnya dua bulan. Bapak ke gudang dulu.",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "c02d9ae5a3852c1bcbb3": {
+   "character": "bayu",
+   "duration": 4.15,
+   "emotion": "happy",
+   "files": [
+    "ep06/line_7a65afe87752d7db.wav"
+   ],
+   "legacy_file": "line_7a65afe87752d7db.wav",
+   "style": "kepo antusias siap rekam",
+   "text": "Bentuk penunggunya gimana Bu Sumi? Seram berdarah-darah apa terbang?",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "c1150b91822185633dbe": {
+   "character": "bayu",
+   "duration": 3.54,
+   "emotion": "normal",
+   "files": [
+    "ep09/line_73da9404fabf8f04.wav"
+   ],
+   "legacy_file": "line_73da9404fabf8f04.wav",
+   "style": "menunjuk ke kulkas",
+   "text": "Lihat Bu, dia cuma mau ngambil es lilin kacang ijo di kulkas.",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "c159aada12b385cb476e": {
+   "character": "gondo",
+   "duration": 6.71,
+   "emotion": "smug",
+   "files": [
+    "ep11/line_6354a56fdc8dc5f2.wav"
+   ],
+   "legacy_file": "line_6354a56fdc8dc5f2.wav",
+   "style": "memanas-manasi",
+   "text": "Kos saya ada wifinya lho, Mbak Dewi. Airnya mengalir jernih tanpa sandal jepit!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Algenib"
+  },
+  "c28d4fa53890ba8689bc": {
+   "character": "darmi",
+   "duration": 4.11,
+   "emotion": "angry",
+   "files": [
+    "ep04/line_169a1acfee6e91d0.wav"
+   ],
+   "legacy_file": "line_169a1acfee6e91d0.wav",
+   "style": "panik galak",
+   "text": "Heh Bayu! Jangan disyuting dulu, ini surat panggilan dari kelurahan!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "c339960ff08a7a6ce2ac": {
+   "character": "bayu",
+   "duration": 3.83,
+   "emotion": "normal",
+   "files": [
+    "ep09/line_5adf6b72ba1b7112.wav"
+   ],
+   "legacy_file": "line_5adf6b72ba1b7112.wav",
+   "style": "menunjuk gorden",
+   "text": "Tuh, lagi ngumpet di balik gorden sambil membelakangi kita karena malu.",
+   "uses": [
+    "ep09#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "c3da2b5e754324d0c4d2": {
+   "character": "karto",
+   "duration": 5.36,
+   "emotion": "normal",
+   "files": [
+    "ep04/line_1ba1873ab0a32513.wav"
+   ],
+   "legacy_file": "line_1ba1873ab0a32513.wav",
+   "style": "kalem santai",
+   "text": "Sabar to, Bu. Dibaca dulu isinya, jangan langsung tensi naik.",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "c539b903b5a18df2606b": {
+   "character": "bayu",
+   "duration": 5.48,
+   "emotion": "talk",
+   "files": [
+    "ep05/line_7fef21b0286cdc3c.wav"
+   ],
+   "legacy_file": "line_7fef21b0286cdc3c.wav",
+   "style": "menunjukkan layar HP dan resi",
+   "text": "Di struknya tertulis promo flash sale empat puluh tujuh ribu, tapi toko salah ketik nol dua!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "c5bf9b0071dc448684c6": {
+   "character": "bayu",
+   "duration": 5.35,
+   "emotion": "smug",
+   "files": [
+    "ep14/line_6a838e554ffa3164.wav"
+   ],
+   "legacy_file": "line_6a838e554ffa3164.wav",
+   "style": "sombong, pamer",
+   "text": "Guys, lihat. Aku ketuk piano hantu, nggak ada apa-apa. Aku memang pemberani!",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "c66788084eb08276cad1": {
+   "character": "dewi",
+   "duration": 3.17,
+   "emotion": "normal",
+   "files": [
+    "ep07/line_ddfc4259ad9dee9f.wav"
+   ],
+   "legacy_file": "line_ddfc4259ad9dee9f.wav",
+   "style": "mencibir lelah",
+   "text": "Cuma sepuluh orang aja bangganya kayak ditonton satu stadion!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Laomedeia"
+  },
+  "c6e40056b51a3a48cfad": {
+   "character": "bayu",
+   "duration": 5.54,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_f261c6c7b15ecc60.wav"
+   ],
+   "legacy_file": "line_f261c6c7b15ecc60.wav",
+   "style": "pamer",
+   "text": "Justru itu! Hantu asli, penonton asli, aku jadi artis asli!",
+   "uses": [
+    "ep12#s9"
+   ],
+   "voice": "Fenrir"
+  },
+  "c7ebdd371b44627f9e2d": {
+   "character": "bayu",
+   "duration": 3.65,
+   "emotion": "shock",
+   "files": [
+    "ep14/line_6183537209ab117f.wav"
+   ],
+   "legacy_file": "line_6183537209ab117f.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, baru sadar, ngos-ngosan",
+   "text": "Din, hantunya beneran! Tadi aku ngajak wawancara hantu!",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Fenrir"
+  },
+  "c879156e37eaee87297f": {
+   "character": "karto",
+   "duration": 1.86,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_d1540af2752b4c32.wav"
+   ],
+   "legacy_file": "line_d1540af2752b4c32.wav",
+   "style": "kalem menyeruput kopi",
+   "text": "Sabar to, Bu. Yang penting freezer aman, ndak ada yang nuduh nyolong listrik lagi.",
+   "uses": [
+    "ep05#s1"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "c8a05b1291ac2db3f937": {
+   "character": "bayu",
+   "duration": 3.87,
+   "emotion": "happy",
+   "files": [
+    "ep08/line_c6d0438dda669279.wav"
+   ],
+   "legacy_file": "line_c6d0438dda669279.wav",
+   "style": "gugup menutupi celah pintu",
+   "text": "Eh, Bu Darmi yang paling anggun! Nggak ada apa-apa, Bu, cuma senam subuh!",
+   "uses": [
+    "ep08#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "cbda5b071f364c618b16": {
+   "character": "bayu",
+   "duration": 5.12,
+   "emotion": "talk",
+   "files": [
+    "ep14/line_6b90306bd17e114d.wav"
+   ],
+   "legacy_file": "line_6b90306bd17e114d.wav",
+   "style": "serius seperti pemandu wisata",
+   "text": "Nah, guys, sejarahnya begini. Gedung ini dulu bioskop paling megah di kota.",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "cc5d5770629b5484d561": {
+   "character": "bayu",
+   "duration": 2.35,
+   "emotion": "shock",
+   "files": [
+    "ep13/line_83a5f62258a10e70.wav"
+   ],
+   "legacy_file": "line_83a5f62258a10e70.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, tidak percaya",
+   "text": "UDIN? KOK BISA TIDUR SEKENCANG INI?!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "ce0ef6cd3b70bd7ce229": {
+   "character": "bayu",
+   "duration": 4.05,
+   "emotion": "happy",
+   "files": [
+    "ep11/line_ada23639ec5c0791.wav"
+   ],
+   "legacy_file": "line_ada23639ec5c0791.wav",
+   "style": "percaya diri sok berwibawa",
+   "text": "Pagi warga kos yang budiman! Kran sudah saya sumbat pakai sandal jepit!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "ce965c7b826099369190": {
+   "character": "udin",
+   "duration": 4.42,
+   "emotion": "normal",
+   "files": [
+    "ep12/line_97789bdf256acfa0.wav"
+   ],
+   "legacy_file": "line_97789bdf256acfa0.wav",
+   "style": "polos, lambat, suara berat",
+   "text": "Halo, Bang. Saya Udin. Kamar saya yang mana ya?",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Alnilam"
+  },
+  "cf726a4ede777a8bd596": {
+   "character": "udin",
+   "duration": 1.84,
+   "emotion": "shock",
+   "files": [
+    "ep13/line_6280b199ecf5d596.wav"
+   ],
+   "legacy_file": "line_6280b199ecf5d596.wav",
+   "style": "kaget, suara berat",
+   "text": "Keluar hidup-hidup, Bang?!",
+   "uses": [
+    "ep13#s7"
+   ],
+   "voice": "Alnilam"
+  },
+  "d0c0096917f44bc9d747": {
+   "character": "dewi",
+   "duration": 3.44,
+   "emotion": "shock",
+   "files": [
+    "ep07/line_f3886aa2b0c2698f.wav"
+   ],
+   "legacy_file": "line_f3886aa2b0c2698f.wav",
+   "style": "panik menunjuk dinding berdebu",
+   "text": "Tapi poster film tahun delapan puluhan itu kayak melototin kita!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Laomedeia"
+  },
+  "d0c1d98b484dc6cfb4d5": {
+   "character": "bayu",
+   "duration": 4.8,
+   "emotion": "talk",
+   "files": [
+    "ep08/line_22708fde3a82303e.wav"
+   ],
+   "legacy_file": "line_22708fde3a82303e.wav",
+   "style": "mendorong Pak Karto menjauh dari pintu",
+   "text": "Itu sablonan glow in the dark edisi terbatas! Pak Karto keluar dulu, biar saya bereskan!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "d0deaae1d3068e4619e7": {
+   "character": "darmi",
+   "duration": 3.88,
+   "emotion": "smug",
+   "files": [
+    "ep11/line_5e90e97279f5d55b.wav"
+   ],
+   "legacy_file": "line_5e90e97279f5d55b.wav",
+   "style": "mengejek santai",
+   "text": "Piye, Yu? Enak to jadi juragan kos sehari?",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "d2492962b0e955934ba3": {
+   "character": "bayu",
+   "duration": 3.29,
+   "emotion": "smug",
+   "files": [
+    "ep13/line_e7d8feed4fb0790f.wav"
+   ],
+   "legacy_file": "line_e7d8feed4fb0790f.wav",
+   "style": "sok santai",
+   "text": "Katanya mau narik penumpang dulu, nanti lewat lagi. Tenang.",
+   "uses": [
+    "ep13#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "d5526523b8134538e335": {
+   "character": "bayu",
+   "duration": 4.11,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_852a3a53ce8e7187.wav"
+   ],
+   "legacy_file": "line_852a3a53ce8e7187.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, bangga",
+   "text": "GUYS! KITA LIVE DARI ANGKOT! PENONTONNYA NAIK JADI DELAPAN!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "d646f3918f36013cf8e6": {
+   "character": "darmi",
+   "duration": 4.5,
+   "emotion": "angry",
+   "files": [
+    "ep03/line_8d25c0f1ce3d77b7.wav"
+   ],
+   "legacy_file": "line_8d25c0f1ce3d77b7.wav",
+   "style": "berteriak marah",
+   "text": "BAYUUU! Sini kamu! Berani-beraninya videoin saya malam-malam!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "d7022ea0d50b1e080c46": {
+   "character": "udin",
+   "duration": 1.02,
+   "emotion": "shock",
+   "files": [
+    "ep12/line_77f0673e2e590fd3.wav"
+   ],
+   "legacy_file": "line_77f0673e2e590fd3.wav",
+   "style": "terkejut senang, lambat",
+   "text": "Tiga biji?",
+   "uses": [
+    "ep12#s9"
+   ],
+   "voice": "Alnilam"
+  },
+  "d8d420e9609a6b189e43": {
+   "character": "dewi",
+   "duration": 3.46,
+   "emotion": "angry",
+   "files": [
+    "ep07/line_ee675ffb34fd1911.wav"
+   ],
+   "legacy_file": "line_ee675ffb34fd1911.wav",
+   "style": "ketus menagih janji",
+   "text": "Ingat janjimu ya, Bay, es lilin kacang ijo gratis setahun penuh!",
+   "uses": [
+    "ep07#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "d99158e23793f53c5cac": {
+   "character": "bayu",
+   "duration": 3.71,
+   "emotion": "worried",
+   "files": [
+    "ep10/line_303bbdf607055d78.wav"
+   ],
+   "legacy_file": "line_303bbdf607055d78.wav",
+   "style": "meringkuk basah kuyup",
+   "text": "Jangan panggil Bu Darmi dulu! Reputasi konten saya dipertaruhkan di sini!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "daecf840bf382e2d7f40": {
+   "character": "darmi",
+   "duration": 5.34,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_89007e8bec3ed398.wav"
+   ],
+   "legacy_file": "line_89007e8bec3ed398.wav",
+   "style": "hela napas lega",
+   "text": "Oalah... hantu kok doyan es lilin. Tak kira mau nyuri token listrik!",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "dd798a0b8830ec1cf725": {
+   "character": "bayu",
+   "duration": 3.74,
+   "emotion": "smug",
+   "files": [
+    "ep11/line_a834ce9f19d57cfa.wav"
+   ],
+   "legacy_file": "line_a834ce9f19d57cfa.wav",
+   "style": "ngeles santai",
+   "text": "Yang penting airnya berhenti nyemprot, Ra. Solusi taktis itu namanya!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "de6e70909ef5b0caaa5a": {
+   "character": "karto",
+   "duration": 4.12,
+   "emotion": "happy",
+   "files": [
+    "ep09/line_58f2810c9de4f2ad.wav"
+   ],
+   "legacy_file": "line_58f2810c9de4f2ad.wav",
+   "style": "tertawa kecil",
+   "text": "Sing penting es lilin di freezer gudang ndak hilang siji-siji yo, Bay.",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "df7d5f90f40a1c590343": {
+   "character": "bayu",
+   "duration": 4.41,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_24657c196dab8312.wav"
+   ],
+   "legacy_file": "line_24657c196dab8312.wav",
+   "style": "ceria menyapa dari depan etalase",
+   "text": "Permisi, Pak Harjo, Bu Ningsih! Saatnya menuntaskan misteri kardus empat juta!",
+   "uses": [
+    "ep05#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "dffa7f58d266df7ba8d7": {
+   "character": "bayu",
+   "duration": 4.02,
+   "emotion": "happy",
+   "files": [
+    "ep11/line_da61816d4c9ff858.wav"
+   ],
+   "legacy_file": "line_da61816d4c9ff858.wav",
+   "style": "menutupi kepanikan",
+   "text": "Aman terkendali, Bu! Semua komplain sudah saya selesaikan secara kekeluargaan!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "dffb7af7472560d451af": {
+   "character": "bayu",
+   "duration": 3.5,
+   "emotion": "shock",
+   "files": [
+    "ep09/line_0a0052b56b90ab05.wav"
+   ],
+   "legacy_file": "line_0a0052b56b90ab05.wav",
+   "style": "panik ngeles",
+   "text": "Sumpah Bu, itu cuma sprei jemuran yang tertiup angin malam!",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "e00d855f55a63ffc36e6": {
+   "character": "dewi",
+   "duration": 3.75,
+   "emotion": "talk",
+   "files": [
+    "ep10/line_f868f8291f2b1bad.wav"
+   ],
+   "legacy_file": "line_f868f8291f2b1bad.wav",
+   "style": "panik campur menertawakan",
+   "text": "Rasain kamu, sok-sokan jadi juragan kos! Panggil Pak Karto cepat!",
+   "uses": [
+    "ep10#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "e228a86f23bb73c29eeb": {
+   "character": "suzuki",
+   "duration": 2.23,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_67e36e3468e020e5.wav"
+   ],
+   "legacy_file": "line_67e36e3468e020e5.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "PEGANGAN, CONG! ENGKOK MAU NGEDRIFT!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "e28d400cddbd6a204793": {
+   "character": "suzuki",
+   "duration": 3.73,
+   "emotion": "shock",
+   "files": [
+    "ep13/line_2b12d023bbafda8e.wav"
+   ],
+   "legacy_file": "line_2b12d023bbafda8e.wav",
+   "style": "BERTERIAK keras karena musik angkot sangat kencang, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "JANGAN MUNTAH DI SALON, CONG! SALONNYA LEBIH MAHAL DARI ANGKOTNYA!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "e37fc83e204baebd563f": {
+   "character": "bayu",
+   "duration": 5.14,
+   "emotion": "smug",
+   "files": [
+    "ep12/line_93687525d3be928a.wav"
+   ],
+   "legacy_file": "line_93687525d3be928a.wav",
+   "style": "pamer, sedikit sombong",
+   "text": "Siap, Bu. Tapi Bu Darmi harus akui, dua hari itu kosan jadi viral.",
+   "uses": [
+    "ep12#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "e42378e3ee978123a5f1": {
+   "character": "suzuki",
+   "duration": 3.9,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_758cc353d70514be.wav"
+   ],
+   "legacy_file": "line_758cc353d70514be.wav",
+   "style": "semangat, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+   "text": "Oke, final! Funkot paling ugal-ugalan se-Konoha, Cong!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "e53d357adb1967729dbb": {
+   "character": "ningsih",
+   "duration": 5.76,
+   "emotion": "angry",
+   "files": [
+    "ep04/line_6c987bd4888154f8.wav"
+   ],
+   "legacy_file": "line_6c987bd4888154f8.wav",
+   "style": "tegas menolak",
+   "text": "Saya sudah tidak mau simpan di warung! Kardusnya bunyi gretek-gretek terus!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Kore"
+  },
+  "e571a58d7519c81f4310": {
+   "character": "bayu",
+   "duration": 5.85,
+   "emotion": "angry",
+   "files": [
+    "ep12/line_3aaac7ceb8d0b39f.wav"
+   ],
+   "legacy_file": "line_3aaac7ceb8d0b39f.wav",
+   "style": "awalnya serius lalu kaget kesal",
+   "text": "Terus durasi tonton harus tinggi, jadi kita butuh pembuka yang kuat... Din? Udin!",
+   "uses": [
+    "ep12#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "e70d85c544e405f6d3ba": {
+   "character": "dewi",
+   "duration": 4.06,
+   "emotion": "smug",
+   "files": [
+    "ep11/line_e87618d707cc03ce.wav"
+   ],
+   "legacy_file": "line_e87618d707cc03ce.wav",
+   "style": "mengancam puas",
+   "text": "Mimpi! Aku sama Rara sudah siap tanda tangan kontrak sama Pak Gondo!",
+   "uses": [
+    "ep11#s7"
+   ],
+   "voice": "Laomedeia"
+  },
+  "e7346758be232e5193e2": {
+   "character": "darmi",
+   "duration": 3.37,
+   "emotion": "shock",
+   "files": [
+    "ep09/line_6e96ffb5e5b7de39.wav"
+   ],
+   "legacy_file": "line_6e96ffb5e5b7de39.wav",
+   "style": "kaget terperanjat",
+   "text": "Loh! Siapa ini yang nempel di depan kulkas es lilin?!",
+   "uses": [
+    "ep09#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "e73dea8a218b8bc79b73": {
+   "character": "bayu",
+   "duration": 4.47,
+   "emotion": "happy",
+   "files": [
+    "ep10/line_e3207805d2e419ca.wav"
+   ],
+   "legacy_file": "line_e3207805d2e419ca.wav",
+   "style": "bersemangat tanpa ragu",
+   "text": "Setuju! Kalau gagal, saya bersihin gudang es lilin Pak Karto sebulan penuh!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "e87e5905351705f32d70": {
+   "character": "ningsih",
+   "duration": 6.33,
+   "emotion": "angry",
+   "files": [
+    "ep05/line_a03a0136f3d5f0ea.wav"
+   ],
+   "legacy_file": "line_a03a0136f3d5f0ea.wav",
+   "style": "mengancam galak",
+   "text": "Awas ya kalau isinya batu akik mahal, uang pensiun bulan depan saya sita habis!",
+   "uses": [
+    "ep05#s3"
+   ],
+   "voice": "Kore"
+  },
+  "e9ee0808078aaa67a616": {
+   "character": "bayu",
+   "duration": 2.06,
+   "emotion": "shock",
+   "files": [
+    "ep12/line_c15ce808414f1c99.wav"
+   ],
+   "legacy_file": "line_c15ce808414f1c99.wav",
+   "style": "heboh",
+   "text": "Mikir apa? Kamu sampai ngorok!",
+   "uses": [
+    "ep12#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "eacf15a3da53c51143db": {
+   "character": "bayu",
+   "duration": 3.49,
+   "emotion": "shock",
+   "files": [
+    "ep11/line_78509bcddc4b37c9.wav"
+   ],
+   "legacy_file": "line_78509bcddc4b37c9.wav",
+   "style": "kelabakan membela diri",
+   "text": "Sumpah, Mbak, ini murni manajemen profesional berbasis konten!",
+   "uses": [
+    "ep11#s2"
+   ],
+   "voice": "Fenrir"
+  },
+  "eb12849076d03d10ac1e": {
+   "character": "darmi",
+   "duration": 5.42,
+   "emotion": "angry",
+   "files": [
+    "ep10/line_3a95edafe2f05216.wav"
+   ],
+   "legacy_file": "line_3a95edafe2f05216.wav",
+   "style": "judes dan melotot",
+   "text": "Bayu! Uang kos nunggak dua bulan, kerjaanmu cuma teriak depan kamera terus!",
+   "uses": [
+    "ep10#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "eba6185f58b13e1e3aaa": {
+   "character": "bayu",
+   "duration": 4.57,
+   "emotion": "smug",
+   "files": [
+    "ep06/line_c9e3b43d1fc982a8.wav"
+   ],
+   "legacy_file": "line_c9e3b43d1fc982a8.wav",
+   "style": "mengumpan alasan uang",
+   "text": "Tapi Bu, ada sponsor minuman! Honornya cukup buat bayar nunggak kos dua bulan!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "ec430f1e0e7dd4348d24": {
+   "character": "darmi",
+   "duration": 4.67,
+   "emotion": "angry",
+   "files": [
+    "ep03/line_668737b3a76a8f18.wav"
+   ],
+   "legacy_file": "line_668737b3a76a8f18.wav",
+   "style": "membentak suami",
+   "text": "Diam kamu, Pak Karto! Kelakuan kamu nyolong listrik freezer juga kelihatan!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "ec43e789c6f510a93af2": {
+   "character": "bayu",
+   "duration": 4.09,
+   "emotion": "talk",
+   "files": [
+    "ep07/line_d9eddc29d89cf2fd.wav"
+   ],
+   "legacy_file": "line_d9eddc29d89cf2fd.wav",
+   "style": "bercanda santai sambil sorot senter",
+   "text": "Bagus dong, artinya kita disambut hangat sama sesepuh bioskop!",
+   "uses": [
+    "ep07#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "ecd7719ca517a2f05a5e": {
+   "character": "bayu",
+   "duration": 4.06,
+   "emotion": "worried",
+   "files": [
+    "ep08/line_bdc4784009435d52.wav"
+   ],
+   "legacy_file": "line_bdc4784009435d52.wav",
+   "style": "panik mencari alasan sekenanya",
+   "text": "Bukan pocong, Pak! Ini... ini jas hujan saya yang saya jemur kemarin!",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "ecfdaddfc7847b041bd9": {
+   "character": "bayu",
+   "duration": 4.21,
+   "emotion": "happy",
+   "files": [
+    "ep05/line_2ba8959a0627c439.wav"
+   ],
+   "legacy_file": "line_2ba8959a0627c439.wav",
+   "style": "lega bersorak gembira",
+   "text": "Kang Ujang barusan chat, sistem pusat sudah membatalkan selisihnya, lunas!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "ee26fad9ee4ade1fdbc9": {
+   "character": "darmi",
+   "duration": 3.98,
+   "emotion": "happy",
+   "files": [
+    "ep03/line_2c6fbb6a1b2ab026.wav"
+   ],
+   "legacy_file": "line_2c6fbb6a1b2ab026.wav",
+   "style": "semangat jualan",
+   "text": "Jeng Sumi, totalnya jadi lima puluh ribu rupiah! Langsung dibungkus!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "efa9eec06418a0843b64": {
+   "character": "darmi",
+   "duration": 3.51,
+   "emotion": "angry",
+   "files": [
+    "ep12/line_60869ddacee9a5e8.wav"
+   ],
+   "legacy_file": "line_60869ddacee9a5e8.wav",
+   "style": "galak",
+   "text": "Kamu itu keluarga yang nunggak dua bulan. Diskonnya minus!",
+   "uses": [
+    "ep12#s5"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "f0f1695eabd2d56f0fe0": {
+   "character": "darmi",
+   "duration": 6.29,
+   "emotion": "worried",
+   "files": [
+    "ep03/line_90e8c07ec9c57e51.wav"
+   ],
+   "legacy_file": "line_90e8c07ec9c57e51.wav",
+   "style": "mendadak cemas",
+   "text": "Surat apa lagi itu? Tagihan listrik tambahan karena freezer?!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "f1b3574b8e50120f8177": {
+   "character": "darmi",
+   "duration": 3.71,
+   "emotion": "angry",
+   "files": [
+    "ep04/line_f1f5e625f9b5165c.wav"
+   ],
+   "legacy_file": "line_f1f5e625f9b5165c.wav",
+   "style": "tegas memberi komando",
+   "text": "Ayo Karto, Bayu! Kita ke kelurahan sekarang juga sebelum antrean habis!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "f1c0ef00b260cfa5e3b7": {
+   "character": "bayu",
+   "duration": 4.69,
+   "emotion": "sad",
+   "files": [
+    "ep03/line_c76c94ef6461aa5d.wav"
+   ],
+   "legacy_file": "line_c76c94ef6461aa5d.wav",
+   "style": "lesu tapi bangga",
+   "text": "Aduh... tetep aja minus. Tapi penonton live saya naik jadi seratus!",
+   "uses": [
+    "ep03#s6"
+   ],
+   "voice": "Fenrir"
+  },
+  "f2348a2b76f7e6f0cee5": {
+   "character": "karto",
+   "duration": 4.12,
+   "emotion": "shock",
+   "files": [
+    "ep08/line_1b2c6b1d6baa2b2e.wav"
+   ],
+   "legacy_file": "line_1b2c6b1d6baa2b2e.wav",
+   "style": "menyipitkan mata heran dan takut",
+   "text": "Jas hujan kok punya mata gede kedip-kedip begitu to, Le?",
+   "uses": [
+    "ep08#s5"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "f27b0c923d03fa5f5001": {
+   "character": "dewi",
+   "duration": 4.83,
+   "emotion": "shock",
+   "files": [
+    "ep03/line_2c9b04166f2c0155.wav"
+   ],
+   "legacy_file": "line_2c9b04166f2c0155.wav",
+   "style": "heboh membocorkan kabar",
+   "text": "Plus, Bu Ningsih chat, kardus COD Pak Harjo masih di warung dan masih gerak!",
+   "uses": [
+    "ep03#s1"
+   ],
+   "voice": "Laomedeia"
+  },
+  "f4ea16f1d938f15c5ee1": {
+   "character": "bayu",
+   "duration": 4.51,
+   "emotion": "happy",
+   "files": [
+    "ep04/line_80f4b3fdcc3dcd33.wav"
+   ],
+   "legacy_file": "line_80f4b3fdcc3dcd33.wav",
+   "style": "puas melapor",
+   "text": "Akhirnya surat keterangan dari kelurahan beres! Tinggal uji rasa minggu depan!",
+   "uses": [
+    "ep04#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "f50ce7127ed61813928a": {
+   "character": "darmi",
+   "duration": 5.37,
+   "emotion": "angry",
+   "files": [
+    "ep09/line_5762adaecd045830.wav"
+   ],
+   "legacy_file": "line_5762adaecd045830.wav",
+   "style": "membentak curiga",
+   "text": "BAYUUU! Kamu simpan apa di kamar? Kok semalam ada suara kain melayang-layang?!",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "f53aa730b56fc32dd734": {
+   "character": "darmi",
+   "duration": 4.8,
+   "emotion": "talk",
+   "files": [
+    "ep03/line_31ddfc91577caaa5.wav"
+   ],
+   "legacy_file": "line_31ddfc91577caaa5.wav",
+   "style": "mata langsung hijau mikir uang",
+   "text": "Lima puluh biji? Berarti untungnya... sebentar, hitung dulu.",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "f5a7ea9c5ab5541efb6f": {
+   "character": "suzuki",
+   "duration": 4.57,
+   "emotion": "happy",
+   "files": [
+    "ep13/line_8b2e7b4df697d323.wav"
+   ],
+   "legacy_file": "line_8b2e7b4df697d323.wav",
+   "style": "heboh, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+   "text": "Biar ta' tegang, kita nyalain salon dulu! Volume mentok, Cong!",
+   "uses": [
+    "ep13#s5"
+   ],
+   "voice": "Sadachbia"
+  },
+  "f5fc4588f576756fda1a": {
+   "character": "darmi",
+   "duration": 3.37,
+   "emotion": "angry",
+   "files": [
+    "ep04/line_2e7403906eb71b73.wav"
+   ],
+   "legacy_file": "line_2e7403906eb71b73.wav",
+   "style": "menyindir pedas",
+   "text": "Paham apanya! Bayar kos saja selalu nunggak dua minggu!",
+   "uses": [
+    "ep04#s1"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "f612e95422aa6e0ba8e1": {
+   "character": "dewi",
+   "duration": 3.14,
+   "emotion": "worried",
+   "files": [
+    "ep07/line_0db7498ca4e27e62.wav"
+   ],
+   "legacy_file": "line_0db7498ca4e27e62.wav",
+   "style": "memohon ketakutan",
+   "text": "Jangan naik Bay, please, kita udahan aja uji nyalinya!",
+   "uses": [
+    "ep07#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "f6f84216515961ef6c71": {
+   "character": "bayu",
+   "duration": 3.5,
+   "emotion": "smug",
+   "files": [
+    "ep03/line_a107031f65d831c7.wav"
+   ],
+   "legacy_file": "line_a107031f65d831c7.wav",
+   "style": "tersenyum kemenangan",
+   "text": "Nah kan, Bu! Vlog saya bawa rezeki pesanan membludak!",
+   "uses": [
+    "ep03#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "f7c1822bb63e905e0dfe": {
+   "character": "udin",
+   "duration": 1.8,
+   "emotion": "normal",
+   "files": [
+    "ep12/line_4f4760c6c466e793.wav"
+   ],
+   "legacy_file": "line_4f4760c6c466e793.wav",
+   "style": "penuh harap",
+   "text": "Cokelatnya dikasih sekarang, Bang?",
+   "uses": [
+    "ep12#s10"
+   ],
+   "voice": "Alnilam"
+  },
+  "f8532f90ac502bdd93d9": {
+   "character": "udin",
+   "duration": 3.81,
+   "emotion": "worried",
+   "files": [
+    "ep12/line_b645501792212abe.wav"
+   ],
+   "legacy_file": "line_b645501792212abe.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, suara berat",
+   "text": "Gedung tua? Katanya ada hantu ceweknya, Bang.",
+   "uses": [
+    "ep12#s9"
+   ],
+   "voice": "Alnilam"
+  },
+  "f94976d02d203ad266ce": {
+   "character": "bayu",
+   "duration": 2.97,
+   "emotion": "smug",
+   "files": [
+    "ep04/line_5d4a2c5fdd388bca.wav"
+   ],
+   "legacy_file": "line_5d4a2c5fdd388bca.wav",
+   "style": "menawar santai",
+   "text": "Tapi uang print dua ribu rupiah potong tunggakan kos ya, Bu?",
+   "uses": [
+    "ep04#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "f98f2c582586dbc49439": {
+   "character": "bayu",
+   "duration": 2.5,
+   "emotion": "angry",
+   "files": [
+    "ep11/line_571f8c0a06013b8a.wav"
+   ],
+   "legacy_file": "line_571f8c0a06013b8a.wav",
+   "style": "berteriak mengejar",
+   "text": "Heh Pak Gondo, bawa balik kertas sampah ini ke seberang!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "f9e263b80a9d03a24e6c": {
+   "character": "karto",
+   "duration": 5.38,
+   "emotion": "normal",
+   "files": [
+    "ep09/line_bcc83f1113081145.wav"
+   ],
+   "legacy_file": "line_bcc83f1113081145.wav",
+   "style": "santai sambil pegang kopi",
+   "text": "Sabar to Bu. Wong kemaren saya di gudang juga lihat bayangan putih kok.",
+   "uses": [
+    "ep09#s3"
+   ],
+   "voice": "Rasalgethi"
+  },
+  "fab6d9240fd88e3a3152": {
+   "character": "bayu",
+   "duration": 3.23,
+   "emotion": "happy",
+   "files": [
+    "ep12/line_85aa63b3586b1d04.wav"
+   ],
+   "legacy_file": "line_85aa63b3586b1d04.wav",
+   "style": "bangga, tidak malu",
+   "text": "Tujuh. Orang. Tapi setia semua, Din!",
+   "uses": [
+    "ep12#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "fb24acdb3d75f3f36a87": {
+   "character": "darmi",
+   "duration": 7.14,
+   "emotion": "worried",
+   "files": [
+    "ep06/line_fa3b199dd8c4ca0a.wav"
+   ],
+   "legacy_file": "line_fa3b199dd8c4ca0a.wav",
+   "style": "mengancam galak",
+   "text": "Awas ya kalau pulang bawa demit ke kos, tak suruh tidur di genteng kamu!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Pulcherrima"
+  },
+  "fd6ce00247076d385b4a": {
+   "character": "dewi",
+   "duration": 3.62,
+   "emotion": "worried",
+   "files": [
+    "ep06/line_46624a36418e8a91.wav"
+   ],
+   "legacy_file": "line_46624a36418e8a91.wav",
+   "style": "merajuk mohon pulang",
+   "text": "Bayu, mending kita batalkan aja kontrak sponsornya! Aku takut pingsan!",
+   "uses": [
+    "ep06#s5"
+   ],
+   "voice": "Laomedeia"
+  },
+  "fd79d5ec1dad186022de": {
+   "character": "bayu",
+   "duration": 4.29,
+   "emotion": "happy",
+   "files": [
+    "ep06/line_b87abc1e0f24191d.wav"
+   ],
+   "legacy_file": "line_b87abc1e0f24191d.wav",
+   "style": "girang menarik lengan dewi",
+   "text": "Siap laksanakan Pak Karto! Ayo Wi, kita survei lokasi sama Bu Sumi dulu!",
+   "uses": [
+    "ep06#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "fe6f950f39c198289caa": {
+   "character": "bayu",
+   "duration": 4.14,
+   "emotion": "shock",
+   "files": [
+    "ep11/line_3024b075a51dee32.wav"
+   ],
+   "legacy_file": "line_3024b075a51dee32.wav",
+   "style": "panik kalap",
+   "text": "Mbak Dewi pengkhianat bangsa Kos Darmi! Saya coret dari kartu keluarga!",
+   "uses": [
+    "ep11#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "fefaa49d92a9c5a8c3d6": {
+   "character": "ningsih",
+   "duration": 5.63,
+   "emotion": "shock",
+   "files": [
+    "ep05/line_e51c389f1c013f5d.wav"
+   ],
+   "legacy_file": "line_e51c389f1c013f5d.wav",
+   "style": "kaget melotot melihat isi kotak",
+   "text": "Loh? Kok bentuknya kotak ada antenanya begini? Lampu kedap-kedip warna-warni!",
+   "uses": [
+    "ep05#s5"
+   ],
+   "voice": "Kore"
+  },
+  "ffd05b2b7d74762eebc3": {
+   "character": "udin",
+   "duration": 5.87,
+   "emotion": "worried",
+   "files": [
+    "ep12/line_ac3195be2af26126.wav"
+   ],
+   "legacy_file": "line_ac3195be2af26126.wav",
+   "style": "baru bangun, suara berat malas",
+   "text": "Hah? Udin nggak tidur, Bang. Udin cuma merem sambil mikir.",
+   "uses": [
+    "ep12#s7"
+   ],
+   "voice": "Alnilam"
+  }
+ },
+ "key": "sha1('vb1|cid|voice|normtext|style')[:20]",
+ "version": 1
+}

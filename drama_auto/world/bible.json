@@ -1,830 +1,878 @@
 {
-  "_help": "Dunia Bayu Vlog. Ingatan karakter, hubungan, tempat & kejadian. Penulis otomatis membaca ini dan memperbaruinya setelah tiap episode (drama_world.py). Boleh diedit Loki/pemilik: tambah tempat, ubah hubungan, tambah ingatan.",
-  "setting": "Gang Kenari, RT 05, sebuah kampung kota yang padat tapi akrab. Di ujung gang ada Kos Darmi (putra-putri, 5 kamar, milik Bu Darmi & Pak Karto). Di seberangnya Kos Gondo milik Pak Gondo yang suka marketing. Semua orang saling kenal, gosip menyebar lebih cepat dari WiFi. Dunia ini NYATA: tokoh punya ingatan, dendam kecil, utang, dan kebiasaan yang konsisten antar episode. Waktu berjalan maju (hari, minggu).",
-  "places": [
-    {
-      "id": "kos_teras",
-      "name": "Teras Kos Darmi",
-      "desc": "pintu kamar 1-5, meteran token listrik, bangku panjang; tempat sidang dadakan Bu Darmi"
-    },
-    {
-      "id": "kamar_bayu",
-      "name": "Kamar 3 (Bayu)",
-      "desc": "studio vlog Bayu: ring light, poster TARGET 1 JUTA SUBSCRIBER"
-    },
-    {
-      "id": "dapur_kos",
-      "name": "Dapur bersama Kos Darmi",
-      "desc": "kulkas 'JANGAN DIAMBIL!', jadwal piket yang selalu diperdebatkan"
-    },
-    {
-      "id": "gudang",
-      "name": "Gudang belakang kos",
-      "desc": "markas rahasia es lilin Pak Karto, freezer, bohlam redup, angker kalau malam; nanti jadi titipan kardus COD Pak Harjo di Eps.4"
-    },
-    {
-      "id": "jemuran",
-      "name": "Atap/jemuran kos",
-      "desc": "tempat curhat, jemur baju, lihat kota; tandon air"
-    },
-    {
-      "id": "gang_kos",
-      "name": "Gang Kenari",
-      "desc": "gang depan kos; seberangnya Kos Gondo (WIFI GRATIS*)"
-    },
-    {
-      "id": "pos_ronda",
-      "name": "Pos ronda RT 05",
-      "desc": "Pos ronda RT 05 di tepi Jalan Angkot, kentongan dan papan catur. Kunci WC umum disimpan di sini."
-    },
-    {
-      "id": "warung_kopi",
-      "name": "Warung kopi gerobak",
-      "desc": "kopi, gorengan, es teh; nongkrong sore/malam"
-    },
-    {
-      "id": "warung",
-      "name": "Warung Bu Ningsih",
-      "desc": "Warung Bu Ningsih di pojok Jalan Angkot dan Gang Kenari. Beli, bayar, dan serah-terima barang harus terlihat (bukan teks saja)."
-    },
-    {
-      "id": "ruang_tamu",
-      "name": "Ruang tamu rumah warga",
-      "desc": "rumah Pak Harjo; sofa, foto keluarga, kipas angin"
-    },
-    {
-      "id": "jalan",
-      "name": "Jalan raya depan gang",
-      "desc": "jalan umum, tukang paket, angkot"
-    },
-    {
-      "id": "pasar",
-      "name": "Pasar Kenari",
-      "desc": "pasar tradisional 10 menit jalan kaki; sayur, ikan, buah, tempat jualan es lilin"
-    },
-    {
-      "id": "kampus",
-      "name": "Kampus Merdeka Jaya",
-      "desc": "kampus swasta fiktif dekat kos; Dewi kuliah malam, ada lomba konten"
-    },
-    {
-      "id": "kelurahan",
-      "name": "Kantor RT/Kelurahan",
-      "desc": "urusan surat, izin usaha, antrean 042 yang tak pernah maju"
-    },
-    {
-      "id": "taman",
-      "name": "Taman kota",
-      "desc": "tempat jogging, pacaran, syuting vlog sore hari"
-    },
-    {
-      "id": "gedung_tua",
-      "name": "Gedung Bioskop Lama (gedung tua)",
-      "desc": "bekas bioskop terbengkalai tahun delapan puluhan; kata orang berhantu; markas uji nyali Bayu. Hantunya lucu: Hantu Kenari, hantu putih baik hati yang kesepian"
-    },
-    {
-      "id": "angkot_dalam",
-      "name": "Dalam Angkot Goyang",
-      "desc": "Dalam Angkot LAMBORGINI, kamera dari bangku belakang menghadap kaca depan (jalan bergerak), Suzuki nyetir, penumpang terlihat dari belakang."
-    },
-    {
-      "id": "jalan_angkot",
-      "name": "Jalan Angkot",
-      "desc": "Jalan utama komplek, rute Angkot LAMBORGINI Mas Suzuki; halte di pojok warung. Tempat lewat, ngetem, atau kejar angkot."
-    },
-    {
-      "id": "gang",
-      "name": "Gang Kenari",
-      "desc": "Lorong dalam komplek, menghubungkan jalan angkot ke tangga dan rumah-rumah. Motor, kucing, lampu taman."
-    },
-    {
-      "id": "wc_umum",
-      "name": "WC Umum",
-      "desc": "WC umum di tepi komplek, dua bilik Putra/Putri, kunci di pos ronda. Antrean, ember, genangan."
-    },
-    {
-      "id": "tangga",
-      "name": "Tangga Komplek",
-      "desc": "Tangga beton dari gang naik ke teras rumah. Karakter HARUS naik/turun anak tangga (kaki mengangkat, bukan geser)."
-    },
-    {
-      "id": "rumah_bayu",
-      "name": "Rumah Bayu",
-      "desc": "Rumah Bayu di komplek (cat kuning, papan 'RUMAH BAYU', ring light di jendela). Tempat vlog dan pulang."
-    },
-    {
-      "id": "rumah_udin",
-      "name": "Rumah Udin",
-      "desc": "Rumah Udin (cat oranye, cooler es lilin di teras). Udin juga anak kos Bu Darmi — rumah ini shooting spot tetapnya."
-    },
-    {
-      "id": "rumah_suzuki",
-      "name": "Rumah Mas Suzuki",
-      "desc": "Rumah Mas Suzuki (cat hijau, lis reggae). Angkot LAMBORGINI sering diparkir di depan."
-    },
-    {
-      "id": "rumah_darmi",
-      "name": "Kos Darmi",
-      "desc": "Rumah/kos Bu Darmi, ibu kos. Meteran token, bangku, papan 'ADA KAMAR'. Bayu dan Udin ngekos di sini."
-    },
-    {
-      "id": "rumah_pak_rt",
-      "name": "Rumah Pak RT",
-      "desc": "Rumah Pak RT 05, papan pengumuman di depan. Cadangan tetangga untuk episode nanti."
-    },
-    {
-      "id": "rumah_bu_yati",
-      "name": "Rumah Bu Yati",
-      "desc": "Rumah Bu Yati (cat merah muda, sangkar burung, kucing). Cadangan tetangga untuk karakter masa depan."
-    },
-    {
-      "id": "komplek_map",
-      "name": "Peta Komplek",
-      "desc": "Peta shooting spot (jarang dipakai sebagai set adegan; acuan lokasi)."
-    },
-    {
-      "id": "gedung_lantai1",
-      "name": "Gedung Komplek - Lantai 1",
-      "desc": "Lobi gedung tiga-lantai di ujung gang: lift RUSAK (harus pakai tangga), pintu R.101, papan pengumuman, pintu tangga di KANAN. Label besar LANTAI 1."
-    },
-    {
-      "id": "gedung_tangga",
-      "name": "Gedung Komplek - Tangga Lantai 1-2",
-      "desc": "Potongan tangga gedung (karakter tampil lebih kecil agar dua lantai muat): lantai 1 di kiri, sepuluh anak tangga naik ke kanan, lantai 2 di bordes. Karakter HARUS menapak tiap anak tangga; label LANTAI 2 muncul saat tiba."
-    },
-    {
-      "id": "gedung_lantai2",
-      "name": "Gedung Komplek - Lantai 2",
-      "desc": "Koridor kantor/ruang rapat lantai 2: pintu R.201/R.202, jendela ke kota, pintu tangga di KIRI (kita baru naik). Label besar LANTAI 2."
-    },
-    {
-      "id": "musala",
-      "name": "Musala Al-Ikhlas",
-      "desc": "Musala/masjid kecil komplek: kubah hijau, menara, beduk, tempat wudhu, sandal berjajar. Tempat Mbah Wiryo, Pak RT, pengajian, adzan/beduk jadi gag (suara salah waktu). Sopan: tanpa ejekan agama."
-    },
-    {
-      "id": "sekolah_sd",
-      "name": "SD Negeri Kenari 05",
-      "desc": "Sekolah dasar: gerbang, bendera, lonceng, papan nama. Tempat Tole sekolah dan es lilin Pak Karto dijual ke anak SD."
-    },
-    {
-      "id": "lapangan",
-      "name": "Lapangan Kenari",
-      "desc": "Lapangan serbaguna: gawang bola, ring basket, net voli. Tempat Doni olahraga, tanding antar-RT, lomba 17-an, Bayu live olahraga."
-    },
-    {
-      "id": "pohon_besar",
-      "name": "Kebun Beringin",
-      "desc": "Pohon beringin besar dengan akar gantung di ujung kebun: tempat ngadem, uji nyali siang hari, 'pohon berhantu' yang ternyata lucu."
-    },
-    {
-      "id": "sungai",
-      "name": "Sungai & Jembatan Kenari",
-      "desc": "Sungai kecil dengan jembatan bambu/kayu: mancing, nyuci, kejar-kejaran, gag terpeleset (diperagakan lewat fx, tanpa bahaya serius)."
-    },
-    {
-      "id": "bengkel",
-      "name": "Bengkel Maju Jaya",
-      "desc": "Bengkel motor & angkot: ban bertumpuk, tambal ban, dongkrak. Tempat angkot Suzuki 'diservis' dan Ucup/Joko nongkrong."
-    },
-    {
-      "id": "kantor_rw",
-      "name": "Balai RW 05",
-      "desc": "Balai warga: papan pengumuman, spanduk Kerja Bakti, kursi plastik. Rapat Pak RT Bambang, arisan Bu Ratna, musyawarah."
-    },
-    {
-      "id": "kuburan",
-      "name": "TPU Kenari (horor)",
-      "desc": "Pemakaman kampung untuk episode horor: nisan, kamboja, kabut, gerbang besi. Hantunya tetap lucu & bersih; tanpa kekerasan."
-    },
-    {
-      "id": "rumah_angker",
-      "name": "Rumah Kosong Angker",
-      "desc": "Rumah kosong di ujung gang: papan 'DIJUAL' miring, jendela retak, pagar karatan, lampu berkedip. Markas uji nyali alternatif selain gedung_tua."
-    },
-    {
-      "id": "puskesmas",
-      "name": "Puskesmas Kenari Jaya",
-      "desc": "antre nomor 017, timbang badan, Bayu bikin konten 'sehat itu murah'; Bu Sumi gosip di kursi tunggu."
-    },
-    {
-      "id": "rumah_sakit",
-      "name": "RS Harapan Kota",
-      "desc": "IGD, ambulans. Adegan panik/haru (jenguk teman, salah kamar)."
-    },
-    {
-      "id": "mall",
-      "name": "Mall Galaxy Kota",
-      "desc": "toko HP, eskalator, food court lt.3. Bu Ratna flexing, Bayu vlog 'review mall', Rara caper."
-    },
-    {
-      "id": "stasiun",
-      "name": "Stasiun Kota",
-      "desc": "KRL telat, kejar kereta, perpisahan/penjemputan; Mas Joko nyasar ke sini."
-    },
-    {
-      "id": "pantai",
-      "name": "Pantai Pasir Kenari",
-      "desc": "liburan kos, es kelapa muda, istana pasir, sunset konten Bayu."
-    },
-    {
-      "id": "alun_alun",
-      "name": "Alun-alun kota",
-      "desc": "beringin kembar, odong-odong, cilok; jalan-jalan malam minggu."
-    },
-    {
-      "id": "kafe",
-      "name": "Kafe 'Ngopi Dulu'",
-      "desc": "kafe kekinian, WFC, kencan Dewi, Bayu numpang wifi, harga bikin kaget."
-    },
-    {
-      "id": "minimarket",
-      "name": "Minimarket IndoMaju 24 jam",
-      "desc": "jajan tengah malam, ATM, parkir motor, kasir 'sekalian pulsanya?'."
-    },
-    {
-      "id": "sawah",
-      "name": "Sawah pinggir kota",
-      "desc": "pematang, gubuk, orang-orangan sawah; konten 'healing' atau pulang kampung."
-    },
-    {
-      "id": "studio_podcast",
-      "name": "Studio podcast 'Ngobrol Kenari'",
-      "desc": "Bayu jadi bintang tamu/siaran; papan ON AIR menyala."
-    },
-    {
-      "id": "sekolah_sma",
-      "name": "SMA Negeri 3 Kota",
-      "desc": "reuni, jemput adik, lomba 17-an, Tole nanti SMA di sini."
-    },
-    {
-      "id": "pasar_malam",
-      "name": "Pasar malam",
-      "desc": "bianglala, arum manis, lempar gelang; malam minggu rame."
-    },
-    {
-      "id": "danau_diamond",
-      "name": "Danau Diamond",
-      "desc": "danau di belakang Komplek Diamond. Dermaga kayu kecil, ilalang. Spot favorit Nicol MANCING + ngelamun (act: mancing)."
-    },
-    {
-      "id": "pemancingan",
-      "name": "Pemancingan berbayar Mang Oleh",
-      "desc": "Rp25rb/jam, ikan ditimbang; Nicol vs Reza adu strike, galatama Minggu (act: mancing)."
-    },
-    {
-      "id": "pom_bensin",
-      "name": "SPBU 34.123",
-      "desc": "isi bensin, 'mulai dari nol ya', antre, struk."
-    },
-    {
-      "id": "warkop_pinggir",
-      "name": "Warkop Mang Dul pinggir jalan",
-      "desc": "tempat driver ngumpul, ngopi, curhat orderan sepi."
-    },
-    {
-      "id": "cuci_mobil",
-      "name": "Cuci Mobil Kinclong Rp35rb",
-      "desc": "mobil berbusa, ngobrol sambil nunggu, Nicol bangga mobilnya kinclong."
-    },
-    {
-      "id": "peta_kota",
-      "name": "Peta Kota",
-      "desc": "peta ilustrasi kota: Gang Kenari, Komplek Diamond, Danau Diamond, semua tempat kota; dipakai untuk adegan 'kita ke mana?'"
-    }
-  ],
-  "ghost": {
-    "name": "Hantu Kenari",
-    "look": "hantu putih bulat berseprai, mata besar, pipi merah muda jika malu",
-    "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly; kesepian, suka ikut nonton Bayu Vlog dari balik layar",
-    "rule": "selalu tampil lewat langkah silent 'ghost' (tanpa suara dialog)",
-    "first_seen": "ep04"
+ "_help": "Dunia Bayu Vlog. Ingatan karakter, hubungan, tempat & kejadian. Penulis otomatis membaca ini dan memperbaruinya setelah tiap episode (drama_world.py). Boleh diedit Loki/pemilik: tambah tempat, ubah hubungan, tambah ingatan.",
+ "setting": "Gang Kenari, RT 05, sebuah kampung kota yang padat tapi akrab. Di ujung gang ada Kos Darmi (putra-putri, 5 kamar, milik Bu Darmi & Pak Karto). Di seberangnya Kos Gondo milik Pak Gondo yang suka marketing. Semua orang saling kenal, gosip menyebar lebih cepat dari WiFi. Dunia ini NYATA: tokoh punya ingatan, dendam kecil, utang, dan kebiasaan yang konsisten antar episode. Waktu berjalan maju (hari, minggu).",
+ "places": [
+  {
+   "id": "kos_teras",
+   "name": "Teras Kos Darmi",
+   "desc": "pintu kamar 1-5, meteran token listrik, bangku panjang; tempat sidang dadakan Bu Darmi"
   },
-  "characters": {
-    "bayu": {
-      "memory": [
-        "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
-        "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak.",
-        "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
-        "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
-        "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
-        "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
-        "Punya partner konten baru, Udin, yang selalu ketiduran.",
-        "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua."
-      ],
-      "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
-      "fears": "Bu Darmi dan sapu ijuknya",
-      "personality": "periang, lucu, suka pamer dan bangga, agak sombong",
-      "lives_at": "rumah_bayu"
-    },
-    "darmi": {
-      "memory": [
-        "Tahu Pak Karto nyolong listrik untuk freezer es lilin; sekarang minta bagi hasil 60:40",
-        "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris",
-        "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi",
-        "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi.",
-        "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya.",
-        "Melarang keras Bayu mencari perkara di bioskop tua kosong.",
-        "Hantu putih dari bioskop tua ternyata penakut dan bisa diajak damai pakai es lilin.",
-        "Menyerahkan buku catatan sewa kos kepada Bayu untuk membuktikan susahnya jadi pengurus kos."
-      ],
-      "wants": "kos tertib dan uang kos tepat waktu",
-      "fears": "token listrik bunyi dan kehilangan wibawa",
-      "lives_at": "rumah_darmi",
-      "personality": "galak tapi jago ngatur kos"
-    },
-    "karto": {
-      "memory": [
-        "Usaha rahasia es lilin di freezer gudang, dijual ke SD depan",
-        "Terpaksa pasrah bagi hasil 60:40",
-        "Es lilin kebanjiran pesanan, laku seratus biji sehari",
-        "Melihat kain putih melayang di dekat freezer gudang dan mengiranya pocong es lilin.",
-        "Menitipkan Udin dan berpesan jangan ikut-ikutan orang aneh."
-      ],
-      "wants": "tenang, ngopi, usaha es lilin jalan",
-      "fears": "Bu Darmi marah",
-      "personality": "suka bikin jokes bapak-bapak yang garing tapi lucu, bikin heran"
-    },
-    "dewi": {
-      "memory": [
-        "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak",
-        "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak",
-        "Terpaksa diseret Bayu jadi juru kamera uji nyali di bioskop angker.",
-        "Terkunci di lorong bioskop tua bersama Bayu dan melihat sosok melayang.",
-        "Merasa hawa dingin bioskop tua masih menempel sampai ke teras Kos Darmi.",
-        "Hantu Kenari sangat suka es lilin kacang ijo dan tidak berbahaya sama sekali.",
-        "Bayu sok galak menagih uang sewa kamar dua dengan gaya meniru Bu Darmi.",
-        "Mendapat tagihan ganda dari Bayu dan diiming-imingi wifi gratis oleh Pak Gondo."
-      ],
-      "wants": "ikut keseruan kos meski canggung",
-      "fears": "hantu, kecoak",
-      "personality": "canggungan orangnya, tapi tingkahnya lucu"
-    },
-    "sumi": {
-      "memory": [
-        "Tetangga biang gosip, sahabat sekaligus saingan Bu Darmi, borong es lilin untuk arisan",
-        "Memborong lima puluh es lilin untuk arisan RT setelah lihat video Bayu"
-      ],
-      "wants": "info pertama",
-      "fears": "ketinggalan gosip",
-      "personality": "sumber gosip, mulutnya ember"
-    },
-    "gondo": {
-      "memory": [
-        "Juragan Kos Gondo, pelit, iri pada Bu Darmi, wifi 'gratis' nyolong",
-        "Melihat celah besar untuk merebut Mbak Dewi dan Rara pindah ke Kos Gondo."
-      ],
-      "wants": "anak kos Bu Darmi pindah ke Kos Gondo lewat promo",
-      "fears": "rugi",
-      "personality": "suka marketing nawarin ini itu, mulutnya nggak ada rem"
-    },
-    "harjo": {
-      "memory": [
-        "Paket COD empat juta tujuh ratus ribu atas namanya di Eps.1; dia menyangkal pesan, kardusnya bergerak sendiri, isinya belum dibuka",
-        "Suami Bu Ningsih, pensiunan pegawai kelurahan, tinggal di Gang Kenari",
-        "Punya anak laki-laki Mas Rian yang kerja di luar kota",
-        "Mas Rian berniat baik membelikan kado ulang tahun meski salah bayar di aplikasi olshop."
-      ],
-      "wants": "ngopi bareng, utangnya ditunda",
-      "fears": "Bu Ningsih marah soal uang",
-      "personality": "suka ngajakin ngopi, tapi kerjaannya ngutang mulu"
-    },
-    "ningsih": {
-      "memory": [
-        "Kardus COD Pak Harjo masih dititip di warungnya sejak Eps.1, kadang masih bergerak, Pak Harjo menolak bayar",
-        "Pemilik Warung Bu Ningsih, istri Pak Harjo, teliti soal duit",
-        "Paket COD bukan barang haram dan uang empat puluh tujuh ribu sudah diganti anak kos."
-      ],
-      "wants": "utang tetangga lunas dan warung tidak penuh barang aneh",
-      "fears": "rugi dan paket COD mahal",
-      "personality": "cerewet kalau ada yang mau ngutang di warung"
-    },
-    "ujang": {
-      "memory": [
-        "Mengantar paket COD empat juta tujuh ratus ribu atas nama Pak Harjo di Eps.1; paket ditolak dan masih belum selesai",
-        "Kardus COD Pak Harjo berhasil dititipkan di gudang Kos Darmi atas persetujuan warga."
-      ],
-      "wants": "paket cepat selesai dan rating bagus",
-      "fears": "paket COD ditolak terus",
-      "personality": "kurir paling ramah"
-    },
-    "rara": {
-      "memory": [
-        "Kran air di wastafel kamarnya copot dan menyembur sampai membuat panik seisi kos."
-      ],
-      "wants": "jadi pusat perhatian",
-      "fears": "",
-      "personality": "pick-me, alay, caper terus"
-    },
-    "udin": {
-      "memory": [
-        "Baru pindah dari kampung ke Kos Darmi; Bu Darmi tetap menagih uang kos walau dia anak Pak Karto.",
-        "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua."
-      ],
-      "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
-      "fears": "gelap, hantu, dan disuruh mikir berat",
-      "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon",
-      "lives_at": "rumah_udin"
-    },
-    "suzuki": {
-      "memory": [
-        "Mengantar Bayu dan Udin ke gedung tua dan berjanji lewat lagi nanti."
-      ],
-      "wants": "jadi DJ jalanan paling terkenal se-Konoha",
-      "fears": "angkotnya mogok di tengah lagu",
-      "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok. Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), bukan ejekan. Sifatnya bar-bar, gampang ngamukan, tapi tetap gokil.",
-      "signature": true,
-      "fixed_traits": [
-        "rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART",
-        "headset gaming dengan lampu hijau",
-        "kumis putih tebal ala Santa Claus",
-        "logat Madura: beberapa kata pelan dan memanjang lalu tiba-tiba cepat nyerocos (Cong, engkok, bâ'na, la, ma')",
-        "Angkot Goyang warna reggae dengan 2 salon besar di atap",
-        "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
-      ],
-      "recurring": "Muncul di hampir setiap episode: cameo singkat atau angkotnya lewat (angkot_pass + musik mode pass), dengan gag 'Ma'! Salah lagu!'.",
-      "lives_at": "rumah_suzuki"
-    },
-    "kunti": {
-      "memory": [],
-      "wants": "gedung tuanya sepi",
-      "fears": "-",
-      "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly"
-    },
-    "doni": {
-      "memory": [],
-      "wants": "ikut setiap keributan",
-      "fears": "ketinggalan drama",
-      "personality": "suka keributan: di mana ada ribut, di situ ada dia"
-    },
-    "ucup": {
-      "memory": [],
-      "wants": "tahu semua kabar tanpa ketahuan kepo",
-      "fears": "dipaksa nongol lama-lama",
-      "personality": "kalem, introvert, tapi kepoan"
-    },
-    "tari": {
-      "memory": [],
-      "wants": "teman dan kucing di sekitarnya",
-      "fears": "orang kota yang galak",
-      "personality": "ramah banget, suka kucing"
-    },
-    "ratna": {
-      "memory": [],
-      "wants": "paling hedon dan mencolok se-RT",
-      "fears": "kalah flexing",
-      "personality": "hedon banget, suka flexing"
-    },
-    "kevin": {
-      "memory": [],
-      "wants": "sebenarnya ingin berhasil, tapi sudah pesimis duluan",
-      "fears": "kegagalan yang dia sendiri sudah ramalkan",
-      "personality": "pesimis banget"
-    },
-    "joko": {
-      "memory": [],
-      "wants": "antar sampai tujuan meski sering kesasar",
-      "fears": "salah gang terus",
-      "personality": "ojol yang sering kesasar"
-    },
-    "asep": {
-      "memory": [],
-      "wants": "bikin pembeli ketawa dan beli bakso",
-      "fears": "baksonya dingin",
-      "personality": "lucu, ngelawak terus orangnya"
-    },
-    "bambang": {
-      "memory": [],
-      "wants": "RT yang jujur dan bersih dari korupsi",
-      "fears": "warga tidak percaya",
-      "personality": "berkarisma, jujur, anti korupsi"
-    },
-    "wiryo": {
-      "memory": [],
-      "wants": "dinasihati dan didengarkan",
-      "fears": "orang tidak mau dengar nasihat",
-      "personality": "penasihat handal"
-    },
-    "tole": {
-      "memory": [],
-      "wants": "nendang bola dan masuk vlog Bayu",
-      "fears": "bola disita Bu Darmi",
-      "personality": "nakal banget, suka nendang bola sembarangan"
-    },
-    "nicol": {
-      "memory": [],
-      "wants": "",
-      "fears": "",
-      "personality": "Mantan preman muka sangar hatinya lembut & kocak, punya suara hati (monolog batin) kontras (di luar tenang/sanggar, di batin panik/curhat ala Tekotok), takut sama Sarah (istrinya), mau hidup jujur jadi tukang ojek."
-    },
-    "sarah": {
-      "memory": [],
-      "wants": "",
-      "fears": "",
-      "personality": "Tegas, galak tapi perhatian, paling ditakuti Nicol kalau kumat sifat premannya"
-    }
+  {
+   "id": "kamar_bayu",
+   "name": "Kamar 3 (Bayu)",
+   "desc": "studio vlog Bayu: ring light, poster TARGET 1 JUTA SUBSCRIBER"
   },
-  "relations": {
-    "bayu|darmi": "Terikat perjanjian taruhan sehari mengurus kosan dengan taruhan utang sewa kamar lunas.",
-    "bayu|dewi": "Kompak merahasiakan kepulangan hantu bioskop tua dari Bu Darmi demi keselamatan nyawa.",
-    "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
-    "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
-    "darmi|sumi": "sahabat-saingan, saling pamer dan saling intip",
-    "darmi|gondo": "saingan juragan kos",
-    "harjo|ningsih": "Rukun kembali setelah kebenaran kado Mas Rian terungkap",
-    "bayu|harjo": "tetangga lama Gang Kenari; Pak Harjo sering menyindir vlog Bayu",
-    "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
-    "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
-    "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu.",
-    "bayu|udin": "Partner konten baru; Udin mau ikut asal dibayar cokelat.",
-    "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang."
+  {
+   "id": "dapur_kos",
+   "name": "Dapur bersama Kos Darmi",
+   "desc": "kulkas 'JANGAN DIAMBIL!', jadwal piket yang selalu diperdebatkan"
   },
-  "timeline": [
-    {
-      "ep": "ep01",
-      "event": "Bayu ngevlog di Gang Kenari; paket COD 4,7 juta atas nama Pak Harjo bikin heboh (misteri isi paket belum terjawab)."
-    },
-    {
-      "ep": "ep02",
-      "event": "Token listrik Kos Darmi bunyi terus; ternyata Pak Karto nyalakan freezer es lilin di gudang. Bu Darmi minta bagi hasil 60:40. Live Bayu tersiar 12 penonton."
-    },
-    {
-      "ep": "ep03",
-      "event": "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari"
-    },
-    {
-      "ep": "ep03",
-      "event": "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
-    },
-    {
-      "ep": "ep03",
-      "event": "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
-    },
-    {
-      "ep": "ep04",
-      "event": "Bu Darmi, Pak Karto, dan Bayu mendatangi kantor kelurahan untuk urusan perizinan es lilin."
-    },
-    {
-      "ep": "ep04",
-      "event": "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
-    },
-    {
-      "ep": "ep05",
-      "event": "Izin PIRT Es Lilin Darmi-Karto resmi keluar dari kelurahan."
-    },
-    {
-      "ep": "ep05",
-      "event": "Kardus COD empat koma tujuh juta dibuka live di teras kos dan isinya radio karaoke portabel."
-    },
-    {
-      "ep": "ep05",
-      "event": "Mas Rian mengonfirmasi kekeliruan nominal belanja online kado ulang tahun bapaknya."
-    },
-    {
-      "ep": "ep06",
-      "event": "Bayu menyetujui kontrak sponsor konten uji nyali satu malam di Gedung Bioskop Lama."
-    },
-    {
-      "ep": "ep07",
-      "event": "Bayu dan Dewi berhasil menyelesaikan separuh uji nyali di bioskop tua."
-    },
-    {
-      "ep": "ep07",
-      "event": "Pertemuan pertama Bayu dan Dewi dengan Hantu Kenari."
-    },
-    {
-      "ep": "ep08",
-      "event": "Hantu Kenari ikut pulang dari Gedung Bioskop Lama dan menyusup ke lingkungan Kos Darmi."
-    },
-    {
-      "ep": "ep08",
-      "event": "Pak Karto panik di gudang karena melihat sosok putih di samping freezer es lilin."
-    },
-    {
-      "ep": "ep09",
-      "event": "Hantu Kenari resmi menjadi maskot rahasia Kos Darmi."
-    },
-    {
-      "ep": "ep09",
-      "event": "Arc Uji Nyali Gedung Bioskop Lama selesai sepenuhnya."
-    },
-    {
-      "ep": "ep10",
-      "event": "Bayu resmi memulai tantangan 24 jam menjadi ibu kos pengganti di Kos Darmi."
-    },
-    {
-      "ep": "ep10",
-      "event": "Pipa saluran air wastafel kos jebol dan menimbulkan kekacauan pertama di era kepengurusan Bayu."
-    },
-    {
-      "ep": "ep11",
-      "event": "Kekacauan administrasi perdana Bayu saat bertindak sebagai pengurus Kos Darmi."
-    },
-    {
-      "ep": "ep11",
-      "event": "Pak Gondo memulai manuver sabotase promo diskon sewa di Gang Kenari."
-    },
-    {
-      "ep": "ep12",
-      "event": "Udin, anak Pak Karto, menjadi anak kos baru di Kos Darmi."
-    },
-    {
-      "ep": "ep12",
-      "event": "Bayu dan Udin sepakat live uji nyali di gedung tua."
-    },
-    {
-      "ep": "ep13",
-      "event": "Bayu dan Udin naik Angkot Goyang Mas Suzuki ke gedung tua."
-    }
-  ],
-  "running_gags": [
-    "token listrik bunyi 'tit!'",
-    "'Sabar to, Bu...' Pak Karto",
-    "'BAYUUU!' Bu Darmi",
-    "penonton live Bayu cuma belasan",
-    "jadwal piket yang diperdebatkan",
-    "kulkas JANGAN DIAMBIL!",
-    "kardus COD Pak Harjo masih gerak",
-    "Bayu memamerkan jumlah penonton live yang cuma dua-sepuluh orang seperti jutaan",
-    "Udin ketiduran di tengah obrolan serius (Zzz)",
-    "Angkot Goyang Mas Suzuki lewat dengan musik DJ volume mentok (redup-KENCANG-redup)",
-    "Mas Suzuki selalu salah putar lagu: 'Eh, salah lagu!'",
-    "Mas Suzuki selalu salah putar lagu ('Ma'! Salah lagu!'), angkotnya lewat dengan musik kencang pelan-kencang-pelan."
-  ],
-  "bayu_channel": {
-    "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
-    "subs": 12,
-    "live_viewers": [
-      8,
-      10
-    ],
-    "per_episode": [
-      2,
-      3
-    ],
-    "last_ep": "ep13"
+  {
+   "id": "gudang",
+   "name": "Gudang belakang kos",
+   "desc": "markas rahasia es lilin Pak Karto, freezer, bohlam redup, angker kalau malam; nanti jadi titipan kardus COD Pak Harjo di Eps.4"
   },
-  "komplek": {
-    "name": "Komplek Gang Kenari",
-    "map": "komplek_map",
-    "description": "Lingkungan film-set tetap. Setiap rumah dilabeli pemilik; setiap spot punya id tetap. Episode memilih shooting spot dari peta ini.",
-    "connections": [
-      "jalan_angkot — warung, pos_ronda, wc_umum (berjajar di tepi jalan)",
-      "jalan_angkot — gang (pintu masuk gang di bawah gapura)",
-      "gang — tangga (di ujung gang, naik ke teras rumah)",
-      "tangga — rumah_bayu, rumah_udin, rumah_suzuki, rumah_darmi, rumah_pak_rt, rumah_bu_yati",
-      "gang — gedung (pintu gedung di sisi kanan gang): gedung_lantai1 -> gedung_tangga -> gedung_lantai2",
-      "gang — musala, lapangan, kantor_rw, sekolah_sd (ke arah timur komplek); pohon_besar — sungai — kuburan (ke arah barat, kebun); bengkel di tepi jalan_angkot; rumah_angker di ujung gang"
-    ],
-    "residents": {
-      "rumah_bayu": "bayu",
-      "rumah_udin": "udin",
-      "rumah_suzuki": "suzuki",
-      "rumah_darmi": "darmi",
-      "rumah_pak_rt": null,
-      "rumah_bu_yati": null
-    },
-    "also_sleeps": {
-      "rumah_darmi": [
-        "bayu",
-        "udin"
-      ]
-    },
-    "hangouts": {
-      "warung": [
-        "ningsih",
-        "bayu",
-        "udin",
-        "darmi"
-      ],
-      "pos_ronda": [
-        "suzuki",
-        "karto"
-      ],
-      "wc_umum": [
-        "bayu",
-        "udin"
-      ],
-      "gang": [
-        "bayu",
-        "udin",
-        "darmi"
-      ],
-      "jalan_angkot": [
-        "suzuki",
-        "bayu",
-        "udin"
-      ],
-      "tangga": [
-        "bayu",
-        "udin",
-        "darmi"
-      ],
-      "gedung_lantai1": [
-        "bayu",
-        "udin"
-      ],
-      "gedung_tangga": [
-        "bayu",
-        "udin"
-      ],
-      "gedung_lantai2": [
-        "bayu",
-        "udin"
-      ],
-      "musala": [
-        "wiryo",
-        "bambang",
-        "tole",
-        "karto"
-      ],
-      "sekolah_sd": [
-        "tole",
-        "ratna"
-      ],
-      "lapangan": [
-        "doni",
-        "udin",
-        "tole",
-        "bayu"
-      ],
-      "pohon_besar": [
-        "bayu",
-        "udin",
-        "dewi"
-      ],
-      "sungai": [
-        "karto",
-        "asep",
-        "harjo"
-      ],
-      "bengkel": [
-        "suzuki",
-        "joko",
-        "ucup"
-      ],
-      "kantor_rw": [
-        "bambang",
-        "darmi",
-        "ratna",
-        "sumi"
-      ],
-      "kuburan": [
-        "bayu",
-        "udin",
-        "dewi"
-      ],
-      "rumah_angker": [
-        "bayu",
-        "udin",
-        "dewi",
-        "kunti"
-      ]
-    },
-    "action_rules": {
-      "tangga": "naik/turun anak tangga dengan langkah kaki, jangan geser",
-      "warung": "serah-terima barang, bayar, ambil gorengan harus terlihat",
-      "wc_umum": "pintu buka/tutup, antre jika lebih dari satu orang",
-      "jalan_angkot": "angkot LAMBORGINI parkir besar (pintu geser di x=1040, pintu sopir x=1560). Naik angkot: langkah do=board (to=pintu_supir / pintu_geser) lalu scene angkot_dalam",
-      "angkot_dalam": "kamera POV bangku belakang, Suzuki nyetir, pemandangan di kaca depan bergerak",
-      "gedung_tangga": "naik/turun SEPULUH anak tangga: walk berurutan lantai1 > tangga_bawah > tangga_tengah > tangga_atas > lantai2, kaki menapak tiap anak tangga, lalu fx floor_label 'LANTAI 2'",
-      "gedung_lantai1": "label LANTAI 1 tampil otomatis; lift rusak, pintu tangga di kanan: keluar ke kanan menuju gedung_tangga",
-      "gedung_lantai2": "label LANTAI 2 tampil otomatis; masuk dari kiri (baru naik tangga)",
-      "musala": "salam/lepas sandal di teras; adzan/beduk harus terlihat (karakter berhenti/menoleh); sopan",
-      "sekolah_sd": "lonceng bunyi -> anak berlarian; Tole masuk/keluar gerbang",
-      "lapangan": "olahraga harus benar-benar diperagakan (lari, tendang, lempar); bola terlihat",
-      "pohon_besar": "akar gantung bergoyang saat ada 'hantu'; duduk di bangku harus sit",
-      "sungai": "menyeberang jembatan = walk berurutan; mancing/nyuci terlihat; jatuh = fx splash + reaksi",
-      "bengkel": "ban/dongkrak/kunci inggris dipegang saat dibicarakan; angkot LAMBORGINI bisa 'diservis'",
-      "kantor_rw": "rapat = duduk berderet; papan pengumuman ditunjuk",
-      "kuburan": "horor ringan lucu: ghost_shadow/ghost fx, gemetar, tidak ada kekerasan",
-      "rumah_angker": "pintu berderit (creak) harus ada visual (pintu/gorden bergerak atau reaksi)"
-    },
-    "gedung": {
-      "floors": {
-        "lantai1": "gedung_lantai1",
-        "tangga": "gedung_tangga",
-        "lantai2": "gedung_lantai2"
-      },
-      "stair_targets": [
-        "lantai1",
-        "tangga_bawah",
-        "tangga_tengah",
-        "tangga_atas",
-        "lantai2"
-      ],
-      "note": "scene urut lantai1 > tangga > lantai2; karakter tampil skala 0.62 di gedung_tangga"
-    },
-    "extra_places": [
-      "musala",
-      "sekolah_sd",
-      "lapangan",
-      "pohon_besar",
-      "sungai",
-      "bengkel",
-      "kantor_rw",
-      "kuburan",
-      "rumah_angker"
-    ]
+  {
+   "id": "jemuran",
+   "name": "Atap/jemuran kos",
+   "desc": "tempat curhat, jemur baju, lihat kota; tandon air"
+  },
+  {
+   "id": "gang_kos",
+   "name": "Gang Kenari",
+   "desc": "gang depan kos; seberangnya Kos Gondo (WIFI GRATIS*)"
+  },
+  {
+   "id": "pos_ronda",
+   "name": "Pos ronda RT 05",
+   "desc": "Pos ronda RT 05 di tepi Jalan Angkot, kentongan dan papan catur. Kunci WC umum disimpan di sini."
+  },
+  {
+   "id": "warung_kopi",
+   "name": "Warung kopi gerobak",
+   "desc": "kopi, gorengan, es teh; nongkrong sore/malam"
+  },
+  {
+   "id": "warung",
+   "name": "Warung Bu Ningsih",
+   "desc": "Warung Bu Ningsih di pojok Jalan Angkot dan Gang Kenari. Beli, bayar, dan serah-terima barang harus terlihat (bukan teks saja)."
+  },
+  {
+   "id": "ruang_tamu",
+   "name": "Ruang tamu rumah warga",
+   "desc": "rumah Pak Harjo; sofa, foto keluarga, kipas angin"
+  },
+  {
+   "id": "jalan",
+   "name": "Jalan raya depan gang",
+   "desc": "jalan umum, tukang paket, angkot"
+  },
+  {
+   "id": "pasar",
+   "name": "Pasar Kenari",
+   "desc": "pasar tradisional 10 menit jalan kaki; sayur, ikan, buah, tempat jualan es lilin"
+  },
+  {
+   "id": "kampus",
+   "name": "Kampus Merdeka Jaya",
+   "desc": "kampus swasta fiktif dekat kos; Dewi kuliah malam, ada lomba konten"
+  },
+  {
+   "id": "kelurahan",
+   "name": "Kantor RT/Kelurahan",
+   "desc": "urusan surat, izin usaha, antrean 042 yang tak pernah maju"
+  },
+  {
+   "id": "taman",
+   "name": "Taman kota",
+   "desc": "tempat jogging, pacaran, syuting vlog sore hari"
+  },
+  {
+   "id": "gedung_tua",
+   "name": "Gedung Bioskop Lama (gedung tua)",
+   "desc": "bekas bioskop terbengkalai tahun delapan puluhan; kata orang berhantu; markas uji nyali Bayu. Hantunya lucu: Hantu Kenari, hantu putih baik hati yang kesepian"
+  },
+  {
+   "id": "angkot_dalam",
+   "name": "Dalam Angkot Goyang",
+   "desc": "Dalam Angkot LAMBORGINI, kamera dari bangku belakang menghadap kaca depan (jalan bergerak), Suzuki nyetir, penumpang terlihat dari belakang."
+  },
+  {
+   "id": "jalan_angkot",
+   "name": "Jalan Angkot",
+   "desc": "Jalan utama komplek, rute Angkot LAMBORGINI Mas Suzuki; halte di pojok warung. Tempat lewat, ngetem, atau kejar angkot."
+  },
+  {
+   "id": "gang",
+   "name": "Gang Kenari",
+   "desc": "Lorong dalam komplek, menghubungkan jalan angkot ke tangga dan rumah-rumah. Motor, kucing, lampu taman."
+  },
+  {
+   "id": "wc_umum",
+   "name": "WC Umum",
+   "desc": "WC umum di tepi komplek, dua bilik Putra/Putri, kunci di pos ronda. Antrean, ember, genangan."
+  },
+  {
+   "id": "tangga",
+   "name": "Tangga Komplek",
+   "desc": "Tangga beton dari gang naik ke teras rumah. Karakter HARUS naik/turun anak tangga (kaki mengangkat, bukan geser)."
+  },
+  {
+   "id": "rumah_bayu",
+   "name": "Rumah Bayu",
+   "desc": "Rumah Bayu di komplek (cat kuning, papan 'RUMAH BAYU', ring light di jendela). Tempat vlog dan pulang."
+  },
+  {
+   "id": "rumah_udin",
+   "name": "Rumah Udin",
+   "desc": "Rumah Udin (cat oranye, cooler es lilin di teras). Udin juga anak kos Bu Darmi — rumah ini shooting spot tetapnya."
+  },
+  {
+   "id": "rumah_suzuki",
+   "name": "Rumah Mas Suzuki",
+   "desc": "Rumah Mas Suzuki (cat hijau, lis reggae). Angkot LAMBORGINI sering diparkir di depan."
+  },
+  {
+   "id": "rumah_darmi",
+   "name": "Kos Darmi",
+   "desc": "Rumah/kos Bu Darmi, ibu kos. Meteran token, bangku, papan 'ADA KAMAR'. Bayu dan Udin ngekos di sini."
+  },
+  {
+   "id": "rumah_pak_rt",
+   "name": "Rumah Pak RT",
+   "desc": "Rumah Pak RT 05, papan pengumuman di depan. Cadangan tetangga untuk episode nanti."
+  },
+  {
+   "id": "rumah_bu_yati",
+   "name": "Rumah Bu Yati",
+   "desc": "Rumah Bu Yati (cat merah muda, sangkar burung, kucing). Cadangan tetangga untuk karakter masa depan."
+  },
+  {
+   "id": "komplek_map",
+   "name": "Peta Komplek",
+   "desc": "Peta shooting spot (jarang dipakai sebagai set adegan; acuan lokasi)."
+  },
+  {
+   "id": "gedung_lantai1",
+   "name": "Gedung Komplek - Lantai 1",
+   "desc": "Lobi gedung tiga-lantai di ujung gang: lift RUSAK (harus pakai tangga), pintu R.101, papan pengumuman, pintu tangga di KANAN. Label besar LANTAI 1."
+  },
+  {
+   "id": "gedung_tangga",
+   "name": "Gedung Komplek - Tangga Lantai 1-2",
+   "desc": "Potongan tangga gedung (karakter tampil lebih kecil agar dua lantai muat): lantai 1 di kiri, sepuluh anak tangga naik ke kanan, lantai 2 di bordes. Karakter HARUS menapak tiap anak tangga; label LANTAI 2 muncul saat tiba."
+  },
+  {
+   "id": "gedung_lantai2",
+   "name": "Gedung Komplek - Lantai 2",
+   "desc": "Koridor kantor/ruang rapat lantai 2: pintu R.201/R.202, jendela ke kota, pintu tangga di KIRI (kita baru naik). Label besar LANTAI 2."
+  },
+  {
+   "id": "musala",
+   "name": "Musala Al-Ikhlas",
+   "desc": "Musala/masjid kecil komplek: kubah hijau, menara, beduk, tempat wudhu, sandal berjajar. Tempat Mbah Wiryo, Pak RT, pengajian, adzan/beduk jadi gag (suara salah waktu). Sopan: tanpa ejekan agama."
+  },
+  {
+   "id": "sekolah_sd",
+   "name": "SD Negeri Kenari 05",
+   "desc": "Sekolah dasar: gerbang, bendera, lonceng, papan nama. Tempat Tole sekolah dan es lilin Pak Karto dijual ke anak SD."
+  },
+  {
+   "id": "lapangan",
+   "name": "Lapangan Kenari",
+   "desc": "Lapangan serbaguna: gawang bola, ring basket, net voli. Tempat Doni olahraga, tanding antar-RT, lomba 17-an, Bayu live olahraga."
+  },
+  {
+   "id": "pohon_besar",
+   "name": "Kebun Beringin",
+   "desc": "Pohon beringin besar dengan akar gantung di ujung kebun: tempat ngadem, uji nyali siang hari, 'pohon berhantu' yang ternyata lucu."
+  },
+  {
+   "id": "sungai",
+   "name": "Sungai & Jembatan Kenari",
+   "desc": "Sungai kecil dengan jembatan bambu/kayu: mancing, nyuci, kejar-kejaran, gag terpeleset (diperagakan lewat fx, tanpa bahaya serius)."
+  },
+  {
+   "id": "bengkel",
+   "name": "Bengkel Maju Jaya",
+   "desc": "Bengkel motor & angkot: ban bertumpuk, tambal ban, dongkrak. Tempat angkot Suzuki 'diservis' dan Ucup/Joko nongkrong."
+  },
+  {
+   "id": "kantor_rw",
+   "name": "Balai RW 05",
+   "desc": "Balai warga: papan pengumuman, spanduk Kerja Bakti, kursi plastik. Rapat Pak RT Bambang, arisan Bu Ratna, musyawarah."
+  },
+  {
+   "id": "kuburan",
+   "name": "TPU Kenari (horor)",
+   "desc": "Pemakaman kampung untuk episode horor: nisan, kamboja, kabut, gerbang besi. Hantunya tetap lucu & bersih; tanpa kekerasan."
+  },
+  {
+   "id": "rumah_angker",
+   "name": "Rumah Kosong Angker",
+   "desc": "Rumah kosong di ujung gang: papan 'DIJUAL' miring, jendela retak, pagar karatan, lampu berkedip. Markas uji nyali alternatif selain gedung_tua."
+  },
+  {
+   "id": "puskesmas",
+   "name": "Puskesmas Kenari Jaya",
+   "desc": "antre nomor 017, timbang badan, Bayu bikin konten 'sehat itu murah'; Bu Sumi gosip di kursi tunggu."
+  },
+  {
+   "id": "rumah_sakit",
+   "name": "RS Harapan Kota",
+   "desc": "IGD, ambulans. Adegan panik/haru (jenguk teman, salah kamar)."
+  },
+  {
+   "id": "mall",
+   "name": "Mall Galaxy Kota",
+   "desc": "toko HP, eskalator, food court lt.3. Bu Ratna flexing, Bayu vlog 'review mall', Rara caper."
+  },
+  {
+   "id": "stasiun",
+   "name": "Stasiun Kota",
+   "desc": "KRL telat, kejar kereta, perpisahan/penjemputan; Mas Joko nyasar ke sini."
+  },
+  {
+   "id": "pantai",
+   "name": "Pantai Pasir Kenari",
+   "desc": "liburan kos, es kelapa muda, istana pasir, sunset konten Bayu."
+  },
+  {
+   "id": "alun_alun",
+   "name": "Alun-alun kota",
+   "desc": "beringin kembar, odong-odong, cilok; jalan-jalan malam minggu."
+  },
+  {
+   "id": "kafe",
+   "name": "Kafe 'Ngopi Dulu'",
+   "desc": "kafe kekinian, WFC, kencan Dewi, Bayu numpang wifi, harga bikin kaget."
+  },
+  {
+   "id": "minimarket",
+   "name": "Minimarket IndoMaju 24 jam",
+   "desc": "jajan tengah malam, ATM, parkir motor, kasir 'sekalian pulsanya?'."
+  },
+  {
+   "id": "sawah",
+   "name": "Sawah pinggir kota",
+   "desc": "pematang, gubuk, orang-orangan sawah; konten 'healing' atau pulang kampung."
+  },
+  {
+   "id": "studio_podcast",
+   "name": "Studio podcast 'Ngobrol Kenari'",
+   "desc": "Bayu jadi bintang tamu/siaran; papan ON AIR menyala."
+  },
+  {
+   "id": "sekolah_sma",
+   "name": "SMA Negeri 3 Kota",
+   "desc": "reuni, jemput adik, lomba 17-an, Tole nanti SMA di sini."
+  },
+  {
+   "id": "pasar_malam",
+   "name": "Pasar malam",
+   "desc": "bianglala, arum manis, lempar gelang; malam minggu rame."
+  },
+  {
+   "id": "danau_diamond",
+   "name": "Danau Diamond",
+   "desc": "danau di belakang Komplek Diamond. Dermaga kayu kecil, ilalang. Spot favorit Nicol MANCING + ngelamun (act: mancing)."
+  },
+  {
+   "id": "pemancingan",
+   "name": "Pemancingan berbayar Mang Oleh",
+   "desc": "Rp25rb/jam, ikan ditimbang; Nicol vs Reza adu strike, galatama Minggu (act: mancing)."
+  },
+  {
+   "id": "pom_bensin",
+   "name": "SPBU 34.123",
+   "desc": "isi bensin, 'mulai dari nol ya', antre, struk."
+  },
+  {
+   "id": "warkop_pinggir",
+   "name": "Warkop Mang Dul pinggir jalan",
+   "desc": "tempat driver ngumpul, ngopi, curhat orderan sepi."
+  },
+  {
+   "id": "cuci_mobil",
+   "name": "Cuci Mobil Kinclong Rp35rb",
+   "desc": "mobil berbusa, ngobrol sambil nunggu, Nicol bangga mobilnya kinclong."
+  },
+  {
+   "id": "peta_kota",
+   "name": "Peta Kota",
+   "desc": "peta ilustrasi kota: Gang Kenari, Komplek Diamond, Danau Diamond, semua tempat kota; dipakai untuk adegan 'kita ke mana?'"
   }
+ ],
+ "ghost": {
+  "name": "Hantu Kenari",
+  "look": "hantu putih bulat berseprai, mata besar, pipi merah muda jika malu",
+  "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly; kesepian, suka ikut nonton Bayu Vlog dari balik layar",
+  "rule": "selalu tampil lewat langkah silent 'ghost' (tanpa suara dialog)",
+  "first_seen": "ep04"
+ },
+ "characters": {
+  "bayu": {
+   "memory": [
+    "Mendapat tawaran sponsor uji nyali berhadiah besar di Gedung Bioskop Lama.",
+    "Melihat hantu putih lucu di bioskop tua yang ternyata takut kecoak.",
+    "Hantu Kenari mengikutinya pulang dan sekarang bersembunyi di dalam kamar kosnya.",
+    "Hantu Kenari resmi jadi penghuni rahasia kamar tiga dan suka nonton live streaming.",
+    "Menerima taruhan jadi ibu kos sehari penuh demi menghapus tunggakan uang kos dua bulan.",
+    "Merasa kepalanya mau pecah mengurus keluhan pipa bocor dan tagihan sewa anak kos.",
+    "Punya partner konten baru, Udin, yang selalu ketiduran.",
+    "Live dari angkot ditonton delapan orang, lalu sepuluh di depan gedung tua."
+   ],
+   "wants": "viral, jutaan subscriber, jadi miliarder dari live; pamer setiap penonton baru",
+   "fears": "Bu Darmi dan sapu ijuknya",
+   "personality": "periang, lucu, suka pamer dan bangga, agak sombong",
+   "lives_at": "rumah_bayu"
+  },
+  "darmi": {
+   "memory": [
+    "Tahu Pak Karto nyolong listrik untuk freezer es lilin; sekarang minta bagi hasil 60:40",
+    "Malu nama kos jadi bahan ketawa di TikTok tapi diam-diam senang pesanan laris",
+    "Murka nama kos viral tapi senang pesanan es lilin membludak; menunjuk Bayu pemasar tidak resmi",
+    "Es lilin harus punya izin resmi PIRT biar tidak dipermasalahkan kelurahan lagi.",
+    "Usaha es lilin Darmi-Karto sudah resmi dan Bayu jadi duta pemasarannya.",
+    "Melarang keras Bayu mencari perkara di bioskop tua kosong.",
+    "Hantu putih dari bioskop tua ternyata penakut dan bisa diajak damai pakai es lilin.",
+    "Menyerahkan buku catatan sewa kos kepada Bayu untuk membuktikan susahnya jadi pengurus kos."
+   ],
+   "wants": "kos tertib dan uang kos tepat waktu",
+   "fears": "token listrik bunyi dan kehilangan wibawa",
+   "lives_at": "rumah_darmi",
+   "personality": "galak tapi jago ngatur kos"
+  },
+  "karto": {
+   "memory": [
+    "Usaha rahasia es lilin di freezer gudang, dijual ke SD depan",
+    "Terpaksa pasrah bagi hasil 60:40",
+    "Es lilin kebanjiran pesanan, laku seratus biji sehari",
+    "Melihat kain putih melayang di dekat freezer gudang dan mengiranya pocong es lilin.",
+    "Menitipkan Udin dan berpesan jangan ikut-ikutan orang aneh."
+   ],
+   "wants": "tenang, ngopi, usaha es lilin jalan",
+   "fears": "Bu Darmi marah",
+   "personality": "suka bikin jokes bapak-bapak yang garing tapi lucu, bikin heran"
+  },
+  "dewi": {
+   "memory": [
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih gerak",
+    "Bu Ningsih chat: kardus COD Pak Harjo masih di warung dan masih bergerak",
+    "Terpaksa diseret Bayu jadi juru kamera uji nyali di bioskop angker.",
+    "Terkunci di lorong bioskop tua bersama Bayu dan melihat sosok melayang.",
+    "Merasa hawa dingin bioskop tua masih menempel sampai ke teras Kos Darmi.",
+    "Hantu Kenari sangat suka es lilin kacang ijo dan tidak berbahaya sama sekali.",
+    "Bayu sok galak menagih uang sewa kamar dua dengan gaya meniru Bu Darmi.",
+    "Mendapat tagihan ganda dari Bayu dan diiming-imingi wifi gratis oleh Pak Gondo."
+   ],
+   "wants": "ikut keseruan kos meski canggung",
+   "fears": "hantu, kecoak",
+   "personality": "canggungan orangnya, tapi tingkahnya lucu"
+  },
+  "sumi": {
+   "memory": [
+    "Tetangga biang gosip, sahabat sekaligus saingan Bu Darmi, borong es lilin untuk arisan",
+    "Memborong lima puluh es lilin untuk arisan RT setelah lihat video Bayu"
+   ],
+   "wants": "info pertama",
+   "fears": "ketinggalan gosip",
+   "personality": "sumber gosip, mulutnya ember"
+  },
+  "gondo": {
+   "memory": [
+    "Juragan Kos Gondo, pelit, iri pada Bu Darmi, wifi 'gratis' nyolong",
+    "Melihat celah besar untuk merebut Mbak Dewi dan Rara pindah ke Kos Gondo."
+   ],
+   "wants": "anak kos Bu Darmi pindah ke Kos Gondo lewat promo",
+   "fears": "rugi",
+   "personality": "suka marketing nawarin ini itu, mulutnya nggak ada rem"
+  },
+  "harjo": {
+   "memory": [
+    "Paket COD empat juta tujuh ratus ribu atas namanya di Eps.1; dia menyangkal pesan, kardusnya bergerak sendiri, isinya belum dibuka",
+    "Suami Bu Ningsih, pensiunan pegawai kelurahan, tinggal di Gang Kenari",
+    "Punya anak laki-laki Mas Rian yang kerja di luar kota",
+    "Mas Rian berniat baik membelikan kado ulang tahun meski salah bayar di aplikasi olshop."
+   ],
+   "wants": "ngopi bareng, utangnya ditunda",
+   "fears": "Bu Ningsih marah soal uang",
+   "personality": "suka ngajakin ngopi, tapi kerjaannya ngutang mulu"
+  },
+  "ningsih": {
+   "memory": [
+    "Kardus COD Pak Harjo masih dititip di warungnya sejak Eps.1, kadang masih bergerak, Pak Harjo menolak bayar",
+    "Pemilik Warung Bu Ningsih, istri Pak Harjo, teliti soal duit",
+    "Paket COD bukan barang haram dan uang empat puluh tujuh ribu sudah diganti anak kos."
+   ],
+   "wants": "utang tetangga lunas dan warung tidak penuh barang aneh",
+   "fears": "rugi dan paket COD mahal",
+   "personality": "cerewet kalau ada yang mau ngutang di warung"
+  },
+  "ujang": {
+   "memory": [
+    "Mengantar paket COD empat juta tujuh ratus ribu atas nama Pak Harjo di Eps.1; paket ditolak dan masih belum selesai",
+    "Kardus COD Pak Harjo berhasil dititipkan di gudang Kos Darmi atas persetujuan warga."
+   ],
+   "wants": "paket cepat selesai dan rating bagus",
+   "fears": "paket COD ditolak terus",
+   "personality": "kurir paling ramah"
+  },
+  "rara": {
+   "memory": [
+    "Kran air di wastafel kamarnya copot dan menyembur sampai membuat panik seisi kos."
+   ],
+   "wants": "jadi pusat perhatian",
+   "fears": "",
+   "personality": "pick-me, alay, caper terus"
+  },
+  "udin": {
+   "memory": [
+    "Baru pindah dari kampung ke Kos Darmi; Bu Darmi tetap menagih uang kos walau dia anak Pak Karto.",
+    "Dijanjikan tiga Chocolatos oleh Bayu kalau ikut uji nyali di gedung tua."
+   ],
+   "wants": "cokelat, tidur, dan tidak dimarahi Bapak",
+   "fears": "gelap, hantu, dan disuruh mikir berat",
+   "personality": "gemuk bulat, mohawk anak funk, polos-dongo, ketiduran saat obrolan serius, suara berat seperti galon",
+   "lives_at": "rumah_udin"
+  },
+  "suzuki": {
+   "memory": [
+    "Mengantar Bayu dan Udin ke gedung tua dan berjanji lewat lagi nanti."
+   ],
+   "wants": "jadi DJ jalanan paling terkenal se-Konoha",
+   "fears": "angkotnya mogok di tengah lagu",
+   "personality": "rambut wibu, headset gaming, ugal-ugalan, selalu salah putar lagu, volume mentok. Orang Madura: bicara logat & dialek Madura (Cong, engkok, bâ'na, la, ma'), bukan ejekan. Sifatnya bar-bar, gampang ngamukan, tapi tetap gokil.",
+   "signature": true,
+   "fixed_traits": [
+    "rambut wibu jabrik cokelat-abu (ash brown) dengan ahoge besar, kaos merah bertuliskan ONE HEART",
+    "headset gaming dengan lampu hijau",
+    "kumis putih tebal ala Santa Claus",
+    "logat Madura: beberapa kata pelan dan memanjang lalu tiba-tiba cepat nyerocos (Cong, engkok, bâ'na, la, ma')",
+    "Angkot Goyang warna reggae dengan 2 salon besar di atap",
+    "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
+   ],
+   "recurring": "Muncul di hampir setiap episode: cameo singkat atau angkotnya lewat (angkot_pass + musik mode pass), dengan gag 'Ma'! Salah lagu!'.",
+   "lives_at": "rumah_suzuki"
+  },
+  "kunti": {
+   "memory": [],
+   "wants": "gedung tuanya sepi",
+   "fears": "-",
+   "personality": "malu-malu kucing, tidak menakuti, ramah dan friendly"
+  },
+  "doni": {
+   "memory": [],
+   "wants": "ikut setiap keributan",
+   "fears": "ketinggalan drama",
+   "personality": "suka keributan: di mana ada ribut, di situ ada dia"
+  },
+  "ucup": {
+   "memory": [],
+   "wants": "tahu semua kabar tanpa ketahuan kepo",
+   "fears": "dipaksa nongol lama-lama",
+   "personality": "kalem, introvert, tapi kepoan"
+  },
+  "tari": {
+   "memory": [],
+   "wants": "teman dan kucing di sekitarnya",
+   "fears": "orang kota yang galak",
+   "personality": "ramah banget, suka kucing"
+  },
+  "ratna": {
+   "memory": [],
+   "wants": "paling hedon dan mencolok se-RT",
+   "fears": "kalah flexing",
+   "personality": "hedon banget, suka flexing"
+  },
+  "kevin": {
+   "memory": [],
+   "wants": "sebenarnya ingin berhasil, tapi sudah pesimis duluan",
+   "fears": "kegagalan yang dia sendiri sudah ramalkan",
+   "personality": "pesimis banget"
+  },
+  "joko": {
+   "memory": [],
+   "wants": "antar sampai tujuan meski sering kesasar",
+   "fears": "salah gang terus",
+   "personality": "ojol yang sering kesasar"
+  },
+  "asep": {
+   "memory": [],
+   "wants": "bikin pembeli ketawa dan beli bakso",
+   "fears": "baksonya dingin",
+   "personality": "lucu, ngelawak terus orangnya"
+  },
+  "bambang": {
+   "memory": [],
+   "wants": "RT yang jujur dan bersih dari korupsi",
+   "fears": "warga tidak percaya",
+   "personality": "berkarisma, jujur, anti korupsi"
+  },
+  "wiryo": {
+   "memory": [],
+   "wants": "dinasihati dan didengarkan",
+   "fears": "orang tidak mau dengar nasihat",
+   "personality": "penasihat handal"
+  },
+  "tole": {
+   "memory": [],
+   "wants": "nendang bola dan masuk vlog Bayu",
+   "fears": "bola disita Bu Darmi",
+   "personality": "nakal banget, suka nendang bola sembarangan"
+  },
+  "nicol": {
+   "memory": [],
+   "wants": "",
+   "fears": "",
+   "personality": "Mantan preman muka sangar hatinya lembut & kocak, punya suara hati (monolog batin) kontras (di luar tenang/sanggar, di batin panik/curhat ala Tekotok), takut sama Sarah (istrinya), mau hidup jujur jadi tukang ojek."
+  },
+  "sarah": {
+   "memory": [],
+   "wants": "",
+   "fears": "",
+   "personality": "Tegas, galak tapi perhatian, paling ditakuti Nicol kalau kumat sifat premannya"
+  },
+  "ucil": {
+   "memory": [],
+   "wants": "rencana prank besar yang akhirnya berhasil tanpa kena sapu ijuk dan masuk vlog Bayu",
+   "fears": "sapu ijuk Bu Darmi dan catatan Naya",
+   "personality": "jail level dewa pakai jebakan dan skema bertingkat, selalu bilang percobaan ilmiah, cengengesan kalau gagal",
+   "lives_at": "rumah_pak_harjo"
+  },
+  "naya": {
+   "memory": [],
+   "wants": "jadi ilmuwan dan membuktikan semua orang dewasa salah, dibayar permen",
+   "fears": "nilai 99 (bukan 100) dan kecoak",
+   "personality": "sangat pintar, ngomong baku penuh fakta, hobi koreksi orang dewasa, polos soal perasaan",
+   "lives_at": "rumah_pak_rt"
+  },
+  "bejo": {
+   "memory": [],
+   "wants": "punya ikan peliharaan dan dikasih es lilin gratis",
+   "fears": "gelap dan disuruh berhitung",
+   "personality": "polos, bloon lucu, lambat nyambung, jawabannya nyasar tapi kadang benar tanpa sengaja",
+   "lives_at": "rumah_mbah_sastro"
+  },
+  "sastro": {
+   "memory": [],
+   "wants": "didengar dan dihormati sebagai mantan guru, gorengan tanpa ketahuan",
+   "fears": "Nek Inem dan alat bantu dengarnya mati",
+   "personality": "kakek sering salah dengar, cerita zaman dulu makin ngawur, sok bijak tapi nasihatnya melenceng, sabar dan lucu",
+   "lives_at": "rumah_mbah_sastro"
+  },
+  "inem": {
+   "memory": [],
+   "wants": "jamu laris dan sinetron tamat tanpa gangguan",
+   "fears": "cucunya sakit dan sinyal TV hilang",
+   "personality": "nenek blak-blakan bertangan baja, jual jamu, suka sinetron, sok gaul dengan kata salah pakai, lembut hanya ke cucu",
+   "lives_at": "rumah_mbah_sastro"
+  }
+ },
+ "relations": {
+  "bayu|darmi": "Terikat perjanjian taruhan sehari mengurus kosan dengan taruhan utang sewa kamar lunas.",
+  "bayu|dewi": "Kompak merahasiakan kepulangan hantu bioskop tua dari Bu Darmi demi keselamatan nyawa.",
+  "bayu|karto": "Pak Karto ayah-ayahan santai; rahasia es lilin aman di tangan Bayu (sebagian)",
+  "darmi|karto": "suami-istri; Bu Darmi dominan, bagi hasil 60:40",
+  "darmi|sumi": "sahabat-saingan, saling pamer dan saling intip",
+  "darmi|gondo": "saingan juragan kos",
+  "harjo|ningsih": "Rukun kembali setelah kebenaran kado Mas Rian terungkap",
+  "bayu|harjo": "tetangga lama Gang Kenari; Pak Harjo sering menyindir vlog Bayu",
+  "bayu|ningsih": "Bayu pernah dimarahi soal galon; Bu Ningsih galak tapi kenal baik",
+  "darmi|ningsih": "Sepakat mengamankan kardus COD di gudang kos demi ketertiban warung dan gang.",
+  "bayu|gondo": "Memanas karena Pak Gondo terang-terangan membajak penghuni Kos Darmi di depan mata Bayu.",
+  "bayu|udin": "Partner konten baru; Udin mau ikut asal dibayar cokelat.",
+  "bayu|suzuki": "Sopir langganan baru; sering salah dengar karena musik terlalu kencang.",
+  "ucil|harjo": "Ucil anak Pak Harjo; Pak Harjo sering ditagih ulah Ucil sambil ngutang kopi",
+  "ucil|ningsih": "Ucil anak Bu Ningsih; kena omel tiap kali jebakannya kena pembeli warung",
+  "ucil|tole": "Beda gaya: Tole nendang bola sembarangan, Ucil ngerjain pakai skema. Kadang kolaborasi, sering saling sabotase",
+  "ucil|naya": "Rival: Naya mencatat semua ulah Ucil; Ucil diam-diam hormat padanya",
+  "naya|bambang": "Naya putri Pak RT Bambang; Pak RT bangga tapi sering dikoreksi anaknya",
+  "naya|bejo": "Naya guru pribadi Bejo yang selalu menyerah",
+  "bejo|ucil": "Sahabat; Bejo korban rencana Ucil tanpa sadar",
+  "bejo|sastro": "Bejo cucu Mbah Sastro; Mbah salah dengar tiap Bejo bicara",
+  "bejo|inem": "Bejo cucu kesayangan Nek Inem",
+  "sastro|inem": "Suami-istri; Nek Inem dominan, curiga Mbah makan gorengan",
+  "sastro|wiryo": "Dua sesepuh: Mbah Wiryo penasehat sungguhan, Mbah Sastro sok bijak yang melenceng",
+  "inem|darmi": "Langganan jamu Bu Darmi; Nek Inem satu-satunya yang tidak takut padanya",
+  "sastro|bayu": "Mbah Sastro salah dengar tiap Bayu pamer subscriber"
+ },
+ "timeline": [
+  {
+   "ep": "ep01",
+   "event": "Bayu ngevlog di Gang Kenari; paket COD 4,7 juta atas nama Pak Harjo bikin heboh (misteri isi paket belum terjawab)."
+  },
+  {
+   "ep": "ep02",
+   "event": "Token listrik Kos Darmi bunyi terus; ternyata Pak Karto nyalakan freezer es lilin di gudang. Bu Darmi minta bagi hasil 60:40. Live Bayu tersiar 12 penonton."
+  },
+  {
+   "ep": "ep03",
+   "event": "Live gudang Bayu viral di TikTok; es lilin Pak Karto laris seratus biji sehari"
+  },
+  {
+   "ep": "ep03",
+   "event": "Seorang kurir membawa surat besar ke Kos Darmi (isi belum diketahui)"
+  },
+  {
+   "ep": "ep03",
+   "event": "Kardus COD Pak Harjo masih di warung Bu Ningsih, masih bergerak, belum dibuka"
+  },
+  {
+   "ep": "ep04",
+   "event": "Bu Darmi, Pak Karto, dan Bayu mendatangi kantor kelurahan untuk urusan perizinan es lilin."
+  },
+  {
+   "ep": "ep04",
+   "event": "Kardus COD misterius Pak Harjo dipindahkan dari warung Bu Ningsih ke gudang belakang Kos Darmi."
+  },
+  {
+   "ep": "ep05",
+   "event": "Izin PIRT Es Lilin Darmi-Karto resmi keluar dari kelurahan."
+  },
+  {
+   "ep": "ep05",
+   "event": "Kardus COD empat koma tujuh juta dibuka live di teras kos dan isinya radio karaoke portabel."
+  },
+  {
+   "ep": "ep05",
+   "event": "Mas Rian mengonfirmasi kekeliruan nominal belanja online kado ulang tahun bapaknya."
+  },
+  {
+   "ep": "ep06",
+   "event": "Bayu menyetujui kontrak sponsor konten uji nyali satu malam di Gedung Bioskop Lama."
+  },
+  {
+   "ep": "ep07",
+   "event": "Bayu dan Dewi berhasil menyelesaikan separuh uji nyali di bioskop tua."
+  },
+  {
+   "ep": "ep07",
+   "event": "Pertemuan pertama Bayu dan Dewi dengan Hantu Kenari."
+  },
+  {
+   "ep": "ep08",
+   "event": "Hantu Kenari ikut pulang dari Gedung Bioskop Lama dan menyusup ke lingkungan Kos Darmi."
+  },
+  {
+   "ep": "ep08",
+   "event": "Pak Karto panik di gudang karena melihat sosok putih di samping freezer es lilin."
+  },
+  {
+   "ep": "ep09",
+   "event": "Hantu Kenari resmi menjadi maskot rahasia Kos Darmi."
+  },
+  {
+   "ep": "ep09",
+   "event": "Arc Uji Nyali Gedung Bioskop Lama selesai sepenuhnya."
+  },
+  {
+   "ep": "ep10",
+   "event": "Bayu resmi memulai tantangan 24 jam menjadi ibu kos pengganti di Kos Darmi."
+  },
+  {
+   "ep": "ep10",
+   "event": "Pipa saluran air wastafel kos jebol dan menimbulkan kekacauan pertama di era kepengurusan Bayu."
+  },
+  {
+   "ep": "ep11",
+   "event": "Kekacauan administrasi perdana Bayu saat bertindak sebagai pengurus Kos Darmi."
+  },
+  {
+   "ep": "ep11",
+   "event": "Pak Gondo memulai manuver sabotase promo diskon sewa di Gang Kenari."
+  },
+  {
+   "ep": "ep12",
+   "event": "Udin, anak Pak Karto, menjadi anak kos baru di Kos Darmi."
+  },
+  {
+   "ep": "ep12",
+   "event": "Bayu dan Udin sepakat live uji nyali di gedung tua."
+  },
+  {
+   "ep": "ep13",
+   "event": "Bayu dan Udin naik Angkot Goyang Mas Suzuki ke gedung tua."
+  }
+ ],
+ "running_gags": [
+  "token listrik bunyi 'tit!'",
+  "'Sabar to, Bu...' Pak Karto",
+  "'BAYUUU!' Bu Darmi",
+  "penonton live Bayu cuma belasan",
+  "jadwal piket yang diperdebatkan",
+  "kulkas JANGAN DIAMBIL!",
+  "kardus COD Pak Harjo masih gerak",
+  "Bayu memamerkan jumlah penonton live yang cuma dua-sepuluh orang seperti jutaan",
+  "Udin ketiduran di tengah obrolan serius (Zzz)",
+  "Angkot Goyang Mas Suzuki lewat dengan musik DJ volume mentok (redup-KENCANG-redup)",
+  "Mas Suzuki selalu salah putar lagu: 'Eh, salah lagu!'",
+  "Mas Suzuki selalu salah putar lagu ('Ma'! Salah lagu!'), angkotnya lewat dengan musik kencang pelan-kencang-pelan."
+ ],
+ "bayu_channel": {
+  "_help": "Status channel Bayu di dalam cerita. subs naik 2-3 tiap episode (otomatis setelah episode selesai); penonton live selalu kecil (2-10, paling banyak belasan).",
+  "subs": 12,
+  "live_viewers": [
+   8,
+   10
+  ],
+  "per_episode": [
+   2,
+   3
+  ],
+  "last_ep": "ep13"
+ },
+ "komplek": {
+  "name": "Komplek Gang Kenari",
+  "map": "komplek_map",
+  "description": "Lingkungan film-set tetap. Setiap rumah dilabeli pemilik; setiap spot punya id tetap. Episode memilih shooting spot dari peta ini.",
+  "connections": [
+   "jalan_angkot — warung, pos_ronda, wc_umum (berjajar di tepi jalan)",
+   "jalan_angkot — gang (pintu masuk gang di bawah gapura)",
+   "gang — tangga (di ujung gang, naik ke teras rumah)",
+   "tangga — rumah_bayu, rumah_udin, rumah_suzuki, rumah_darmi, rumah_pak_rt, rumah_bu_yati",
+   "gang — gedung (pintu gedung di sisi kanan gang): gedung_lantai1 -> gedung_tangga -> gedung_lantai2",
+   "gang — musala, lapangan, kantor_rw, sekolah_sd (ke arah timur komplek); pohon_besar — sungai — kuburan (ke arah barat, kebun); bengkel di tepi jalan_angkot; rumah_angker di ujung gang"
+  ],
+  "residents": {
+   "rumah_bayu": "bayu",
+   "rumah_udin": "udin",
+   "rumah_suzuki": "suzuki",
+   "rumah_darmi": "darmi",
+   "rumah_pak_rt": null,
+   "rumah_bu_yati": null
+  },
+  "also_sleeps": {
+   "rumah_darmi": [
+    "bayu",
+    "udin"
+   ]
+  },
+  "hangouts": {
+   "warung": [
+    "ningsih",
+    "bayu",
+    "udin",
+    "darmi"
+   ],
+   "pos_ronda": [
+    "suzuki",
+    "karto"
+   ],
+   "wc_umum": [
+    "bayu",
+    "udin"
+   ],
+   "gang": [
+    "bayu",
+    "udin",
+    "darmi"
+   ],
+   "jalan_angkot": [
+    "suzuki",
+    "bayu",
+    "udin"
+   ],
+   "tangga": [
+    "bayu",
+    "udin",
+    "darmi"
+   ],
+   "gedung_lantai1": [
+    "bayu",
+    "udin"
+   ],
+   "gedung_tangga": [
+    "bayu",
+    "udin"
+   ],
+   "gedung_lantai2": [
+    "bayu",
+    "udin"
+   ],
+   "musala": [
+    "wiryo",
+    "bambang",
+    "tole",
+    "karto"
+   ],
+   "sekolah_sd": [
+    "tole",
+    "ratna"
+   ],
+   "lapangan": [
+    "doni",
+    "udin",
+    "tole",
+    "bayu"
+   ],
+   "pohon_besar": [
+    "bayu",
+    "udin",
+    "dewi"
+   ],
+   "sungai": [
+    "karto",
+    "asep",
+    "harjo"
+   ],
+   "bengkel": [
+    "suzuki",
+    "joko",
+    "ucup"
+   ],
+   "kantor_rw": [
+    "bambang",
+    "darmi",
+    "ratna",
+    "sumi"
+   ],
+   "kuburan": [
+    "bayu",
+    "udin",
+    "dewi"
+   ],
+   "rumah_angker": [
+    "bayu",
+    "udin",
+    "dewi",
+    "kunti"
+   ]
+  },
+  "action_rules": {
+   "tangga": "naik/turun anak tangga dengan langkah kaki, jangan geser",
+   "warung": "serah-terima barang, bayar, ambil gorengan harus terlihat",
+   "wc_umum": "pintu buka/tutup, antre jika lebih dari satu orang",
+   "jalan_angkot": "angkot LAMBORGINI parkir besar (pintu geser di x=1040, pintu sopir x=1560). Naik angkot: langkah do=board (to=pintu_supir / pintu_geser) lalu scene angkot_dalam",
+   "angkot_dalam": "kamera POV bangku belakang, Suzuki nyetir, pemandangan di kaca depan bergerak",
+   "gedung_tangga": "naik/turun SEPULUH anak tangga: walk berurutan lantai1 > tangga_bawah > tangga_tengah > tangga_atas > lantai2, kaki menapak tiap anak tangga, lalu fx floor_label 'LANTAI 2'",
+   "gedung_lantai1": "label LANTAI 1 tampil otomatis; lift rusak, pintu tangga di kanan: keluar ke kanan menuju gedung_tangga",
+   "gedung_lantai2": "label LANTAI 2 tampil otomatis; masuk dari kiri (baru naik tangga)",
+   "musala": "salam/lepas sandal di teras; adzan/beduk harus terlihat (karakter berhenti/menoleh); sopan",
+   "sekolah_sd": "lonceng bunyi -> anak berlarian; Tole masuk/keluar gerbang",
+   "lapangan": "olahraga harus benar-benar diperagakan (lari, tendang, lempar); bola terlihat",
+   "pohon_besar": "akar gantung bergoyang saat ada 'hantu'; duduk di bangku harus sit",
+   "sungai": "menyeberang jembatan = walk berurutan; mancing/nyuci terlihat; jatuh = fx splash + reaksi",
+   "bengkel": "ban/dongkrak/kunci inggris dipegang saat dibicarakan; angkot LAMBORGINI bisa 'diservis'",
+   "kantor_rw": "rapat = duduk berderet; papan pengumuman ditunjuk",
+   "kuburan": "horor ringan lucu: ghost_shadow/ghost fx, gemetar, tidak ada kekerasan",
+   "rumah_angker": "pintu berderit (creak) harus ada visual (pintu/gorden bergerak atau reaksi)"
+  },
+  "gedung": {
+   "floors": {
+    "lantai1": "gedung_lantai1",
+    "tangga": "gedung_tangga",
+    "lantai2": "gedung_lantai2"
+   },
+   "stair_targets": [
+    "lantai1",
+    "tangga_bawah",
+    "tangga_tengah",
+    "tangga_atas",
+    "lantai2"
+   ],
+   "note": "scene urut lantai1 > tangga > lantai2; karakter tampil skala 0.62 di gedung_tangga"
+  },
+  "extra_places": [
+   "musala",
+   "sekolah_sd",
+   "lapangan",
+   "pohon_besar",
+   "sungai",
+   "bengkel",
+   "kantor_rw",
+   "kuburan",
+   "rumah_angker"
+  ]
+ }
 }

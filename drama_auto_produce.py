@@ -450,13 +450,23 @@ def voices_stage(epid, ep, roster, cfg, budget):
     dest = AUDIO / epid
     dest.mkdir(parents=True, exist_ok=True)
     by = lines_by_char(ep)
+    import drama_voice_bank as VB
+    bank = VB.load_manifest()
     # restore archived lines into the working cache
     for cid, items in by.items():
-        for t, _ in items:
+        for t, direction in items:
             p = G.line_path(cid, t)
-            if not p.exists() and (dest / p.name).exists():
+            archived = dest / p.name
+            if not p.exists() and archived.is_file():
                 G.CACHE.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(dest / p.name, p)
+                shutil.copy2(archived, p)
+            elif not p.exists():
+                try:
+                    if VB.restore(cid, roster[cid]["voice"], t, direction, p,
+                                  audio=AUDIO, manifest=bank, exclude_ep=epid):
+                        log(f"  voice bank: reused {cid}")
+                except OSError as exc:
+                    log(f"  voice bank unavailable: {type(exc).__name__}")
     # ASR re-check of every finished line (BT-40): the wav must say ITS line, not a neighbour's.
     alone = {c for c, _, _ in asr_check(epid, by, dest, G, log)}
     # Voice QA on lines already on disk: reject whisper-bleed, hiss, or too-long takes (never keep bad audio)

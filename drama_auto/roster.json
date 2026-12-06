@@ -422,6 +422,91 @@
       "voice_style": "Kamu Sarah, Istri Nicol; bicara natural seperti orang Indonesia asli.",
       "props": [],
       "look_override": true
+    },
+    {
+      "id": "ucil",
+      "name": "Ucil",
+      "tier": "backup",
+      "age": 9,
+      "role": "Anak Pak Harjo & Bu Ningsih, bocah SD jail level dewa",
+      "bio": "Jailnya pakai otak, bukan bola (beda dari Tole): jebakan karet gelang, kecoak mainan, rekam suara Bu Darmi buat ngerjain, 'skema' bertingkat dari rencana A sampai Z. Selalu bilang itu 'percobaan ilmiah'. Gagal pun cengengesan, dan ujungnya sering kena sapu ijuk. Diam-diam sayang sama Naya, sering jadi korban Naya yang nyatet semua kenakalannya.",
+      "catchphrases": [
+        "Tenang, ini cuma percobaan ilmiah... kayaknya.",
+        "Rencana A gagal? Untung ada rencana Z!",
+        "Bukan aku, itu angin!",
+        "Om Bayu, rekam aku dong, aku mau viral!"
+      ],
+      "voice": "Zephyr",
+      "voice_style": "Kamu anak laki-laki Indonesia umur sembilan tahun yang jail dan licik; suara anak kecil yang lincah, cepat, nakal, suka cekikikan dan berbisik saat merencanakan sesuatu, nada tinggi alami seperti bocah, logat Jakarta. Bicara natural seperti anak Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "naya",
+      "name": "Naya",
+      "tier": "backup",
+      "age": 8,
+      "role": "Putri Pak RT Bambang, bocah SD paling pintar se-Gang Kenari",
+      "bio": "Kacamata tebal, ngomongnya baku dan penuh fakta. Hobi koreksi orang dewasa ('Secara ilmiah itu mustahil'), mencatat semua kesalahan Bayu, dan buka 'konsultasi' berbayar permen. Pintar di buku tapi polos soal perasaan; kalau ada yang bilang ia sok tahu, ia bingung kenapa. Rival cerdas Ucil dan guru pribadi Bejo yang selalu gagal.",
+      "catchphrases": [
+        "Menurut data, Kak Bayu rugi.",
+        "Secara ilmiah, itu mustahil.",
+        "Konsultasi satu permen, ya.",
+        "Koreksi: itu bukan viral, itu kebetulan."
+      ],
+      "voice": "Erinome",
+      "voice_style": "Kamu anak perempuan Indonesia umur delapan tahun yang sangat pintar dan percaya diri; suara anak kecil yang jernih, cepat, rapi dan tegas seperti guru kecil, sedikit sok tahu tapi manis, intonasi hidup. Bicara natural seperti anak Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "bejo",
+      "name": "Bejo",
+      "tier": "backup",
+      "age": 7,
+      "role": "Cucu Mbah Sastro & Nek Inem, bocah polos paling lola",
+      "bio": "Polos, lambat nyambung, jawabannya selalu nyasar tapi anehnya sering ketemu kebenaran secara tidak sengaja. Percaya kalau bulan mengikutinya, nyuruh ikan 'minum' di danau, dan salah mengerti semua perumpamaan. Ceria, baik hati, gampang nangis lalu lupa. Sahabat setia Ucil yang selalu jadi korban rencananya tanpa sadar.",
+      "catchphrases": [
+        "Hah? Oh... iya... eh, apa tadi?",
+        "Bulannya ngikutin Bejo, lho!",
+        "Kata Nenek, Bejo anak pintar... kayaknya.",
+        "Tapi kan, tapi kan... ikannya kan basah."
+      ],
+      "voice": "Achernar",
+      "voice_style": "Kamu anak laki-laki Indonesia umur tujuh tahun yang polos, lugu dan lamban nyambung; suara anak kecil yang lembut, agak lambat, sering ragu dan bingung dengan nada naik di akhir kalimat, kadang kaget lalu tertawa lucu. Bicara natural seperti anak Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "sastro",
+      "name": "Mbah Sastro",
+      "tier": "backup",
+      "age": 75,
+      "role": "Kakek, pensiunan guru SD, kakek Bejo, suami Nek Inem",
+      "bio": "Pendengarannya kurang jadi sering salah dengar dengan akibat kocak ('Bayu mau nikah?' padahal 'Bayu mau makan'). Suka bercerita zaman dulu dan makin ngawur tiap diulang (dulu jalan 20 km ke sekolah, naik buaya). Sabar, lucu, suka sok bijak tapi nasihatnya melenceng. Takut ketahuan Nek Inem nyolong gorengan.",
+      "catchphrases": [
+        "Hah? Apa? Ngomong yang keras!",
+        "Zaman Mbah dulu, ke sekolah jalan dua puluh kilo!",
+        "Nggak apa-apa, Le, namanya juga hidup... eh, kamu siapa?",
+        "Gorengannya... bukan Mbah yang makan."
+      ],
+      "voice": "Algieba",
+      "voice_style": "Kamu kakek Jawa Indonesia umur tujuh puluh lima tahun, mantan guru; suara tua yang serak dan hangat, agak lambat dan bergetar halus, kadang setengah berteriak karena pendengaran kurang, ramah dan lucu. Bicara natural seperti kakek Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "inem",
+      "name": "Nek Inem",
+      "tier": "backup",
+      "age": 70,
+      "role": "Nenek, penjual jamu gendong, nenek Bejo, istri Mbah Sastro",
+      "bio": "Tangan baja dan mulut blak-blakan: nyodorin jamu pahit sambil bilang 'ini demi kebaikan kamu'. Penggemar berat sinetron dan sok gaul dengan kata yang salah pakai ('gaskeun healing, Le!'). Disegani bapak-bapak karena sekali tepuk bahu bisa terasa seminggu. Lembut hanya ke Bejo, dan suka curiga suaminya makan gorengan.",
+      "catchphrases": [
+        "Minum jamunya! Pahit itu tandanya manjur!",
+        "Ayo gaskeun healing, Le!",
+        "Waduh, Nenek lagi nonton sinetron, jangan ganggu!",
+        "Mbah Sastro! Gorengannya kok kurang!"
+      ],
+      "voice": "Despina",
+      "voice_style": "Kamu nenek Jawa Indonesia umur tujuh puluh tahun penjual jamu; suara perempuan tua yang serak, tegas, blak-blakan, cepat naik nada kalau kesal tapi hangat kalau bicara ke cucu. Bicara natural seperti nenek Indonesia asli.",
+      "props": []
     }
   ]
 }
