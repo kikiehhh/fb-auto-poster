@@ -46,7 +46,7 @@ KEEP_FP = 40              # fingerprints are kept for the last N uploads per cha
 # they only stop a runaway loop / duplicate catch-ups from flooding a channel.
 CAPS = {
     "rosa":    {"long": 2, "short": 2, "total": 3},
-    "pararel": {"long": 2, "short": 1, "total": 3},
+    "pararel": {"long": 4, "short": 2, "total": 6},
     "kids":    {"long": 2, "short": 2, "total": 3},
 }
 JITTER_MAX_S = int(os.environ.get("YT_GUARD_JITTER_MAX", "150"))
