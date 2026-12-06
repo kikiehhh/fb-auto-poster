@@ -1871,5 +1871,66 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 325569,
+    "clip_ids": [
+      325569,
+      121463,
+      370190,
+      367683,
+      105322,
+      207990,
+      160404,
+      292831,
+      325569,
+      121463,
+      370190,
+      367683,
+      105322,
+      207990,
+      160404,
+      292831
+    ],
+    "n_clips": 16,
+    "theme": "ocean",
+    "query": "coral reef,coral,reef fish,coral close up,tropical fish reef,sunlight coral,coral reef,coral reef",
+    "fact_id": "ocean-terumbu-karang",
+    "hook": "Kamu pasti nggak tahu kalau kota terbesar di laut dibangun oleh hewan sekecil ini.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "bavarian-seascape.mp3",
+    "vo_duration": 63.81,
+    "timestamp": "2026-12-07T06:01:12+08:00",
+    "caption": "Kamu pasti nggak tahu kalau kota terbesar di laut dibangun oleh hewan sekecil ini.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Laut #Ocean #Hewan\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AEoyRciQjL76Hk0IdRDUbIA\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AEoyRciQjL76Hk0IdRDUbIA\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "Sj4PHWUFUJ0",
+      "url": "https://www.youtube.com/shorts/Sj4PHWUFUJ0",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7716314584088692756",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-angkor",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu, angkor bukan hanya satu kuil… melainkan sebuah kota air yang raksasa.",
-      "screen": "Kamu pasti nggak tahu\nangkor bukan satu kuil\nmelainkan kota air yang raksasa",
-      "source": "fallback",
-      "at": "2026-11-28T08:15:12+00:00"
-    },
-    {
       "id": "nature-pando",
       "style": "ilmuwan",
       "spoken": "Ilmuwan sampai bingung soal ini: hutan aspen yang tampak seperti banyak pohon… bisa jadi satu makhluk yang sama.",
@@ -191,6 +183,14 @@
       "screen": "ORGAN TUBUH BISA\nTUMBUH KEMBALI?",
       "source": "llm",
       "at": "2026-12-06T08:52:57+00:00"
+    },
+    {
+      "id": "ocean-terumbu-karang",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau kota terbesar di laut dibangun oleh hewan sekecil ini.",
+      "screen": "KOTA TERBESAR\nDI LAUT\\nDIBANGUN\nHEWAN KECIL",
+      "source": "llm",
+      "at": "2026-12-06T21:49:03+00:00"
     }
   ]
 }
