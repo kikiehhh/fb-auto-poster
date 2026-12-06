@@ -178,10 +178,12 @@ def publish(session, token, master, episode, *, prepare=None, prerequisite=None)
     channel = channel_guard(token, PARAREL_CHANNEL)
     playlist = ensure_playlist(session)
     uploads = channel["contentDetails"]["relatedPlaylists"]["uploads"]
+    previous_public = True
     if prerequisite:
         previous, _ = find_episode(session, uploads, prerequisite)
-        if not previous or video_record(session, previous)["status"]["privacyStatus"] != "public":
-            print("Menunggu episode sumber atau pendahulu Nicol tayang.")
+        previous_public = bool(previous and video_record(session, previous)["status"]["privacyStatus"] == "public")
+        if kind == "short" and not previous_public:
+            print("Menunggu episode sumber Nicol tayang.")
             return False
         if kind == "short":
             description += f"\n\nEpisode penuh: https://youtu.be/{previous}"
@@ -211,6 +213,9 @@ def publish(session, token, master, episode, *, prepare=None, prerequisite=None)
     row = video_record(session, item)
     status = row["status"]
     if status["privacyStatus"] != "public":
+        if not previous_public:
+            print("Draf tersedia. Menunggu episode pendahulu Nicol tayang.")
+            return False
         if not owned_by_workflow or marker not in row["snippet"].get("description", ""):
             raise SystemExit("Penanda draf Nicol tidak cocok.")
         if status.get("publishAt"):
@@ -266,10 +271,18 @@ def video_record(session, video):
 
 
 def prepare_episode_one(master):
-    drive, _ = session_for("LOKI_GDRIVE")
-    with call(drive, "GET", f"{DRIVE}/files/{EPISODE_ONE_DRIVE}",
-              params={"alt": "media", "supportsAllDrives": "true"},
-              stream=True, timeout=120) as response, master.open("wb") as output:
+    if all(os.environ.get(f"LOKI_GDRIVE_{part}") for part in ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN")):
+        drive, _ = session_for("LOKI_GDRIVE")
+        url = f"{DRIVE}/files/{EPISODE_ONE_DRIVE}"
+        params = {"alt": "media", "supportsAllDrives": "true"}
+    else:
+        # Use the source's existing share setting. The script never changes Drive permissions.
+        drive = requests.Session()
+        url = "https://drive.usercontent.google.com/download"
+        params = {"id": EPISODE_ONE_DRIVE, "export": "download", "confirm": "t"}
+    with call(drive, "GET", url, params=params, stream=True, timeout=120) as response, master.open("wb") as output:
+        if "text/html" in response.headers.get("Content-Type", "").lower():
+            raise SystemExit("Master Nicol Eps. 1 memerlukan akses Drive dari runner.")
         for chunk in response.iter_content(chunk_size=1024 * 1024):
             output.write(chunk)
     subprocess.run(["ffprobe", "-v", "error", str(master)], check=True)
