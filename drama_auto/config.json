@@ -8,13 +8,12 @@
   "privacy": "public",
   "playlist": "Bayu Vlog",
   "playlist_description": "Bayu Vlog - serial kartun komedi orisinal. Bayu, vlogger anak kos yang semua kejadiannya dijadikan konten, bareng ibu kos galak Bu Darmi, Pak Karto, Mbak Dewi dan warga sekitar. Episode baru tiap hari!",
-  "episodes_per_day": 2,
+  "episodes_per_day": 1,
   "drive_archive_from_internal": null,
   "drive_archive_folder_id": "1lgmWz40_Qx2g_0JT2tcohXvX7_A4Kaaz",
   "_drive_archive_help": "Set an episode number to require a verified Drive review archive from that internal episode onward. Null leaves publication subject to the normal quality checks.",
   "publish_slots_wita": [
-    "06:00",
-    "19:00"
+    "06:00"
   ],
   "max_cast_per_episode": 5,
   "target_lines": [
