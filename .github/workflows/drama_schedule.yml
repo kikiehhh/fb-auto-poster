@@ -9,6 +9,8 @@ name: Drama schedule kick
 # workflow_dispatch. This job has no checkout and should finish in ~15s.
 on:
   schedule:
+    - cron: "0 5 * * *"    # 13.00 WITA: stage the 18.00 episode privately
+    - cron: "0 17 * * *"   # 01.00 WITA: stage the 06.00 episode privately
     - cron: "30 8 * * *"    # 16:30 WITA produce
     - cron: "30 14 * * *"   # 22:30 WITA produce
     - cron: "0 22 * * *"    # 06:00 WITA episode
