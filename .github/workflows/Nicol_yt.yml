@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   home-episode:
-    if: github.ref == 'refs/heads/main' && !inputs.playlist_only
+    if: always() && github.ref == 'refs/heads/main' && !inputs.playlist_only
     needs: nicol-episode-one
     permissions:
       contents: write
