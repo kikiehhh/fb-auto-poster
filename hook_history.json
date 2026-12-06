@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "sains-fotosintesis",
-      "style": "question",
-      "spoken": "Tahukah kamu, daun yang tampak diam… sedang memecah air dan merakit gula dari cahaya?",
-      "screen": "Tahukah kamu, daun\nyang tampak diam sedang\nmemecah air dan merakit gula dari cahaya?",
-      "source": "fallback",
-      "at": "2026-11-28T06:10:57+00:00"
-    },
-    {
       "id": "mystery-angkor",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu, angkor bukan hanya satu kuil… melainkan sebuah kota air yang raksasa.",
@@ -191,6 +183,14 @@
       "screen": "PAUS BIRU LEBIH BESAR\nDARI DINOSAURUS",
       "source": "llm",
       "at": "2026-12-05T21:53:16+00:00"
+    },
+    {
+      "id": "tubuh-hati-regenerasi",
+      "style": "question",
+      "spoken": "Bagaimana bisa sebagian organ hati manusia yang telah diangkat mampu tumbuh kembali?",
+      "screen": "ORGAN TUBUH BISA\nTUMBUH KEMBALI?",
+      "source": "llm",
+      "at": "2026-12-06T08:52:57+00:00"
     }
   ]
 }

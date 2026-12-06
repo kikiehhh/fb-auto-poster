@@ -1815,5 +1815,61 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 57691,
+    "clip_ids": [
+      57691,
+      57695,
+      359791,
+      57694,
+      3995,
+      57693,
+      4059,
+      4039,
+      57691,
+      57695,
+      359791,
+      57694,
+      3995,
+      57693,
+      4059
+    ],
+    "n_clips": 15,
+    "theme": "tubuh",
+    "query": "human liver,anatomy torso,medical illustration,hospital surgery,human body,human liver,human liver,human liver",
+    "fact_id": "tubuh-hati-regenerasi",
+    "hook": "Bagaimana bisa sebagian organ hati manusia yang telah diangkat mampu tumbuh kembali?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu baru tahu fakta ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "lovely-piano-song.mp3",
+    "vo_duration": 56.68,
+    "timestamp": "2026-12-06T17:03:06+08:00",
+    "caption": "Bagaimana bisa sebagian organ hati manusia yang telah diangkat mampu tumbuh kembali?\n\nFollow, like, dan komen. Kamu baru tahu fakta ini? Tulis di komentar!\n\n#RahasiaDunia #TubuhManusia #Sains #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A-Qpz_k3VDKENmbVQzmv-ZG\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A-Qpz_k3VDKENmbVQzmv-ZG\"}}",
+    "youtube": {
+      "ok": false,
+      "kind": "guard",
+      "error": "Guard: batas harian rosa: 2 short / 3 total hari ini (maks 2/3)"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7716113885929048084",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
