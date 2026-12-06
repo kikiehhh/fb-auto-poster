@@ -2,6 +2,9 @@ name: Kisah Nicol (Pararel Story)
 
 on:
   schedule:
+    - cron: "0 5 * * *"    # 13.00 WITA: unggah privat untuk slot 18.00
+    - cron: "30 5 * * *"   # 13.30 WITA: lanjutkan draf yang sedang diproses
+    - cron: "0 10 * * *"   # 18.00 WITA: pemulihan jika penjadwalan tertunda
     - cron: "27 8 * * *"   # 16.27 WITA
     - cron: "27 11 * * *"  # 19.27 WITA
     - cron: "27 14 * * *"  # 22.27 WITA
@@ -27,7 +30,8 @@ concurrency:
 
 jobs:
   home-episode:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push' && !inputs.playlist_only
+    if: github.ref == 'refs/heads/main' && !inputs.playlist_only
+    needs: nicol-episode-one
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -139,7 +143,7 @@ jobs:
         run: python home/release.py
 
   nicol-playlist:
-    if: github.ref == 'refs/heads/main' && (inputs.playlist_only || github.event_name == 'push')
+    if: github.ref == 'refs/heads/main' && inputs.playlist_only
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -162,3 +166,37 @@ jobs:
           PARAREL_YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           PARAREL_YT_REFRESH_TOKEN: ${{ secrets.YT_HORROR_REFRESH_TOKEN }}
         run: python home/release.py --playlist-only
+
+  nicol-episode-one:
+    if: github.ref == 'refs/heads/main' && !inputs.playlist_only
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 747eb6eb2b8788270dc7d3d80216a8d63b25e89f
+          path: renderer
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install requests
+      - name: Release Nicol Eps. 1 and its Short on Pararel Story
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: renderer
+          PARAREL_YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          PARAREL_YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          PARAREL_YT_REFRESH_TOKEN: ${{ secrets.YT_HORROR_REFRESH_TOKEN }}
+          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
+          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
+          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+        run: python home/release.py --episode-one

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import os
 import re
+import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -12,7 +13,8 @@ import requests
 PARAREL_CHANNEL = "UCsYXONkxl1DxkmvkLUdhmnA"
 NICOL_PLAYLIST = "Kisah Nicol"
 NICOL_PLAYLIST_DESCRIPTION = "Komplek Diamond, kisah Nicol dan warga komplek dari sudut pandang Nicol."
-NICOL_RELEASE_HOUR = 19
+NICOL_RELEASE_HOUR = 18
+NICOL_PREPARE_HOUR = 13
 WITA = timezone(timedelta(hours=8))
 REVIEW_FOLDER = "1qvejD4wh1gm0Kwic16IP3kVfqqShzHYi"
 DRIVE = "https://www.googleapis.com/drive/v3"
@@ -24,7 +26,18 @@ DESCRIPTION = (
     "membawanya kembali ke masa lalu, lalu Om Dedi menyerahkan kunci yang membuka jalan baru.\n\n"
     "#KomplekDiamond #Nicol #KartunIndonesia"
 )
-MARKER = "[Komplek Diamond: nd02]"
+EPISODE_ONE = (
+    "Udin Ajak Mantan Preman | Komplek Diamond Eps. 1",
+    "Awal kisah Nicol dan Udin di Komplek Diamond. #KomplekDiamond #Nicol",
+    "[Komplek Diamond: nd01]",
+)
+EPISODE_ONE_SHORT = (
+    "Udin Ajak Mantan Preman | Komplek Diamond Eps. 1 #Shorts",
+    "Cuplikan Komplek Diamond Eps. 1. #KomplekDiamond #Nicol #Shorts",
+    "[Komplek Diamond: nd01-short]",
+)
+EPISODE_TWO = (TITLE, DESCRIPTION, "[Komplek Diamond: nd02]")
+EPISODE_ONE_DRIVE = "1ZyMcbkkhMg2fyz63S8j5YpjsKRr0Vglm"
 
 
 def call(session, method, url, **kwargs):
@@ -99,20 +112,25 @@ def archive(session, path, mime, folder=REVIEW_FOLDER, *, replace=False, review=
     return result
 
 
-def find_episode(session, uploads):
+def find_episode(session, uploads, episode):
+    title_expected, _, marker = episode
     items = pages(session, f"{YOUTUBE}/playlistItems",
                   {"part":"snippet", "playlistId":uploads, "maxResults":50}, "items")
     matches = []
     for item in items:
         snippet = item["snippet"]
         title = snippet.get("title", "")
-        marked = MARKER in snippet.get("description", "")
-        same_episode = bool(re.search(r"\b(?:eps?\.?|episode)\s*0?2\b", title, re.I)) and (
-            "diamond" in title.lower() or "skck" in title.lower())
-        if marked or title.casefold() == TITLE.casefold() or same_episode:
+        marked = marker in snippet.get("description", "")
+        same_episode = (
+            marker == EPISODE_TWO[2]
+            and bool(re.search(r"\b(?:eps?\.?|episode)\s*0?2\b", title, re.I))
+            and ("diamond" in title.lower() or "skck" in title.lower())
+            and "#shorts" not in title.casefold()
+        )
+        if marked or title.casefold() == title_expected.casefold() or same_episode:
             matches.append((snippet["resourceId"]["videoId"], marked))
     if len(matches) > 1:
-        raise SystemExit("Ada lebih dari satu video Home Eps. 2. Perlu dicek di Studio Pararel Story.")
+        raise SystemExit("Ada lebih dari satu salinan episode Nicol. Perlu dicek di Studio Pararel Story.")
     return matches[0] if matches else (None, False)
 
 
@@ -151,71 +169,118 @@ def ensure_playlist_item(session, playlist, video):
         raise SystemExit("YouTube belum mengonfirmasi penempatan video di Kisah Nicol.")
 
 
-def publish(session, token, master):
+def publish(session, token, master, episode, *, prepare=None, prerequisite=None):
     import yt_guard
     from drama_publish import channel_guard, upload
 
+    title, description, marker = episode
+    kind = "short" if episode == EPISODE_ONE_SHORT else "long"
     channel = channel_guard(token, PARAREL_CHANNEL)
     playlist = ensure_playlist(session)
-    print(f"Playlist Kisah Nicol: https://www.youtube.com/playlist?list={playlist}")
-    item, owned_by_workflow = find_episode(session, channel["contentDetails"]["relatedPlaylists"]["uploads"])
+    uploads = channel["contentDetails"]["relatedPlaylists"]["uploads"]
+    if prerequisite:
+        previous, _ = find_episode(session, uploads, prerequisite)
+        if not previous or video_record(session, previous)["status"]["privacyStatus"] != "public":
+            print("Menunggu episode sumber atau pendahulu Nicol tayang.")
+            return False
+        if kind == "short":
+            description += f"\n\nEpisode penuh: https://youtu.be/{previous}"
+    item, owned_by_workflow = find_episode(session, uploads, episode)
+    now = datetime.now(WITA)
+    target = now.replace(hour=NICOL_RELEASE_HOUR, minute=0, second=0, microsecond=0)
+    if episode == EPISODE_TWO and not item and now.hour < NICOL_PREPARE_HOUR:
+        print("Menunggu jendela unggah privat Nicol mulai 13.00 WITA.")
+        return False
+    pre = None
     if not item:
+        if not master.is_file() and prepare:
+            prepare(master)
         if not master.is_file():
-            print("Master Nicol belum siap. Workflow akan melanjutkan setelah render berhasil.")
-            return
-        if datetime.now(WITA).hour < NICOL_RELEASE_HOUR:
-            print("Master Nicol siap. Menunggu slot rilis 19.00 WITA.")
-            return
-        pre = yt_guard.preflight("pararel", "long", master, TITLE, DESCRIPTION, token=token)
+            print("Master Nicol belum siap.")
+            return False
+        pre = yt_guard.preflight("pararel", kind, master, title, description, token=token)
         if not pre.ok:
-            print("Upload Nicol ditunda oleh pemeriksaan Pararel:", ", ".join(pre.reasons))
-            return
-        item = upload(token, master, {"title": TITLE, "description": DESCRIPTION + "\n\n" + MARKER,
+            print("Upload Nicol ditunda:", ", ".join(pre.reasons))
+            return False
+        item = upload(token, master, {"title": title, "description": description + "\n\n" + marker,
                                       "tags": ["Komplek Diamond", "Nicol", "Kartun Indonesia"]}, "private")
         owned_by_workflow = True
-    records = call(session, "GET", f"{YOUTUBE}/videos",
-                   params={"id": item, "part": "snippet,status"}).json()["items"]
-    if len(records) != 1 or records[0]["snippet"]["channelId"] != PARAREL_CHANNEL:
-        raise SystemExit("ID video tidak terverifikasi sebagai milik Pararel Story.")
-    status = records[0]["status"]
+        if episode == EPISODE_TWO:
+            print(f"Draf Nicol diunggah privat: https://youtu.be/{item}")
+            return False
+    row = video_record(session, item)
+    status = row["status"]
     if status["privacyStatus"] != "public":
-        if not owned_by_workflow or MARKER not in records[0]["snippet"].get("description", ""):
-            raise SystemExit("Sudah ada draf Nicol Eps. 2 di Studio. Cocokkan draf sebelum rilis.")
-        if datetime.now(WITA).hour < NICOL_RELEASE_HOUR:
-            print("Draf Nicol akan dirilis mulai 19.00 WITA.")
-            return
+        if not owned_by_workflow or marker not in row["snippet"].get("description", ""):
+            raise SystemExit("Penanda draf Nicol tidak cocok.")
+        if status.get("publishAt"):
+            print(f"Nicol sudah dijadwalkan {status['publishAt']}: https://youtu.be/{item}")
+            return False
+        for _ in range(12 if prepare else 0):
+            if status.get("uploadStatus") != "uploaded":
+                break
+            import time
+            time.sleep(10)
+            status = video_record(session, item)["status"]
         if status.get("uploadStatus") == "uploaded":
-            print("YouTube masih memproses video. Jadwal berikutnya akan melanjutkan draf yang sama.")
-            return
+            print("YouTube masih memproses draf Nicol. Workflow akan melanjutkan draf yang sama.")
+            return False
         if status.get("uploadStatus") != "processed":
             raise SystemExit(f"YouTube tidak bisa memproses draf {item}: {status.get('uploadStatus')}")
-        pre = yt_guard.preflight("pararel", "long", None, TITLE, DESCRIPTION, check_video=False)
+        pre = pre or yt_guard.preflight("pararel", kind, None, title, description, check_video=False)
         if not pre.ok:
-            print("Rilis Nicol ditunda oleh pemeriksaan Pararel:", ", ".join(pre.reasons))
-            return
-        # Add the private draft first, so a playlist error leaves it safe to retry.
+            print("Rilis Nicol ditunda:", ", ".join(pre.reasons))
+            return False
         ensure_playlist_item(session, playlist, item)
+        desired = {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": True, "embeddable": True}
+        if episode == EPISODE_TWO and now < target:
+            desired.update(privacyStatus="private", publishAt=target.isoformat())
         result = call(session, "PUT", f"{YOUTUBE}/videos", params={"part": "status"},
-                      json={"id": item, "status": {"privacyStatus": "public",
-                                                   "selfDeclaredMadeForKids": False,
-                                                   "containsSyntheticMedia": True,
-                                                   "embeddable": True}}).json()
-        if result.get("status", {}).get("privacyStatus") != "public":
+                      json={"id": item, "status": desired}).json()["status"]
+        if "publishAt" in desired:
+            actual = datetime.fromisoformat(result["publishAt"].replace("Z", "+00:00"))
+            if actual != target or result["privacyStatus"] != "private":
+                raise SystemExit("Jadwal tayang Nicol belum dikonfirmasi YouTube.")
+            print(f"Nicol dijadwalkan 18.00 WITA: https://youtu.be/{item}")
+            return False
+        if result["privacyStatus"] != "public":
             raise SystemExit("YouTube belum mengonfirmasi visibilitas publik.")
-        if not yt_guard.record(pre, item, f"https://www.youtube.com/watch?v={item}"):
-            print("Rilis Nicol terkonfirmasi, tetapi catatan kuota GitHub belum tersimpan.")
+        yt_guard.record(pre, item, f"https://youtu.be/{item}")
     else:
         ensure_playlist_item(session, playlist, item)
-    line = f"Nicol Eps. 2 publik di Pararel Story: https://www.youtube.com/watch?v={item}"
+    line = f"{title} publik di Pararel Story: https://youtu.be/{item}"
     print(line)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(summary).open("a", encoding="utf-8") as stream:
             stream.write(line + "\n")
+    return True
+
+
+def video_record(session, video):
+    records = call(session, "GET", f"{YOUTUBE}/videos",
+                   params={"id": video, "part": "snippet,status"}).json()["items"]
+    if len(records) != 1 or records[0]["snippet"]["channelId"] != PARAREL_CHANNEL:
+        raise SystemExit("ID video tidak terverifikasi sebagai milik Pararel Story.")
+    return records[0]
+
+
+def prepare_episode_one(master):
+    drive, _ = session_for("LOKI_GDRIVE")
+    with call(drive, "GET", f"{DRIVE}/files/{EPISODE_ONE_DRIVE}",
+              params={"alt": "media", "supportsAllDrives": "true"},
+              stream=True, timeout=120) as response, master.open("wb") as output:
+        for chunk in response.iter_content(chunk_size=1024 * 1024):
+            output.write(chunk)
+    subprocess.run(["ffprobe", "-v", "error", str(master)], check=True)
 
 
 def main():
+    from tempfile import TemporaryDirectory
+
     cli = argparse.ArgumentParser()
     cli.add_argument("--playlist-only", action="store_true")
+    cli.add_argument("--episode-one", action="store_true")
     args = cli.parse_args()
     youtube, token = session_for("PARAREL_YT")
     if args.playlist_only:
@@ -224,8 +289,28 @@ def main():
         channel_guard(token, PARAREL_CHANNEL)
         playlist = ensure_playlist(youtube)
         print(f"Playlist Kisah Nicol: https://www.youtube.com/playlist?list={playlist}")
+    elif args.episode_one:
+        with TemporaryDirectory() as directory:
+            master = Path(directory) / "nd01.mp4"
+            if publish(youtube, token, master, EPISODE_ONE, prepare=prepare_episode_one):
+                def prepare_short(short):
+                    if not master.is_file():
+                        prepare_episode_one(master)
+                    subprocess.run([
+                        "ffmpeg", "-v", "error", "-ss", "15", "-i", str(master), "-t", "30",
+                        "-filter_complex",
+                        "[0:v]split=2[bg][fg];[bg]scale=720:1280:force_original_aspect_ratio=increase,"
+                        "crop=720:1280,boxblur=16[back];[fg]scale=720:-2[front];"
+                        "[back][front]overlay=0:(H-h)/2",
+                        "-map", "0:a:0", "-c:v", "libx264", "-preset", "fast", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-movflags", "+faststart", str(short)
+                    ], check=True)
+
+                publish(youtube, token, Path(directory) / "nd01-short.mp4", EPISODE_ONE_SHORT,
+                        prepare=prepare_short, prerequisite=EPISODE_ONE)
     else:
-        publish(youtube, token, Path("home-state/Komplek-Diamond-Eps-02.mp4"))
+        publish(youtube, token, Path("home-state/Komplek-Diamond-Eps-02.mp4"),
+                EPISODE_TWO, prerequisite=EPISODE_ONE)
 
 
 if __name__ == "__main__":
