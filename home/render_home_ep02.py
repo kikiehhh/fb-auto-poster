@@ -14,40 +14,22 @@ import drama_satpam as qa
 import drama_v3_tts as speech
 import drama_yt as video
 
-ACTORS = {
-    'Nicol': ('nicol', 'Algieba', 'Cowok Jakarta umur 30, suara berat agak serak, santai, humor kering.'),
-    'Sarah': ('sarah', 'Despina', 'Perempuan Indonesia umur 27, lembut dan tegas, nada hangat.'),
-    'Udin': ('udin', 'Alnilam', 'Cowok Indonesia, polos dan antusias. Bicaranya natural, komedi dengan nada serius.'),
-    'Pak Burhan': ('burhan', 'Schedar', 'Bapak satpam umur 55, suara berat, ramah dan agak mengantuk.'),
-    'Om Dedi': ('dedi', 'Enceladus', 'Om Indonesia umur 40, humoris dan bijak, santai.'),
-    'Petugas': ('petugas', 'Charon', 'Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari.'),
-}
-CLEARED = ('hair2', 'chubby', 'belly', 'graphic', 'head_wear', 'blush', 'shoe2', 'headset', 'headset_led')
-LOOKS = {
-    'nicol': dict(name='Nicol', skin=(176,120,82), face='wide', head_wear='shiny', beard=None,
-                  stache='thin', rest_mouth='flat', brow_w=1.9, brow_c=(30,24,22), stern=1,
-                  top='kaos', graphic='pad', top_c=(30,30,36), top_c2=(70,230,170),
-                  sleeve='short', lower='pants', low_c=(56,66,58), shoe=(30,30,34),
-                  shoe2=(70,230,170), tattoo=(22,120,136), height=1.03, width=1.15),
-    'sarah': dict(name='Sarah', skin=(222,170,128), face='oval', head_wear='hijab', hijab_style='pashmina',
-                  hijab=(120,70,160), hijab2=(236,222,246), pin=(250,230,120), top='gamis',
-                  top_c=(236,236,240), top_c2=(170,130,200), sleeve='long', lower='dress',
-                  low_c=(236,236,240), low_c2=(210,206,222), shoe=(120,80,110), blush=True,
-                  height=0.93, width=0.97),
-    'burhan': dict(name='Pak Burhan', skin=(182,126,86), hair=(120,118,114), face='wide',
-                   head_wear='cap', cap=(30,56,110), top='kemeja', top_c=(120,170,214),
-                   top_c2=(90,140,190), badge=(240,202,92), sleeve='short', lower='pants',
-                   low_c=(30,50,96), shoe=(24,24,28), stache='thick', belly=True,
-                   height=0.98, width=1.12),
-    'dedi': dict(name='Om Dedi', skin=(196,140,98), hair=(30,26,24), face='wide',
-                 head_wear='bald', beard='goatee', top='kemeja', top_c=(30,150,150),
-                 top_c2=(250,210,70), sleeve='short', lower='pants', low_c=(210,200,170),
-                 shoe=(80,60,50), glasses=True, glasses_c=(30,30,34), belly=True,
-                 height=1.0, width=1.15),
-    'petugas': dict(name='Petugas', skin=(176,125,86), head_wear='cap', cap=(58,65,78),
-                    top='kemeja', top_c=(171,181,189), top_c2=(105,129,157),
-                    lower='pants', low_c=(63,68,80), shoe=(35,37,41)),
-}
+def shared_actors():
+    roster = Path(rig.__file__).resolve().parent / "drama_auto" / "roster.json"
+    actors = {}
+    for entry in json.loads(roster.read_text(encoding="utf-8"))["cast"]:
+        actor = entry["id"]
+        if actor not in rig.CAST:
+            raise ValueError(f"Shared cast is missing the rig for {actor!r}.")
+        profile = (actor, entry["voice"], entry["voice_style"])
+        for label in (actor, entry["name"]):
+            actors[label.strip().casefold()] = profile
+    return actors
+
+
+ACTORS = shared_actors()
+
+
 STAGING = [
     ('ruang_tamu', 'PAGI DI RUMAH NICOL', ('sarah','nicol','udin')),
     ('polres_skck', 'LOKET PELAYANAN SKCK', ('petugas','nicol','udin')),
@@ -60,7 +42,7 @@ STAGING = [
 
 def dialogue(scene):
     for cue in scene['dialogue']:
-        actor, voice, style = ACTORS[cue['character']]
+        actor, voice, style = ACTORS[cue['character'].strip().casefold()]
         yield cue, actor, voice, style
 
 
@@ -87,6 +69,15 @@ def render_plan(manifest, preview):
     for index, section in enumerate(manifest['scenes']):
         place, title, cast = STAGING[index]
         cues = list(dialogue(section))
+        staging = section.get("render_staging")
+        if staging is not None:
+            place = staging["set"]
+            title = staging["caption"]
+            cast = tuple(ACTORS[label.strip().casefold()][0] for label in staging["cast"])
+        if not 1 <= len(cast) <= 3 or len(set(cast)) != len(cast):
+            raise ValueError(f"Home scene {index + 1} needs one to three distinct characters.")
+        if any(actor not in cast for _, actor, _, _ in cues):
+            raise ValueError(f"Home scene {index + 1} has dialogue from a character outside the scene cast.")
         if preview:
             if index != 5:
                 continue
@@ -163,17 +154,14 @@ def main():
         if not keys:
             print('Gemini belum dikonfigurasi pada runner Home.')
             return 2
-        for actor, voice, style in ACTORS.values():
+        for actor, voice, style in dict.fromkeys(ACTORS.values()):
             takes = [(cue['text'], cue.get('direction','Bicara natural.')) for scene in manifest['scenes']
                      for cue, cid, _, _ in dialogue(scene) if cid == actor]
             if len(speech.DEAD_KEYS) >= len(keys):
                 break
             speech.gen_lines(actor, voice, style, takes, keyvars=tuple(keys), max_per_req=3)
 
-    for actor, appearance in LOOKS.items():
-        base = {key:value for key,value in rig.CAST['udin'].items() if key not in CLEARED}
-        rig.CAST[actor] = dict(base, **appearance)
-    for _, (actor, voice, _) in ACTORS.items():
+    for actor, voice, _ in dict.fromkeys(ACTORS.values()):
         rig.CAST[actor]['voice'] = voice
 
     plan = render_plan(manifest,args.preview)
