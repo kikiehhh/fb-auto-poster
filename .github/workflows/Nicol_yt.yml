@@ -1,4 +1,4 @@
-name: Home Komplek Diamond
+name: Kisah Nicol (Pararel Story)
 
 on:
   schedule:
@@ -117,10 +117,10 @@ jobs:
           LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
           HOME_STATE_FOLDER_ID: ${{ vars.HOME_STATE_FOLDER_ID }}
         run: python home/fetch_inputs.py --save
-      - name: Publish verified master to Home
+      - name: Publish Nicol to Pararel Story
         env:
           PYTHONPATH: renderer
-          HOME_YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          HOME_YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          HOME_YT_REFRESH_TOKEN: ${{ secrets.HOME_YT_REFRESH_TOKEN || secrets.YT_KIDS_REFRESH_TOKEN }}
+          PARAREL_YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          PARAREL_YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          PARAREL_YT_REFRESH_TOKEN: ${{ secrets.YT_HORROR_REFRESH_TOKEN }}
         run: python home/release.py
