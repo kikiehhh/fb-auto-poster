@@ -403,8 +403,8 @@
       "catchphrases": [
         "Bicara santai agak berwibawa/sangar di luar, tapi punya suara hati (monolog batin) yang heboh, panik, dan kocak di dalam."
       ],
-      "voice": "Zephyr",
-      "voice_style": "Kamu Nicol, Mantan preman tobat, tukang ojek baru di komplek; bicara natural seperti orang Indonesia asli.",
+      "voice": "Algieba",
+      "voice_style": "Cowok Jakarta umur 30, suara berat agak serak, santai, humor kering.",
       "props": [],
       "look_override": true
     },
@@ -418,8 +418,8 @@
       "catchphrases": [
         "Halo, aku Sarah!"
       ],
-      "voice": "Aoede",
-      "voice_style": "Kamu Sarah, Istri Nicol; bicara natural seperti orang Indonesia asli.",
+      "voice": "Despina",
+      "voice_style": "Perempuan Indonesia umur 27, lembut dan tegas, nada hangat.",
       "props": [],
       "look_override": true
     },
@@ -506,6 +506,39 @@
       ],
       "voice": "Despina",
       "voice_style": "Kamu nenek Jawa Indonesia umur tujuh puluh tahun penjual jamu; suara perempuan tua yang serak, tegas, blak-blakan, cepat naik nada kalau kesal tapi hangat kalau bicara ke cucu. Bicara natural seperti nenek Indonesia asli.",
+      "props": []
+    },
+    {
+      "id": "burhan",
+      "name": "Pak Burhan",
+      "tier": "backup",
+      "role": "Satpam Komplek Diamond",
+      "bio": "Bapak satpam umur 55, suara berat, ramah dan agak mengantuk.",
+      "voice": "Schedar",
+      "voice_style": "Bapak satpam umur 55, suara berat, ramah dan agak mengantuk.",
+      "catchphrases": [],
+      "props": []
+    },
+    {
+      "id": "dedi",
+      "name": "Om Dedi",
+      "tier": "backup",
+      "role": "Om Nicol",
+      "bio": "Om Indonesia umur 40, humoris dan bijak, santai.",
+      "voice": "Enceladus",
+      "voice_style": "Om Indonesia umur 40, humoris dan bijak, santai.",
+      "catchphrases": [],
+      "props": []
+    },
+    {
+      "id": "petugas",
+      "name": "Petugas",
+      "tier": "backup",
+      "role": "Petugas loket SKCK",
+      "bio": "Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari.",
+      "voice": "Charon",
+      "voice_style": "Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari.",
+      "catchphrases": [],
       "props": []
     }
   ]

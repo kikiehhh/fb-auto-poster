@@ -557,6 +557,18 @@
    "fears": "cucunya sakit dan sinyal TV hilang",
    "personality": "nenek blak-blakan bertangan baja, jual jamu, suka sinetron, sok gaul dengan kata salah pakai, lembut hanya ke cucu",
    "lives_at": "rumah_mbah_sastro"
+  },
+  "burhan": {
+   "memory": [],
+   "personality": "Bapak satpam umur 55, suara berat, ramah dan agak mengantuk."
+  },
+  "dedi": {
+   "memory": [],
+   "personality": "Om Indonesia umur 40, humoris dan bijak, santai."
+  },
+  "petugas": {
+   "memory": [],
+   "personality": "Petugas loket Indonesia, profesional dan tenang. Dialog sehari-hari."
   }
  },
  "relations": {

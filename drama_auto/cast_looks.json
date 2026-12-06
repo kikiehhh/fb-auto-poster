@@ -2,12 +2,293 @@
   "_help": "Override tampilan tokoh (dibaca drama_rig._apply_cast_looks). Warna [R,G,B].",
   "looks": {
     "nicol": {
-      "base": "bayu",
-      "name": "Nicol"
+      "base": "udin",
+      "hair2": null,
+      "chubby": null,
+      "belly": null,
+      "graphic": "pad",
+      "head_wear": "shiny",
+      "blush": null,
+      "shoe2": [
+        70,
+        230,
+        170
+      ],
+      "headset": null,
+      "headset_led": null,
+      "name": "Nicol",
+      "skin": [
+        176,
+        120,
+        82
+      ],
+      "face": "wide",
+      "beard": null,
+      "stache": "thin",
+      "rest_mouth": "flat",
+      "brow_w": 1.9,
+      "brow_c": [
+        30,
+        24,
+        22
+      ],
+      "stern": 1,
+      "top": "kaos",
+      "top_c": [
+        30,
+        30,
+        36
+      ],
+      "top_c2": [
+        70,
+        230,
+        170
+      ],
+      "sleeve": "short",
+      "lower": "pants",
+      "low_c": [
+        56,
+        66,
+        58
+      ],
+      "shoe": [
+        30,
+        30,
+        34
+      ],
+      "tattoo": [
+        22,
+        120,
+        136
+      ],
+      "height": 1.03,
+      "width": 1.15
     },
     "sarah": {
-      "base": "bayu",
-      "name": "Sarah"
+      "base": "udin",
+      "hair2": null,
+      "chubby": null,
+      "belly": null,
+      "graphic": null,
+      "head_wear": "hijab",
+      "blush": true,
+      "shoe2": null,
+      "headset": null,
+      "headset_led": null,
+      "name": "Sarah",
+      "skin": [
+        222,
+        170,
+        128
+      ],
+      "face": "oval",
+      "hijab_style": "pashmina",
+      "hijab": [
+        120,
+        70,
+        160
+      ],
+      "hijab2": [
+        236,
+        222,
+        246
+      ],
+      "pin": [
+        250,
+        230,
+        120
+      ],
+      "top": "gamis",
+      "top_c": [
+        236,
+        236,
+        240
+      ],
+      "top_c2": [
+        170,
+        130,
+        200
+      ],
+      "sleeve": "long",
+      "lower": "dress",
+      "low_c": [
+        236,
+        236,
+        240
+      ],
+      "low_c2": [
+        210,
+        206,
+        222
+      ],
+      "shoe": [
+        120,
+        80,
+        110
+      ],
+      "height": 0.93,
+      "width": 0.97
+    },
+    "burhan": {
+      "base": "udin",
+      "hair2": null,
+      "chubby": null,
+      "belly": true,
+      "graphic": null,
+      "head_wear": "cap",
+      "blush": null,
+      "shoe2": null,
+      "headset": null,
+      "headset_led": null,
+      "name": "Pak Burhan",
+      "skin": [
+        182,
+        126,
+        86
+      ],
+      "hair": [
+        120,
+        118,
+        114
+      ],
+      "face": "wide",
+      "cap": [
+        30,
+        56,
+        110
+      ],
+      "top": "kemeja",
+      "top_c": [
+        120,
+        170,
+        214
+      ],
+      "top_c2": [
+        90,
+        140,
+        190
+      ],
+      "badge": [
+        240,
+        202,
+        92
+      ],
+      "sleeve": "short",
+      "lower": "pants",
+      "low_c": [
+        30,
+        50,
+        96
+      ],
+      "shoe": [
+        24,
+        24,
+        28
+      ],
+      "stache": "thick",
+      "height": 0.98,
+      "width": 1.12
+    },
+    "dedi": {
+      "base": "udin",
+      "hair2": null,
+      "chubby": null,
+      "belly": true,
+      "graphic": null,
+      "head_wear": "bald",
+      "blush": null,
+      "shoe2": null,
+      "headset": null,
+      "headset_led": null,
+      "name": "Om Dedi",
+      "skin": [
+        196,
+        140,
+        98
+      ],
+      "hair": [
+        30,
+        26,
+        24
+      ],
+      "face": "wide",
+      "beard": "goatee",
+      "top": "kemeja",
+      "top_c": [
+        30,
+        150,
+        150
+      ],
+      "top_c2": [
+        250,
+        210,
+        70
+      ],
+      "sleeve": "short",
+      "lower": "pants",
+      "low_c": [
+        210,
+        200,
+        170
+      ],
+      "shoe": [
+        80,
+        60,
+        50
+      ],
+      "glasses": true,
+      "glasses_c": [
+        30,
+        30,
+        34
+      ],
+      "height": 1,
+      "width": 1.15
+    },
+    "petugas": {
+      "base": "udin",
+      "hair2": null,
+      "chubby": null,
+      "belly": null,
+      "graphic": null,
+      "head_wear": "cap",
+      "blush": null,
+      "shoe2": null,
+      "headset": null,
+      "headset_led": null,
+      "name": "Petugas",
+      "skin": [
+        176,
+        125,
+        86
+      ],
+      "cap": [
+        58,
+        65,
+        78
+      ],
+      "top": "kemeja",
+      "top_c": [
+        171,
+        181,
+        189
+      ],
+      "top_c2": [
+        105,
+        129,
+        157
+      ],
+      "lower": "pants",
+      "low_c": [
+        63,
+        68,
+        80
+      ],
+      "shoe": [
+        35,
+        37,
+        41
+      ]
     }
   }
 }
