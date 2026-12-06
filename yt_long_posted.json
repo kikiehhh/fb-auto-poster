@@ -375,6 +375,27 @@
       "duration_sec": 800.224,
       "privacy": "public",
       "music": "ambient-spaced-out.mp3"
+    },
+    {
+      "timestamp": "2026-12-07T02:30:07+08:00",
+      "date_wita": "2026-12-07",
+      "theme": "mystery",
+      "topic_id": "7-danau-paling-misterius",
+      "fact_ids": [
+        "baikal",
+        "nyos",
+        "titicaca",
+        "mono-lake",
+        "danau-asam-atau-warna",
+        "loch-ness-jujur",
+        "pitaeng-atau-danau-bawah-tanah"
+      ],
+      "title": "Danau-danau dengan cerita yang belum selesai",
+      "video_id": "5QdXEJ4qUbw",
+      "url": "https://www.youtube.com/watch?v=5QdXEJ4qUbw",
+      "duration_sec": 814.467,
+      "privacy": "public",
+      "music": "island-mystery.mp3"
     }
   ]
 }
