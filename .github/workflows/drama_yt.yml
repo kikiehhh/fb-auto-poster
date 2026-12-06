@@ -5,6 +5,8 @@ name: Kos Bu Darmi (Pararel Story drama)
 # Kode & data selalu diambil dari branch drama-yt (salinan file ini di main hanya untuk jadwal).
 on:
   schedule:
+    - cron: "0 5 * * *"    # 13.00 WITA: stage the 18.00 episode privately
+    - cron: "0 17 * * *"   # 01.00 WITA: stage the 06.00 episode privately
     # Simple one-value crons only. A list-of-ranges like "20 22-23,0-1,10-14 * * *"
     # can make GitHub drop EVERY schedule in this workflow. Redundant kick:
     # .github/workflows/drama_schedule.yml (born on main) dispatches this file.
