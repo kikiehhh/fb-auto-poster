@@ -64,7 +64,7 @@ def first_successful_publish(ready: list[str], attempt) -> str | None:
         result = attempt(ep)
         if result == "awaiting_drive":
             return None
-        if result == "uploaded":
+        if result in ("uploaded", "scheduled"):
             return ep
         print(f"{ep} was not uploaded (duplicate title or already on the channel); trying next ready episode.")
     if last:
@@ -156,7 +156,7 @@ def archive_review_package(ep, cfg, video, meta):
         return f"Drive review archive failed ({type(exc).__name__})"
 
 
-def attempt_upload(ep, assets, w, publish_main=None) -> str:
+def attempt_upload(ep, assets, w, publish_main=None, *, publish_at=None) -> str:
     """Download the queue asset and call drama_publish. Return 'uploaded' or 'skipped'."""
     import drama_publish
     if publish_main is None:
@@ -195,6 +195,8 @@ def attempt_upload(ep, assets, w, publish_main=None) -> str:
         print(f"{ep}: {archive_issue}; holding public release.")
         return "awaiting_drive"
     args = ["--video", str(video), "--meta", str(meta)]
+    if publish_at:
+        args += ["--publish-at", publish_at.isoformat()]
     if (w / f"{ep}_thumb.png").exists():
         args += ["--thumb", str(w / f"{ep}_thumb.png")]
     pub_path = A / "published.json"
@@ -207,6 +209,8 @@ def attempt_upload(ep, assets, w, publish_main=None) -> str:
     if ep in after - before:
         _mark_episode_log(pub)
         return "uploaded"
+    if any(v["episode_id"] == ep for v in pub.get("scheduled", [])):
+        return "scheduled"
     skipped = getattr(drama_publish, "SKIPPED_DUPLICATE", 10)
     if rc in (0, skipped):
         return "skipped"
@@ -234,6 +238,8 @@ def publish_short(cfg, pub, want, ev, today, w) -> int:
     n_short = sum(1 for v in pub["videos"] if str(v.get("episode_id", "")).startswith("short_")
                   and v.get("published_wita", "").startswith(today))
     explicit = want == "short" or want.startswith("short_")
+    if n_short >= int(cfg.get("shorts_per_day", 2)):
+        return 0
     if _slot_gated(ev) and not explicit:
         now = datetime.now(WITA)
         sl = tuple(int(x) for x in str(cfg.get("short_slot_wita", "18:00")).split(":"))
@@ -373,6 +379,12 @@ def main() -> int:
         asset = os.environ.get("REPLACE_ASSET", "").strip() or f"{repl}_fixed.mp4"
         return replace_live(cfg, pub, repl, asset, ev)
     import drama_publish
+    count_before = len(pub["videos"])
+    pub = drama_publish.reconcile_scheduled(pub)
+    if len(pub["videos"]) > count_before:
+        _mark_episode_log(pub)
+    n_today = sum(1 for row in pub["videos"] if row.get("published_wita", "").startswith(today)
+                  and not row["episode_id"].startswith("short_"))
     w = ROOT / "drama_out" / "publish"
     w.mkdir(parents=True, exist_ok=True)
 
@@ -404,17 +416,23 @@ def main() -> int:
     if after_production and not explicit_ep and n_today >= int(cfg.get("episodes_per_day", 2)):
         print("Daily episode limit reached. Ready episodes remain queued.")
         return rc_short
-    if _slot_gated(ev) and not explicit_ep and not after_production:
-        # Slot-aware catch-up: GitHub cron is often late or dropped, so the workflow also fires hourly.
-        # Also applies when drama_schedule.yml dispatches us with GATED=true.
-        # Publish only if a configured slot (WITA) has already passed and has no episode yet.
+    publish_at = None
+    if _slot_gated(ev) and not explicit_ep:
         now = datetime.now(WITA)
-        slots = cfg.get("publish_slots_wita") or ["06:00", "19:00"]
-        due = sum(1 for sl in slots if (now.hour, now.minute) >= tuple(int(x) for x in sl.split(":")))
-        due = min(due, int(cfg.get("episodes_per_day", 2)))
-        if n_today >= due:
-            print(f"{n_today} episode(s) published today, {due} slot(s) due -> nothing to do.")
+        times = cfg.get("publish_slots_wita") or ["06:00", "18:00"]
+        limit = min(len(times), int(cfg.get("episodes_per_day", 2)))
+        slots = []
+        for offset in (0, 1):
+            day = now + timedelta(days=offset)
+            for slot in times[:limit]:
+                hour, minute = map(int, slot.split(":"))
+                slots.append(day.replace(hour=hour, minute=minute, second=0, microsecond=0))
+        next_slot = slots[min(n_today, limit)]
+        if pub.get("scheduled") or now < next_slot - timedelta(hours=5):
+            print(f"Bayu: menunggu jendela unggah untuk {next_slot.isoformat()}.")
             return rc_short
+        if next_slot > now:
+            publish_at = next_slot
     assets = {a["name"] for a in json.loads(gh("release", "view", QUEUE_TAG, "--json", "assets") or "{}").get("assets", [])}
     ep = os.environ.get("EPISODE", "").strip()
     if ep.startswith("short"):
@@ -439,7 +457,7 @@ def main() -> int:
             except Exception as e:  # noqa
                 print("alert failed:", type(e).__name__)
         return 0
-    first_successful_publish(ready, lambda e: attempt_upload(e, assets, w))
+    first_successful_publish(ready, lambda e: attempt_upload(e, assets, w, publish_at=publish_at))
     return 0
 
 
