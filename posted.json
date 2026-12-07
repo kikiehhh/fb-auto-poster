@@ -1932,5 +1932,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 201906,
+    "clip_ids": [
+      201906,
+      330026,
+      344025,
+      4054,
+      152923,
+      253879,
+      305391,
+      362437,
+      201906,
+      330026,
+      344025,
+      4054,
+      152923
+    ],
+    "n_clips": 13,
+    "theme": "tubuh",
+    "query": "human brain,brain scan,thinking person,neurons,mri brain,human brain,human brain,human brain",
+    "fact_id": "tubuh-otak-energi",
+    "hook": "Angkanya bikin merinding: Otak hanya sekitar dua persen dari berat tubuh….",
+    "hook_style": "number",
+    "comment_prompt": "Menurutmu fakta ini wajar, atau justru aneh? Komen di bawah!",
+    "voice": "gemini:Charon",
+    "music": "slice-of-life.mp3",
+    "vo_duration": 55.79,
+    "timestamp": "2026-12-07T17:57:48+08:00",
+    "caption": "Angkanya bikin merinding: Otak hanya sekitar dua persen dari berat tubuh….\n\nFollow, like, dan komen. Menurutmu fakta ini wajar, atau justru aneh? Komen di bawah!\n\n#RahasiaDunia #TubuhManusia #Sains #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AE98PKwMwh3KaSNLW3dxfyU\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AE98PKwMwh3KaSNLW3dxfyU\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "6PrNeHATLQ8",
+      "url": "https://www.youtube.com/shorts/6PrNeHATLQ8",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7716499002392758278",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
