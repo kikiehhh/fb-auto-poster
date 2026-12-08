@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-fitoplankton",
-      "style": "question",
-      "spoken": "Tahukah kamu kalau separuh oksigen yang kita hirup ternyata berasal dari laut?",
-      "screen": "SEPARUH OKSIGEN\nBERASAL DARI LAUT?",
-      "source": "llm",
-      "at": "2026-11-28T09:11:40+00:00"
-    },
-    {
       "id": "sains-atom-kosong",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu, atom yang menyusun tubuhmu… sebagian besar adalah ruang kosong.",
@@ -191,6 +183,14 @@
       "screen": "Ilmuwan sampai bingung\nbayi lahir dengan lebih\nbanyak tulang lalu sebagian menyatu saat ia tumbuh",
       "source": "fallback",
       "at": "2026-12-08T00:46:53+00:00"
+    },
+    {
+      "id": "ocean-ventilasi-hidrotermal",
+      "style": "question",
+      "spoken": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari?",
+      "screen": "MAKHLUK HIDUP\nTANPA MATAHARI?",
+      "source": "llm",
+      "at": "2026-12-08T11:53:00+00:00"
     }
   ]
 }

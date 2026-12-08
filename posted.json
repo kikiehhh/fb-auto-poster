@@ -2050,5 +2050,66 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 130156,
+    "clip_ids": [
+      130156,
+      13823,
+      1372,
+      4053,
+      3957,
+      3959,
+      130156,
+      13823,
+      1372,
+      4053,
+      3957,
+      3959,
+      130156,
+      13823,
+      1372,
+      4053
+    ],
+    "n_clips": 16,
+    "theme": "ocean",
+    "query": "hydrothermal vent,deep sea vent,tube worms,deep sea chimney,mineral vent,deep sea life,hydrothermal vent,hydrothermal vent",
+    "fact_id": "ocean-ventilasi-hidrotermal",
+    "hook": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari?",
+    "hook_style": "question",
+    "comment_prompt": "Menurutmu di planet lain ada kehidupan juga nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "aquatic-city-vanished.mp3",
+    "vo_duration": 57.66,
+    "timestamp": "2026-12-08T20:00:55+08:00",
+    "caption": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari?\n\nFollow, like, dan komen. Menurutmu di planet lain ada kehidupan juga nggak? Tulis di komentar!\n\n#RahasiaDunia #Laut #Ocean #Hewan\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ASLnhFTI8pvdOeasDzRzhiW\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ASLnhFTI8pvdOeasDzRzhiW\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "i3MmNpMyLGY",
+      "url": "https://www.youtube.com/shorts/i3MmNpMyLGY",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7716902254594525202",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
