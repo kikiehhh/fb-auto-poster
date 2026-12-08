@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-kuda-laut-ayah",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu, pada kuda laut… justru pejantan yang mengandung dan merawat telur.",
-      "screen": "Kamu pasti nggak tahu\npada kuda laut justru\npejantan yang mengandung dan merawat telur",
-      "source": "fallback",
-      "at": "2026-11-28T08:46:34+00:00"
-    },
-    {
       "id": "ocean-fitoplankton",
       "style": "question",
       "spoken": "Tahukah kamu kalau separuh oksigen yang kita hirup ternyata berasal dari laut?",
@@ -191,6 +183,14 @@
       "screen": "Otak dua persen\ndari berat tubuh",
       "source": "fallback",
       "at": "2026-12-07T09:52:02+00:00"
+    },
+    {
+      "id": "tubuh-tulang-bayi",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan sampai bingung soal ini: bayi lahir dengan lebih banyak tulang… lalu sebagian menyatu saat ia tumbuh.",
+      "screen": "Ilmuwan sampai bingung\nbayi lahir dengan lebih\nbanyak tulang lalu sebagian menyatu saat ia tumbuh",
+      "source": "fallback",
+      "at": "2026-12-08T00:46:53+00:00"
     }
   ]
 }
