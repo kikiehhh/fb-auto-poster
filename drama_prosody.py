@@ -78,7 +78,7 @@ def prosody(x, sr=24000):
 ST_STD_FAIL = 1.1        # semitones: flatter than this = monotone
 ST_RANGE_FAIL = 3.0      # p8..p92 pitch range in semitones
 DB_STD_FAIL = 3.0        # loudness movement over voiced frames
-EXPRESSIVE = {"angry", "shock", "happy", "scared", "smug"}
+EXPRESSIVE = {"angry", "shock", "happy", "scared", "smug", "strain"}
 
 
 def robot_score(m, emo="normal"):

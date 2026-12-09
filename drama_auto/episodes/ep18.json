@@ -1,0 +1,821 @@
+{
+  "title": "ANGKOT MUNDUR, MUSIK MENTOK",
+  "yt_title": "Angkotnya Kelewatan Terus Mundur, Musiknya Bikin Budek",
+  "thumb_text": "KECILIN, MAS! BUKAN GEDEIN!",
+  "description": "Angkot Goyang kelewatan, lalu mundur lebih cepat dari majunya. Mas Suzuki punya lagu funkot baru, volumenya mentok, dan semua penumpang salah dengar. Bang Nicol turun di polres... lalu malam tiba di gedung lama Rumah Sakit Harapan Kota.",
+  "tags": [
+    "bayu vlog",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "funkot",
+    "angkot",
+    "salah dengar"
+  ],
+  "end_question": "KAMU BERANI MASUK RUMAH SAKIT LAMA MALAM-MALAM?",
+  "recap": "KENALAN SAMA BANG NICOL",
+  "summary": "Angkot Suzuki mundur menjemput Bayu, Udin, Iqbal dan Nicol. Di dalam, Suzuki memutar funkot baru full volume sehingga semua salah dengar; Nicol turun di polres untuk SKCK dan berpesan agar mereka hati-hati. Malam hari mereka tiba di gedung lama RS Harapan Kota, Suzuki langsung kabur, dan di lobi terdengar suara seretan.",
+  "cliffhanger": "Bayangan yang lewat sambil duduk menyeret badan di lobi rumah sakit.",
+  "facts": [
+    "Suzuki selalu memutar lagu acak full volume di angkot; kali ini Funkot Kentongan Ronda.",
+    "Nicol turun di polres untuk bikin SKCK.",
+    "Suzuki meninggalkan mereka di rumah sakit karena 'ada setoran'."
+  ],
+  "memory": [
+    {
+      "who": "nicol",
+      "remembers": "Berpesan pada Bayu, Udin dan Iqbal untuk hati-hati di rumah sakit."
+    },
+    {
+      "who": "iqbal",
+      "remembers": "Merekam lagu funkot Mas Suzuki di HP."
+    },
+    {
+      "who": "suzuki",
+      "remembers": "Kelewatan menjemput lalu mundur; menurunkan Nicol di polres."
+    }
+  ],
+  "relations": [
+    {
+      "a": "nicol",
+      "b": "suzuki",
+      "note": "Nicol menahan sabar di angkot yang musiknya mentok."
+    },
+    {
+      "a": "iqbal",
+      "b": "suzuki",
+      "note": "Iqbal suka lagu baru Suzuki dan merekamnya."
+    }
+  ],
+  "events": [
+    "Angkot Suzuki mundur menjemput.",
+    "Nicol turun di polres untuk SKCK.",
+    "Tim tiba di gedung lama RS Harapan Kota."
+  ],
+  "short": {
+    "scene": 3,
+    "from_line": 1,
+    "to_line": 7,
+    "hook": "SALAH DENGAR GARA-GARA FUNKOT!"
+  },
+  "subs_after": 22,
+  "live_viewers": [
+    5
+  ],
+  "scenes": [
+    {
+      "set": "pos_perbatasan",
+      "time": "day",
+      "card": "SEDETIK KEMUDIAN...",
+      "cast": [
+        "bayu",
+        "nicol",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "MUNDUR, MAS! MUNDUR! Kami di sini!",
+          "emo": "shock",
+          "gesture": "both_out",
+          "dir": "berteriak sambil melambai heboh",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "angkot_pass",
+              "dur": 2.4,
+              "wait": true,
+              "x0": 2900,
+              "x1": 1250,
+              "y": 1040,
+              "ease": "out",
+              "sfx": "brake"
+            }
+          ],
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Angkotnya mundur lebih cepat dari majunya!",
+          "emo": "shock",
+          "gesture": "point_r",
+          "dir": "takjub",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Gue pernah ditilang polisi. Nggak sengebut ini.",
+          "emo": "shock",
+          "gesture": "cross",
+          "dir": "datar, kering",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ]
+    },
+    {
+      "set": "jalan_angkot",
+      "time": "day",
+      "card": "DI JALAN DEPAN KOMPLEK...",
+      "cast": [
+        "suzuki",
+        "bayu",
+        "nicol"
+      ],
+      "lines": [
+        {
+          "who": "suzuki",
+          "text": "Maaaaf, Cong! Remnya kalah sama bass! Naik, naik!",
+          "emo": "happy",
+          "gesture": "wave_r",
+          "dir": "energik, keras, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+          "sfx": "",
+          "enter": true,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Mas, ke Rumah Sakit Harapan Kota. Lewat polres dulu.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "santai",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Polres? Engkok ta' salah apa-apa, Cong! SIM engkok lengkap... kayaknya.",
+          "emo": "scared",
+          "gesture": "shock",
+          "dir": "panik, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Gue yang ke polres. Bikin SKCK.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "berat, pendek",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "Bâ'na mukanya kayak yang mau ditangkep, Cong, bukan yang mau bikin surat!",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "polos ngakak, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Sabar. Calon driver harus sabar. Bintang lima, Nicol. Bintang lima.",
+          "emo": "angry",
+          "gesture": "think_r",
+          "dir": "suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true,
+          "beat": "joke"
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "jalan_angkot",
+      "time": "day",
+      "mood": "fun",
+      "card": "SEMUA NAIK... UDIN SUDAH DULUAN DI POJOK",
+      "cast": [
+        "bayu",
+        "nicol",
+        "iqbal"
+      ],
+      "steps": [
+        {
+          "do": "board",
+          "who": "nicol",
+          "to": "pintu_geser",
+          "dur": 2.0
+        },
+        {
+          "do": "board",
+          "who": "iqbal",
+          "to": "pintu_geser",
+          "dur": 2.0
+        },
+        {
+          "do": "board",
+          "who": "bayu",
+          "to": "pintu_geser",
+          "dur": 2.0
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "angkot_dalam",
+      "time": "day",
+      "card": "DI DALAM ANGKOT GOYANG...",
+      "cast": [
+        "suzuki",
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "suzuki",
+          "text": "Hari ini lagu baru, Cong! Funkot Kentongan, seratus tujuh puluh delapan BPM!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, heboh, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "angkot_ride",
+              "dur": 100.0,
+              "wait": false
+            }
+          ],
+          "after": [
+            {
+              "do": "music",
+              "track": "dj_funkot_kentongan",
+              "label": "FUNKOT KENTONGAN RONDA (Full Bass Mentok)",
+              "gain": 1.15,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            }
+          ],
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "MAS! INI LAGUNYA BARU? AKU SUKA YANG BARU!",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "suzuki",
+          "text": "HAH? BÂ'NA MAU TURUN?",
+          "emo": "shock",
+          "gesture": "scratch_r",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "BUKAN TURUN! BARU! B, A, R, U!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "suzuki",
+          "text": "OH, BAYAR DULU? DUA PULUH RIBU, CONG!",
+          "emo": "happy",
+          "gesture": "akimbo",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "MAS! KECILIN DIKIT VOLUMENYA!",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suzuki",
+          "text": "SIAP, CONG! ENGKOK GEDEIN!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: kata pertama pelan memanjang, sisanya cepat nyerocos",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "shake",
+              "dur": 1.0,
+              "wait": true,
+              "sfx": "thump"
+            }
+          ],
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "KECILIN, MAS! BUKAN GEDEIN!",
+          "emo": "angry",
+          "gesture": "facepalm_r",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Kalau telingaku rusak, statistik pendengaranku turun empat puluh persen.",
+          "emo": "worried",
+          "gesture": "think_r",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Tapi lagunya enak. Aku rekam, ah.",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "berbisik ke HP, girang",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ],
+      "sit": [
+        "bayu",
+        "iqbal"
+      ],
+      "drive": [
+        "suzuki"
+      ],
+      "pos": {
+        "bayu": 380,
+        "iqbal": 960,
+        "suzuki": 1600
+      },
+      "music": ""
+    },
+    {
+      "set": "angkot_dalam",
+      "time": "day",
+      "card": "",
+      "cast": [
+        "suzuki",
+        "nicol",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "MAS! POLRES DI DEPAN! KIRI!",
+          "emo": "angry",
+          "gesture": "point_l",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "angkot_ride",
+              "dur": 100.0,
+              "wait": false
+            },
+            {
+              "do": "music",
+              "track": "dj_funkot_kentongan",
+              "label": "FUNKOT KENTONGAN RONDA (Full Bass Mentok)",
+              "gain": 1.15,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            }
+          ]
+        },
+        {
+          "who": "suzuki",
+          "text": "HAH? KIRI-KIRI-KIRI? LAGU APA ITU, CONG?",
+          "emo": "happy",
+          "gesture": "scratch_r",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: cepat di awal, kata terakhir pelan memanjang dan menekan",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "KIRI! BERHENTI! STOP!",
+          "emo": "angry",
+          "gesture": "both_out",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "BANG NICOL, UDIN BISA TIDUR DI SINI. ENAK, GOYANG-GOYANG.",
+          "emo": "happy",
+          "gesture": "clasp",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 2.2,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            }
+          ],
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Anak ini bisa tidur di tengah konser. Gue iri.",
+          "emo": "normal",
+          "gesture": "think_r",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true,
+          "beat": "joke"
+        },
+        {
+          "who": "suzuki",
+          "text": "OH, KIRI! BILANG DARI TADI, CONG!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "BERTERIAK keras karena musik angkot Mas Suzuki full volume, logat Madura: tempo naik-turun, satu kata dipanjangkan lalu tiba-tiba cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "shake",
+              "dur": 1.4,
+              "wait": true,
+              "sfx": "brake"
+            },
+            {
+              "do": "music",
+              "track": null,
+              "label": "",
+              "gain": 0.0,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            }
+          ],
+          "beat": "joke"
+        }
+      ],
+      "sit": [
+        "nicol",
+        "udin"
+      ],
+      "drive": [
+        "suzuki"
+      ],
+      "pos": {
+        "nicol": 380,
+        "udin": 960,
+        "suzuki": 1600
+      },
+      "music": ""
+    },
+    {
+      "set": "polres_skck",
+      "time": "day",
+      "card": "DEPAN POLRES KOTA...",
+      "cast": [
+        "nicol",
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "Makasih. Kuping gue masih dangdutan.",
+          "emo": "normal",
+          "gesture": "scratch_r",
+          "dir": "berat, pusing",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Semangat, Bang! Kalau SKCK-nya jadi, kabarin kami!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "tulus",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Bang, nomorku sudah aku kasih. Butuh edit pas foto latar merah, aku bisa!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "ramah, cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Kalian... hati-hati di rumah sakit. Jangan aneh-aneh.",
+          "emo": "worried",
+          "gesture": "point_r",
+          "dir": "berat, serius, khawatir",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Kenapa gue jadi khawatir sama bocah-bocah ini?",
+          "emo": "worried",
+          "gesture": "think_r",
+          "dir": "suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "jalan",
+      "time": "night",
+      "mood": "fun",
+      "card": "PERJALANAN KE RUMAH SAKIT...",
+      "cast": [],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "ANGKOT GOYANG SEMPAT NYASAR TIGA KALI...",
+          "dur": 2.4,
+          "sfx": "whoosh"
+        },
+        {
+          "do": "fx",
+          "kind": "angkot_pass",
+          "dur": 2.6,
+          "wait": true,
+          "x0": -800,
+          "x1": 2800,
+          "y": 1040,
+          "sfx": "horn"
+        },
+        {
+          "do": "caption",
+          "text": "...SAMPAI MALAM TIBA",
+          "dur": 2.4,
+          "sfx": "crickets"
+        }
+      ],
+      "lines": []
+    },
+    {
+      "set": "rumah_sakit",
+      "time": "night",
+      "card": "MALAMNYA...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "udin",
+          "text": "Bang... lampunya tinggal satu. Rumah sakitnya juga ngantuk.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Guys, kita live. Rumah Sakit Harapan Kota. Gedung lamanya sudah lima tahun ditutup.",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dir": "berbisik tegang",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 6.0,
+              "wait": false,
+              "viewers": 5,
+              "subs": 21
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak, Mas Suzuki mana?",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "panik",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "angkot_pass",
+              "dur": 2.0,
+              "wait": true,
+              "x0": 1000,
+              "x1": -900,
+              "y": 1040,
+              "sfx": "horn"
+            }
+          ]
+        },
+        {
+          "who": "udin",
+          "text": "Mas Suzuki kabur, Bang. Katanya ada setoran.",
+          "emo": "worried",
+          "gesture": "point_l",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, polos, takut",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Peluang kita pulang tanpa angkot... nol persen.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "suara bergetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tenang. Masuk lobi, live sepuluh menit, terus pulang.",
+          "emo": "worried",
+          "gesture": "explain",
+          "dir": "sok tenang, suara goyah",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "spooky",
+      "face_rest": "worried"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lobi",
+      "time": "night",
+      "mood": "spooky",
+      "card": "LOBI GEDUNG LAMA...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "music",
+          "track": "rs_horor_lorong",
+          "label": "",
+          "gain": 0.7,
+          "mode": "loop",
+          "dur": 0.0,
+          "wait": false,
+          "offset": 0.0
+        },
+        {
+          "do": "fx",
+          "kind": "flicker",
+          "dur": 1.6,
+          "wait": true,
+          "sfx": "hum"
+        },
+        {
+          "do": "fx",
+          "kind": "ghost_shadow",
+          "dur": 4.2,
+          "wait": true,
+          "ghost": "suster_ngesot",
+          "x0": 1750,
+          "x1": 300,
+          "y": 990,
+          "sfx": "creak"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "clasp",
+          "sfx": "heartbeat"
+        },
+        {
+          "do": "caption",
+          "text": "SRET... SRET...",
+          "dur": 2.4,
+          "sfx": "creak"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "shock",
+          "sfx": "gulp"
+        }
+      ],
+      "lines": [],
+      "pos": {
+        "bayu": 600,
+        "iqbal": 960,
+        "udin": 1320
+      },
+      "face_rest": "scared"
+    }
+  ],
+  "id": "ep18",
+  "status": "script",
+  "final": false,
+  "arc": {
+    "id": "arc_rs",
+    "title": "Uji Nyali Rumah Sakit Harapan Kota",
+    "index": 2,
+    "total": 5
+  },
+  "written_wita": "2026-12-09 21:00",
+  "author": "owner arc (t859u)",
+  "cold_open": true
+}

@@ -150,6 +150,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "057f459f7d7905b8dc2d": {
+   "character": "iqbal",
+   "duration": 6.97,
+   "emotion": "smug",
+   "files": [
+    "ep17/line_1772c7f6b833deed.wav"
+   ],
+   "legacy_file": "line_1772c7f6b833deed.wav",
+   "style": "bangga lalu turun malu",
+   "text": "Betul! Iqbal, delapan belas tahun, gamer. Rank Mythic. Mental... masih Warrior.",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Achird"
+  },
   "05d52068290beed78c95": {
    "character": "bayu",
    "duration": 6.42,
@@ -330,6 +345,21 @@
    ],
    "voice": "Autonoe"
   },
+  "0b281028bfa6f1de35c9": {
+   "character": "bayu",
+   "duration": 2.4,
+   "emotion": "shock",
+   "files": [
+    "ep15/line_7fc7fc9df1129338.wav"
+   ],
+   "legacy_file": "line_7fc7fc9df1129338.wav",
+   "style": "panik, berhenti mendadak",
+   "text": "Eh, eh, eh! Tunggu dulu! Livenya mati nih!",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "0b628757e179d84885fc": {
    "character": "udin",
    "duration": 1.94,
@@ -347,7 +377,7 @@
   },
   "0c131159bec3e0b422f3": {
    "character": "bayu",
-   "duration": 2,
+   "duration": 2.0,
    "emotion": "shock",
    "files": [
     "ep03/line_72ca7b9fdf5cc3fd.wav"
@@ -374,6 +404,21 @@
     "ep10#s7"
    ],
    "voice": "Fenrir"
+  },
+  "0efedee55a7924022337": {
+   "character": "kunti",
+   "duration": 2.35,
+   "emotion": "happy",
+   "files": [
+    "ep15/line_52947f643fa38db9.wav"
+   ],
+   "legacy_file": "line_52947f643fa38db9.wav",
+   "style": "lirih, tersipu, kepala bergoyang pelan",
+   "text": "Lagunya... enak juga...",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Vindemiatrix"
   },
   "0f3b5ab759633b2d6b63": {
    "character": "karto",
@@ -480,6 +525,21 @@
    ],
    "voice": "Callirrhoe"
   },
+  "1279e8c0a29742b5df3c": {
+   "character": "udin",
+   "duration": 4.5,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_09d563e3cab54d1f.wav"
+   ],
+   "legacy_file": "line_09d563e3cab54d1f.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak ngos-ngosan, suara berat",
+   "text": "BANG, UDIN NGGAK BISA LARI KENCANG! PERUT UDIN BERAT!",
+   "uses": [
+    "ep15#s3"
+   ],
+   "voice": "Alnilam"
+  },
   "12d138fbfd689a946edf": {
    "character": "bayu",
    "duration": 2.94,
@@ -525,6 +585,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "162002352861b716a9d1": {
+   "character": "iqbal",
+   "duration": 2.84,
+   "emotion": "scared",
+   "files": [
+    "ep17/line_0e40a3d39affa3ed.wav"
+   ],
+   "legacy_file": "line_0e40a3d39affa3ed.wav",
+   "style": "cepat, gugup",
+   "text": "Oke, ikut! Tapi aku jalan di tengah. Paling tengah.",
+   "uses": [
+    "ep17#s4"
+   ],
+   "voice": "Achird"
+  },
   "163501f56c798bc770b3": {
    "character": "bayu",
    "duration": 3.37,
@@ -567,6 +642,36 @@
    "text": "Sponsor langsung cair dua juta rupiah! Sewa kamar kos bulan ini lunas!",
    "uses": [
     "ep09#s7"
+   ],
+   "voice": "Fenrir"
+  },
+  "1699870d28143886e7ee": {
+   "character": "bayu",
+   "duration": 3.4,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_c1e31b86858dd0e6.wav"
+   ],
+   "legacy_file": "line_c1e31b86858dd0e6.wav",
+   "style": "berteriak sambil berlari, panik",
+   "text": "GUYS, INI BUKAN SETTINGAN! KAMI BENERAN DIKEJAR!",
+   "uses": [
+    "ep15#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "1738505bf012c5c0f7ae": {
+   "character": "bayu",
+   "duration": 3.22,
+   "emotion": "shock",
+   "files": [
+    "ep15/line_1240975052751e58.wav"
+   ],
+   "legacy_file": "line_1240975052751e58.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, ngos-ngosan, kagum",
+   "text": "Din, kamu kuat juga ya narik aku. Kamu atlet?",
+   "uses": [
+    "ep15#s8"
    ],
    "voice": "Fenrir"
   },
@@ -675,6 +780,36 @@
    ],
    "voice": "Laomedeia"
   },
+  "19b0b3cd1a64de78091c": {
+   "character": "bayu",
+   "duration": 3.68,
+   "emotion": "shock",
+   "files": [
+    "ep14/line_6ba299405a081365.wav"
+   ],
+   "legacy_file": "line_6ba299405a081365.wav",
+   "style": "tidak percaya, berbisik keras",
+   "text": "Din? Kamu tidur? Kita lagi di gedung angker!",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "1a346a3dd52e0289bde3": {
+   "character": "udin",
+   "duration": 4.31,
+   "emotion": "normal",
+   "files": [
+    "ep14/line_f0188d8f56078fd3.wav"
+   ],
+   "legacy_file": "line_f0188d8f56078fd3.wav",
+   "style": "polos, berbisik, suara berat",
+   "text": "Abang bilang jangan berisik waktu live.",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Alnilam"
+  },
   "1a565de188718b6bee25": {
    "character": "darmi",
    "duration": 6.22,
@@ -749,6 +884,36 @@
     "ep04#s5"
    ],
    "voice": "Puck"
+  },
+  "1ce277f6de3dc3f66de1": {
+   "character": "udin",
+   "duration": 3.47,
+   "emotion": "sad",
+   "files": [
+    "ep15/line_b0df1bc5f91a6e65.wav"
+   ],
+   "legacy_file": "line_b0df1bc5f91a6e65.wav",
+   "style": "lambat, baru bangun",
+   "text": "Aduh, Udin malah ngantuk dengar aturan.",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Alnilam"
+  },
+  "1d3a2a4ce151af67915e": {
+   "character": "kunti",
+   "duration": 3.52,
+   "emotion": "smug",
+   "files": [
+    "ep15/line_604d70bcc8661511.wav"
+   ],
+   "legacy_file": "line_604d70bcc8661511.wav",
+   "style": "lirih, sabar tapi seram",
+   "text": "Ya sudah... cepat ya... jangan lama-lama.",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Vindemiatrix"
   },
   "1d3f0c079e1b73ff8992": {
    "character": "bayu",
@@ -915,6 +1080,51 @@
    ],
    "voice": "Laomedeia"
   },
+  "22e3e3cdf4662d5352db": {
+   "character": "bayu",
+   "duration": 2.83,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_bb89902306999542.wav"
+   ],
+   "legacy_file": "line_bb89902306999542.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak dramatis",
+   "text": "GUYS, KALAU AKU NGGAK SELAMAT, CHANNEL INI WARISAN BUAT UDIN!",
+   "uses": [
+    "ep15#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "232e381db337056afcf6": {
+   "character": "udin",
+   "duration": 3.0,
+   "emotion": "worried",
+   "files": [
+    "ep14/line_7d6aff7c5b57b7d9.wav"
+   ],
+   "legacy_file": "line_7d6aff7c5b57b7d9.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
+   "text": "Bang, sinyalnya tinggal satu garis.",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Alnilam"
+  },
+  "235de29fd4ceddea2c84": {
+   "character": "udin",
+   "duration": 3.52,
+   "emotion": "worried",
+   "files": [
+    "ep14/line_5597f3238e25a7dc.wav"
+   ],
+   "legacy_file": "line_5597f3238e25a7dc.wav",
+   "style": "berbisik pelan",
+   "text": "Bang... live-nya masih nyala.",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Alnilam"
+  },
   "240b28fe6ddfed0a3f83": {
    "character": "darmi",
    "duration": 3.77,
@@ -1050,6 +1260,36 @@
    ],
    "voice": "Rasalgethi"
   },
+  "2a1dfdbee79615d1e43f": {
+   "character": "bayu",
+   "duration": 3.1,
+   "emotion": "happy",
+   "files": [
+    "ep15/line_37c5c8ae21cda4eb.wav"
+   ],
+   "legacy_file": "line_37c5c8ae21cda4eb.wav",
+   "style": "menyemangati sok bijak",
+   "text": "Tahan, Din. Tiga Chocolatos menunggumu di kos!",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Fenrir"
+  },
+  "2c13e67bc0aea0e9a8a7": {
+   "character": "bayu",
+   "duration": 2.5,
+   "emotion": "normal",
+   "files": [
+    "ep15/line_f6cb993d219cfb49.wav"
+   ],
+   "legacy_file": "line_f6cb993d219cfb49.wav",
+   "style": "santai, seperti di warung kopi",
+   "text": "Mbak, di sini ada wifi? Password-nya apa?",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "2c4449f075f50131dd0d": {
    "character": "bayu",
    "duration": 4.8,
@@ -1109,6 +1349,36 @@
     "ep06#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "2d0a16f2d99cb7de2277": {
+   "character": "bayu",
+   "duration": 1.56,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_c1805084afc80580.wav"
+   ],
+   "legacy_file": "line_c1805084afc80580.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak menyemangati",
+   "text": "BAYANGIN DI DEPAN ADA COKELAT, DIN!",
+   "uses": [
+    "ep15#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "2d67c2078ff18a2c7da3": {
+   "character": "udin",
+   "duration": 3.28,
+   "emotion": "scared",
+   "files": [
+    "ep14/line_4a5205930b96679f.wav"
+   ],
+   "legacy_file": "line_4a5205930b96679f.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, gemetar, suara berat pelan",
+   "text": "Bang... yang di belakang Abang... itu efek, kan?",
+   "uses": [
+    "ep14#s5"
+   ],
+   "voice": "Alnilam"
   },
   "2da6d22fcf9df1adc75f": {
    "character": "darmi",
@@ -1212,6 +1482,36 @@
    "text": "Aman, Pak, serahkan pada duta es lilin!",
    "uses": [
     "ep08#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "315645557229330cc4b9": {
+   "character": "bayu",
+   "duration": 2.02,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_dd8e100c101e9340.wav"
+   ],
+   "legacy_file": "line_dd8e100c101e9340.wav",
+   "style": "frustrasi cepat",
+   "text": "Salah, Mbak! Password-nya salah!",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "32005fda2bcb08ea391e": {
+   "character": "bayu",
+   "duration": 2.4,
+   "emotion": "shock",
+   "files": [
+    "ep15/line_e92c7f206873cdb4.wav"
+   ],
+   "legacy_file": "line_e92c7f206873cdb4.wav",
+   "style": "panik",
+   "text": "Buntu? Tadi pintunya di sini, Din!",
+   "uses": [
+    "ep15#s8"
    ],
    "voice": "Fenrir"
   },
@@ -1425,6 +1725,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "382e9ee93447019e38e0": {
+   "character": "bayu",
+   "duration": 1.48,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_bc945e50782137f0.wav"
+   ],
+   "legacy_file": "line_bc945e50782137f0.wav",
+   "style": "tegas pelit",
+   "text": "Tiga! Itu kontrak!",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Fenrir"
+  },
   "39ccce661559f76b24db": {
    "character": "bayu",
    "duration": 3.8,
@@ -1439,6 +1754,21 @@
     "ep04#s1"
    ],
    "voice": "Fenrir"
+  },
+  "3a0bec82b46a717c57f3": {
+   "character": "udin",
+   "duration": 3.63,
+   "emotion": "sad",
+   "files": [
+    "ep14/line_6995653077cc18ec.wav"
+   ],
+   "legacy_file": "line_6995653077cc18ec.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, ngos-ngosan, suara berat",
+   "text": "Bang, kita sembunyi di sini aja. Udin capek lari.",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Alnilam"
   },
   "3a96b7d718f2854b16dd": {
    "character": "bayu",
@@ -1560,6 +1890,21 @@
    ],
    "voice": "Fenrir"
   },
+  "3f6cf24ed13b1ae1eb6b": {
+   "character": "bayu",
+   "duration": 2.34,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_116997a0dc565d41.wav"
+   ],
+   "legacy_file": "line_116997a0dc565d41.wav",
+   "style": "ngeles gengsi",
+   "text": "Itu strategi, Din! Strategi!",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Fenrir"
+  },
   "404dacca893272948d48": {
    "character": "bayu",
    "duration": 2.54,
@@ -1590,6 +1935,36 @@
    ],
    "voice": "Fenrir"
   },
+  "416deff0e5966bc8c05f": {
+   "character": "bayu",
+   "duration": 3.67,
+   "emotion": "worried",
+   "files": [
+    "ep15/line_394f6e3b7b71916a.wav"
+   ],
+   "legacy_file": "line_394f6e3b7b71916a.wav",
+   "style": "sopan sekali, cepat, ke hantu",
+   "text": "Tunggu, Mbak. Livenya mati nih. Aku hidupin dulu, ya. Sebentar aja.",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Fenrir"
+  },
+  "4404fd0e642886efeef8": {
+   "character": "bayu",
+   "duration": 4.65,
+   "emotion": "worried",
+   "files": [
+    "ep14/line_2b20639db492e109.wav"
+   ],
+   "legacy_file": "line_2b20639db492e109.wav",
+   "style": "berbisik dramatis ke kamera",
+   "text": "Guys... kalian dengar itu? Ini bukan settingan.",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Fenrir"
+  },
   "443a11658218f4cd2214": {
    "character": "bayu",
    "duration": 3.45,
@@ -1604,6 +1979,21 @@
     "ep14#s3"
    ],
    "voice": "Fenrir"
+  },
+  "4465209a73cc336e6d86": {
+   "character": "udin",
+   "duration": 1.51,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_de7b4fd651ce3ccf.wav"
+   ],
+   "legacy_file": "line_de7b4fd651ce3ccf.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, teriak, menarik tangan Bayu, suara berat",
+   "text": "Cepat, Bang! Ayo!",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Alnilam"
   },
   "451cea8b678b1097ad77": {
    "character": "bayu",
@@ -1634,6 +2024,21 @@
     "ep12#s1"
    ],
    "voice": "Pulcherrima"
+  },
+  "457029d98a5b6d0f46be": {
+   "character": "bayu",
+   "duration": 4.49,
+   "emotion": "smug",
+   "files": [
+    "ep14/line_8369e1b172b16550.wav"
+   ],
+   "legacy_file": "line_8369e1b172b16550.wav",
+   "style": "sok bijak",
+   "text": "Tenang, masih satu persen. Satu persen itu banyak kalau dipakai dengan bijak.",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Fenrir"
   },
   "46a855375cd2db208b15": {
    "character": "bayu",
@@ -1710,6 +2115,21 @@
    ],
    "voice": "Fenrir"
   },
+  "48fe9393fc3d207b7183": {
+   "character": "udin",
+   "duration": 1.24,
+   "emotion": "shock",
+   "files": [
+    "ep14/line_d15d225e7a09c6f0.wav"
+   ],
+   "legacy_file": "line_d15d225e7a09c6f0.wav",
+   "style": "panik",
+   "text": "Jangan ngomong mati, Bang!",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Alnilam"
+  },
   "4b03525290d99ea5fd57": {
    "character": "dewi",
    "duration": 4.91,
@@ -1739,6 +2159,36 @@
     "ep08#s5"
    ],
    "voice": "Fenrir"
+  },
+  "4c80213427092933d72a": {
+   "character": "udin",
+   "duration": 2.34,
+   "emotion": "normal",
+   "files": [
+    "ep15/line_64b5dba544009675.wav"
+   ],
+   "legacy_file": "line_64b5dba544009675.wav",
+   "style": "polos, penasaran",
+   "text": "Dua lagi dari mana, Bang?",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Alnilam"
+  },
+  "4ce72ec6f18584dff0f8": {
+   "character": "udin",
+   "duration": 2.6,
+   "emotion": "shock",
+   "files": [
+    "ep15/line_9475bca1964a456e.wav"
+   ],
+   "legacy_file": "line_9475bca1964a456e.wav",
+   "style": "polos kaget",
+   "text": "Abang nonton diri sendiri?",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Alnilam"
   },
   "4d4a779b2e4c15682370": {
    "character": "suzuki",
@@ -1815,6 +2265,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "4ef8d7d4f7d534860a20": {
+   "character": "iqbal",
+   "duration": 5.81,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_404c3eb2525b37bb.wav"
+   ],
+   "legacy_file": "line_404c3eb2525b37bb.wav",
+   "style": "ceria, cepat, antusias, ramah",
+   "text": "Permisi! Ini warkop baru, kan? Aku wajib coba. Semua yang baru, pasti aku coba!",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Achird"
+  },
   "4f6f5dad6282d65a58c4": {
    "character": "bayu",
    "duration": 2.41,
@@ -1890,6 +2355,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "5186a66366ec5bdb9a55": {
+   "character": "bayu",
+   "duration": 3.31,
+   "emotion": "happy",
+   "files": [
+    "ep15/line_3cd14a5a08d9f40d.wav"
+   ],
+   "legacy_file": "line_3cd14a5a08d9f40d.wav",
+   "style": "pamer",
+   "text": "Guys, partnerku ini pahlawan! Kasih like buat Udin!",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Fenrir"
+  },
   "52442152d10fa492aa29": {
    "character": "bayu",
    "duration": 3.58,
@@ -1934,6 +2414,21 @@
     "ep06#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "527e333dd10eb760c04d": {
+   "character": "iqbal",
+   "duration": 4.83,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_405603eccc223e26.wav"
+   ],
+   "legacy_file": "line_405603eccc223e26.wav",
+   "style": "girang",
+   "text": "Asyik! Abang naik angkot ini pertama kali? Aku suka semua yang pertama!",
+   "uses": [
+    "ep17#s7"
+   ],
+   "voice": "Achird"
   },
   "53d9b12c4d7ac8844634": {
    "character": "udin",
@@ -2115,6 +2610,21 @@
    ],
    "voice": "Fenrir"
   },
+  "5c2f6bb352cb78420770": {
+   "character": "udin",
+   "duration": 1.36,
+   "emotion": "shock",
+   "files": [
+    "ep15/line_9b75c0db576b11f4.wav"
+   ],
+   "legacy_file": "line_9b75c0db576b11f4.wav",
+   "style": "kaget polos, suara berat",
+   "text": "Hantunya punya wifi, Bang?!",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Alnilam"
+  },
   "5cfd56a7bbccd63b580a": {
    "character": "darmi",
    "duration": 4.54,
@@ -2159,6 +2669,21 @@
     "ep05#s1"
    ],
    "voice": "Fenrir"
+  },
+  "5eb5e2cc96237cf9744c": {
+   "character": "udin",
+   "duration": 2.4,
+   "emotion": "scared",
+   "files": [
+    "ep14/line_33c56e68a8641238.wav"
+   ],
+   "legacy_file": "line_33c56e68a8641238.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, sangat takut, lambat",
+   "text": "Berarti itu... asli, Bang.",
+   "uses": [
+    "ep14#s5"
+   ],
+   "voice": "Alnilam"
   },
   "5ebc7ce8f984500543dd": {
    "character": "darmi",
@@ -2430,6 +2955,36 @@
    ],
    "voice": "Fenrir"
   },
+  "6a881367bcd738734fdd": {
+   "character": "udin",
+   "duration": 3.55,
+   "emotion": "worried",
+   "files": [
+    "ep14/line_0087ecc5730b673f.wav"
+   ],
+   "legacy_file": "line_0087ecc5730b673f.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, merinding",
+   "text": "Bang... akun tanpa nama itu fotonya cewek rambut panjang.",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Alnilam"
+  },
+  "6ac7deb2fa6fe25f0c08": {
+   "character": "iqbal",
+   "duration": 3.31,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_37cabe1000718961.wav"
+   ],
+   "legacy_file": "line_37cabe1000718961.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, suara turun, takut",
+   "text": "Rumah sakit? Malam? Peluang ketemu sesuatu... delapan puluh tujuh persen.",
+   "uses": [
+    "ep17#s4"
+   ],
+   "voice": "Achird"
+  },
   "6ad3c92522aed94a81c0": {
    "character": "bayu",
    "duration": 4.93,
@@ -2562,6 +3117,21 @@
    "text": "Palingan kucing kejepit speaker lama. Yuk kita izin Bu Darmi dulu!",
    "uses": [
     "ep06#s1"
+   ],
+   "voice": "Fenrir"
+  },
+  "6fe52782c4f0f0e9d2d5": {
+   "character": "bayu",
+   "duration": 3.94,
+   "emotion": "worried",
+   "files": [
+    "ep15/line_9098340ddde8ac9d.wav"
+   ],
+   "legacy_file": "line_9098340ddde8ac9d.wav",
+   "style": "pelan, malu",
+   "text": "Ibuku... dan aku sendiri, pakai akun kedua.",
+   "uses": [
+    "ep15#s8"
    ],
    "voice": "Fenrir"
   },
@@ -2762,7 +3332,7 @@
   },
   "7a26ec114af468dbdb1b": {
    "character": "udin",
-   "duration": 3,
+   "duration": 3.0,
    "emotion": "happy",
    "files": [
     "ep12/line_db16b7426aea2dda.wav"
@@ -3210,6 +3780,21 @@
    ],
    "voice": "Fenrir"
   },
+  "8c0bda81944a909f76de": {
+   "character": "kunti",
+   "duration": 5.04,
+   "emotion": "normal",
+   "files": [
+    "ep15/line_f94abb5c0a10c003.wav"
+   ],
+   "legacy_file": "line_f94abb5c0a10c003.wav",
+   "style": "lirih menyeramkan, pelan",
+   "text": "Gedung tua... satu dua tiga...",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Vindemiatrix"
+  },
   "8d6b863e0579957c370d": {
    "character": "bayu",
    "duration": 3.88,
@@ -3452,7 +4037,7 @@
   },
   "97ab9963765b67918e65": {
    "character": "karto",
-   "duration": 4,
+   "duration": 4.0,
    "emotion": "shock",
    "files": [
     "ep08/line_7f3cc92237b302e5.wav"
@@ -3464,6 +4049,21 @@
     "ep08#s5"
    ],
    "voice": "Rasalgethi"
+  },
+  "981d2ae7ea60322a3169": {
+   "character": "udin",
+   "duration": 2.71,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_f09e782432325d67.wav"
+   ],
+   "legacy_file": "line_f09e782432325d67.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, polos, menghitung jari",
+   "text": "Empat, Bang? Tadi sepuluh.",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Alnilam"
   },
   "987bdb71229b8b73c734": {
    "character": "bayu",
@@ -3555,6 +4155,21 @@
    ],
    "voice": "Fenrir"
   },
+  "9930a5fcffa4264e7c40": {
+   "character": "kunti",
+   "duration": 5.53,
+   "emotion": "smug",
+   "files": [
+    "ep14/line_fd21d231a4d80118.wav"
+   ],
+   "legacy_file": "line_fd21d231a4d80118.wav",
+   "style": "lirih, serak, menyeramkan, menggema",
+   "text": "Hihihihi... siapa yang berisik di rumahku...?",
+   "uses": [
+    "ep14#s5"
+   ],
+   "voice": "Vindemiatrix"
+  },
   "99fe5a5f3c725318a845": {
    "character": "bayu",
    "duration": 7.41,
@@ -3630,6 +4245,21 @@
    ],
    "voice": "Sadachbia"
   },
+  "9c2cf72064c8286e8f94": {
+   "character": "kunti",
+   "duration": 2.52,
+   "emotion": "shock",
+   "files": [
+    "ep15/line_c4a626623cfd4991.wav"
+   ],
+   "legacy_file": "line_c4a626623cfd4991.wav",
+   "style": "lirih, menoleh ke jendela",
+   "text": "Itu... suara apa?",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Vindemiatrix"
+  },
   "9c3ab723a563ce8a40a3": {
    "character": "bayu",
    "duration": 4.33,
@@ -3644,6 +4274,21 @@
     "ep11#s7"
    ],
    "voice": "Fenrir"
+  },
+  "9c3ad556a6958c5d4823": {
+   "character": "udin",
+   "duration": 3.65,
+   "emotion": "shock",
+   "files": [
+    "ep15/line_3b9808abea30ef6e.wav"
+   ],
+   "legacy_file": "line_3b9808abea30ef6e.wav",
+   "style": "panik, suara berat",
+   "text": "Bang, ayo cepat! Ngapain benerin HP di depan hantu?!",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Alnilam"
   },
   "9c5a47714c63dc22cd60": {
    "character": "bayu",
@@ -3690,6 +4335,21 @@
    ],
    "voice": "Fenrir"
   },
+  "9db6025e8e02fc051c9a": {
+   "character": "udin",
+   "duration": 3.31,
+   "emotion": "worried",
+   "files": [
+    "ep14/line_12c1d4425f143504.wav"
+   ],
+   "legacy_file": "line_12c1d4425f143504.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, suara berat pelan",
+   "text": "Bang, gelap banget. Udin nggak suka gelap.",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Alnilam"
+  },
   "9df5fdc2b5cfea920dca": {
    "character": "bayu",
    "duration": 4.13,
@@ -3734,6 +4394,21 @@
     "ep05#s3"
    ],
    "voice": "Iapetus"
+  },
+  "9f282274adad3913df24": {
+   "character": "udin",
+   "duration": 0.9,
+   "emotion": "normal",
+   "files": [
+    "ep14/line_c48854094f60596a.wav"
+   ],
+   "legacy_file": "line_c48854094f60596a.wav",
+   "style": "polos, berjinjit, suara berat",
+   "text": "Begini, Bang?",
+   "uses": [
+    "ep14#s3"
+   ],
+   "voice": "Alnilam"
   },
   "9f2ac71c58d38b23f8fb": {
    "character": "bayu",
@@ -3855,6 +4530,21 @@
    ],
    "voice": "Alnilam"
   },
+  "a62c6bd5e42191d6b7fe": {
+   "character": "kunti",
+   "duration": 2.73,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_6e84d0bd74a6ca1e.wav"
+   ],
+   "legacy_file": "line_6e84d0bd74a6ca1e.wav",
+   "style": "lirih menyeramkan, siap mengejar",
+   "text": "Sudah...? Lanjut ya... hihihihi...",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Vindemiatrix"
+  },
   "a732e0b70d2c76591490": {
    "character": "udin",
    "duration": 1.5,
@@ -3882,6 +4572,21 @@
    "text": "Dengar nggak Wi? Ada suara kresek-kresek dari lantai dua!",
    "uses": [
     "ep07#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "a7e22d3a011b1c04818e": {
+   "character": "bayu",
+   "duration": 5.34,
+   "emotion": "happy",
+   "files": [
+    "ep15/line_deeb8ea114c073f2.wav"
+   ],
+   "legacy_file": "line_deeb8ea114c073f2.wav",
+   "style": "teriak girang berlebihan di tengah ketegangan",
+   "text": "Nyambung! Nyambung! Anjir, coy, penonton tembus empat! Bakalan jadi miliarder nih!",
+   "uses": [
+    "ep15#s5"
    ],
    "voice": "Fenrir"
   },
@@ -3975,6 +4680,21 @@
    ],
    "voice": "Rasalgethi"
   },
+  "ac4ef83e59d5757cfd6d": {
+   "character": "udin",
+   "duration": 3.78,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_a34a6b64f2999946.wav"
+   ],
+   "legacy_file": "line_a34a6b64f2999946.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, BERTERIAK keras karena musik angkot sangat kencang, senang",
+   "text": "ITU ANGKOT MAS SUZUKI, BANG! ANGKOTNYA JOGET! (Posisi tangan sopir natural di samping, tidak memegang setir)",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Alnilam"
+  },
   "acbea044f980cfc560c1": {
    "character": "dewi",
    "duration": 2.75,
@@ -4065,6 +4785,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "ae78e60198c0ce704187": {
+   "character": "udin",
+   "duration": 3.25,
+   "emotion": "normal",
+   "files": [
+    "ep14/line_5fb81e958c9ecf06.wav"
+   ],
+   "legacy_file": "line_5fb81e958c9ecf06.wav",
+   "style": "baru bangun, polos",
+   "text": "Udin dengerin kok, Bang. Penontonnya nggak pulang karena macet.",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Alnilam"
+  },
   "aea9b852f0896cc26981": {
    "character": "udin",
    "duration": 3.39,
@@ -4139,6 +4874,36 @@
     "ep10#s1"
    ],
    "voice": "Pulcherrima"
+  },
+  "afdeb916dc3f178eb844": {
+   "character": "udin",
+   "duration": 1.92,
+   "emotion": "normal",
+   "files": [
+    "ep14/line_34b4c128e4ded76f.wav"
+   ],
+   "legacy_file": "line_34b4c128e4ded76f.wav",
+   "style": "datar, polos",
+   "text": "Udin dari tadi juga bilang, Bang.",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Alnilam"
+  },
+  "b0e9f8cf51957e0f4c9e": {
+   "character": "kunti",
+   "duration": 2.52,
+   "emotion": "normal",
+   "files": [
+    "ep15/line_ac01c62037e6377e.wav"
+   ],
+   "legacy_file": "line_ac01c62037e6377e.wav",
+   "style": "lirih menyeramkan, bingung",
+   "text": "Kenapa berhenti...? Lanjutin...",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Vindemiatrix"
   },
   "b206f38cb57ab1034ed5": {
    "character": "bayu",
@@ -4245,6 +5010,21 @@
    ],
    "voice": "Fenrir"
   },
+  "b4daca591f4e1bd5bd1f": {
+   "character": "iqbal",
+   "duration": 5.24,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_12d5951da3381b9a.wav"
+   ],
+   "legacy_file": "line_12d5951da3381b9a.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, takut tapi ramah, cepat",
+   "text": "Bang... eh, Om... eh, Abang mau bikin SKCK? Aku hafal syaratnya!",
+   "uses": [
+    "ep17#s7"
+   ],
+   "voice": "Achird"
+  },
   "b4fbcc42287bfd5b6251": {
    "character": "harjo",
    "duration": 4.7,
@@ -4275,6 +5055,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "b55c6e677197e5c800ec": {
+   "character": "iqbal",
+   "duration": 6.53,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_f59ce8346a266204.wav"
+   ],
+   "legacy_file": "line_f59ce8346a266204.wav",
+   "style": "cepat dan lancar seperti analis, pintar",
+   "text": "Bukan penggemar, Kak. Aku suka statistik. Channel Kakak naik dari tujuh ke sembilan belas. Seratus tujuh puluh satu persen!",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Achird"
+  },
   "b58851c4d63e6ea74565": {
    "character": "bayu",
    "duration": 4.34,
@@ -4289,6 +5084,21 @@
     "ep05#s3"
    ],
    "voice": "Fenrir"
+  },
+  "b645e3012b0c4649b317": {
+   "character": "udin",
+   "duration": 4.33,
+   "emotion": "sad",
+   "files": [
+    "ep15/line_b39b67ecfe0d7c61.wav"
+   ],
+   "legacy_file": "line_b39b67ecfe0d7c61.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, lemas, suara berat",
+   "text": "Bang, Udin lapar. Lari bikin lapar.",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Alnilam"
   },
   "b64f62a511d909824dd3": {
    "character": "sumi",
@@ -4470,6 +5280,21 @@
    ],
    "voice": "Laomedeia"
   },
+  "bc4563e30aceaf54b921": {
+   "character": "iqbal",
+   "duration": 4.46,
+   "emotion": "happy",
+   "files": [
+    "ep17/line_ef37f493cd784ea8.wav"
+   ],
+   "legacy_file": "line_ef37f493cd784ea8.wav",
+   "style": "lancar sekali, bangga",
+   "text": "KTP, KK, akta lahir, pas foto empat kali enam, latar merah, enam lembar!",
+   "uses": [
+    "ep17#s7"
+   ],
+   "voice": "Achird"
+  },
   "bc5e0e97a6358ab50db5": {
    "character": "gondo",
    "duration": 5.05,
@@ -4485,6 +5310,21 @@
    ],
    "voice": "Algenib"
   },
+  "be8fd801977cbf0f40ec": {
+   "character": "kunti",
+   "duration": 3.16,
+   "emotion": "angry",
+   "files": [
+    "ep14/line_ee772b4817fabd39.wav"
+   ],
+   "legacy_file": "line_ee772b4817fabd39.wav",
+   "style": "lirih menyeramkan, makin dekat",
+   "text": "Kalian mau... main kejar-kejaran...?",
+   "uses": [
+    "ep14#s5"
+   ],
+   "voice": "Vindemiatrix"
+  },
   "bed87e227c64dfa2148b": {
    "character": "dewi",
    "duration": 3.13,
@@ -4499,6 +5339,36 @@
     "ep03#s6"
    ],
    "voice": "Laomedeia"
+  },
+  "bf00bb0a91020448f2f3": {
+   "character": "bayu",
+   "duration": 4.35,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_cf4ee7ca986c11a4.wav"
+   ],
+   "legacy_file": "line_cf4ee7ca986c11a4.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, BERTERIAK keras karena musik angkot sangat kencang",
+   "text": "MAS SUZUKI! TOLONG! EH, JANGAN BERHENTI, LIVE-KU BELUM NYALA!",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Fenrir"
+  },
+  "bf50dcada0bd2f2b5228": {
+   "character": "iqbal",
+   "duration": 6.0,
+   "emotion": "shock",
+   "files": [
+    "ep17/line_078f07126ec9b8bc.wav"
+   ],
+   "legacy_file": "line_078f07126ec9b8bc.wav",
+   "style": "kaget, suara melonjak",
+   "text": "Kopi jahe kucing?! Kucingnya ikut diseduh?!",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Achird"
   },
   "bfed78b7a84dcedca537": {
    "character": "karto",
@@ -4575,6 +5445,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "c330b7b9e088189dadff": {
+   "character": "udin",
+   "duration": 4.02,
+   "emotion": "smug",
+   "files": [
+    "ep15/line_de8a620b2dc8a8b3.wav"
+   ],
+   "legacy_file": "line_de8a620b2dc8a8b3.wav",
+   "style": "bangga polos, suara berat",
+   "text": "Udin biasa narik gerobak es lilin Bapak, Bang.",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Alnilam"
+  },
   "c339960ff08a7a6ce2ac": {
    "character": "bayu",
    "duration": 3.83,
@@ -4589,6 +5474,21 @@
     "ep09#s1"
    ],
    "voice": "Fenrir"
+  },
+  "c3d3cc2e0245a91e889b": {
+   "character": "kunti",
+   "duration": 2.54,
+   "emotion": "smug",
+   "files": [
+    "ep15/line_a84374ff46628e5b.wav"
+   ],
+   "legacy_file": "line_a84374ff46628e5b.wav",
+   "style": "lirih, malu-malu",
+   "text": "Maaf... DJ-nya ganteng...",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Vindemiatrix"
   },
   "c3da2b5e754324d0c4d2": {
    "character": "karto",
@@ -4680,6 +5580,21 @@
    ],
    "voice": "Fenrir"
   },
+  "c80b975dba462a66c514": {
+   "character": "udin",
+   "duration": 3.62,
+   "emotion": "worried",
+   "files": [
+    "ep14/line_50cc1bf2fc442100.wav"
+   ],
+   "legacy_file": "line_50cc1bf2fc442100.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, takut, pelan",
+   "text": "Bang... HP Abang kedip-kedip merah.",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Alnilam"
+  },
   "c879156e37eaee87297f": {
    "character": "karto",
    "duration": 1.86,
@@ -4709,6 +5624,21 @@
     "ep08#s7"
    ],
    "voice": "Fenrir"
+  },
+  "ca633a3964a8cbf43020": {
+   "character": "kunti",
+   "duration": 0.93,
+   "emotion": "smug",
+   "files": [
+    "ep15/line_12fe620542e4743e.wav"
+   ],
+   "legacy_file": "line_12fe620542e4743e.wav",
+   "style": "lirih, sangat dekat dan menyeramkan",
+   "text": "Ketemu...",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Vindemiatrix"
   },
   "cbda5b071f364c618b16": {
    "character": "bayu",
@@ -4860,6 +5790,21 @@
    ],
    "voice": "Fenrir"
   },
+  "d5dbee9e68995a7508d6": {
+   "character": "bayu",
+   "duration": 5.54,
+   "emotion": "happy",
+   "files": [
+    "ep14/line_1c07bf1b043d40a8.wav"
+   ],
+   "legacy_file": "line_1c07bf1b043d40a8.wav",
+   "style": "bisik keras tapi tetap pamer",
+   "text": "Halo guys, kita resmi masuk gedung tua! Sepuluh penonton, masih setia!",
+   "uses": [
+    "ep14#s1"
+   ],
+   "voice": "Fenrir"
+  },
   "d646f3918f36013cf8e6": {
    "character": "darmi",
    "duration": 4.5,
@@ -4874,6 +5819,21 @@
     "ep03#s3"
    ],
    "voice": "Pulcherrima"
+  },
+  "d6b1e0e7ce8a18330f16": {
+   "character": "iqbal",
+   "duration": 4.58,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_2bf3e197959c2c76.wav"
+   ],
+   "legacy_file": "line_2bf3e197959c2c76.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, ceria tapi ngaku takut",
+   "text": "Kak Bayu yang live di gedung tua itu, kan? Aku nonton. Sambil tutup mata.",
+   "uses": [
+    "ep17#s3"
+   ],
+   "voice": "Achird"
   },
   "d7022ea0d50b1e080c46": {
    "character": "udin",
@@ -5025,6 +5985,36 @@
    ],
    "voice": "Laomedeia"
   },
+  "e0f00aa602af24b22d53": {
+   "character": "bayu",
+   "duration": 5.06,
+   "emotion": "smug",
+   "files": [
+    "ep15/line_630b2fce810dfa59.wav"
+   ],
+   "legacy_file": "line_630b2fce810dfa59.wav",
+   "style": "bangga",
+   "text": "Empat penonton ini paling setia, Din. Satu dari Bandung, satu dari Medan...",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Fenrir"
+  },
+  "e1ed21d4498a89e04289": {
+   "character": "bayu",
+   "duration": 4.02,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_eea76634ea3d9a17.wav"
+   ],
+   "legacy_file": "line_eea76634ea3d9a17.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, sombong",
+   "text": "Itu namanya penonton premium, Din! Dan subscriber tujuh belas!",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Fenrir"
+  },
   "e228a86f23bb73c29eeb": {
    "character": "suzuki",
    "duration": 2.23,
@@ -5069,6 +6059,21 @@
     "ep12#s1"
    ],
    "voice": "Fenrir"
+  },
+  "e3f4d033330a9cd44a87": {
+   "character": "udin",
+   "duration": 4.0,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_907d8d612082ce2f.wav"
+   ],
+   "legacy_file": "line_907d8d612082ce2f.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak, suara berat",
+   "text": "UDIN NGGAK MAU WARISAN, BANG! UDIN MAU COKELAT!",
+   "uses": [
+    "ep15#s3"
+   ],
+   "voice": "Alnilam"
   },
   "e42378e3ee978123a5f1": {
    "character": "suzuki",
@@ -5115,6 +6120,21 @@
    ],
    "voice": "Fenrir"
   },
+  "e6780a8d1c4d5cb1c00e": {
+   "character": "udin",
+   "duration": 2.11,
+   "emotion": "worried",
+   "files": [
+    "ep15/line_1a9deaf9eb79060e.wav"
+   ],
+   "legacy_file": "line_1a9deaf9eb79060e.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, pelan, takut",
+   "text": "Bang, ini jalan buntu.",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Alnilam"
+  },
   "e70d85c544e405f6d3ba": {
    "character": "dewi",
    "duration": 4.06,
@@ -5129,6 +6149,21 @@
     "ep11#s7"
    ],
    "voice": "Laomedeia"
+  },
+  "e73452b6a94f82394b29": {
+   "character": "bayu",
+   "duration": 3.16,
+   "emotion": "angry",
+   "files": [
+    "ep14/line_6f5d786ae2ba40d6.wav"
+   ],
+   "legacy_file": "line_6f5d786ae2ba40d6.wav",
+   "style": "berbisik keras",
+   "text": "Itu waktu live! Ini darurat!",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Fenrir"
   },
   "e7346758be232e5193e2": {
    "character": "darmi",
@@ -5160,6 +6195,21 @@
    ],
    "voice": "Fenrir"
   },
+  "e750990a2dcd9a19733f": {
+   "character": "kunti",
+   "duration": 2.46,
+   "emotion": "smug",
+   "files": [
+    "ep15/line_0d9bc9fa2a472b27.wav"
+   ],
+   "legacy_file": "line_0d9bc9fa2a472b27.wav",
+   "style": "lirih, sabar, menyeramkan",
+   "text": "Huruf G-nya... besar...",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Vindemiatrix"
+  },
   "e87e5905351705f32d70": {
    "character": "ningsih",
    "duration": 6.33,
@@ -5174,6 +6224,21 @@
     "ep05#s3"
    ],
    "voice": "Kore"
+  },
+  "e8b0a84f40d4f62d41b6": {
+   "character": "bayu",
+   "duration": 2.93,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_c00fb1d085c3fe71.wav"
+   ],
+   "legacy_file": "line_c00fb1d085c3fe71.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, protes, cepat",
+   "text": "Mbak, fokus! Kita ini lagi kejar-kejaran!",
+   "uses": [
+    "ep15#s5"
+   ],
+   "voice": "Fenrir"
   },
   "e9ee0808078aaa67a616": {
    "character": "bayu",
@@ -5340,6 +6405,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "f19617fe46c2e85e3ad2": {
+   "character": "bayu",
+   "duration": 2.1,
+   "emotion": "angry",
+   "files": [
+    "ep14/line_4377ea6f3d79a3fa.wav"
+   ],
+   "legacy_file": "line_4377ea6f3d79a3fa.wav",
+   "style": "berbisik kesal",
+   "text": "Kenapa nggak bilang lebih keras?",
+   "uses": [
+    "ep14#s9"
+   ],
+   "voice": "Fenrir"
+  },
   "f1b3574b8e50120f8177": {
    "character": "darmi",
    "duration": 3.71,
@@ -5399,6 +6479,21 @@
     "ep03#s1"
    ],
    "voice": "Laomedeia"
+  },
+  "f3b40944a0b329b85b35": {
+   "character": "udin",
+   "duration": 1.7,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_1e71b4d1f1247de9.wav"
+   ],
+   "legacy_file": "line_1e71b4d1f1247de9.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak semangat, suara berat menggema",
+   "text": "COKELAAAT!",
+   "uses": [
+    "ep15#s3"
+   ],
+   "voice": "Alnilam"
   },
   "f4ea16f1d938f15c5ee1": {
    "character": "bayu",
@@ -5535,6 +6630,36 @@
    ],
    "voice": "Alnilam"
   },
+  "f881d47334f05b5211ca": {
+   "character": "udin",
+   "duration": 2.43,
+   "emotion": "scared",
+   "files": [
+    "ep15/line_77bb39a7a0a6d786.wav"
+   ],
+   "legacy_file": "line_77bb39a7a0a6d786.wav",
+   "style": "panik ketakutan, napas terengah-engah, berteriak cepat, menawar polos",
+   "text": "Empat, Bang. Bonus lari.",
+   "uses": [
+    "ep15#s8"
+   ],
+   "voice": "Alnilam"
+  },
+  "f8f104d950794dca2433": {
+   "character": "iqbal",
+   "duration": 5.33,
+   "emotion": "worried",
+   "files": [
+    "ep17/line_f7caeef200ab2996.wav"
+   ],
+   "legacy_file": "line_f7caeef200ab2996.wav",
+   "style": "bingung lucu",
+   "text": "Aku penakut parah. Tapi penasaran juga parah. Ini namanya dilema gamer.",
+   "uses": [
+    "ep17#s4"
+   ],
+   "voice": "Achird"
+  },
   "f94976d02d203ad266ce": {
    "character": "bayu",
    "duration": 2.97,
@@ -5580,6 +6705,21 @@
    ],
    "voice": "Rasalgethi"
   },
+  "faa61ad7785a80617df9": {
+   "character": "kunti",
+   "duration": 2.62,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_5eac5f82f4bb1f54.wav"
+   ],
+   "legacy_file": "line_5eac5f82f4bb1f54.wav",
+   "style": "lirih menyeramkan, mendekat",
+   "text": "Jangan lari... hihihi...",
+   "uses": [
+    "ep15#s3"
+   ],
+   "voice": "Vindemiatrix"
+  },
   "fab6d9240fd88e3a3152": {
    "character": "bayu",
    "duration": 3.23,
@@ -5610,6 +6750,21 @@
    ],
    "voice": "Pulcherrima"
   },
+  "fcb0c614eb84bd54061d": {
+   "character": "bayu",
+   "duration": 4.65,
+   "emotion": "angry",
+   "files": [
+    "ep15/line_30485c9503ca37f8.wav"
+   ],
+   "legacy_file": "line_30485c9503ca37f8.wav",
+   "style": "ngotot serius",
+   "text": "Din, tanpa live, kejadian ini nggak pernah terjadi! Itu aturan konten!",
+   "uses": [
+    "ep15#s4"
+   ],
+   "voice": "Fenrir"
+  },
   "fd6ce00247076d385b4a": {
    "character": "dewi",
    "duration": 3.62,
@@ -5637,6 +6792,21 @@
    "text": "Siap laksanakan Pak Karto! Ayo Wi, kita survei lokasi sama Bu Sumi dulu!",
    "uses": [
     "ep06#s3"
+   ],
+   "voice": "Fenrir"
+  },
+  "fda1d6081192fa0f0b57": {
+   "character": "bayu",
+   "duration": 4.75,
+   "emotion": "smug",
+   "files": [
+    "ep14/line_b8036b42eee6ab17.wav"
+   ],
+   "legacy_file": "line_b8036b42eee6ab17.wav",
+   "style": "bangga ngawur",
+   "text": "Eh, subscriber juga nambah dua. Empat belas! Hantunya bawa hoki!",
+   "uses": [
+    "ep14#s9"
    ],
    "voice": "Fenrir"
   },

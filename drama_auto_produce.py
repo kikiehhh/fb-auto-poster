@@ -155,6 +155,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
     """Turn the writer JSON into a drama_yt episode module (auto staging, camera, props, silent beats)."""
     import drama_auto_stage as ST
     import drama_bgm as BGM
+    import drama_expr as EX
+    EX.infer_episode(ep)   # t861u: faces follow the scene logic (run / ghost / scary / sentiment) for every film
+    try:   # t859u: Mas Suzuki always blasts a random track at full volume when he drives passengers
+        import drama_suzuki as SZ
+        SZ.apply(ep)
+    except Exception:  # noqa
+        pass
     scenes = []
     first = ep["scenes"][0]
     ch = BGM.channel_id(cfg)
@@ -164,7 +171,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
     default_mood = "chill" if ch == "diamond" else "comedy"
     BGM.assign_episode(ep, channel=ch, epid=_epid, default=default_mood, commit=commit_bgm)
     first_track = (ep["scenes"][0].get("music") if ep.get("scenes") else None) or BGM.pick(default_mood, ch, epid=_epid)
-    if ep.get("recap"):
+    cold = bool(ep.get("cold_open"))   # t859u Tekotok style: the first line plays within 3 s, title card after scene 0
+    if ep.get("recap") and not cold:
         scenes.append(dict(kind="card", bg=first["set"], grade="night" if first.get("time") == "night" else None, dur=3.6,
                            text=ep["recap"].upper()[:60], music=first_track or None))
     for si, sc in enumerate(ep["scenes"]):
@@ -175,9 +183,9 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         night = sc.get("time") == "night" or sc.get("mood") == "spooky"
         grade = "night" if night else None
         music = sc.get("music") or None   # BT-49: mood picker + no-repeat rotation (explicit sc["music"] respected)
-        if si == 0:
+        if si == 0 and not cold:
             scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
-        if sc.get("card") and not sc.get("run_continuation"):
+        if sc.get("card") and not sc.get("run_continuation") and not (cold and si == 0):
             scenes.append(dict(kind="card", bg=sc["set"], grade=grade, dur=2.2, text=sc["card"].upper()[:60],
                                sfx="crickets" if night else None, music=music))
         ST.CUR_SET[0] = sc["set"]
@@ -260,7 +268,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
                         if cand == x or cand == Z.entry_x(sc["set"], sil_tgt.get(c, pos[c])):
                             x = cand
             rest = REST.get(c, "idle")
-            actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest), expr="normal")
+            actors[c] = dict(x=x, gesture=rest, prop=_prop_for(c, rest),
+                             expr=(sc.get("face_rest") or "normal") if c not in EX.GHOSTS else "normal")
             _acts = apply_acts_scene(sc)          # BT-49: real activity animation for this character
             if _acts.get(c):
                 actors[c]["act"] = _acts[c]
@@ -343,6 +352,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             if safe and isinstance(cam, tuple) and cam[0] == "med":
                 cam = "wide"
             o = dict(expr=emo if emo != "talk" else "normal", gesture=g, prop=_prop_for(c, g), cam=cam, dir=l["dir"])
+            if str(l.get("beat") or "").lower() in EX.JOY_BEATS:
+                o["joy"] = True   # explicit funny/happy beat: allowed to smile
+            if l.get("inner"):   # t859u Tekotok-style inner voice / daydream: lips closed, '(dalam hati)' subtitle
+                o["inner"] = True
+                if l["gesture"] in ("explain", "talk_r", "talk_l", "both_out"):
+                    o["gesture"] = "think_r"
+                    o["prop"] = _prop_for(c, "think_r")
             if emo == "angry" and li % 3 == 0:
                 beats.append(("fx", "anger", c, 2.6, {}))
             if emo == "worried" and li % 3 == 1:
@@ -369,11 +385,14 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
             beats += [("sfx", "whoosh"), ("wait", 0.25)]
         # else: hard cut (door closed -> interior) or a black travel card is the transition; no linger
         beats = ST.stage_sfx(beats, cast, sc["set"])   # BT-40: every SFX gets its visible action
+        beats = EX.apply_beats(beats, sc.get("face_rest"))   # t861u: no default smile in scary scenes / while running
         if sc["set"] in CABIN_SETS:        # BT-49: fixed camera inside the MPV (windows + dashboard line up)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         if sc["set"] in SK_SCALED:         # fixed wide cam on the cutaway (the whole stairwell stays in frame)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if sc.get("face_rest"):
+            scn["face_scary"] = True   # t861u: producer face gate checks the whole scene, not only ghost / run moments
         if sc.get("ride"):
             scn["ride"] = sc["ride"]
             scn["beats"] = [("cam", "wide") if b[0] == "cam" else b for b in beats]
@@ -382,6 +401,8 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         scenes.append(scn)
         for tr in travel:
             scenes.append(dict(kind="card", style="black", bg=sc["set"], dur=tr[2], text=tr[1], music=music or None))
+        if si == 0 and cold:
+            scenes.append(dict(kind="title", bg=sc["set"], grade=grade, dur=2.3, music=music))
     last = ep["scenes"][-1]
     allc = list(dict.fromkeys(["bayu"] + [l["who"] for s in ep["scenes"] for l in s.get("lines", [])]))
     scenes.append(dict(kind="end", bg=last["set"], dur=5.0, music=(last.get("music") or first_track)))
@@ -942,6 +963,16 @@ def main():
             jsave(path, ep)
             Wd.commit_slot(astate, f"ep{num:02d}")
         epid, num = path.stem, int(path.stem[2:])
+        try:   # t861u: infer faces + panicked delivery notes BEFORE the voices are made
+            import drama_expr as EX
+            _ff = EX.infer_episode(ep)
+            import drama_suzuki as SZ
+            _ff += SZ.apply(ep)
+            if _ff:
+                log(f"  faces: {len(_ff)} expression fix(es) from scene logic")
+                jsave(path, ep)
+        except Exception as e:  # noqa
+            log(f"  faces: inference failed ({type(e).__name__}: {e})")
         nlines = sum(len(s.get("lines", [])) for s in ep["scenes"])
         by = lines_by_char(ep)
         need = sum(math.ceil(len(v) / 7) for v in by.values())
