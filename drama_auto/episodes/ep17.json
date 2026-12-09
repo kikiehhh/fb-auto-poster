@@ -1,0 +1,800 @@
+{
+  "title": "KENALAN DI WARKOP MBAK TARI",
+  "yt_title": "Ketemu Abang Bertato di Pos Satpam, Ternyata Abangnya Udin",
+  "thumb_text": "ABANG UDIN SEREM BANGET!",
+  "description": "Siang santai di Warkop Mbak Tari berubah rame: Iqbal, gamer rambut Goku dari Blok C, ngitung semuanya pakai persen. Di pos depan komplek, Bayu ketemu abang bertato yang lagi ngopi sebelum bikin SKCK... dan Udin malah memeluknya.",
+  "tags": [
+    "bayu vlog",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "warkop",
+    "nicol",
+    "skck"
+  ],
+  "end_question": "KAMU PERNAH DILEWATIN ANGKOT PAS UDAH MELAMBAI?",
+  "recap": "BAYU PUNYA SEMBILAN BELAS SUBSCRIBER",
+  "summary": "Di Warkop Mbak Tari, Bayu dan Udin kenalan dengan Iqbal, gamer 18 tahun dari Blok C Komplek Diamond yang pintar tapi penakut. Mereka sepakat live uji nyali di gedung lama RS Harapan Kota. Di pos depan, Udin kaget bertemu abangnya dari terminal, Bang Nicol, yang tadi pagi ia temani ke polres tapi ia tinggal karena lapar; SKCK Nicol tinggal pas foto, dan Iqbal menyebut syaratnya (enam lembar, latar merah). Angkot Suzuki malah kelewatan.",
+  "cliffhanger": "Angkot Goyang Mas Suzuki melesat melewati mereka di depan pos.",
+  "facts": [
+    "Tari sekarang pemilik tetap Warkop Mbak Tari; kucing jahenya bernama Jahe.",
+    "Iqbal, 18 tahun, gamer anak Blok C Komplek Diamond: pintar berhitung, ramah, suka hal baru, tapi penakut.",
+    "Nicol, abang Udin dari terminal, hari ini bikin SKCK untuk daftar ojol motor (tinggal pas foto).",
+    "Iqbal memberi nomornya ke Nicol."
+  ],
+  "memory": [
+    {
+      "who": "iqbal",
+      "remembers": "Ikut tim uji nyali Bayu walau penakut; channel Bayu naik 171 persen."
+    },
+    {
+      "who": "nicol",
+      "remembers": "Kenalan dengan Bayu dan Iqbal di pos; lupa pas foto latar merah untuk SKCK."
+    },
+    {
+      "who": "tari",
+      "remembers": "Bayu menyebut Warkop Mbak Tari tiga kali demi kopi gratis."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "iqbal",
+      "note": "Anggota tim baru; Iqbal suka statistik channel Bayu."
+    },
+    {
+      "a": "bayu",
+      "b": "nicol",
+      "note": "Baru kenal; Bayu takut tapi pengin bikin konten, Nicol menolak direkam."
+    },
+    {
+      "a": "udin",
+      "b": "nicol",
+      "note": "Abang-adik dari terminal; Udin langsung memeluknya."
+    }
+  ],
+  "events": [
+    "Iqbal bergabung dengan Bayu dan Udin.",
+    "Bayu dan Iqbal kenalan dengan Nicol di pos depan Komplek Diamond."
+  ],
+  "short": {
+    "scene": 2,
+    "from_line": 0,
+    "to_line": 6,
+    "hook": "COWOK RAMBUT GOKU INI NGITUNG SEMUANYA!"
+  },
+  "subs_after": 21,
+  "live_viewers": [
+    3
+  ],
+  "scenes": [
+    {
+      "set": "warung_kopi",
+      "time": "day",
+      "card": "SIANG DI WARKOP MBAK TARI...",
+      "cast": [
+        "bayu",
+        "udin",
+        "tari"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "STOP, Din! Kopinya jangan diminum dulu! Ini konten Ngopi Estetik!",
+          "emo": "shock",
+          "gesture": "both_out",
+          "dir": "panik heboh menahan tangan Udin, cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 6.0,
+              "wait": false,
+              "viewers": 3,
+              "subs": 19
+            }
+          ],
+          "beat": "joke"
+        },
+        {
+          "who": "udin",
+          "text": "Tapi Bang, kopinya keburu dingin. Udin sudah tiup tiga kali.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "polos, lambat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Mas Bayu, kopi itu saya bikin pakai hati. Kalau dingin, hati saya ikut dingin.",
+          "emo": "sad",
+          "gesture": "clasp",
+          "dir": "lembut, medok Klaten, sedikit merajuk",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Tenang, Mbak Tari. Warkop Mbak masuk YouTube. Penonton saya sembilan belas!",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dir": "pamer",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "tari",
+          "text": "Sembilan belas itu... sama kayak jumlah kucing di gang belakang, nggih?",
+          "emo": "normal",
+          "gesture": "think_r",
+          "dir": "polos, medok",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "udin",
+          "text": "Lebih banyak kucingnya, Bang. Udin hitung dua puluh.",
+          "emo": "normal",
+          "gesture": "point_l",
+          "dir": "polos bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Jangan dibandingin sama kucing!",
+          "emo": "angry",
+          "gesture": "facepalm_r",
+          "dir": "kesal, cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "tari",
+          "text": "Ya sudah, saya bikinin baru. Gratis... asal warkop saya disebut tiga kali.",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "manis, medok",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Warkop Mbak Tari! Warkop Mbak Tari! Warkop Mbak Tari!",
+          "emo": "happy",
+          "gesture": "phone_r",
+          "dir": "super cepat seperti iklan radio",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "udin",
+          "text": "Bang... Udin ngantuk dengar iklan.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "lambat, menguap",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 2.2,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            }
+          ],
+          "beat": "joke"
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "warung_kopi",
+      "time": "day",
+      "mood": "fun",
+      "card": "PELANGGAN BARU DATANG...",
+      "cast": [
+        "iqbal",
+        "bayu"
+      ],
+      "steps": [
+        {
+          "do": "walk",
+          "who": "iqbal",
+          "to": "center",
+          "dur": 1.8,
+          "sfx": "whoosh"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "shock",
+          "dur": 1.2,
+          "sfx": "boing"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "happy",
+          "dur": 1.4,
+          "gesture": "wave_r",
+          "sfx": "pop"
+        }
+      ],
+      "lines": [],
+      "pos": {
+        "bayu": 1450,
+        "iqbal": 960
+      }
+    },
+    {
+      "set": "warung_kopi",
+      "time": "day",
+      "card": "",
+      "cast": [
+        "iqbal",
+        "bayu",
+        "tari"
+      ],
+      "lines": [
+        {
+          "who": "iqbal",
+          "text": "Permisi! Ini warkop baru, kan? Aku wajib coba. Semua yang baru, pasti aku coba!",
+          "emo": "happy",
+          "gesture": "wave_r",
+          "dir": "ceria, cepat, antusias, ramah",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Eh, kamu anak Blok C, kan? Yang rambutnya kayak Goku!",
+          "emo": "shock",
+          "gesture": "point_r",
+          "dir": "kaget senang",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Betul! Iqbal, delapan belas tahun, gamer. Rank Mythic. Mental... masih Warrior.",
+          "emo": "smug",
+          "gesture": "fist_up",
+          "dir": "bangga lalu turun malu",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Rambutnya tinggi banget. Kalau naik angkot, pasti nyangkut di atap.",
+          "emo": "normal",
+          "gesture": "think_r",
+          "dir": "suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak Bayu yang live di gedung tua itu, kan? Aku nonton. Sambil tutup mata.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, ceria tapi ngaku takut",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Kamu penonton aku? Mbak Tari, catat! Ini penggemar!",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "girang",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Bukan penggemar, Kak. Aku suka statistik. Channel Kakak naik dari tujuh ke sembilan belas. Seratus tujuh puluh satu persen!",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "cepat dan lancar seperti analis, pintar",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "tari",
+          "text": "Wah, Mas Iqbal pintar. Mau coba menu baru? Kopi jahe kucing.",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "ramah, medok",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Kopi jahe kucing?! Kucingnya ikut diseduh?!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "kaget, suara melonjak",
+          "sfx": "boing",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "tari",
+          "text": "Ndak, Mas! Jahe itu nama kucing saya.",
+          "emo": "normal",
+          "gesture": "point_l",
+          "dir": "malu, medok, tertawa kecil",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ]
+    },
+    {
+      "set": "warung_kopi",
+      "time": "day",
+      "card": "",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Bal, malam ini aku live uji nyali di gedung lama Rumah Sakit Harapan Kota. Ikut?",
+          "emo": "smug",
+          "gesture": "akimbo",
+          "dir": "sok berani",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Rumah sakit? Malam? Peluang ketemu sesuatu... delapan puluh tujuh persen.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, suara turun, takut",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin nggak ikut. Bapak bilang jangan ke rumah sakit kalau nggak sakit.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, baru bangun, lambat, takut",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Din... ada tiga Chocolatos.",
+          "emo": "smug",
+          "gesture": "point_r",
+          "dir": "merayu pelan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Udin... tiba-tiba sakit perut, Bang. Jadi boleh ke rumah sakit.",
+          "emo": "normal",
+          "gesture": "fist_up",
+          "dir": "polos, cepat setuju",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku penakut parah. Tapi penasaran juga parah. Ini namanya dilema gamer.",
+          "emo": "worried",
+          "gesture": "both_out",
+          "dir": "bingung lucu",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Oke, ikut! Tapi aku jalan di tengah. Paling tengah.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "cepat, gugup",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Sip! Tim baru: Bayu, Udin, Iqbal. Kita tunggu angkot di pos depan.",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "semangat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ]
+    },
+    {
+      "set": "pos_perbatasan",
+      "time": "day",
+      "card": "POS DEPAN KOMPLEK DIAMOND...",
+      "cast": [
+        "nicol",
+        "burhan"
+      ],
+      "lines": [
+        {
+          "who": "burhan",
+          "text": "Nic, kopinya diminum. Mukamu tegang kayak mau sidang.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "berat, ngantuk, ramah",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Bukan sidang, Pak. SKCK buat daftar ojol. Tadi udah ke polres, tinggal pas foto. Gue balik ambil dulu.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "berat, gugup tapi ditahan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Tenang, Nicol. Dulu lo preman. Masa takut sama loket.",
+          "emo": "worried",
+          "gesture": "think_r",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true
+        },
+        {
+          "who": "burhan",
+          "text": "Kopi Warkop Mbak Tari itu manjur. Bikin berani. Bikin melek juga.",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "santai, sok bijak",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ]
+    },
+    {
+      "set": "pos_perbatasan",
+      "time": "day",
+      "card": "",
+      "cast": [
+        "udin",
+        "nicol",
+        "bayu"
+      ],
+      "lines": [
+        {
+          "who": "udin",
+          "text": "Bang Nicol!",
+          "emo": "happy",
+          "gesture": "both_out",
+          "dir": "girang, lambat",
+          "sfx": "",
+          "enter": true,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Din?! Lu ninggalin gue di polres!",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Maaf, Bang. Udin laper. Terus Udin ke warkop, ketemu Bang Bayu.",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Din... kamu kenal abang yang tatonya banyak ini?",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "berbisik, gemetar",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Ini Bang Nicol, abangnya Udin dari terminal. Tadi pagi Udin yang temenin ke polres.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Nicol. Mantan... ya, mantan aja.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "berat, singkat, humor kering",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Bayu, Bang. Bayu Vlog. Boleh direkam?",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dir": "sopan tapi gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Jangan. Muka gue lagi gugup. Nanti jadi thumbnail.",
+          "emo": "angry",
+          "gesture": "cross",
+          "dir": "tegas, pendek",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ],
+      "pos": {
+        "bayu": 380,
+        "udin": 900,
+        "nicol": 1460
+      }
+    },
+    {
+      "set": "pos_perbatasan",
+      "time": "day",
+      "card": "",
+      "cast": [
+        "iqbal",
+        "nicol",
+        "bayu"
+      ],
+      "lines": [
+        {
+          "who": "iqbal",
+          "text": "Bang... eh, Om... eh, Abang mau bikin SKCK? Aku hafal syaratnya!",
+          "emo": "worried",
+          "gesture": "scratch_r",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, takut tapi ramah, cepat",
+          "sfx": "",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "KTP, KK, akta lahir, pas foto empat kali enam, latar merah, enam lembar!",
+          "emo": "happy",
+          "gesture": "explain",
+          "dir": "lancar sekali, bangga",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "...Pas foto?",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "pelan, syok",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Mampus. Foto gue cuma satu. Itu pun foto KTP tahun dua ribu lima belas.",
+          "emo": "shock",
+          "gesture": "think_r",
+          "dir": "suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Bang, di dekat polres ada tukang foto kilat. Searah sama angkot kita!",
+          "emo": "happy",
+          "gesture": "point_r",
+          "dir": "membantu",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Ya udah. Gue ikut angkot kalian.",
+          "emo": "normal",
+          "gesture": "akimbo",
+          "dir": "berat, pasrah",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Asyik! Abang naik angkot ini pertama kali? Aku suka semua yang pertama!",
+          "emo": "happy",
+          "gesture": "fist_up",
+          "dir": "girang",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ]
+    },
+    {
+      "kind": "silent",
+      "set": "pos_perbatasan",
+      "time": "day",
+      "mood": "fun",
+      "card": "TIBA-TIBA...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "nicol"
+      ],
+      "steps": [
+        {
+          "do": "caption",
+          "text": "ITU DIA... ANGKOT GOYANG!",
+          "dur": 2.4,
+          "sfx": "whoosh"
+        },
+        {
+          "do": "music",
+          "track": "dj_funkot_jedag",
+          "label": "",
+          "gain": 1.0,
+          "mode": "pass",
+          "dur": 1.6,
+          "wait": false,
+          "offset": 0.0
+        },
+        {
+          "do": "fx",
+          "kind": "angkot_pass",
+          "dur": 1.5,
+          "wait": true,
+          "x0": -900,
+          "x1": 2900,
+          "y": 1040,
+          "sfx": "horn"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "happy",
+          "dur": 1.2,
+          "gesture": "wave_r",
+          "sfx": "skid"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "shock",
+          "dur": 1.2,
+          "gesture": "shock",
+          "sfx": "boing"
+        },
+        {
+          "do": "caption",
+          "text": "...KELEWATAN?!",
+          "dur": 2.2,
+          "sfx": "sad_trombone"
+        },
+        {
+          "do": "react",
+          "who": "nicol",
+          "emo": "shock",
+          "dur": 1.4,
+          "gesture": "cross"
+        }
+      ],
+      "lines": [],
+      "pos": {
+        "bayu": 520,
+        "iqbal": 960,
+        "nicol": 1400
+      }
+    }
+  ],
+  "id": "ep17",
+  "status": "script",
+  "final": false,
+  "arc": {
+    "id": "arc_rs",
+    "title": "Uji Nyali Rumah Sakit Harapan Kota",
+    "index": 1,
+    "total": 5
+  },
+  "written_wita": "2026-12-09 21:00",
+  "author": "owner arc (t859u)",
+  "cold_open": true
+}

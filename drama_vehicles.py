@@ -46,7 +46,7 @@ LABEL = {
     "bebek_merah": "Motor bebek merah", "bebek_biru": "Motor bebek biru", "matic_putih": "Motor matic putih", "matic_hitam": "Motor matic hitam",
     "matic_ojol": "Motor ojol (hijau + box)", "matic_ojol_polos": "Motor ojol (hijau, tanpa box, bisa bonceng)",
     "sport_merah": "Motor sport merah", "sport_biru": "Motor sport biru",
-    "mpv_putih": "MPV putih Nicol (ojol)", "sedan_biru": "Sedan biru", "sedan_merah": "Sedan merah", "sedan_perak": "Sedan perak",
+    "mpv_putih": "MPV putih (sewaan, bukan milik Nicol)", "sedan_biru": "Sedan biru", "sedan_merah": "Sedan merah", "sedan_perak": "Sedan perak",
     "pickup_hijau": "Pickup bak hijau (bermuatan)", "pickup_putih": "Pickup bak putih",
     "angkot_hijau": "Angkot hijau", "angkot_biru": "Angkot biru",
     "kereta_krl": "Kereta KRL (loko + gerbong)", "kereta_eksekutif": "Kereta eksekutif", "pesawat_nusa": "Pesawat Nusa Air",

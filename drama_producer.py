@@ -249,7 +249,8 @@ STRONG_DIR = ("AKTING, bukan membaca: ucapkan seperti pengisi suara kartun yang 
               "JANGAN seperti robot atau pembaca berita.")
 EMO_DIR = {"angry": "marah meledak-ledak, suara naik", "shock": "kaget beneran, nada melonjak", "happy": "senang, tersenyum saat bicara",
            "sad": "sedih, suara turun dan bergetar", "worried": "cemas, ragu-ragu", "smug": "sok, menyombong dengan nada naik",
-           "scared": "takut, napas tersengal", "talk": "ngobrol santai", "normal": "ngobrol santai, hidup"}
+           "scared": "takut, napas tersengal", "talk": "ngobrol santai", "normal": "ngobrol santai, hidup",
+           "strain": "ngos-ngosan sambil lari, napas berat terputus-putus"}
 
 
 def _bank_take(cid, text, bank_dir):
@@ -492,6 +493,9 @@ def summarize(rep):
     for r in rep.get("action_vision") or []:
         if r.get("ok") is False:
             s.append(f"  - kamera: {r['who']} tidak kelihatan '{r['act']}' ({r['t0']}-{r['t1']}s): {r.get('what', '')}")
+    if rep.get("face_fixes") or rep.get("faces"):
+        s.append(f"ekspresi: {len(rep.get('face_fixes') or [])} wajah disesuaikan logika adegan"
+                 + (f", {len(rep['faces'])} masih senyum saat lari/ada hantu" if rep.get("faces") else ", tidak ada senyum saat lari/ada hantu"))
     if rep.get("hold_reasons"):
         s.append("DITAHAN karena: " + "; ".join(rep["hold_reasons"][:4]))
     return "\n".join(s)
@@ -507,6 +511,13 @@ class ProducerHold(RuntimeError):
 def pre_render(epid, ep, audio_dir, G, roster, cfg, names, log=log_default, judge=True, budget=None, source_of=None):
     """Voice + script-action gate BEFORE render (fixes what it can). Returns report; never raises."""
     rep = dict(episode=epid, version=VERSION, thresholds=TH, verdict="PENDING", hold_reasons=[])
+    try:   # t861u: faces follow the scene logic (also fixed again here in case the script was edited after writing)
+        import drama_expr as EX
+        rep["face_fixes"] = EX.infer_episode(ep)
+        rep["_ep"] = {"scenes": [{"lines": [dict(who=l.get("who"), text=l.get("text"), beat=l.get("beat"))
+                                            for l in s.get("lines") or []]} for s in ep.get("scenes") or []]}
+    except Exception as e:  # noqa
+        log(f"  producer: face inference failed: {type(e).__name__}: {e}")
     arep = review_actions(ep)
     rep["action_fixes"] = fix_actions(ep, arep, log) if arep["missing"] else []
     rep["action"] = review_actions(ep)
@@ -591,6 +602,15 @@ def post_render(rep, mp4, module_path, names, log=log_default, vision=True):
     rep["footing"] = foot
     if foot:
         rep["hold_reasons"].append(f"{len(foot)} masalah pijakan/kursi: {foot[0]}")
+    try:   # t861u: no smiling face while running or while a ghost / chase is on screen
+        import drama_expr as EX
+        faces = EX.check_module(module_path, rep.get("_ep"))
+    except (Exception, SystemExit) as e:  # noqa
+        log(f"  producer: face check failed to run: {type(e).__name__}: {e}")
+        faces = []
+    rep["faces"] = faces
+    if faces:
+        rep["hold_reasons"].append(f"{len(faces)} ekspresi salah (senyum saat lari/ada hantu): {faces[0]}")
     rep["verdict"] = "ACCEPT" if not rep["hold_reasons"] else "HOLD"
     rep["summary"] = summarize(rep)
     return rep

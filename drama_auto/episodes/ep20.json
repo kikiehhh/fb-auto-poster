@@ -1,0 +1,757 @@
+{
+  "title": "VISITE TENGAH MALAM",
+  "yt_title": "Jam Besuk Sudah Habis... Tiga Puluh Tahun yang Lalu",
+  "thumb_text": "DOKTER JAGA SIAPA INI??",
+  "description": "Udin ngorok di ranjang pasien tepat saat jam visite. Dokter jaga yang tidak pernah pulang datang memeriksa, di lorong ada yang menyeret badan, dan satu-satunya pintu terbuka bertuliskan KAMAR MAYAT. Udin menelepon seseorang yang baru dapat motor...",
+  "tags": [
+    "bayu vlog",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "kamar mayat",
+    "horor komedi"
+  ],
+  "end_question": "KALAU TERJEBAK DI KAMAR MAYAT, KAMU TELEPON SIAPA?",
+  "recap": "UDIN TIDUR DI RANJANG PASIEN",
+  "summary": "Hantu dokter jaga yang sudah tiga puluh tahun tidak pulang memergoki Udin ngorok saat visite dan mau 'mengoperasi' semua orang. Mereka kabur, terjepit antara suster ngesot dan hantu dokter di lorong, lalu sembunyi di kamar mayat. Udin menelepon Bang Nicol, yang baru selesai SKCK dan baru pegang motor pinjaman.",
+  "cliffhanger": "Pintu kamar mayat terbuka sendiri: tidak ada pasien yang pulang sebelum sembuh.",
+  "facts": [
+    "Hantu dokter jaga RS Harapan Kota: jas putih, masker berdarah, tiga puluh tahun tidak pulang; benci pasien berisik.",
+    "Nicol sudah selesai SKCK dan pegang motor Revo pinjaman dari Om Dedi (servis selesai sore itu).",
+    "Udin menelepon Nicol dari kamar mayat."
+  ],
+  "memory": [
+    {
+      "who": "nicol",
+      "remembers": "Hari pertama pegang motor langsung ditelepon Udin dari kamar mayat."
+    },
+    {
+      "who": "iqbal",
+      "remembers": "Terjepit dua hantu di lorong: 'level boss dobel'."
+    },
+    {
+      "who": "udin",
+      "remembers": "Bangun di sebelah hantu dokter."
+    }
+  ],
+  "relations": [
+    {
+      "a": "udin",
+      "b": "nicol",
+      "note": "Udin minta tolong Nicol; Nicol langsung berangkat menjemput."
+    },
+    {
+      "a": "bayu",
+      "b": "hantu_dokter",
+      "note": "Dikejar hantu dokter jaga."
+    }
+  ],
+  "events": [
+    "Hantu dokter muncul saat visite tengah malam.",
+    "Tim bersembunyi di kamar mayat.",
+    "Udin menelepon Nicol."
+  ],
+  "short": {
+    "scene": 7,
+    "from_line": 0,
+    "to_line": 3,
+    "hook": "TELEPON DARI KAMAR MAYAT??"
+  },
+  "subs_after": 26,
+  "live_viewers": [
+    9,
+    13
+  ],
+  "scenes": [
+    {
+      "set": "rs_bangsal",
+      "time": "night",
+      "card": "BANGSAL, TENGAH MALAM...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Kalian pernah ngumpet di balik tirai sambil nahan napas? Aku lagi... sekarang.",
+          "emo": "scared",
+          "gesture": "phone_r",
+          "dir": "berbisik, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "music",
+              "track": "rs_horor_lorong",
+              "label": "",
+              "gain": 0.7,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            },
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 1.6,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            },
+            {
+              "do": "fx",
+              "kind": "ghost_shadow",
+              "dur": 3.6,
+              "wait": true,
+              "ghost": "hantu_dokter",
+              "x0": 1850,
+              "x1": 900,
+              "y": 990,
+              "sfx": "ghost_reveal"
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak, Udin ngorok. Ngoroknya kayak sirene ambulans.",
+          "emo": "scared",
+          "gesture": "point_l",
+          "dir": "berbisik, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 1.8,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            }
+          ],
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Tutup mulutnya! Pakai apa saja!",
+          "emo": "scared",
+          "gesture": "both_out",
+          "dir": "berbisik keras",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Aku cuma punya keripik. Keripik pedas level lima.",
+          "emo": "worried",
+          "gesture": "shrug",
+          "dir": "berbisik bingung",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ],
+      "mood": "spooky",
+      "face_rest": "scared"
+    },
+    {
+      "set": "rs_bangsal",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "hantu_dokter",
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "hantu_dokter",
+          "text": "Pasien ranjang tiga... kenapa... berisik... saat... visite?",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "berat, dingin, pelan, menggema",
+          "sfx": "ghost_reveal",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Dokter... yang maskernya... berdarah.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "hantu_dokter",
+          "text": "Saya dokter jaga. Tiga puluh tahun. Tidak pernah... pulang.",
+          "emo": "angry",
+          "gesture": "explain",
+          "dir": "dingin, datar, menyeramkan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Dok, kami cuma pengunjung! Jam besuk!",
+          "emo": "scared",
+          "gesture": "both_out",
+          "dir": "panik, cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "hantu_dokter",
+          "text": "Jam besuk... sudah habis. Tiga puluh tahun... yang lalu.",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "pelan, menekan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "hantu_dokter",
+          "text": "Semua yang di sini... pasien. Semua... perlu... OPERASI!",
+          "emo": "angry",
+          "gesture": "both_out",
+          "dir": "pelan lalu membentak menggema",
+          "sfx": "sting",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "hantu_dokter",
+              "to": "center",
+              "dur": 1.8
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Peluang selamat kalau dioperasi hantu... nol koma nol satu persen!",
+          "emo": "scared",
+          "gesture": "shock",
+          "dir": "panik cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "UDIN, BANGUN! LARIII!",
+          "emo": "scared",
+          "gesture": "shock",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak ketakutan",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "music",
+              "track": "chase_ngeri",
+              "label": "",
+              "gain": 0.85,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            },
+            {
+              "do": "run",
+              "who": "bayu",
+              "direction": "left",
+              "distance": 1100,
+              "dur": 1.5,
+              "with": [
+                "iqbal"
+              ],
+              "emo": "scared"
+            }
+          ]
+        }
+      ],
+      "mood": "spooky",
+      "pos": {
+        "hantu_dokter": 1700,
+        "iqbal": 900,
+        "bayu": 600
+      },
+      "face_rest": "scared"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_bangsal",
+      "time": "night",
+      "mood": "spooky",
+      "card": "",
+      "cast": [
+        "udin",
+        "hantu_dokter"
+      ],
+      "steps": [
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "shock",
+          "dur": 1.2,
+          "gesture": "shock",
+          "sfx": "boing"
+        },
+        {
+          "do": "caption",
+          "text": "UDIN BANGUN... DI SEBELAH PAK DOKTER",
+          "dur": 2.2,
+          "sfx": "sting"
+        },
+        {
+          "do": "react",
+          "who": "hantu_dokter",
+          "emo": "angry",
+          "dur": 1.2,
+          "gesture": "point_r"
+        },
+        {
+          "do": "run",
+          "who": "udin",
+          "direction": "left",
+          "distance": 1200,
+          "dur": 1.6,
+          "with": [
+            "hantu_dokter"
+          ],
+          "emo": "scared"
+        }
+      ],
+      "lines": [],
+      "pos": {
+        "udin": 1300,
+        "hantu_dokter": 1700
+      },
+      "face_rest": "scared"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lorong",
+      "time": "night",
+      "mood": "spooky",
+      "card": "LORONG LANTAI DUA LAGI...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 1100,
+          "dur": 1.5,
+          "with": [
+            "iqbal",
+            "udin"
+          ],
+          "emo": "scared"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "strain",
+          "dur": 1.0,
+          "gesture": "shock",
+          "sfx": "gulp"
+        }
+      ],
+      "lines": [],
+      "run_continuation": true,
+      "pos": {
+        "bayu": 1400,
+        "iqbal": 1700,
+        "udin": 2000
+      },
+      "face_rest": "worried"
+    },
+    {
+      "set": "rs_lorong",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "suster_ngesot",
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "suster_ngesot",
+          "text": "Mau... ke mana...? Kakinya... belum... diperiksa...",
+          "emo": "angry",
+          "gesture": "point_r",
+          "dir": "serak, menyeret kata",
+          "sfx": "creak",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Depan suster, belakang dokter! Ini level boss dobel!",
+          "emo": "scared",
+          "gesture": "both_out",
+          "dir": "panik, napas tersengal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Pintu itu! Tulisannya... kamar mayat!",
+          "emo": "scared",
+          "gesture": "point_r",
+          "dir": "panik",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kabur dari hantu ke kamar mayat? Itu strategi paling buruk sedunia!",
+          "emo": "scared",
+          "gesture": "facepalm_r",
+          "dir": "panik, cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Ada strategi lain?!",
+          "emo": "scared",
+          "gesture": "shock",
+          "dir": "berteriak",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "run",
+              "who": "bayu",
+              "direction": "right",
+              "distance": 1100,
+              "dur": 1.5,
+              "with": [
+                "iqbal"
+              ],
+              "emo": "scared"
+            }
+          ]
+        }
+      ],
+      "mood": "spooky",
+      "pos": {
+        "suster_ngesot": 260,
+        "iqbal": 820,
+        "bayu": 1100
+      },
+      "face_rest": "scared"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_kamar_mayat",
+      "time": "night",
+      "mood": "spooky",
+      "card": "KAMAR MAYAT...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "direction": "right",
+          "distance": 1000,
+          "dur": 1.4,
+          "with": [
+            "iqbal",
+            "udin"
+          ],
+          "emo": "scared"
+        },
+        {
+          "do": "fx",
+          "kind": "shake",
+          "dur": 0.8,
+          "sfx": "thump"
+        },
+        {
+          "do": "fx",
+          "kind": "flicker",
+          "dur": 1.4,
+          "wait": true,
+          "sfx": "hum"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "scared",
+          "dur": 1.2,
+          "gesture": "clasp",
+          "sfx": "creak"
+        }
+      ],
+      "lines": [],
+      "run_continuation": true,
+      "pos": {
+        "bayu": 400,
+        "iqbal": 160,
+        "udin": -100
+      },
+      "face_rest": "worried"
+    },
+    {
+      "set": "rs_kamar_mayat",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "udin",
+          "text": "Bang, di sini dingin. Udin suka dingin. Tapi Udin nggak suka... yang tidur di laci.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "pelan, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak, live-nya! Penonton tiga belas!",
+          "emo": "shock",
+          "gesture": "phone_r",
+          "dir": "berbisik kaget",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 5.0,
+              "wait": false,
+              "viewers": 13,
+              "subs": 24
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Tiga belas?! Rekor... ah, bukan waktunya!",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, bingung antara senang dan takut",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "udin",
+          "text": "Udin punya nomor Bang Nicol. Udin telepon, ya.",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dir": "pelan, polos",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Halo, Bang Nicol? Udin di kamar mayat.",
+          "emo": "scared",
+          "gesture": "phone_r",
+          "dir": "polos, pelan, datar",
+          "sfx": "phone_on",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "spooky",
+      "face_rest": "worried"
+    },
+    {
+      "set": "bengkel",
+      "time": "night",
+      "card": "DI BENGKEL OM DEDI, MOTORNYA BARU JADI...",
+      "cast": [
+        "nicol"
+      ],
+      "lines": [
+        {
+          "who": "nicol",
+          "text": "KAMAR MAYAT?! Din, lo... udah meninggal?!",
+          "emo": "shock",
+          "gesture": "phone_r",
+          "dir": "kaget, suara naik",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Hari pertama pegang motor, langsung ditelepon dari kamar mayat.",
+          "emo": "scared",
+          "gesture": "think_r",
+          "dir": "suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true,
+          "beat": "joke"
+        },
+        {
+          "who": "nicol",
+          "text": "Tunggu di situ! Eh, jangan di situ! Pokoknya gue jemput!",
+          "emo": "angry",
+          "gesture": "fist_up",
+          "dir": "panik tapi tegas",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Ini bukan order. Ini darurat.",
+          "emo": "worried",
+          "gesture": "idle",
+          "dir": "berat, serius",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "nicol",
+          "text": "Motor gue cuma muat dua orang. Kalian bertiga... Mas Joko! Kang Ujang! Kita konvoi!",
+          "emo": "worried",
+          "gesture": "point_r",
+          "dir": "",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ]
+    },
+    {
+      "set": "rs_kamar_mayat",
+      "time": "night",
+      "card": "SEMENTARA ITU, DI KAMAR MAYAT...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "iqbal",
+          "text": "Kak... pintunya... kebuka sendiri.",
+          "emo": "scared",
+          "gesture": "point_r",
+          "dir": "berbisik, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "fx",
+              "kind": "flicker",
+              "dur": 2.0,
+              "wait": true,
+              "sfx": "hum"
+            },
+            {
+              "do": "fx",
+              "kind": "shake",
+              "dur": 0.6,
+              "wait": true,
+              "sfx": "creak"
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Bang Nicol... cepetan... please.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "berbisik putus asa",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "ghost_shadow",
+              "dur": 3.0,
+              "wait": true,
+              "ghost": "hantu_dokter",
+              "x0": 1850,
+              "x1": 1100,
+              "y": 990,
+              "sfx": "thump"
+            },
+            {
+              "do": "react",
+              "who": "udin",
+              "emo": "scared",
+              "dur": 1.2,
+              "gesture": "shock",
+              "sfx": "heartbeat"
+            },
+            {
+              "do": "caption",
+              "text": "TIDAK ADA PASIEN YANG PULANG... SEBELUM SEMBUH",
+              "dur": 2.8,
+              "sfx": "sting"
+            }
+          ]
+        }
+      ],
+      "mood": "spooky",
+      "face_rest": "scared"
+    }
+  ],
+  "id": "ep20",
+  "status": "script",
+  "final": false,
+  "arc": {
+    "id": "arc_rs",
+    "title": "Uji Nyali Rumah Sakit Harapan Kota",
+    "index": 4,
+    "total": 5
+  },
+  "written_wita": "2026-12-09 21:00",
+  "author": "owner arc (t859u)",
+  "cold_open": true
+}

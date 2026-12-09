@@ -366,6 +366,22 @@ BACKUP_CAST = {
         lower="dress", low_c=(238, 236, 230), low_c2=(210, 206, 200), shoe=(232, 232, 226),
         head_wear="long", height=1.06, width=0.92,
         desc="Hantu perempuan seram di gedung tua: baju putih panjang, rambut hitam terurai, mata merah.",
+    ),    # --- t859u arc "Rumah Sakit" (Dec 2026): two genuinely SCARY hospital ghosts (not the friendly gedung-tua one)
+    "suster_ngesot": dict(
+        name="Suster Ngesot", skin=(196, 210, 202), hair=(10, 8, 12), face="oval", ghost=True,
+        top="nurse", top_c=(232, 230, 218), top_c2=(196, 192, 182), sleeve="short",
+        lower="dress", low_c=(232, 230, 218), low_c2=(190, 184, 172), shoe=(226, 226, 218),
+        head_wear="long", nurse_cap=(238, 236, 226), blood=True, ngesot=True, height=1.0, width=0.9,
+        desc="Hantu suster RS Harapan Kota: seragam perawat putih kuno bernoda darah, topi perawat, rambut basah menutupi muka, "
+             "mata cekung merah. Tidak pernah berdiri: menyeret badannya di lantai (ngesot) pakai kedua tangan, makin lama makin cepat.",
+    ),
+    "hantu_dokter": dict(
+        name="Hantu Dokter", skin=(170, 186, 192), hair=(150, 150, 152), face="long", ghost=True, ghost_fringe=False,
+        top="labcoat", top_c=(236, 236, 228), top_c2=(206, 206, 198), sleeve="long", shirt_c=(54, 62, 72),
+        lower="pants", low_c=(46, 50, 58), shoe=(26, 26, 30), stetho=(36, 40, 48),
+        head_wear="none", mask=(168, 204, 220), blood=True, height=1.12, width=0.92,
+        desc="Hantu dokter jaga malam: jas dokter panjang bernoda darah, masker bedah berdarah, stetoskop, kulit abu-abu retak, "
+             "mata hitam cekung dengan titik merah. Jangkung, jalannya pelan dan kaku, suaranya berat menggema; 'pasien' yang kabur harus 'diperiksa'.",
     ),
 }
 CAST.update(BACKUP_CAST)
@@ -416,6 +432,8 @@ EXPR = {
     "talk": dict(eye=1.0, pup=1.55, brow=(0.6, 0), mouth="smile0"),
     # BT-40: real fear/panic face - wide eyes, tiny pupils, brows up + pinched, mouth open screaming, sweat
     "scared": dict(eye=1.35, pup=0.8, brow=(3.4, -15), mouth="scream", sweat=True),
+    # t861u: running / effort face - squinting eyes, furrowed brows, clenched teeth, sweat (never a smile)
+    "strain": dict(eye=0.7, pup=1.25, brow=(-0.6, 15), mouth="grit", sweat=True),
 }
 
 
@@ -447,7 +465,7 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
     skin = ch["skin"]
     sk2 = shade(skin, 0.86)
     E = EXPR.get(expr, EXPR["normal"])
-    cv = Cv(-30, -50, 30, 26, ppu) if ch.get("head_wear") == "wibu" else Cv(-28, -42, 28, 26, ppu)
+    cv = Cv(-30, -50, 30, 26, ppu) if ch.get("head_wear") in ("wibu", "goku") else Cv(-28, -42, 28, 26, ppu)
     hx, hy = 0.0, -14.0
     rx, ry = (13.6, 14.2) if ch["face"] == "wide" else (12.4, 14.0)
     if ch["face"] == "long":
@@ -688,6 +706,24 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         ah = [(0.6 + o, top - 10.0), (2.4 + o, top - 17.0), (6.6 + o, top - 19.5), (8.4 + o, top - 16.6),
               (6.4 + o, top - 14.6), (5.0 + o, top - 16.4), (4.2 + o, top - 16.8), (3.6 + o, top - 12.0)]
         cv.poly(ah, hc, INK, 0.45)
+    elif hw == "goku":
+        # t859u Iqbal: big jet-black spiky shonen hair (Goku-style silhouette, original drawing): tall flame
+        # spikes fanning up and out, three pointy bangs over the forehead + one long forelock. No dye tips.
+        hc = ch["hair"]
+        o = fx * 0.35
+        top = hy - ry
+        crown = [(-rx - 0.8, hy + 2.0), (-rx - 9.5, hy - 6.0), (-rx - 2.6, top + 6.5), (-rx - 11.0, top - 3.0),
+                 (-rx + 0.2, top + 0.4), (-rx - 5.0, top - 12.0), (-4.6, top - 3.0), (-5.4, top - 16.5),
+                 (-0.6, top - 4.0), (2.6, top - 18.5), (4.4, top - 3.6), (10.6, top - 15.0), (rx - 1.4, top - 0.6),
+                 (rx + 9.6, top - 8.0), (rx + 1.8, top + 4.0), (rx + 10.6, top + 3.6), (rx + 2.4, hy - 3.0),
+                 (rx + 6.6, hy + 2.6), (rx + 0.6, hy + 2.6),
+                 # bangs: three sharp points over the forehead, the middle one longest
+                 (rx - 2.4, top + 9.0), (rx - 4.6, top + 4.6), (4.6, top + 12.6), (2.2, top + 5.0),
+                 (0.0, top + 14.0), (-2.4, top + 5.0), (-5.4, top + 11.0), (-7.6, top + 4.8), (-rx + 1.0, top + 8.4),
+                 (-rx + 0.4, hy - 2.0)]
+        cv.poly([(x + o, y) for x, y in crown], hc, INK, 0.55)
+        cv.arc(-2.0 + o, top - 2.0, 7.0, 2.2, 200, 320, mix(hc, (255, 255, 255), 0.32), 0.9)   # glossy shine
+        cv.arc(5.5 + o, top - 7.0, 3.0, 1.2, 200, 320, mix(hc, (255, 255, 255), 0.25), 0.6)
     elif hw == "helmet":
         # open-face half helmet, visor flipped up (ojek look, no brand)
         hc = ch.get("hair", (30, 24, 22))
@@ -766,7 +802,16 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
                 cv.poly([(ex - erx - 0.6, lid_top), (ex + erx + 0.6, lid_top),
                          (ex + erx + 0.6, lid_y), (ex - erx - 0.6, lid_y)], skin)
                 cv.line([(ex - erx - 0.2, lid_y), (ex + erx + 0.2, lid_y)], INK, 0.7)
-        if ch.get("glasses"):
+        if ch.get("glasses") and ch.get("glasses_style") == "bold":
+            # t859u Iqbal: cool thick rectangular frames with a light blue tinted lens (eyes stay readable)
+            gc = ch.get("glasses_c", (24, 24, 28))
+            lens = Image.new("RGBA", cv.im.size, (0, 0, 0, 0))
+            ImageDraw.Draw(lens).rounded_rectangle([cv.p(ex - erx - 1.9, ey - 4.2), cv.p(ex + erx + 1.9, ey + 4.0)],
+                                                   radius=max(1, int(cv.s(1.4))), fill=(120, 190, 255, 70))
+            cv.im.alpha_composite(lens)
+            cv.rrect(ex - erx - 1.9, ey - 4.2, ex + erx + 1.9, ey + 4.0, 1.4, None, gc, 1.0)
+            cv.line([(ex - erx - 1.2, ey - 3.2), (ex - erx + 0.8, ey - 3.2)], (255, 255, 255), 0.35)
+        elif ch.get("glasses"):
             cv.ell(ex, ey, erx + 1.4, 4.6, None, ch.get("glasses_c", (70, 50, 46)), 0.55)
         # brows
         lift, tilt = E["brow"]
@@ -820,6 +865,11 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.line([(mx - 2.6, my), (mx + 1.0, my - 0.2), (mx + 3.0, my - 1.4)], INK, 0.65)
         elif base == "wavy":
             cv.line([(mx - 3, my), (mx - 1.5, my - 0.7), (mx, my), (mx + 1.5, my - 0.7), (mx + 3, my)], INK, 0.6)
+        elif base == "grit":   # clenched teeth (effort / panic run)
+            cv.rrect(mx - 3.6, my - 1.6, mx + 3.6, my + 1.6, 0.9, (255, 255, 255), INK, 0.6)
+            cv.line([(mx - 3.4, my), (mx + 3.4, my)], INK, 0.35)
+            for gx in (-1.8, 0.0, 1.8):
+                cv.line([(mx + gx, my - 1.4), (mx + gx, my + 1.4)], INK, 0.25)
         elif base == "scream":
             cv.ell(mx, my + 1.4, 2.7, 3.4, mfill, INK, 0.6)
             cv.ell(mx, my + 3.0, 1.6, 1.2, tongue)
@@ -830,7 +880,9 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
         h = [0, 0.9, 1.7, 2.5, 3.2, 3.9][mouth] * (1.25 if base in ("o",) else 1.0)
         if base == "scream":   # screaming while talking: always wide open
             w, h = max(w, 2.7), max(h, 3.4) * 1.15
-        if base in ("frown", "wavy", "o", "scream"):
+        if base == "grit":     # panting through clenched teeth: wide, short opening
+            w, h = max(w, 3.4), min(max(h, 1.4), 2.4)
+        if base in ("frown", "wavy", "o", "scream", "grit"):
             cv.ell(mx, my + 0.8, w * (0.8 if base == "o" else 0.9), h * 0.9, mfill, INK, 0.55)
             if mouth >= 3:
                 cv.ell(mx, my + 0.8 + h * 0.45, w * 0.5, h * 0.3, tongue)
@@ -896,16 +948,42 @@ def head_sprite(cid, ppu, expr="normal", mouth=0, blink=False, look=0.0, turn=0.
             cv.line([(ex + s * 3.6, ey + 3.6), (ex + s * 4.6, ey + 6.4), (ex + s * 4.0, ey + 8.4)], (150, 160, 170), 0.3)
         hc = ch.get("hair", (14, 12, 14))
         top = hy - ry
+        _fringe = ch.get("ghost_fringe", True)
+        if not _fringe:   # t859u hantu dokter: no hair over the face; grey receding comb-over + cracked skin
+            cv.poly([(-rx - 0.6, hy - 3.0), (-rx - 0.4, top + 4.0), (-4.0, top - 0.6), (3.0, top - 0.8),
+                     (rx + 0.4, top + 4.0), (rx + 0.6, hy - 3.0), (rx - 1.2, top + 6.0), (-rx + 1.2, top + 6.0)], hc)
+            for (ax, ay), (bx, by_) in (((-7.0, top + 7.0), (-4.0, top + 11.0)), ((5.0, top + 8.0), (8.0, top + 12.0)),
+                                       ((-9.0, hy + 4.0), (-6.0, hy + 8.0))):
+                cv.line([(ax + fx, ay), (bx + fx, by_)], (110, 120, 130), 0.35)
         # long, messy wet hair hanging OVER the face: a heavy fringe + uneven strands down past the chin
-        cv.poly([(-rx - 1.4, top + 1.0), (rx + 1.4, top + 1.0), (rx + 0.4, ey + 1.0), (6.4 + fx, ey - 2.8),
+        if _fringe:
+          cv.poly([(-rx - 1.4, top + 1.0), (rx + 1.4, top + 1.0), (rx + 0.4, ey + 1.0), (6.4 + fx, ey - 2.8),
                  (4.6 + fx, ey + 2.2), (2.2 + fx, ey - 3.0), (0.4 + fx, ey + 4.4), (-1.8 + fx, ey - 2.4),
                  (-4.4 + fx, ey + 1.8), (-6.6 + fx, ey - 2.0), (-rx - 0.4, ey + 1.6)], hc)
-        for x0_, len_, w_ in ((-rx + 1.2, 19, 1.6), (-6.0, 15, 1.1), (-2.6, 9, 0.8), (3.4, 17, 1.2), (7.0, 12, 1.0),
-                              (rx - 1.0, 21, 1.7)):
+        for x0_, len_, w_ in (((-rx + 1.2, 19, 1.6), (-6.0, 15, 1.1), (-2.6, 9, 0.8), (3.4, 17, 1.2), (7.0, 12, 1.0),
+                              (rx - 1.0, 21, 1.7)) if _fringe else ()):
             xs_ = x0_ + fx
             cv.poly(spline([(xs_ - w_, ey - 2.0), (xs_ + w_, ey - 2.0), (xs_ + w_ * 0.9 + 0.8, ey + len_ * 0.5),
                             (xs_ + 0.4, ey + len_), (xs_ - w_ * 0.8 + 0.6, ey + len_ * 0.55)], 5, closed=True), hc)
         cv.line([(mx - 1.4, my + 2.0), (mx - 1.0, my + 6.0)], (150, 10, 20), 0.6)  # blood drip
+    if ch.get("mask"):   # surgical mask (hantu dokter): pale blue, pleats, blood-soaked at the mouth
+        mcol = ch["mask"]
+        cv.poly([(-rx + 1.6 + fx, hy + 2.2), (rx - 1.6 + fx, hy + 2.2), (rx - 3.0 + fx, hy + 11.6),
+                 (fx, hy + 13.2), (-rx + 3.0 + fx, hy + 11.6)], mcol, INK, 0.5)
+        for yy in (5.0, 7.6, 10.0):
+            cv.line([(-rx + 2.6 + fx, hy + yy), (rx - 2.6 + fx, hy + yy)], shade(mcol, 0.8), 0.35)
+        cv.ell(fx + 0.6, hy + 9.0, 2.6, 2.0, (150, 14, 24))
+        cv.line([(fx + 0.6, hy + 10.6), (fx + 0.9, hy + 15.0)], (150, 14, 24), 0.5)
+        for sd in (-1, 1):
+            cv.line([(sd * (rx - 1.6) + fx, hy + 3.0), (sd * (rx + 0.6) - T * 1.5, hy - 1.0)], (230, 236, 240), 0.4)
+    if ch.get("nurse_cap"):   # old-fashioned white nurse cap with a red cross, stained
+        top = hy - ry
+        cc = ch["nurse_cap"]
+        cv.poly([(-8.0 + fx * 0.4, top + 3.6), (8.0 + fx * 0.4, top + 3.6), (6.4 + fx * 0.4, top - 3.4),
+                 (-6.4 + fx * 0.4, top - 3.4)], cc, INK, 0.5)
+        cv.rrect(-1.0 + fx * 0.4, top - 2.4, 1.0 + fx * 0.4, top + 2.6, 0.2, (190, 20, 30))
+        cv.rrect(-2.6 + fx * 0.4, top - 0.9, 2.6 + fx * 0.4, top + 1.1, 0.2, (190, 20, 30))
+        cv.ell(5.0 + fx * 0.4, top + 1.4, 1.2, 0.9, (120, 10, 20))
     if ch.get("headset"):
         hcol, led = ch["headset"], ch.get("headset_led", (60, 255, 140))
         top = hy - ry
@@ -961,12 +1039,16 @@ def torso_sprite(cid, ppu, seated=False):
     ch = CAST[cid]
     W = ch["width"]
     c, c2 = ch["top_c"], ch["top_c2"]
-    cv = Cv(-24, -40, 24, 36 if ch["lower"] in ("dress",) and not seated else 6, ppu)
+    cv = Cv(-24, -40, 24, 36 if (ch["lower"] in ("dress",) or ch["top"] == "labcoat") and not seated else 6, ppu)
     sh = 13.0 * W
     wa = 11.0 * W
     top = ch["top"]
     body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + _belly(ch), -8),
             (wa, 1), (-wa, 1), (-wa - _belly(ch), -8), (-sh, -20), (-sh - 0.6, -30)]
+    if top == "labcoat" and not seated:
+        # t859u hantu dokter: knee-length doctor's coat hanging open over the trousers
+        body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + 2, -4),
+                (wa + 4.5, 20), (-wa - 4.5, 20), (-wa - 2, -4), (-sh, -20), (-sh - 0.6, -30)]
     if top == "gamis" and not seated:
         # long dress continues to the ankles
         body = [(-sh + 2, -34), (sh - 2, -34), (sh + 0.6, -30), (sh, -20), (wa + 1, -4),
@@ -1077,6 +1159,44 @@ def torso_sprite(cid, ppu, seated=False):
         for xx in (-7, 7):
             cv.line([(xx, -14), (xx * 0.9, -7)], shade(c, 0.7), 0.5)  # pocket slits
         cv.rrect(-wa - 0.5, -3, wa + 0.5, 1, 1, shade(c, 0.78))
+    elif top == "labcoat":
+        # open white coat: dark shirt + tie in the V, lapels, chest pocket with pens, stethoscope round the neck
+        inner = ch.get("shirt_c", (60, 70, 80))
+        cv.poly([(-5.5, -34.5), (5.5, -34.5), (2.6, -6), (-2.6, -6)], inner, INK, 0.4)
+        cv.poly([(-1.0, -32), (1.0, -32), (1.6, -14), (0, -11.5), (-1.6, -14)], (120, 20, 30))
+        for sd in (-1, 1):
+            cv.poly([(sd * 5.5, -34.5), (sd * 9.5, -33.5), (sd * 4.6, -21), (sd * 2.6, -6)], shade(c, 0.9), INK, 0.4)
+        cv.line([(0, -6), (0, 20 if not seated else 1)], shade(c, 0.7), 0.5)
+        cv.rrect(-10.5, -27, -5.0, -21, 0.6, shade(c, 0.92), INK, 0.3)
+        for k_, pc in enumerate(((40, 60, 160), (190, 30, 30))):
+            cv.line([(-9.4 + k_ * 1.6, -29.0), (-9.4 + k_ * 1.6, -25.0)], pc, 0.55)
+        cv.rrect(5.0, -27, 10.5, -23.5, 0.5, (250, 250, 246), INK, 0.3)   # name tag
+        cv.line([(6.0, -25.2), (9.6, -25.2)], (60, 60, 60), 0.35)
+        st_c = ch.get("stetho", (40, 44, 52))
+        cv.line(spline([(-6.0, -34.0), (-7.4, -26.0), (-3.6, -18.5)], 5, closed=False), st_c, 0.8)
+        cv.line(spline([(6.0, -34.0), (7.0, -27.0), (4.0, -20.0)], 5, closed=False), st_c, 0.8)
+        cv.ell(-3.4, -17.6, 1.6, 1.6, (200, 204, 210), INK, 0.4)
+        if not seated:
+            for xx in (-wa + 1.5, wa - 1.5):
+                cv.rrect(xx - 3.0, 4.0, xx + 3.0, 9.5, 0.6, shade(c, 0.92), INK, 0.3)   # side pockets
+    elif top == "nurse":
+        # t859u suster ngesot: old white nurse uniform, round collar, red-cross badge, button placket
+        cv.arc(0, -34.0, 6.0, 3.4, 0, 180, shade(c, 0.78), 1.0)
+        cv.line([(0, -31), (0, 1)], shade(c, 0.72), 0.45)
+        for yy in (-27, -20, -13, -6):
+            cv.ell(0.9, yy, 0.55, 0.55, (220, 220, 214))
+        cv.rrect(4.4, -28.0, 9.4, -23.0, 0.6, (250, 250, 248), INK, 0.3)
+        cv.rrect(6.4, -27.4, 7.4, -23.6, 0.1, (190, 20, 30)); cv.rrect(4.9, -26.0, 8.9, -25.0, 0.1, (190, 20, 30))
+        cv.line([(-wa, -3), (wa, -3)], shade(c, 0.75), 0.7)
+    if ch.get("blood"):   # dried blood splatter + drips (ghost costumes only)
+        bc_ = (128, 12, 22)
+        def _bl(c2v, col):
+            for (x_, y_, r_) in ((-6.5, -18.0, 3.2), (-4.0, -14.5, 1.8), (7.5, -9.0, 2.6), (3.0, -2.0, 1.6), (-8.0, -4.0, 1.2),
+                                 (5.5, 10.0, 2.2), (-6.0, 14.0, 1.6)):
+                c2v.ell(x_, y_, r_, r_ * 0.8, col)
+            for (x_, y_, l_) in ((-6.5, -16.0, 6.0), (7.5, -7.0, 5.0), (5.5, 12.0, 4.0)):
+                c2v.line([(x_, y_), (x_ + 0.3, y_ + l_)], col, 0.7)
+        cv.shade_in(_bl, bc_)
     if ch.get("print") == "dots":
         def _dt(c2v, col):
             for yy in range(-31, 30, 5):
@@ -1484,7 +1604,8 @@ def sit_legs_sprite(cid, ppu, face=1, which="both"):
         cv.ell(fx_ + face * 2.2, fy_ + 0.4, 5.6, 2.6, s, INK, 0.4)
         if ch.get("shoe2"):
             cv.line([(fx_ - 2, fy_ - 0.4), (fx_ + face * 5.0, fy_ - 0.6)], ch["shoe2"], 0.7)
-        cv.rrect(fx_ - 3.2, fy_ + 0.8, fx_ + face * 5.4, fy_ + 2.4, 0.6, shade(s, 0.75))
+        _sx0, _sx1 = sorted((fx_ - face * 3.2, fx_ + face * 5.4))   # sole (works for both facings)
+        cv.rrect(_sx0, fy_ + 0.8, _sx1, fy_ + 2.4, 0.6, shade(s, 0.75))
     return cv.finish(outline=0.7, pivot=(0, 0))
 
 
@@ -1566,6 +1687,11 @@ def draw_character_rear(frame, cid, ppu, fx, fy, st):
         for x, y in ((-22, -28), (-18, -36), (-8, -42), (10, -40), (20, -34)):
             cv.ell(x + turn * 1.2, y, 1.8, 1.8, tip)
         cv.poly([(0, -30), (4, -44), (10, -42), (6, -36)], hc, INK, 0.4)  # ahoge
+    elif hw == "goku":
+        cv.ell(turn * 1.2, -18, 14.0, 16.0, hair, INK, 0.5)
+        spikes = [(-15, -12), (-25, -22), (-14, -24), (-22, -38), (-6, -30), (-9, -46), (1, -32), (8, -48),
+                  (11, -30), (22, -40), (16, -22), (26, -18), (14, -12)]
+        cv.poly([(x + turn * 1.2, y) for x, y in spikes], hair, INK, 0.5)
     elif hw == "mohawk":
         cv.ell(turn * 1.2, -16, 13.0, 15.2, skin)
         for i, (x, y, r) in enumerate(((-2, -32, 5.5), (0, -36, 5.0), (3, -32, 4.6), (-4, -28, 4.2), (5, -28, 4.0))):
@@ -1733,6 +1859,23 @@ def draw_character(frame, cid, ppu, fx, fy, st):
       tilt (head deg), head_dy (units), head_scale, bob (units, + = down),
       sway (hip x units), lean (torso deg), tail (ponytail deg), prop, box
     """
+    if CAST[cid].get("ngesot"):
+        # t859u suster ngesot: never stands or walks - she sits on the floor and drags herself along with
+        # her arms (jerky scoots). Any walk becomes a floor drag; feet stay on the ground line.
+        st = dict(st)
+        moving = st.get("pose") == "walk"
+        d = st.get("dirn") or -1
+        ph = st.get("phase", 0.0)
+        st["pose"] = "sit"
+        st["sit_facing"] = 1 if d > 0 else -1
+        st.pop("view", None)
+        jerk = abs(math.sin(math.pi * 2 * ph)) if moving else 0.0
+        st["lean"] = -d * (16.0 + 10.0 * jerk) if moving else -d * 8.0
+        st["bob"] = st.get("bob", 0.0) + 1.2 * jerk
+        fy = fy + (21.0 - 1.5 * jerk) * ppu * CAST[cid]["height"]
+        if moving or st.get("expr") in ("angry", "smug", "scared"):
+            reach = 1 if d > 0 else -1
+            st["hands"] = ((reach * (24 + 6 * jerk), -26 + 6 * jerk), (reach * (18 - 4 * jerk), -24))
     if st.get("view") == "back":
         return draw_character_rear(frame, cid, ppu, fx, fy, st)
     ch = CAST[cid]

@@ -20,7 +20,7 @@ from pathlib import Path
 MAX_ON_SCREEN = 3
 OVERLAP_MAX = 0.15
 OVERLAP_MIN_DUR = 0.5
-GHOSTS = {"kunti"}
+GHOSTS = {"kunti", "suster_ngesot", "hantu_dokter"}
 
 # (name, trigger regex, staging test, auto-fix step factory)
 _W = r"(?:^|[^a-z])"
@@ -346,6 +346,11 @@ def auto_fix(ep, names=None, places=None):
                 sc["sit"] = sit + add
                 fixes.append(f"scene {si}: marked {add} as sitting on the angkot bench")
     fixes += fix_expressions(ep)
+    try:   # t861u: full scene-logic face inference (run / ghost / scary / sentiment)
+        import drama_expr as EX
+        fixes += EX.infer_episode(ep)
+    except Exception:  # noqa
+        pass
     fixes += fix_spoilers(ep)
     return fixes
 

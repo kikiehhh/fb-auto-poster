@@ -257,12 +257,12 @@
       "name": "Tari",
       "tier": "backup",
       "age": 19,
-      "role": "Anak kos baru dari desa di Klaten",
-      "bio": "Ramah banget, suka kucing. Anak kos baru dari desa di Klaten, polos, logat Jawa medok.",
+      "role": "Pemilik tetap Warkop Mbak Tari (warung_kopi); gadis Klaten 19 tahun",
+      "bio": "Gadis 19 tahun dari Klaten, pemilik TETAP Warkop Mbak Tari (set warung_kopi) sejak Eps.15. Ramah banget, sopan, logat Jawa medok, suka kucing (kucing jahe kesayangannya bernama Jahe). Polos tapi pintar dagang: kopi gratis asal warkopnya disebut tiga kali.",
       "catchphrases": [
         "Nggih, Mas...",
-        "Wah, lucu ya kucingnya...",
-        "Ndak papa, saya bisa sendiri."
+        "Kopinya saya bikin pakai hati.",
+        "Jahe itu nama kucing saya."
       ],
       "voice": "Sulafat",
       "voice_style": "Kamu gadis desa Jawa umur sembilan belas yang polos dan sopan; suara lembut dan hangat, bicara pelan dengan logat Jawa medok, sedikit malu-malu. Bicara natural seperti orang Indonesia asli.",
@@ -338,7 +338,7 @@
       "tier": "main",
       "age": 19,
       "role": "Anak Pak Karto (juragan es lilin), anak kos baru kamar 4",
-      "bio": "Baru datang dari kampung. Badan gemuk bulat, pipi tembem, rambut mohawk ala anak funk, perut buncit. Polos dan agak dongo: salah tangkap omongan, gampang disogok makanan (cokelat), dan sering KETIDURAN di tengah obrolan serius. Penakut tapi setia.",
+      "bio": "Baru datang dari kampung. Badan gemuk bulat, pipi tembem, rambut mohawk ala anak funk, perut buncit. Polos dan agak dongo: salah tangkap omongan, gampang disogok makanan (cokelat), dan sering KETIDURAN di tengah obrolan serius. Penakut tapi setia. PENAKUT: takut gelap, hantu dan rumah sakit; gemetar dan pengin pulang, tapi tetap ikut (dan tetap ketiduran).",
       "catchphrases": [
         "Hah? Gimana, Bang?",
         "Cokelatnya tiga ya, Bang...",
@@ -374,7 +374,9 @@
         "kumis putih tebal ala Santa Claus",
         "logat Madura: beberapa kata pelan dan memanjang lalu tiba-tiba cepat nyerocos (Cong, engkok, bâ'na, la, ma')",
         "Angkot Goyang warna reggae dengan 2 salon besar di atap",
-        "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok"
+        "selalu salah putar lagu ('Ma'! Salah lagu!') lalu ganti-ganti, volume mentok",
+        "SETIAP menyetir penumpang memutar LAGU ACAK (DJ/funkot asli, bebas hak cipta) dengan VOLUME FULL: penumpang harus berteriak dan saling salah dengar; subtitle membawa dialog.",
+        "Gaspol sampai kelewatan penumpang yang melambai, lalu mundur lagi lebih cepat dari majunya."
       ]
     },
     {
@@ -545,14 +547,17 @@
       "id": "iqbal",
       "name": "Iqbal",
       "tier": "main",
-      "age": 30,
-      "role": "Teman Bayu, vlogger amatir",
-      "bio": "Teman lama Bayu dari kampung yang baru saja pindah ke komplek. Dia anak yang ceria, suka membantu, tapi sering kali tidak sengaja menyebabkan masalah karena terlalu antusias dengan hal baru. Sering membawa kamera kecil untuk merekam aktivitasnya.",
+      "age": 18,
+      "role": "Gamer 18 tahun, anak keluarga Blok C Komplek Diamond; anggota tim uji nyali Bayu Vlog",
+      "bio": "Anak keluarga di Komplek Diamond, gamer (rank Mythic, mental Warrior). Rambut hitam jabrik ala Goku, kacamata keren berbingkai tebal, kaos gamer 'GG', sneakers putih-merah. Ceria, ramah ke semua orang, pintar (hafal syarat-syarat, suka menghitung peluang dan persen), suka mencoba semua hal baru (aplikasi baru, menu baru, lagu baru). Tapi PENAKUT parah: teriak duluan, jalan paling tengah, sembunyi di belakang orang.",
       "catchphrases": [
-        "Halo, aku Iqbal!"
+        "Peluangnya ... persen!",
+        "Semua yang baru, pasti aku coba!",
+        "Ini namanya dilema gamer.",
+        "Aku jalan paling tengah."
       ],
-      "voice": "Puck",
-      "voice_style": "Jawa medok santai",
+      "voice": "Achird",
+      "voice_style": "Kamu cowok Indonesia delapan belas tahun, anak gamer kompleks perumahan yang ceria, ramah dan pintar; suara remaja cowok yang ringan dan jernih, tempo cepat dan bersemangat seperti sedang main game, gampang kaget dan suara melonjak tinggi kalau takut, logat Jakarta santai. Bicara natural seperti orang Indonesia asli, hidup, tidak datar, tidak seperti robot.",
       "props": [],
       "look_override": true
     },
@@ -572,6 +577,40 @@
       "voice_style": "Betawi kental dengan tempo cepat saat bicara batin.",
       "props": [],
       "look_override": true
+    },
+    {
+      "id": "suster_ngesot",
+      "name": "Suster Ngesot",
+      "tier": "backup",
+      "age": 0,
+      "role": "Hantu suster penunggu lorong lantai dua gedung lama RS Harapan Kota",
+      "bio": "Hantu suster berseragam putih bernoda darah, topi perawat, rambut panjang kusut menutupi wajah, kulit pucat kehijauan. Kakinya tidak bisa berdiri: menyeret badan di lantai (ngesot) tapi SANGAT cepat. Selalu ingin 'memeriksa kaki' orang yang sehat. Benci suara berisik. SEREM, bukan lucu.",
+      "catchphrases": [
+        "Pasien... baru...?",
+        "Kakinya... belum... diperiksa...",
+        "Sini... suster... periksa..."
+      ],
+      "voice": "Gacrux",
+      "voice_style": "Kamu hantu suster perempuan yang menyeramkan; suara serak, dingin dan berbisik menyeret tiap kata dengan jeda panjang, kadang tiba-tiba membentak keras. Pelan, menggema, membuat merinding. Bukan lucu, bukan ramah.",
+      "props": [],
+      "ghost": true
+    },
+    {
+      "id": "hantu_dokter",
+      "name": "Hantu Dokter Jaga",
+      "tier": "backup",
+      "age": 0,
+      "role": "Hantu dokter jaga RS Harapan Kota yang tiga puluh tahun tidak pernah pulang",
+      "bio": "Hantu dokter tinggi kurus: jas putih panjang bernoda darah, stetoskop, masker bedah berdarah, rambut abu-abu, kulit kelabu, mata cekung. Jalan kaku dan pelan. Menganggap semua orang di rumah sakit adalah pasien yang 'perlu operasi'. Benci pasien berisik ('Ini rumah sakit! Harap tenang!'). SEREM.",
+      "catchphrases": [
+        "Jam besuk... sudah habis.",
+        "Semua... perlu... operasi.",
+        "Harap... tenang."
+      ],
+      "voice": "Charon",
+      "voice_style": "Kamu hantu dokter laki-laki tua yang menyeramkan; suara berat, dalam, dingin dan datar seperti dokter yang lelah, bicara sangat pelan dengan jeda panjang, lalu membentak menggema di kata terakhir. Membuat merinding, tidak lucu.",
+      "props": [],
+      "ghost": true
     }
   ]
 }

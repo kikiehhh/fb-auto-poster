@@ -7,7 +7,7 @@ SFX_OK = {"ghost_reveal", "boing", "sting", "sad_trombone", "ding", "giggle", "g
           "scream_f", "heartbeat", "run_steps", "skid"}
 DOS = ("react", "walk", "run", "ghost", "caption", "wait", "fx", "music", "sit", "stand", "board", "board_card")
 FX_OK = {"ghost_shadow", "zzz", "angkot_pass", "angkot_window", "angkot_ride", "now_playing", "live_hud", "phone_dead", "shake", "exclaim",
-         "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift"}
+         "speed", "punch", "chase", "heart_count", "spray", "floor_label", "angkot_door", "angkot_drift", "flicker"}
 MIN_GAP = 330.0   # px: two characters never stand closer than this (wide shot, ~1 body width + margin)
 POS_NAMES = ("left", "center", "right", "off_left", "off_right")
 # BT-40: named walk targets on the stair sets (x in world px; y follows the treads automatically)
@@ -20,7 +20,7 @@ SET_X = {
 }
 CUR_SET = [None]
 POS_NAMES = set(POS_NAMES) | {n for d in SET_X.values() for n in d}
-EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared"]
+EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared", "strain"]
 GHOST_MOODS = ("spooky", "cute", "shy", "angry")
 
 
@@ -75,6 +75,10 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["gesture"] = st["gesture"]
         if st.get("sfx") in SFX_OK:
             d["sfx"] = st["sfx"]
+        if st.get("inner"):
+            d["inner"] = True
+        if st.get("beat"):   # t861u: explicit funny/happy beat (may smile even in a scary scene)
+            d["beat"] = str(st["beat"])[:12]
         if do in ("walk", "board"):
             d["to"] = st.get("to") if st.get("to") in POS_NAMES else "center"
             d["dur"] = clamp(st.get("dur", 2.0), 1.0, 5.0, 2.0)
@@ -105,7 +109,7 @@ def sanitize_steps(steps, valid_ids, emos, gestures, max_total=12.0):
             d["kind"] = st["kind"]
             long_fx = st["kind"] in ("angkot_ride", "live_hud", "chase")
             d["dur"] = clamp(st.get("dur", 2.0), 0.4, 120.0 if long_fx else 9.0, 2.0)
-            for k in ("text", "track", "x0", "x1", "y", "viewers", "subs", "wait", "label", "scale", "ease", "mode", "side", "sfx"):
+            for k in ("text", "track", "x0", "x1", "y", "viewers", "subs", "wait", "label", "scale", "ease", "mode", "side", "sfx", "ghost"):
                 if k in st:
                     d[k] = st[k]
         if do == "music":
@@ -181,6 +185,8 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             x = resolve_x(st["to"], pos, who, occ)
             if occ is not None:
                 occ[who] = x
+            if emo not in ("normal", "talk"):   # t861u: the walker's face follows the step (worried in a scary scene)
+                beats.append(("set", who, dict(expr=emo)))
             beats += [("cam", "wide"), ("walk", who, x, dur)]
         elif do == "run" and who in pos:
             current = occ if occ is not None else dict(pos)
@@ -202,6 +208,9 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             if abs(shift) >= 350 and all(abs(current[a] - current[b]) >= MIN_GAP
                                          for i, a in enumerate(runners) for b in runners[i + 1:]):
                 beats.append(("cam", "wide"))
+                face = emo if emo in ("scared", "strain") else "strain"   # t861u: running = effort/panic, never a smile
+                for c in runners:
+                    beats.append(("set", c, dict(expr=face)))
                 for c in runners:
                     current[c] += shift
                     beats.append(("run", c, current[c], dur, False))
@@ -209,7 +218,7 @@ def steps_to_beats(steps, pos, rest_of, prop_for, occ=None, max_total=12.0):
             i += 1
             continue
         elif do == "fx":
-            p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease", "mode", "side") if k in st}
+            p = {k: st[k] for k in ("text", "x0", "x1", "y", "viewers", "subs", "label", "scale", "ease", "mode", "side", "ghost") if k in st}
             if who:
                 p["who"] = who
             beats.append(("fx", st["kind"], who, dur, p))

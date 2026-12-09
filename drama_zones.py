@@ -296,7 +296,11 @@ def apply_seat(actor, seat):
 
 def check_footing(bg, cid, x, y=FLOOR, pose=None, act=None, scale=None):
     """A short problem string if this placement is illegal, else None."""
-    if cid in ("kunti",) or cid == "ghost":
+    if cid in ("kunti", "suster_ngesot", "hantu_dokter") or cid == "ghost":
+        return None
+    if x < -60 or x > 1980:     # entering / leaving: the feet are outside the frame
+        return None
+    if bg == "angkot_dalam":    # fixed bench seats, checked by drama_satpam.check_angkot_seats
         return None
     if is_cabin(bg):
         seats = SEATS.get(bg) or {}

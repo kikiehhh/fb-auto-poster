@@ -53,7 +53,8 @@ NARRATOR_VOICE = ("id-ID-ArdiNeural", "-2Hz", "+4%")
 NAME_COL = {"harjo": (156, 84, 44), "ningsih": (36, 140, 142), "bayu": (220, 160, 20),
             "ujang": (236, 116, 36), "dewi": (96, 168, 98), "narrator": (90, 90, 110),
             "darmi": (124, 34, 60), "karto": (112, 72, 50),
-            "udin": (226, 110, 30), "suzuki": (30, 140, 70), "kunti": (120, 20, 40)}
+            "udin": (226, 110, 30), "suzuki": (30, 140, 70), "kunti": (120, 20, 40),
+            "iqbal": (40, 150, 220), "nicol": (40, 160, 130), "tari": (190, 90, 60), "suster_ngesot": (150, 20, 30), "hantu_dokter": (90, 110, 130)}
 VOICE_ENGINE = "edge"  # set from the episode module (VOICE_ENGINE = "gemini" for v3)
 
 
@@ -236,7 +237,8 @@ def compile_episode(ep):
     for si, sc in enumerate(ep):
         kind = sc.get("kind", "scene")
         S = dict(idx=si, kind=kind, bg=sc["bg"], t0=t, music=sc.get("music"), hard_cut=bool(sc.get("hard_cut")), actors={}, props={},
-                 cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"))
+                 cams=[], fx=[], walks={}, runs={}, subs=[], speaking=[], peaks={}, blinks={}, ride=sc.get("ride"),
+                 face_scary=bool(sc.get("face_scary")))
         room = ROOM.get(sc["bg"], "indoor")
         if kind == "title":
             S["t1"] = t + sc["dur"]
@@ -352,11 +354,13 @@ def compile_episode(ep):
                 env = envelope(sm)
                 dur = len(sm) / SR
                 off = o.get("off", False) or cid not in S["actors"]
-                speech.append(dict(t0=t, t1=t + dur, cid=cid, sm=sm, room="offscreen" if off else room, off=off))
-                S["speaking"].append((t, t + dur, cid, env))
-                if cid in S["peaks"]:
-                    S["peaks"][cid] += emphasis_peaks(env, t)
-                S["subs"].append((t, t + dur, cid, text, off))
+                inner = bool(o.get("inner"))   # t859u inner voice: no lip-sync, subtitle marked as a thought
+                speech.append(dict(t0=t, t1=t + dur, cid=cid, sm=sm, room="offscreen" if (off or inner) else room, off=off or inner))
+                if not inner:
+                    S["speaking"].append((t, t + dur, cid, env))
+                    if cid in S["peaks"]:
+                        S["peaks"][cid] += emphasis_peaks(env, t)
+                S["subs"].append((t, t + dur, cid, ("(dalam hati) " + text) if inner else text, off))
                 t += dur + _gap_after(text, o)
         S["t1"] = t + 0.15
         for c in cues:      # open-ended cues stop at the end of their scene
@@ -388,7 +392,7 @@ def compile_episode(ep):
                 ambient_used=used, ambient_channel=ch, ambient_epid=str(epid))
 
 
-GHOST_IDS = {"kunti"}
+GHOST_IDS = {"kunti", "suster_ngesot", "hantu_dokter"}
 
 
 def ghost_reveals(scenes):
@@ -528,6 +532,8 @@ def actor_head_world(S, cid, t):
     A = S["actors"][cid]
     k = PPU * R.CAST[cid]["height"] * (1.0 if A.get("view") else float(A.get("scale") or 1.0))
     sit = A["pose"].at(t) in ("sit", "drive")
+    if R.CAST[cid].get("ngesot"):   # t859u: the suster ngesot drags herself on the floor (head ~50 units up)
+        return actor_x(S, cid, t), actor_y(S, cid, t) - 50.5 * k
     return actor_x(S, cid, t), actor_y(S, cid, t) - (71.5 if sit else 80.5) * k
 
 
@@ -814,6 +820,8 @@ def actor_state(S, cid, t):
     hands, gname = gesture_pose(A["gesture"], t)
     st["hand_kind"] = R.HAND_KIND.get(gname, ("fist", "fist"))
     st["expr"] = A["expr"].at(t)
+    if st["expr"] in ("normal", "talk", "happy", "smug") and any(k[0] == cid and k[1] <= t < t1 for k, t1 in (S.get("runs") or {}).items()):
+        st["expr"] = "strain"   # t861u safety net: nobody smiles while running
     st["prop"] = A["prop"].at(t)
     st["box"] = A["box"].at(t)
     v, talking = speaking_level(S, cid, t)
