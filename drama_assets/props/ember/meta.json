@@ -1,0 +1,53 @@
+{
+ "name": "ember",
+ "slug": "ember",
+ "aliases": [
+  "ember"
+ ],
+ "aliases_en": [
+  "bucket"
+ ],
+ "anchor": "floor",
+ "height_world": 115,
+ "width_world": 112,
+ "scale": "small",
+ "anchor_px": [
+  103.5,
+  201.0
+ ],
+ "px_per_world": 1.8435,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.795,
+   "semi_alpha": 0.038,
+   "ink_ratio": 0.301,
+   "edge_fill": 0.045,
+   "size": [
+    207,
+    212
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "red bucket",
+   "style_match": 10,
+   "clean_cutout": 9,
+   "notes": "Perfect style match. The cutout is clean, though the top of the handle is slightly cropped.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:40 WITA",
+ "version": "bt62-v1"
+}

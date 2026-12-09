@@ -1,0 +1,55 @@
+{
+ "name": "lemari",
+ "slug": "lemari",
+ "aliases": [
+  "lemari",
+  "lemari baju"
+ ],
+ "aliases_en": [
+  "wardrobe",
+  "cupboard"
+ ],
+ "anchor": "floor",
+ "height_world": 660,
+ "width_world": 372,
+ "scale": "large",
+ "anchor_px": [
+  285.0,
+  1005.0
+ ],
+ "px_per_world": 1.5348,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.899,
+   "semi_alpha": 0.011,
+   "ink_ratio": 0.137,
+   "edge_fill": 0.0,
+   "size": [
+    571,
+    1013
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a wooden wardrobe with two doors",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean lines, and fits the flat-vector aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:39 WITA",
+ "version": "bt62-v1"
+}
