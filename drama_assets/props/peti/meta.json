@@ -1,0 +1,55 @@
+{
+ "name": "peti",
+ "slug": "peti",
+ "aliases": [
+  "peti",
+  "peti kayu"
+ ],
+ "aliases_en": [
+  "chest",
+  "trunk"
+ ],
+ "anchor": "floor",
+ "height_world": 185,
+ "width_world": 263,
+ "scale": "medium",
+ "anchor_px": [
+  202.5,
+  278.0
+ ],
+ "px_per_world": 1.5459,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.932,
+   "semi_alpha": 0.023,
+   "ink_ratio": 0.206,
+   "edge_fill": 0.0,
+   "size": [
+    406,
+    286
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a brown wooden chest with grey straps and a yellow latch",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match. Clean edges, flat colors, and bold outlines fit the Indonesian cartoon aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:40 WITA",
+ "version": "bt62-v1"
+}

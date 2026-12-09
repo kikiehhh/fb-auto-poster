@@ -1,0 +1,56 @@
+{
+ "name": "tiang infus",
+ "slug": "tiang_infus",
+ "aliases": [
+  "infus",
+  "kantong infus",
+  "tiang infus"
+ ],
+ "aliases_en": [
+  "iv stand",
+  "drip"
+ ],
+ "anchor": "floor",
+ "height_world": 470,
+ "width_world": 139,
+ "scale": "medium",
+ "anchor_px": [
+  108.0,
+  719.0
+ ],
+ "px_per_world": 1.5489,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.256,
+   "semi_alpha": 0.033,
+   "ink_ratio": 0.526,
+   "edge_fill": 0.0,
+   "size": [
+    216,
+    728
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "IV stand with fluid bag",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean lines, and fits the flat-vector aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:39 WITA",
+ "version": "bt62-v1"
+}

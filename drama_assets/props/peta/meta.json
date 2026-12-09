@@ -1,0 +1,58 @@
+{
+ "name": "peta",
+ "slug": "peta",
+ "aliases": [
+  "peta",
+  "peta kertas"
+ ],
+ "aliases_en": [
+  "paper map",
+  "map"
+ ],
+ "anchor": "held",
+ "height_world": 110,
+ "width_world": 151,
+ "scale": "small",
+ "anchor_px": [
+  191.0,
+  258.0
+ ],
+ "px_per_world": 2.5364,
+ "grip": [
+  0.5,
+  0.45
+ ],
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.943,
+   "semi_alpha": 0.021,
+   "ink_ratio": 0.149,
+   "edge_fill": 0.167,
+   "size": [
+    382,
+    279
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a folded paper map with a path, a red X, and two colored circles",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean edges, and fits the aesthetic requirements perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:41 WITA",
+ "version": "bt62-v1"
+}
