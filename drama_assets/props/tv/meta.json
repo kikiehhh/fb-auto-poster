@@ -1,0 +1,54 @@
+{
+ "name": "tv",
+ "slug": "tv",
+ "aliases": [
+  "televisi",
+  "tv"
+ ],
+ "aliases_en": [
+  "television"
+ ],
+ "anchor": "table",
+ "height_world": 195,
+ "width_world": 302,
+ "scale": "small",
+ "anchor_px": [
+  232.5,
+  293.0
+ ],
+ "px_per_world": 1.5436,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.9,
+   "semi_alpha": 0.025,
+   "ink_ratio": 0.365,
+   "edge_fill": 0.0,
+   "size": [
+    466,
+    301
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "flat vector television",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean edges, fits the Indonesian cartoon aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:40 WITA",
+ "version": "bt62-v1"
+}
