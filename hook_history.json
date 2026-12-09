@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "nature-tarian-lebah",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan sampai bingung saat tahu lebah bisa memberi tahu lokasi bunga dengan menari.",
-      "screen": "LEBAH BERITAHU LOKASI BUNGA\nDENGAN MENARI",
-      "source": "llm",
-      "at": "2026-11-28T19:07:38+00:00"
-    },
-    {
       "id": "space-cincin-saturnus",
       "style": "number",
       "spoken": "Cincin Saturnus yang lebarnya ratusan ribu kilometer ternyata tebalnya hanya puluhan meter saja.",
@@ -191,6 +183,14 @@
       "screen": "PETA LIDAH\nADALAH MITOS",
       "source": "llm",
       "at": "2026-12-08T22:38:06+00:00"
+    },
+    {
+      "id": "tubuh-sel-mikroba",
+      "style": "number",
+      "spoken": "Tubuhmu ternyata dihuni oleh jumlah sel mikroba yang sebanding dengan sel manusiamu.",
+      "screen": "JUMLAH SEL MIKROBA\nSEBANDING DENGAN SEL MANUSIA",
+      "source": "llm",
+      "at": "2026-12-09T12:48:34+00:00"
     }
   ]
 }

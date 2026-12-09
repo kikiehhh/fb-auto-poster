@@ -2170,5 +2170,64 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 329197,
+    "clip_ids": [
+      329197,
+      69527,
+      149712,
+      17794,
+      285789,
+      284334,
+      346293,
+      329197,
+      69527,
+      149712,
+      17794,
+      285789,
+      284334,
+      346293
+    ],
+    "n_clips": 14,
+    "theme": "tubuh",
+    "query": "bacteria microscope,cells microscope,human microbiome,intestine,microscope footage,bacteria microscope,bacteria microscope,bacteria microscope",
+    "fact_id": "tubuh-sel-mikroba",
+    "hook": "Tubuhmu ternyata dihuni oleh jumlah sel mikroba yang sebanding dengan sel manusiamu.",
+    "hook_style": "number",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "the-drama.mp3",
+    "vo_duration": 58.69,
+    "timestamp": "2026-12-09T20:54:21+08:00",
+    "caption": "Tubuhmu ternyata dihuni oleh jumlah sel mikroba yang sebanding dengan sel manusiamu.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #TubuhManusia #Sains #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AsL5bBd2sJ_vDePQqo5Tm_z\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AsL5bBd2sJ_vDePQqo5Tm_z\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "KnTiZu1gaOE",
+      "url": "https://www.youtube.com/shorts/KnTiZu1gaOE",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7717286883033843713",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
