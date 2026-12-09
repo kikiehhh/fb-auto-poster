@@ -75,12 +75,12 @@ jobs:
             TASK="$REQUESTED_TASK"; EP="$REQUESTED_EPISODE"; MODE="$REQUESTED_MODE"
             if [ -n "$REQUESTED_REPLACEMENT" ]; then TASK=replace; EP="$REQUESTED_REPLACEMENT"; fi
           elif [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "30 8 * * " ] || [ "${{ github.event.schedule }}" = "30 14  * *" ]; then TASK=both;
-else TASK=publish; fi
+            if [ "${{ github.event.schedule }}" = "30 8 * * " ] || [ "${{ github.event.schedule }}" = "30 14  * *" ]; then TASK=both; else TASK=publish; fi
           else
             F=$(git diff --name-only HEAD~1 HEAD -- drama_auto/requests | head -1 || true)
             if [ -n "$F" ] && [ -f "$F" ]; then
-              TASK=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('task','none'))" "$F")
+              TASK=$(python3 -c "import json,sys;print(j
+son.load(open(sys.argv[1])).get('task','none'))" "$F")
               EP=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('episode',''))" "$F")
               MODE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('mode','full'))" "$F")
             fi
@@ -148,8 +148,9 @@ else TASK=publish; fi
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add drama_auto/episodes drama_auto/meta drama_auto/world drama_auto/episodes_log.json drama_auto/state.json drama_auto/bgm_state.json drama_auto/ambient_state.json drama_assets/v3/audio
-          git diff --cached --quiet && exit 0
+          git add drama_auto/episodes drama_auto/meta drama_auto/world drama_auto/episodes_log.json drama_auto/state.json drama_auto/bgm_state.json drama_auto/ambient_state.json drama_assets/v3/audio
+          git diff --cached --quiet
+&& exit 0
           git commit -m "drama: produce state $(date -u +%F)"
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin drama-yt && git push origin HEAD:drama-yt; then
@@ -219,13 +220,12 @@ git add drama_auto/episodes drama_auto/meta drama_auto/world drama_auto/episodes
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add drama_auto/episodes drama_auto/meta drama_auto/episodes_log.json drama_auto/state.json
-          git diff --cached --qui
-et && exit 0
+          git diff --cached --quiet && exit 0
           git commit -m "drama: publish state $(date -u +%F)"
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin drama-yt && git push origin HEAD:drama-yt; then
               exit 0
-            fi
+fi
             git rebase --abort >/dev/null 2>&1 || true
             if [ "$attempt" -lt 3 ]; then sleep 5; fi
           done
@@ -236,3 +236,4 @@ et && exit 0
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 drama_auto_alert.py --topic "Job publish gagal" --body "Gagal mengunggah episode ke platform. Periksa log run."
+```
