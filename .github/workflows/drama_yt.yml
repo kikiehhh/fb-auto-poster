@@ -3,6 +3,8 @@ name: Kos Bu Darmi (Pararel Story drama)
 # Serial kartun "Kos Bu Darmi" -> channel Pararel Story (UCsYXONkxl1DxkmvkLUdhmnA).
 # Kontrol (on/off, jadwal, cast, ide episode) ada di drama_auto/config.json di branch drama-yt.
 # Kode & data selalu diambil dari branch drama-yt (salinan file ini di main hanya untuk jadwal).
+name: Kos Bu Darmi (Pararel Story drama)
+
 on:
   schedule:
     - cron: "30 8 * * *"    # 16:30 WITA  produksi utama
@@ -33,18 +35,37 @@ on:
         description: "produce | publish | both"
         default: "produce"
       mode:
-        description: "(produce) full | plan | selftest"
-        default: "full"
+        description: "auto | manual"
+        default: "auto"
       episode:
-        description: "(publish) id episode tertentu, mis. ep02; kosong = berikutnya"
+        description: "id episode (mis. ep13)"
         default: ""
       gated:
-        description: "true = hormati jam tayang 06:00/18:00/19:00 (dipakai scheduler). false = unggah sekarang"
-        default: "false"
+        description: "true | false"
+        default: "true"
       replace:
-        description: "Kosong, atau ep03 untuk hapus video live lalu unggah ep03_fixed.mp4 (judul sama)"
-        default: ""
+        description: "true | false"
+        default: "false"
 
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Run Production
+        run: python3 drama_auto/main.py --task ${{ github.event.inputs.task || 'produce' }}
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # Tambahkan env lainnya sesuai kebutuhan
 permissions:
   contents: write
   issues: write      # laporan masalah otomatis (label drama-yt-alert)
