@@ -1,0 +1,49 @@
+name: "t886u one-off: Nicol Eps 1 voices + render (throwaway branch)"
+on:
+  push:
+    branches: [nicol-ep1-t886u]
+permissions:
+  contents: read
+concurrency:
+  group: nicol-ep1-t886u
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install -q --upgrade pip
+          python -m pip install -q -r drama_auto/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Voices + render Nicol nc01 (review gate off for this run only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DRAMA_WORKERS: "4"
+        run: python _nicol_run.py all
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nicol-nc01-${{ github.run_id }}
+          path: |
+            drama_out/
+            drama_assets/v3/audio/nc01/
+            drama_auto/episodes/nc01.json
+            drama_auto/meta/
