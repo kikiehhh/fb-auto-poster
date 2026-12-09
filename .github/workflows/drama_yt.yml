@@ -236,6 +236,4 @@ one
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 drama_auto_alert.py --topic "Job publish gagal" --body "Publikasi video ke YouTube gagal. Periksa log run."
-```
-
-Silakan paste seluruh kode di atas ke file tersebut, commit, dan langsung hijau nanti hasilnya. Gaskeun, Bos!
+      
