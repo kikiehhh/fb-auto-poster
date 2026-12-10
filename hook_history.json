@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "sains-petir-matahari",
-      "style": "question",
-      "spoken": "Tahu nggak kalau suhu sambaran petir ternyata jauh lebih panas dari permukaan Matahari?",
-      "screen": "PETIR LEBIH PANAS\nDARI MATAHARI?",
-      "source": "llm",
-      "at": "2026-11-29T08:49:12+00:00"
-    },
-    {
       "id": "nature-platipus",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau hewan aneh ini bisa berburu mangsa dalam keadaan tertutup.",
@@ -191,6 +183,14 @@
       "screen": "POMPEII TERAWETKAN\nSEJAK TAHUN 79 M",
       "source": "llm",
       "at": "2026-12-10T00:36:38+00:00"
+    },
+    {
+      "id": "ocean-udang-mantis",
+      "style": "question",
+      "spoken": "Kenapa pukulan hewan sekecil ini bisa menciptakan nyala api di dalam air?",
+      "screen": "PUKULAN UDANG MANTIS\nBISA MENYALA DI AIR?",
+      "source": "llm",
+      "at": "2026-12-10T10:48:15+00:00"
     }
   ]
 }
