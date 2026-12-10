@@ -4,30 +4,6 @@ name: Kos Bu Darmi (Pararel Story drama)
 # Kontrol (on/off, jadwal, cast, ide episode) ada di drama_auto/config.json di branch drama-yt.
 # Kode & data selalu diambil dari branch drama-yt (salinan file ini di main hanya untuk jadwal).
 on:
-  schedule:
-    - cron: "0 5 * * *"    # 13.00 WITA: stage the 18.00 episode privately
-    - cron: "0 17 * * *"   # 01.00 WITA: stage the 06.00 episode privately
-    # Simple one-value crons only. A list-of-ranges like "20 22-23,0-1,10-14 * * *"
-    # can make GitHub drop EVERY schedule in this workflow. Redundant kick:
-    # .github/workflows/drama_schedule.yml (born on main) dispatches this file.
-    - cron: "30 8 * * *"    # 16:30 WITA  produksi utama (kuota suara Gemini reset 16:00 WITA)
-    - cron: "30 14 * * *"   # 22:30 WITA  produksi lanjutan: antrean untuk slot 06:00
-    - cron: "0 22 * * *"    # 06:00 WITA  upload episode slot 1
-    - cron: "0 10 * * *"    # 18:00 WITA  upload Short/Reel
-    - cron: "0 11 * * *"    # 19:00 WITA  upload episode slot 2
-    - cron: "20 22 * * *"   # catch-up after 06:00 WITA
-    - cron: "20 23 * * *"
-    - cron: "20 0 * * *"
-    - cron: "20 1 * * *"
-    - cron: "20 10 * * *"   # catch-up after 18:00/19:00 WITA
-    - cron: "20 11 * * *"
-    - cron: "20 12 * * *"
-    - cron: "20 13 * * *"
-    - cron: "20 14 * * *"
-    - cron: "20 3 * * *"    # 11:20 WITA late-morning catch-up (06:00 if morning crons were late)
-    - cron: "20 7 * * *"    # 15:20 WITA afternoon catch-up
-    - cron: "20 15 * * *"   # 23:20 WITA late-evening catch-up
-    - cron: "20 16 * * *"   # 00:20 WITA overnight catch-up
   push:
     branches: [drama-yt]
     paths:
