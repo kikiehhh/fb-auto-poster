@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T06:00:31Z",
+ "generated": "2026-12-10T09:54:18Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,16 +8,36 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 49,
+   "subs": 51,
    "subs_hidden": false,
-   "views": 31469,
-   "videos": 49,
+   "views": 33786,
+   "videos": 51,
    "recent": [
+    {
+     "id": "u2ygI3rhUrQ",
+     "title": "Abu vulkanik Vesuvius berhasil mengawetkan seluruh detail kota Pompeii secara sempurna. #Shorts",
+     "published": "2026-12-10T00:44:59Z",
+     "views": 1052,
+     "likes": 14,
+     "comments": 0,
+     "dur": 60,
+     "privacy": "public"
+    },
+    {
+     "id": "KnTiZu1gaOE",
+     "title": "Tubuhmu ternyata dihuni oleh jumlah sel mikroba yang sebanding dengan sel manusiamu. #Shorts",
+     "published": "2026-12-09T12:56:00Z",
+     "views": 973,
+     "likes": 8,
+     "comments": 0,
+     "dur": 59,
+     "privacy": "public"
+    },
     {
      "id": "T-xz4kMtuCk",
      "title": "Kamu pasti nggak tahu kalau pelajaran peta lidah di sekolah ternyata mitos. #Shorts",
      "published": "2026-12-08T22:49:13Z",
-     "views": 1054,
+     "views": 1056,
      "likes": 8,
      "comments": 0,
      "dur": 58,
@@ -27,7 +47,7 @@
      "id": "i3MmNpMyLGY",
      "title": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari? #Shorts",
      "published": "2026-12-08T12:02:34Z",
-     "views": 1291,
+     "views": 1296,
      "likes": 24,
      "comments": 1,
      "dur": 58,
@@ -37,8 +57,8 @@
      "id": "qveH-ePa2ok",
      "title": "Ilmuwan sampai bingung soal ini: bayi lahir dengan lebih banyak tulang… lalu sebagian menya… #Shorts",
      "published": "2026-12-08T00:57:47Z",
-     "views": 739,
-     "likes": 18,
+     "views": 956,
+     "likes": 21,
      "comments": 0,
      "dur": 66,
      "privacy": "public"
@@ -77,7 +97,7 @@
      "id": "1y50r32_rz8",
      "title": "Ilmuwan dibuat bingung bagaimana paus biru bisa tumbuh sebesar itu hanya dari memakan kril. #Shorts",
      "published": "2026-12-05T22:05:38Z",
-     "views": 1336,
+     "views": 1353,
      "likes": 34,
      "comments": 1,
      "dur": 55,
@@ -112,29 +132,9 @@
      "comments": 1,
      "dur": 52,
      "privacy": "public"
-    },
-    {
-     "id": "nZ6WXCosOCk",
-     "title": "Yang terjadi di hutan, jauh dari pandangan kita",
-     "published": "2026-12-04T19:00:04Z",
-     "views": 66,
-     "likes": 1,
-     "comments": 0,
-     "dur": 813,
-     "privacy": "public"
-    },
-    {
-     "id": "iHi9zktH7o8",
-     "title": "Kamu pasti nggak tahu kalau warna bunglon bukan cuma buat bersembunyi. #Shorts",
-     "published": "2026-12-04T11:29:20Z",
-     "views": 1102,
-     "likes": 14,
-     "comments": 0,
-     "dur": 54,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 289.5,
+   "hours_365_est": 307.6,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -172,24 +172,24 @@
    "match": true,
    "subs": 34,
    "subs_hidden": false,
-   "views": 17902,
-   "videos": 25,
+   "views": 19274,
+   "videos": 26,
    "recent": [
     {
-     "id": "6vrd8FbDebw",
-     "title": "SKCK dan Masa Lalu | Komplek Diamond Eps. 2",
-     "published": "2026-12-09T05:59:55Z",
-     "views": 0,
-     "likes": 0,
-     "comments": 0,
-     "dur": 159,
-     "privacy": "private"
+     "id": "nkoSU4gAKt0",
+     "title": "Lagi Genting-Gentingnya, Bayu Malah Minta Waktu Benerin Live | Bayu Vlog Eps. 13",
+     "published": "2026-12-09T14:25:51Z",
+     "views": 5,
+     "likes": 3,
+     "comments": 3,
+     "dur": 217,
+     "privacy": "public"
     },
     {
      "id": "FyeT0xaf-dU",
      "title": "Ngomong Tujuan Aja Harus Teriak! | Bayu Vlog Eps. 11 #Shorts",
      "published": "2026-12-08T11:00:44Z",
-     "views": 1253,
+     "views": 1251,
      "likes": 5,
      "comments": 0,
      "dur": 21,
@@ -209,8 +209,8 @@
      "id": "rE83GD_5ED4",
      "title": "Hantu Bioskop Pindah Kos! | Bayu Vlog Eps. 9 #Shorts",
      "published": "2026-12-06T12:15:31Z",
-     "views": 1352,
-     "likes": 11,
+     "views": 1354,
+     "likes": 12,
      "comments": 0,
      "dur": 21,
      "privacy": "public"
@@ -229,7 +229,7 @@
      "id": "mQhufqqKCz0",
      "title": "Udin Ajak Mantan Preman | Komplek Diamond Eps. 1",
      "published": "2026-12-06T05:46:32Z",
-     "views": 293,
+     "views": 317,
      "likes": 4,
      "comments": 6,
      "dur": 371,
@@ -249,7 +249,7 @@
      "id": "qqgN_tZAld4",
      "title": "Komentar Aneh Masuk Ke Live Bayu?? | Bayu Vlog Eps. 12 #Shorts",
      "published": "2026-12-05T10:20:31Z",
-     "views": 1206,
+     "views": 1208,
      "likes": 9,
      "comments": 0,
      "dur": 33,
@@ -259,7 +259,7 @@
      "id": "emRx22VpAsI",
      "title": "Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu? | Bayu Vlog Eps. 12",
      "published": "2026-12-05T04:28:49Z",
-     "views": 199,
+     "views": 204,
      "likes": 6,
      "comments": 3,
      "dur": 261,
@@ -270,7 +270,7 @@
      "title": "Pocong Incar Es Lilin Kos?! | Bayu Vlog Eps. 8 #Shorts",
      "published": "2026-12-04T10:53:33Z",
      "views": 1231,
-     "likes": 6,
+     "likes": 7,
      "comments": 0,
      "dur": 21,
      "privacy": "public"
@@ -279,7 +279,7 @@
      "id": "sgSOCWWVYI8",
      "title": "Naik Angkot Sopir Wibu, Lagunya Salah Terus Sampai Semua Teriak | Bayu Vlog Eps. 11",
      "published": "2026-12-03T12:14:55Z",
-     "views": 95,
+     "views": 96,
      "likes": 5,
      "comments": 3,
      "dur": 259,
@@ -296,7 +296,7 @@
      "privacy": "public"
     }
    ],
-   "hours_365_est": 167.6,
+   "hours_365_est": 169.8,
    "hours_source": "perkiraan"
   }
  }
