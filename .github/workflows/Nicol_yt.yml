@@ -1,19 +1,6 @@
 name: Kisah Nicol (Pararel Story)
 
 on:
-  schedule:
-    - cron: "0 5 * * *"    # 13.00 WITA: unggah privat untuk slot 18.00
-    - cron: "30 5 * * *"   # 13.30 WITA: lanjutkan draf yang sedang diproses
-    - cron: "0 10 * * *"   # 18.00 WITA: pemulihan jika penjadwalan tertunda
-    - cron: "27 8 * * *"   # 16.27 WITA
-    - cron: "27 11 * * *"  # 19.27 WITA
-    - cron: "27 14 * * *"  # 22.27 WITA
-    - cron: "27 21 * * *"  # 05.27 WITA
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/Nicol_yt.yml
-      - home/release.py
   workflow_dispatch:
     inputs:
       playlist_only:
