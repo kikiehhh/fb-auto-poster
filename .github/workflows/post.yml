@@ -10,6 +10,9 @@ on:
     # Catch-ups: GitHub drops/delays crons. post_one skips a slot that already has a post, so these are no-ops unless a slot was missed.
     - cron: "13 1 * * *"
     - cron: "13 14 * * *"
+  push:
+    branches: [main]
+    paths: [.github/workflows/post.yml]
   repository_dispatch:
     types: [nicol-production-ready]
   workflow_dispatch:
@@ -97,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           git pull --ff-only origin main
-          if [ "$EVENT_SCHEDULE" = "37 4,6,8,12,14,16 * * *" ]; then
+          if [ "${{ github.event_name }}" = "push" ] || [ "$EVENT_SCHEDULE" = "37 4,6,8,12,14,16 * * *" ]; then
             python post_one.py --fill-queue
             exit 0
           fi
