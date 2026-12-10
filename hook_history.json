@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "nature-platipus",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau hewan aneh ini bisa berburu mangsa dalam keadaan tertutup.",
-      "screen": "HEWAN DIRAKIT DARI\nBERBAGAI MAKHLUK?",
-      "source": "llm",
-      "at": "2026-11-29T21:42:46+00:00"
-    },
-    {
       "id": "mystery-tunguska",
       "style": "ilmuwan",
       "spoken": "Ilmuwan sampai saat ini masih meneliti ledakan di Siberia yang meratakan hutan tanpa kawah.",
@@ -191,6 +183,14 @@
       "screen": "PUKULAN UDANG MANTIS\nBISA MENYALA DI AIR?",
       "source": "llm",
       "at": "2026-12-10T10:48:15+00:00"
+    },
+    {
+      "id": "mystery-batu-rosetta",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu, batu Rosetta memuat satu teks… dalam tiga tulisan sekaligus.",
+      "screen": "Kamu pasti nggak tahu\nbatu Rosetta memuat satu\nteks dalam tiga tulisan sekaligus",
+      "source": "fallback",
+      "at": "2026-12-10T15:32:45+00:00"
     }
   ]
 }
