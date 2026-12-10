@@ -1,8 +1,8 @@
 {
   "_help": "Panel kontrol serial Kos Bu Darmi. Aman diedit (lihat drama_auto/README.md). Jangan taruh token/kunci di file ini.",
   "series": "Bayu Vlog",
-  "enabled": true,
-  "upload_enabled": true,
+  "enabled": false,
+  "upload_enabled": false,
   "channel_id": "UCsYXONkxl1DxkmvkLUdhmnA",
   "channel_name": "Pararel Story",
   "privacy": "public",
