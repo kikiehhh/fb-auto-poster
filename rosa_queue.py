@@ -25,15 +25,32 @@ def queued(kind, records):
     )
 
 
+def crypt(source, dest, decrypt=False):
+    if not os.environ.get("YT_CLIENT_SECRET"):
+        raise RuntimeError("Rosa reserve encryption key is unavailable.")
+    args = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-salt",
+            "-pass", "env:YT_CLIENT_SECRET", "-in", str(source), "-out", str(dest)]
+    if decrypt:
+        args.insert(2, "-d")
+    subprocess.run(args, check=True)
+
+
 def load(item, target):
     _gh("run", "download", str(item["workflow_run"]["id"]),
         "--name", item["name"], "--dir", str(target))
+    bundle = target / "reserve.tar.gz"
+    crypt(target / "reserve.enc", bundle, decrypt=True)
+    import tarfile
+
+    with tarfile.open(bundle, "r:gz") as archive:
+        for member in archive.getmembers():
+            if member.name not in {"video.mp4", "thumb.jpg", "metadata.json"} or not member.isfile():
+                raise ValueError("Unexpected file in Rosa reserve.")
+            archive.extract(member, target, filter="data")
     return json.loads((target / "metadata.json").read_text(encoding="utf-8"))
 
 
 def stage(kind, video, metadata, thumbnail=None):
-    import shutil
-
     run_id = os.environ["GITHUB_RUN_ID"]
     attempt = os.environ["GITHUB_RUN_ATTEMPT"]
     item_id = str(metadata["topic_id" if kind == "long" else "fact_id"])
@@ -42,12 +59,20 @@ def stage(kind, video, metadata, thumbnail=None):
     name = f"rosa-ready-{kind}-{run_id}-{attempt}-{item_id}"
     target = Path(".rosa-ready") / kind
     target.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(video, target / "video.mp4")
-    if thumbnail and thumbnail.is_file():
-        shutil.copy2(thumbnail, target / "thumb.jpg")
-    (target / "metadata.json").write_text(
-        json.dumps(metadata, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    import tarfile
+    import tempfile
+
+    with tempfile.TemporaryDirectory(prefix="rosa-stage-") as directory:
+        work = Path(directory)
+        raw_meta = work / "metadata.json"
+        raw_meta.write_text(json.dumps(metadata, ensure_ascii=False), encoding="utf-8")
+        bundle = work / "reserve.tar.gz"
+        with tarfile.open(bundle, "w:gz", compresslevel=1) as archive:
+            archive.add(video, arcname="video.mp4")
+            if thumbnail and thumbnail.is_file():
+                archive.add(thumbnail, arcname="thumb.jpg")
+            archive.add(raw_meta, arcname="metadata.json")
+        crypt(bundle, target / "reserve.enc")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         output.write(f"artifact={name}\n")
 
