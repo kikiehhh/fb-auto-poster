@@ -396,6 +396,27 @@
       "duration_sec": 814.467,
       "privacy": "public",
       "music": "island-mystery.mp3"
+    },
+    {
+      "theme": "nature",
+      "topic_id": "kilas-balik-nature-bcd5e64657fd",
+      "fact_ids": [
+        "hewan-mencuri-makanan",
+        "kucing-dan-kotak",
+        "burung-melawan-cermin",
+        "anjing-tertangkap-basah",
+        "socotra",
+        "danau-kelimutu-warna",
+        "fly-geyser"
+      ],
+      "title": "Kilas Balik Alam | Hewan yang mencuri makanan di depan mata",
+      "duration_sec": 766.378,
+      "music": "when-trees-complain.mp3",
+      "timestamp": "2026-12-10T23:55:28+08:00",
+      "date_wita": "2026-12-10",
+      "video_id": "SgACx4g7lHc",
+      "url": "https://www.youtube.com/watch?v=SgACx4g7lHc",
+      "privacy": "public"
     }
   ]
 }
