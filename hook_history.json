@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-tunguska",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan sampai saat ini masih meneliti ledakan di Siberia yang meratakan hutan tanpa kawah.",
-      "screen": "HUTAN ROBOH\nTANPA KAWAH",
-      "source": "llm",
-      "at": "2026-11-30T09:53:11+00:00"
-    },
-    {
       "id": "space-bulan-wajah-sama",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau wajah Bulan yang kita lihat ternyata terkunci.",
@@ -191,6 +183,14 @@
       "screen": "Kamu pasti nggak tahu\nbatu Rosetta memuat satu\nteks dalam tiga tulisan sekaligus",
       "source": "fallback",
       "at": "2026-12-10T15:32:45+00:00"
+    },
+    {
+      "id": "sains-fotosintesis",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan dibuat takjub saat mengamati daun yang tampak diam ternyata merakit gula.",
+      "screen": "DAUN TAMPAK DIAM\nTAPI MERAKIT GULA",
+      "source": "llm",
+      "at": "2026-12-10T17:55:14+00:00"
     }
   ]
 }
