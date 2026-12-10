@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
+import itertools
 import os
 import random
 import re
@@ -23,6 +25,7 @@ import episode
 import hook_gen
 import human_outro
 import post_one
+import rosa_queue
 import title_pool
 import youtube_upload
 
@@ -495,10 +498,34 @@ def pick_listicle(used: set[str], forced: str | None = None) -> dict:
             raise post_one.PostError(f"Topik tidak dikenal: {forced}")
         return topic
     unused = [t for t in topics if str(t.get("id")) not in used]
-    if not unused:
-        raise post_one.PostError("Semua topik listicle sudah pernah dipakai. Tambahkan topik baru di listicles.json.")
-    random.shuffle(unused)
-    return unused[0]
+    if unused:
+        return random.choice(unused)
+    return compile_listicle(topics, used)
+
+
+def compile_listicle(topics, used):
+    """Create a themed recap from researched chapters already in the bank."""
+    for theme, label in (("nature", "Alam"), ("mystery", "Misteri Bumi"),
+                         ("space", "Langit dan Antariksa"), ("ocean", "Laut")):
+        group = [topic for topic in topics if topic.get("music") == theme]
+        for left, right in itertools.combinations(group, 2):
+            for offset in range(7):
+                items = left["items"][offset:] + left["items"][:offset]
+                other = right["items"][offset:] + right["items"][:offset]
+                chapters = {item["id"]: item for item in items[:4] + other[:3]}
+                if len(chapters) != 7:
+                    continue
+                digest = hashlib.sha256("|".join(sorted(chapters)).encode()).hexdigest()[:12]
+                topic_id = f"kilas-balik-{theme}-{digest}"
+                if topic_id in used:
+                    continue
+                first = next(iter(chapters.values()))["title"]
+                return {"id": topic_id, "title": f"Kilas Balik {label} | {first}"[:100],
+                        "music": theme, "items": list(chapters.values()),
+                        "intro": f"Hari ini kita meninjau kembali tujuh kisah tentang {label.lower()}. "
+                                 "Di tiap bab, kita lihat apa yang sebenarnya terjadi, apa yang telah "
+                                 "dipahami, dan pertanyaan apa yang masih tersisa."}
+    raise post_one.PostError("Tidak ada kombinasi bab baru yang lolos pemeriksaan topik.")
 
 
 def all_theme_facts() -> dict[str, list[dict]]:
@@ -1593,6 +1620,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--dry-run", action="store_true", help="Render only; do not upload")
     p.add_argument("--topic", help="Force a listicle id from listicles.json")
     p.add_argument("--force", action="store_true", help="Upload even if today already has a long video")
+    p.add_argument("--fill-queue", action="store_true", help="Render one reserve without uploading")
     p.add_argument("--output", help="Where to write the mp4 (optional)")
     p.add_argument(
         "--cta-sample",
@@ -1600,6 +1628,24 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Render a short intro+outro excerpt with hook and CTA overlays; do not upload",
     )
     return p.parse_args(argv)
+
+
+def upload_ready(data, video, thumbnail, metadata):
+    result = youtube_upload.publish_youtube_long(
+        BASE, video, metadata["title"], metadata["description"], tags=metadata["tags"],
+        thumbnail=thumbnail if thumbnail and thumbnail.is_file() else None,
+    )
+    if not result.get("ok"):
+        log("ERROR", f"YouTube long upload failed: {result.get('error') or result}")
+        return 1
+    record = {k: v for k, v in metadata.items() if k not in ("description", "tags")}
+    record.update(timestamp=post_one.iso_now(), date_wita=today_wita(),
+                  video_id=result.get("video_id"), url=result.get("url"),
+                  privacy=result.get("privacy_status"))
+    data.setdefault("videos", []).append(record)
+    save_long_posted(data)
+    print(f"YT_OK=1\nYT_URL={record['url'] or ''}\nYT_ID={record['video_id'] or ''}\nYT_PRIVACY={record['privacy'] or ''}", flush=True)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1631,7 +1677,7 @@ def main(argv: list[str] | None = None) -> int:
                 shutil.rmtree(work, ignore_errors=True)
     data = load_long_posted()
     existing = todays_video(data)
-    if existing and not args.dry_run and not args.force and not args.cta_sample:
+    if existing and not (args.dry_run or args.force or args.cta_sample or args.fill_queue):
         log(
             "INFO",
             f"Skipping long-form; {today_wita()} already has "
@@ -1644,9 +1690,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DURATION={existing.get('duration_sec') or ''}", flush=True)
         return 0
 
+    reserves = rosa_queue.queued("long", data.get("videos", [])) if not args.dry_run else []
+    if args.fill_queue and len(reserves) >= rosa_queue.LIMIT:
+        log("INFO", "Cadangan Rosa video panjang penuh.")
+        return 0
     work = Path(tempfile.mkdtemp(prefix="ytlong_"))
     try:
-        used = used_topic_ids(data)
+        if reserves and not (args.fill_queue or args.force or args.topic):
+            item = reserves[0]
+            rec = rosa_queue.load(item, work)
+            rec["queue_id"] = item["name"]
+            return upload_ready(data, work / "video.mp4", work / "thumb.jpg", rec)
+        used = used_topic_ids(data) | rosa_queue.reserved(reserves)
         topic = pick_listicle(used, getattr(args, "topic", None))
         theme = str(topic.get("music") or "mystery")
         title = build_title(topic, recent=_recent_long_titles(data), seed=f"{today_wita()}:{topic.get('id')}")
@@ -1701,36 +1756,13 @@ def main(argv: list[str] | None = None) -> int:
             print("DRY_RUN=1", flush=True)
             return 0
 
-        result = youtube_upload.publish_youtube_long(
-            BASE, dest, title, description, tags=tags, thumbnail=thumb_path,
-        )
-        if not result.get("ok"):
-            log("ERROR", f"YouTube long upload failed: {result.get('error') or result}")
-            print(f"YT_OK=0", flush=True)
-            print(f"YT_ERROR={result.get('error') or ''}", flush=True)
-            return 1
-        print("YT_OK=1", flush=True)
-        print(f"YT_URL={result.get('url') or ''}", flush=True)
-        print(f"YT_ID={result.get('video_id') or ''}", flush=True)
-        print(f"YT_PRIVACY={result.get('privacy_status') or ''}", flush=True)
-
-        rec = {
-            "timestamp": post_one.iso_now(),
-            "date_wita": today_wita(),
-            "theme": theme,
-            "topic_id": topic.get("id"),
-            "fact_ids": used_ids,
-            "title": title,
-            "video_id": result.get("video_id"),
-            "url": result.get("url"),
-            "duration_sec": round(duration, 3),
-            "privacy": result.get("privacy_status"),
-            "music": music.name,
-        }
-        data.setdefault("videos", []).append(rec)
-        save_long_posted(data)
-        log("INFO", f"Saved yt_long_posted.json url={result.get('url')}")
-        return 0
+        rec = {"theme": theme, "topic_id": topic.get("id"), "fact_ids": used_ids,
+               "title": title, "duration_sec": round(duration, 3), "music": music.name,
+               "description": description, "tags": tags}
+        if args.fill_queue:
+            rosa_queue.stage("long", dest, rec, thumb_path)
+            return 0
+        return upload_ready(data, dest, thumb_path, rec)
     except Exception as exc:  # noqa: BLE001
         log("ERROR", f"Long-form failed: {type(exc).__name__}: {exc}")
         print(f"ERROR={type(exc).__name__}: {exc}", flush=True)

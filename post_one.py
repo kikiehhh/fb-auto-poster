@@ -1715,6 +1715,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Download 4-8 clips, add narasi and captions; do not upload to Facebook",
     )
     p.add_argument("--theme", choices=sorted(THEMES), help="Force a theme (optional)")
+    p.add_argument("--fill-queue", action="store_true", help="Render one YouTube reserve")
     p.add_argument("--fact", help="Force a fact id from facts.json (optional, dry-run/testing)")
     p.add_argument("--output", help="Where to write the dry-run video (optional)")
     p.add_argument(
@@ -2041,6 +2042,56 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
     return 0 if yt.get("ok") or yt.get("skipped") else 1
 
 
+def fill_short_queue():
+    import rosa_queue
+
+    records = load_posted()
+    reserves = rosa_queue.queued("short", records)
+    if len(reserves) >= rosa_queue.LIMIT:
+        log("INFO", "Cadangan Rosa Shorts penuh.")
+        return 0
+    reserved = rosa_queue.reserved(reserves)
+    records += [{"fact_id": item} for item in reserved]
+    with tempfile.TemporaryDirectory(prefix="rosa-short-") as directory:
+        work = Path(directory)
+        dest = work / "episode.mp4"
+        meta = make_episode(pick_theme(), load_pixabay_key(), work, records, dest)
+        if not meta.get("fact_id") or str(meta["fact_id"]) in reserved:
+            raise PostError("Renderer did not select a new Short for the reserve.")
+        video = Path(meta.get("video_yt") or dest)
+        record = record_from_meta(meta, None, None)
+        ready = dict(record, script=meta.get("script"), comment_prompt=meta.get("comment_prompt"))
+        rosa_queue.stage("short", video, ready)
+    return 0
+
+
+def publish_short_reserve(records):
+    import rosa_queue
+    import youtube_upload
+
+    reserves = rosa_queue.queued("short", records)
+    if not reserves:
+        return None
+    with tempfile.TemporaryDirectory(prefix="rosa-short-ready-") as directory:
+        work = Path(directory)
+        meta = rosa_queue.load(reserves[0], work)
+        result = youtube_upload.publish_youtube_short(
+            BASE, work / "video.mp4", meta["hook"], meta.get("script") or "",
+            HASHTAGS.get(meta.get("theme")) or "#RahasiaDunia #FaktaDunia",
+            comment_prompt=meta.get("comment_prompt"),
+        )
+        youtube_upload.write_job_summary(result)
+        if not result.get("ok"):
+            log("ERROR", f"Rosa Short upload failed: {result.get('error')}")
+            return 1
+        record = {k: v for k, v in meta.items() if k != "script"}
+        record.update(timestamp=iso_now(), queue_id=reserves[0]["name"],
+                      youtube={k: v for k, v in result.items() if k != "raw"})
+        append_record(records, record)
+        _print_platform_results(record)
+        return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if getattr(args, "voice_candidate", None):
@@ -2055,6 +2106,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         out = Path(args.output).expanduser().resolve() if args.output else None
         return run_dry_run(args.theme, out, fact_id=getattr(args, "fact", None))
+
+    if args.fill_queue:
+        return fill_short_queue()
 
     global BACKFILL
     BACKFILL = bool(getattr(args, "backfill", False))
@@ -2080,6 +2134,17 @@ def main(argv: list[str] | None = None) -> int:
         slot = post_slot(now_wita())
         existing_fb = None if BACKFILL else current_slot_post(records)
         existing_any = None if BACKFILL else current_slot_attempt(records)
+        if not BACKFILL:
+            if current_slot_youtube(records):
+                print("SLOT_SKIP=1", flush=True)
+                return 0
+            if not token or os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch":
+                result = publish_short_reserve(records)
+                if result is not None:
+                    return result
+                if os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch":
+                    log("INFO", "Estafet Rosa: menunggu Short cadangan selesai.")
+                    return 0
         if existing_fb:
             log(
                 "INFO",
