@@ -2229,5 +2229,65 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 338736,
+    "clip_ids": [
+      338736,
+      338737,
+      338741,
+      338739,
+      338740,
+      338736,
+      338737,
+      338741,
+      338739,
+      338740,
+      338736,
+      338737,
+      338741,
+      338739,
+      338740
+    ],
+    "n_clips": 15,
+    "theme": "mystery",
+    "query": "vesuvius,pompeii,roman ruins pompeii,volcano eruption,pompeii ruins,vesuvius,pompeii,pompeii",
+    "fact_id": "mystery-pompeii",
+    "hook": "Abu vulkanik Vesuvius berhasil mengawetkan seluruh detail kota Pompeii secara sempurna.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "island-mystery.mp3",
+    "vo_duration": 59.36,
+    "timestamp": "2026-12-10T08:44:37+08:00",
+    "caption": "Abu vulkanik Vesuvius berhasil mengawetkan seluruh detail kota Pompeii secara sempurna.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ApFW1fcAiAHUB3AuYT_7zho\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ApFW1fcAiAHUB3AuYT_7zho\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "u2ygI3rhUrQ",
+      "url": "https://www.youtube.com/shorts/u2ygI3rhUrQ",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7717469375397103636",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
