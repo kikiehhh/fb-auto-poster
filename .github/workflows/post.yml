@@ -36,6 +36,7 @@ concurrency:
 
 jobs:
   post:
+    if: github.event_name != 'repository_dispatch' || github.event.client_payload.relay_check != true
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -176,3 +177,10 @@ jobs:
           # Rebase if main moved (another dry-run, a code push, or a second job).
           git pull --rebase origin main
           git push
+
+  check-relay:
+    if: github.event_name == 'repository_dispatch' && github.event.client_payload.relay_check == true && github.event.client_payload.source == 'kikiehhh/nicolas-projek'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Relay Nicol to Rosa received"
