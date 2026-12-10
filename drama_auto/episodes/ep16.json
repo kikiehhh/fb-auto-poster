@@ -895,6 +895,6 @@
   "voice_missing": 0,
   "voice_low_asr": [],
   "held_reasons": [
-    "(b) (b) udin is standing on unwalkable ground in depan_gedung_tua (x=-69,y=1000) for 0.2s at 112.7s; (b) suzuki is standing on unwalkable ground in depan_gedung_tua (x=-27,y=1000) for 0.2s at 114.4s; (b) bayu is standing on unwalkable ground in depan_gedung_tua (x=-84,y=1000) for 0.2s at 116.2s; (b) udin is standing on unwalkable ground in angkot_dalam (x=200,y=1088) for 35.8s at 162.9s"
+    "(produser) 6 baris suara masih kayak robot/bermasalah setelah diperbaiki"
   ]
 }
