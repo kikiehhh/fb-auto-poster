@@ -2,6 +2,7 @@ name: Post to Facebook, YouTube, and optional TikTok/Instagram
 
 on:
   schedule:
+    - cron: '37 4,6,8,12,14,16 * * *' # Isi cadangan secara bertahap (UTC)
     # ~06:43 WITA (antre GitHub bisa telat), target terbit sebelum 07:00
     - cron: "43 22 * * *"
     # ~19:43 WITA, target terbit sebelum 20:00
@@ -9,6 +10,8 @@ on:
     # Catch-ups: GitHub drops/delays crons. post_one skips a slot that already has a post, so these are no-ops unless a slot was missed.
     - cron: "13 1 * * *"
     - cron: "13 14 * * *"
+  repository_dispatch:
+    types: [nicol-production-ready]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -22,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: fb-auto-poster
@@ -54,7 +58,10 @@ jobs:
             rosa-tts-post-
 
       - name: Run poster
+        id: production
         env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -89,6 +96,21 @@ jobs:
           IG_VIDEO_URL: ${{ vars.IG_VIDEO_URL }}
         run: |
           set -euo pipefail
+          git pull --ff-only origin main
+          if [ "$EVENT_SCHEDULE" = "37 4,6,8,12,14,16 * * *" ]; then
+            python post_one.py --fill-queue
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            hour=$((10#$(TZ=Asia/Makassar date +%H)))
+            minute=$((10#$(TZ=Asia/Makassar date +%M)))
+            if { [ "$hour" -eq 6 ] && [ "$minute" -ge 43 ]; } || { [ "$hour" -ge 7 ] && [ "$hour" -lt 10 ]; } || { [ "$hour" -eq 19 ] && [ "$minute" -ge 43 ]; } || { [ "$hour" -ge 20 ] && [ "$hour" -lt 23 ]; }; then
+              python post_one.py
+            else
+              python post_one.py --fill-queue
+            fi
+            exit 0
+          fi
           echo "TikTok flags: enabled=${TIKTOK_ENABLED:-} privacy=${TIKTOK_PRIVACY:-} audited=${TIKTOK_AUDITED:-}"
           echo "Instagram flags: enabled=${IG_ENABLED:-}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -103,6 +125,17 @@ jobs:
               python post_one.py
             fi
           fi
+
+      - name: Save rendered Rosa reserve
+        if: steps.production.outputs.artifact != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.production.outputs.artifact }}
+          path: .rosa-ready/short/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Email alert if the poster failed
         if: failure()
