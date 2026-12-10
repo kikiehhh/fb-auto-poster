@@ -2138,13 +2138,12 @@ def main(argv: list[str] | None = None) -> int:
             if current_slot_youtube(records):
                 print("SLOT_SKIP=1", flush=True)
                 return 0
-            if not token or os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch":
-                result = publish_short_reserve(records)
-                if result is not None:
-                    return result
-                if os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch":
-                    log("INFO", "Estafet Rosa: menunggu Short cadangan selesai.")
-                    return 0
+            result = publish_short_reserve(records)
+            if result is not None:
+                return result
+            if os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch":
+                log("INFO", "Estafet Rosa: menunggu Short cadangan selesai.")
+                return 0
         if existing_fb:
             log(
                 "INFO",
