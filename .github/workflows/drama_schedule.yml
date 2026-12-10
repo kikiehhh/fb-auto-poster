@@ -8,27 +8,6 @@ name: Drama schedule kick
 # (all born on main) do get schedule runs. GITHUB_TOKEN may trigger
 # workflow_dispatch. This job has no checkout and should finish in ~15s.
 on:
-  schedule:
-    - cron: "0 5 * * *"    # 13.00 WITA: stage the 18.00 episode privately
-    - cron: "0 17 * * *"   # 01.00 WITA: stage the 06.00 episode privately
-    - cron: "30 8 * * *"    # 16:30 WITA produce
-    - cron: "30 14 * * *"   # 22:30 WITA produce
-    - cron: "0 22 * * *"    # 06:00 WITA episode
-    - cron: "0 10 * * *"    # 18:00 WITA Short
-    - cron: "0 11 * * *"    # 19:00 WITA episode
-    - cron: "20 22 * * *"   # catch-up after 06:00 WITA
-    - cron: "20 23 * * *"
-    - cron: "20 0 * * *"
-    - cron: "20 1 * * *"
-    - cron: "20 10 * * *"   # catch-up after 18:00/19:00 WITA
-    - cron: "20 11 * * *"
-    - cron: "20 12 * * *"
-    - cron: "20 13 * * *"
-    - cron: "20 14 * * *"
-    - cron: "20 3 * * *"    # 11:20 WITA late-morning catch-up (06:00 if morning crons were late)
-    - cron: "20 7 * * *"    # 15:20 WITA afternoon catch-up
-    - cron: "20 15 * * *"   # 23:20 WITA late-evening catch-up
-    - cron: "20 16 * * *"   # 00:20 WITA overnight catch-up
   workflow_dispatch:
     inputs:
       task:
