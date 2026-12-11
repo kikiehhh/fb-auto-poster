@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "sains-gps-waktu",
-      "style": "question",
-      "spoken": "Pernahkah kamu bertanya, bagaimana ponselmu bisa tahu posisi dengan setepat itu?",
-      "screen": "BAGAIMANA GPS TAHU POSISIMU?\nWAKTU DI ORBIT BERBEDA",
-      "source": "llm",
-      "at": "2026-12-01T11:12:18+00:00"
-    },
-    {
       "id": "space-cahaya-masa-lalu",
       "style": "number",
       "spoken": "Angkanya bikin merinding: mungkin sudah berusia ribuan tahun.",
@@ -191,6 +183,14 @@
       "screen": "MIGRASI RIBUAN KILOMETER\nBEBERAPA GENERASI",
       "source": "llm",
       "at": "2026-12-11T03:12:22+00:00"
+    },
+    {
+      "id": "mystery-stonehenge",
+      "style": "question",
+      "spoken": "Bagaimana bisa batu seberat itu diangkut dari Wales dan sejajar dengan matahari?",
+      "screen": "Batu Stonehenge dari Wales?\nSejajar dengan matahari?",
+      "source": "llm",
+      "at": "2026-12-11T08:12:30+00:00"
     }
   ]
 }
