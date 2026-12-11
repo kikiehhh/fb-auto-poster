@@ -1437,11 +1437,9 @@ def _tts_quota_wait_budget() -> float:
 def _is_daily_quota_error(message: str) -> bool:
     """True when a model is out for the day, not just a short per-minute 429."""
     low = (message or "").lower()
-    if "per day" in low or "requests per day" in low:
-        return True
-    if "retry in" in low and ("h" in low or "hour" in low):
-        return True
-    return False
+    import re
+    return bool(re.search(r"per[ _-]*day|daily|\brpd\b", low))
+
 
 
 def _tts_cache_dir() -> Path:
@@ -1944,95 +1942,96 @@ def _gemini_tts_to(text: str, dest: Path, style: str, voice_name: str = GEMINI_T
     # Same Charon voice everywhere: walk (model, key) pairs. A key that is out
     # of daily quota for a model is remembered and skipped, and we try the other
     # keys on the SAME model before switching model.
-    for model in models:
-        for off in range(len(keys)):
-            ki = (_GEMINI_KEY_INDEX + off) % len(keys)
+    pending = [(model, (_GEMINI_KEY_INDEX + off) % len(keys))
+               for model in models for off in range(len(keys))]
+    while pending:
+        retry = []
+        for model, ki in pending:
             if (model, ki) in _GEMINI_EXHAUSTED:
                 continue
             key = keys[ki]
-            for _ in range(6):
-                url = f"https://generativelanguage.googleapis.com/v1beta/interactions?key={key}"
-                payload = {
-                    "model": model,
-                    "input": [{
-                        "type": "user_input",
-                        "content": [{
-                            "type": "text",
-                            "text": text,
-                            "annotations": [{
-                                "type": "speech_metadata",
-                                "style": payload_style,
-                            }],
+            url = f"https://generativelanguage.googleapis.com/v1beta/interactions?key={key}"
+            payload = {
+                "model": model,
+                "input": [{
+                    "type": "user_input",
+                    "content": [{
+                        "type": "text",
+                        "text": text,
+                        "annotations": [{
+                            "type": "speech_metadata",
+                            "style": payload_style,
                         }],
                     }],
-                    "response_format": {"type": "audio"},
-                    "generation_config": {"speech_config": [{"voice": voice_name}]},
-                }
-                attempts += 1
+                }],
+                "response_format": {"type": "audio"},
+                "generation_config": {"speech_config": [{"voice": voice_name}]},
+            }
+            attempts += 1
+            try:
+                req = urllib.request.Request(
+                    url, data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    data = json.loads(resp.read().decode("utf-8", "replace"))
+            except urllib.error.HTTPError as exc:
+                body = ""
                 try:
-                    req = urllib.request.Request(
-                        url, data=json.dumps(payload).encode("utf-8"),
-                        headers={"Content-Type": "application/json"},
-                    )
-                    with urllib.request.urlopen(req, timeout=120) as resp:
-                        data = json.loads(resp.read().decode("utf-8", "replace"))
-                except urllib.error.HTTPError as exc:
+                    body = exc.read().decode("utf-8", "replace")
+                except Exception:
                     body = ""
-                    try:
-                        body = exc.read().decode("utf-8", "replace")[:240]
-                    except Exception:
-                        body = ""
-                    last = _redact(f"HTTP {exc.code} {body}")
-                    if exc.code in (429, 503):
-                        if _is_daily_quota_error(last):
-                            _GEMINI_EXHAUSTED.add((model, ki))
-                            print(f"TTS_KEY_DAILY_QUOTA model={model} key#{ki}; trying next key/model", flush=True)
-                            break
-                        if time.monotonic() >= deadline and quota_waits >= 2:
-                            raise RuntimeError(
-                                f"gemini quota exhausted after waits; delaying episode: {last}"
-                            ) from exc
-                        wait = _QUOTA_BACKOFF_SEC[min(quota_waits, len(_QUOTA_BACKOFF_SEC) - 1)]
-                        quota_waits += 1
-                        print(f"TTS_QUOTA_WAIT={wait}s model={model} key#{ki} try={attempts}", flush=True)
-                        time.sleep(wait)
+                last = _redact(f"HTTP {exc.code} {body[:240]}")
+                if exc.code in (429, 503):
+                    if _is_daily_quota_error(body):
+                        _GEMINI_EXHAUSTED.add((model, ki))
+                        print(f"TTS_KEY_DAILY_QUOTA model={model} key#{ki}; trying next key/model", flush=True)
                         continue
-                    break
-                except Exception as exc:  # noqa: BLE001
-                    last = _redact(str(exc))
-                    continue
-                if (data or {}).get("status") != "completed":
-                    last = f"status={(data or {}).get('status')}"
-                    continue
-                blob = None
-                for step in data.get("steps") or []:
-                    for part in (step or {}).get("content") or []:
-                        if isinstance(part, dict) and part.get("type") == "audio" and part.get("data"):
-                            blob = part
-                            break
-                    if blob:
+                    retry.append((model, ki))
+                continue
+            except Exception as exc:  # noqa: BLE001
+                retry.append((model, ki))
+                last = _redact(str(exc))
+                continue
+            if (data or {}).get("status") != "completed":
+                last = f"status={(data or {}).get('status')}"
+                continue
+            blob = None
+            for step in data.get("steps") or []:
+                for part in (step or {}).get("content") or []:
+                    if isinstance(part, dict) and part.get("type") == "audio" and part.get("data"):
+                        blob = part
                         break
-                if not blob:
-                    last = "no audio blob"
-                    continue
-                try:
-                    raw = base64.b64decode(blob["data"])
-                except Exception as exc:  # noqa: BLE001
-                    last = f"b64 {exc}"
-                    continue
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(raw)
-                if dest.is_file() and dest.stat().st_size > 2000:
-                    NARRATION_MODEL = model
-                    _GEMINI_KEY_INDEX = ki
-                    print(
-                        f"TTS_ENGINE=gemini model={model} voice={voice_name} key#{ki} bytes={dest.stat().st_size}",
-                        flush=True,
-                    )
-                    return
-                last = "empty audio file"
-        if NARRATION_MODEL == model:
-            NARRATION_MODEL = None
+                if blob:
+                    break
+            if not blob:
+                last = "no audio blob"
+                continue
+            try:
+                raw = base64.b64decode(blob["data"])
+            except Exception as exc:  # noqa: BLE001
+                last = f"b64 {exc}"
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+            if dest.is_file() and dest.stat().st_size > 2000:
+                NARRATION_MODEL = model
+                _GEMINI_KEY_INDEX = ki
+                print(
+                    f"TTS_ENGINE=gemini model={model} voice={voice_name} key#{ki} bytes={dest.stat().st_size}",
+                    flush=True,
+                )
+                return
+            last = "empty audio file"
+        if not retry or quota_waits >= 5:
+            break
+        wait = _QUOTA_BACKOFF_SEC[min(quota_waits, len(_QUOTA_BACKOFF_SEC) - 1)]
+        if time.monotonic() + wait > deadline:
+            break
+        print(f"TTS_QUOTA_WAIT={wait}s after {attempts} attempts", flush=True)
+        time.sleep(wait)
+        quota_waits += 1
+        pending = retry
     raise RuntimeError(last)
 
 

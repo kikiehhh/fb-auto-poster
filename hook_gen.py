@@ -527,8 +527,9 @@ def _env_key(*names: str) -> str:
 
 
 def _gemini_complete(prompt: str) -> str:
-    key = _env_key("GEMINI_API_KEY", *[f"GEMINI_API_KEY_{i}" for i in range(2, 13)])
-    if not key:
+    keys = list(dict.fromkeys(v.strip() for k, v in os.environ.items()
+                              if re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and v.strip()))
+    if not keys:
         raise RuntimeError("no gemini key")
     models = [
         os.environ.get("HOOK_GEMINI_MODEL") or "gemini-3.5-flash-lite",
@@ -539,31 +540,32 @@ def _gemini_complete(prompt: str) -> str:
         model = (model or "").strip()
         if not model:
             continue
-        url = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={key}"
-        )
-        payload = {
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.8, "maxOutputTokens": 256},
-        }
-        headers = {"Content-Type": "application/json"}
-        try:
-            data = _http_json(url, payload, headers)
-        except RuntimeError as exc:
-            last = str(exc)
-            continue
-        cands = data.get("candidates") or []
-        parts: list[str] = []
-        if cands and isinstance(cands[0], dict):
-            content = cands[0].get("content") or {}
-            for part in content.get("parts") or []:
-                if isinstance(part, dict) and part.get("text"):
-                    parts.append(str(part["text"]))
-        text = "\n".join(parts).strip()
-        if text:
-            return text
-        last = "empty gemini text"
+        for key in keys:
+            url = (
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model}:generateContent?key={key}"
+            )
+            payload = {
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.8, "maxOutputTokens": 256},
+            }
+            headers = {"Content-Type": "application/json"}
+            try:
+                data = _http_json(url, payload, headers)
+            except RuntimeError as exc:
+                last = str(exc)
+                continue
+            cands = data.get("candidates") or []
+            parts: list[str] = []
+            if cands and isinstance(cands[0], dict):
+                content = cands[0].get("content") or {}
+                for part in content.get("parts") or []:
+                    if isinstance(part, dict) and part.get("text"):
+                        parts.append(str(part["text"]))
+            text = "\n".join(parts).strip()
+            if text:
+                return text
+            last = "empty gemini text"
     raise RuntimeError(last)
 
 
