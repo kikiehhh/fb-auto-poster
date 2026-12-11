@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T09:54:18Z",
+ "generated": "2026-12-11T11:02:47Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,16 +8,56 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 51,
+   "subs": 53,
    "subs_hidden": false,
-   "views": 33786,
-   "videos": 51,
+   "views": 35982,
+   "videos": 55,
    "recent": [
+    {
+     "id": "Fh9GHylW53k",
+     "title": "Kilas Balik Alam | Kucing yang kalah oleh kotak kosong",
+     "published": "2026-12-11T03:30:18Z",
+     "views": 4,
+     "likes": 1,
+     "comments": 0,
+     "dur": 756,
+     "privacy": "public"
+    },
+    {
+     "id": "RHO2UcHuUcg",
+     "title": "Kamu pasti nggak tahu, batu Rosetta memuat satu teks… dalam tiga tulisan sekaligus. #Shorts",
+     "published": "2026-12-11T00:33:28Z",
+     "views": 191,
+     "likes": 5,
+     "comments": 0,
+     "dur": 63,
+     "privacy": "public"
+    },
+    {
+     "id": "SgACx4g7lHc",
+     "title": "Kilas Balik Alam | Hewan yang mencuri makanan di depan mata",
+     "published": "2026-12-10T15:55:53Z",
+     "views": 8,
+     "likes": 0,
+     "comments": 0,
+     "dur": 767,
+     "privacy": "public"
+    },
+    {
+     "id": "Bgne7ZPn57c",
+     "title": "Kenapa pukulan hewan sekecil ini bisa menciptakan nyala api di dalam air? #Shorts",
+     "published": "2026-12-10T10:57:53Z",
+     "views": 1098,
+     "likes": 11,
+     "comments": 0,
+     "dur": 56,
+     "privacy": "public"
+    },
     {
      "id": "u2ygI3rhUrQ",
      "title": "Abu vulkanik Vesuvius berhasil mengawetkan seluruh detail kota Pompeii secara sempurna. #Shorts",
      "published": "2026-12-10T00:44:59Z",
-     "views": 1052,
+     "views": 1071,
      "likes": 14,
      "comments": 0,
      "dur": 60,
@@ -27,8 +67,8 @@
      "id": "KnTiZu1gaOE",
      "title": "Tubuhmu ternyata dihuni oleh jumlah sel mikroba yang sebanding dengan sel manusiamu. #Shorts",
      "published": "2026-12-09T12:56:00Z",
-     "views": 973,
-     "likes": 8,
+     "views": 1013,
+     "likes": 9,
      "comments": 0,
      "dur": 59,
      "privacy": "public"
@@ -47,7 +87,7 @@
      "id": "i3MmNpMyLGY",
      "title": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari? #Shorts",
      "published": "2026-12-08T12:02:34Z",
-     "views": 1296,
+     "views": 1299,
      "likes": 24,
      "comments": 1,
      "dur": 58,
@@ -57,7 +97,7 @@
      "id": "qveH-ePa2ok",
      "title": "Ilmuwan sampai bingung soal ini: bayi lahir dengan lebih banyak tulang… lalu sebagian menya… #Shorts",
      "published": "2026-12-08T00:57:47Z",
-     "views": 956,
+     "views": 958,
      "likes": 21,
      "comments": 0,
      "dur": 66,
@@ -92,49 +132,9 @@
      "comments": 0,
      "dur": 815,
      "privacy": "public"
-    },
-    {
-     "id": "1y50r32_rz8",
-     "title": "Ilmuwan dibuat bingung bagaimana paus biru bisa tumbuh sebesar itu hanya dari memakan kril. #Shorts",
-     "published": "2026-12-05T22:05:38Z",
-     "views": 1353,
-     "likes": 34,
-     "comments": 1,
-     "dur": 55,
-     "privacy": "public"
-    },
-    {
-     "id": "Jepsu_6ZbcI",
-     "title": "Angkanya bikin merinding: Andromeda dan Bima Sakti tertarik satu sama lain oleh gravitasi… #Shorts",
-     "published": "2026-12-05T19:42:25Z",
-     "views": 1424,
-     "likes": 18,
-     "comments": 2,
-     "dur": 62,
-     "privacy": "public"
-    },
-    {
-     "id": "XKFWsOZHNoA",
-     "title": "Kenapa langit masih menyimpan pertanyaan yang belum tertutup?",
-     "published": "2026-12-05T18:40:48Z",
-     "views": 36,
-     "likes": 3,
-     "comments": 0,
-     "dur": 801,
-     "privacy": "public"
-    },
-    {
-     "id": "E3ng6MeGXA4",
-     "title": "Tahukah kamu kalau daratan yang kita pijak sebenarnya sedang bergerak pelan? #Shorts",
-     "published": "2026-12-04T22:18:33Z",
-     "views": 1039,
-     "likes": 13,
-     "comments": 1,
-     "dur": 52,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 307.6,
+   "hours_365_est": 297.7,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -170,17 +170,37 @@
    "handle": "@pararelstory",
    "token_channel": "UCsYXONkxl1DxkmvkLUdhmnA",
    "match": true,
-   "subs": 34,
+   "subs": 35,
    "subs_hidden": false,
-   "views": 19274,
-   "videos": 26,
+   "views": 19325,
+   "videos": 28,
    "recent": [
+    {
+     "id": "Oi7HoqdPZ2E",
+     "title": "Order Pertama Nicol Ternyata Udin, Tujuannya Bandara | Kisah Nicol Eps. 2",
+     "published": "2026-12-11T10:58:54Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "dur": 277,
+     "privacy": "public"
+    },
+    {
+     "id": "yNPYyUGm73I",
+     "title": "Terpojok di Lorong Buntu, Ternyata Cuma Ada Satu Permintaan... | Bayu Vlog Eps. 14",
+     "published": "2026-12-11T01:58:19Z",
+     "views": 8,
+     "likes": 3,
+     "comments": 1,
+     "dur": 261,
+     "privacy": "public"
+    },
     {
      "id": "nkoSU4gAKt0",
      "title": "Lagi Genting-Gentingnya, Bayu Malah Minta Waktu Benerin Live | Bayu Vlog Eps. 13",
      "published": "2026-12-09T14:25:51Z",
-     "views": 5,
-     "likes": 3,
+     "views": 16,
+     "likes": 4,
      "comments": 3,
      "dur": 217,
      "privacy": "public"
@@ -189,7 +209,7 @@
      "id": "FyeT0xaf-dU",
      "title": "Ngomong Tujuan Aja Harus Teriak! | Bayu Vlog Eps. 11 #Shorts",
      "published": "2026-12-08T11:00:44Z",
-     "views": 1251,
+     "views": 1253,
      "likes": 5,
      "comments": 0,
      "dur": 21,
@@ -209,7 +229,7 @@
      "id": "rE83GD_5ED4",
      "title": "Hantu Bioskop Pindah Kos! | Bayu Vlog Eps. 9 #Shorts",
      "published": "2026-12-06T12:15:31Z",
-     "views": 1354,
+     "views": 1355,
      "likes": 12,
      "comments": 0,
      "dur": 21,
@@ -239,7 +259,7 @@
      "id": "jp5QfW89jBE",
      "title": "Siapa Penonton Paling Setia Bayu? | Bayu Vlog Eps. 13 #Shorts",
      "published": "2026-12-05T11:48:04Z",
-     "views": 1338,
+     "views": 1339,
      "likes": 12,
      "comments": 1,
      "dur": 25,
@@ -249,7 +269,7 @@
      "id": "qqgN_tZAld4",
      "title": "Komentar Aneh Masuk Ke Live Bayu?? | Bayu Vlog Eps. 12 #Shorts",
      "published": "2026-12-05T10:20:31Z",
-     "views": 1208,
+     "views": 1212,
      "likes": 9,
      "comments": 0,
      "dur": 33,
@@ -259,7 +279,7 @@
      "id": "emRx22VpAsI",
      "title": "Live Uji Nyali Berdua di Gedung Tua, Tapi Kok Penontonnya Nambah Satu? | Bayu Vlog Eps. 12",
      "published": "2026-12-05T04:28:49Z",
-     "views": 204,
+     "views": 210,
      "likes": 6,
      "comments": 3,
      "dur": 261,
@@ -269,34 +289,14 @@
      "id": "8Xn-I5Qtx3w",
      "title": "Pocong Incar Es Lilin Kos?! | Bayu Vlog Eps. 8 #Shorts",
      "published": "2026-12-04T10:53:33Z",
-     "views": 1231,
+     "views": 1232,
      "likes": 7,
      "comments": 0,
      "dur": 21,
      "privacy": "public"
-    },
-    {
-     "id": "sgSOCWWVYI8",
-     "title": "Naik Angkot Sopir Wibu, Lagunya Salah Terus Sampai Semua Teriak | Bayu Vlog Eps. 11",
-     "published": "2026-12-03T12:14:55Z",
-     "views": 96,
-     "likes": 5,
-     "comments": 3,
-     "dur": 259,
-     "privacy": "public"
-    },
-    {
-     "id": "omAuF75WCKM",
-     "title": "Penonton Live Naik Karena Hantu?! | Bayu Vlog Eps. 7 #Shorts",
-     "published": "2026-12-03T12:13:45Z",
-     "views": 1204,
-     "likes": 11,
-     "comments": 0,
-     "dur": 17,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 169.8,
+   "hours_365_est": 171.5,
    "hours_source": "perkiraan"
   }
  }
