@@ -2390,5 +2390,48 @@
       "locked_private": false,
       "upload_status": "uploaded"
     }
+  },
+  {
+    "id": 47888,
+    "clip_ids": [
+      47888,
+      119592,
+      28861,
+      28858,
+      9491,
+      46309,
+      155216,
+      44777,
+      47888,
+      119592,
+      28861,
+      28858,
+      9491,
+      46309,
+      155216,
+      44777
+    ],
+    "n_clips": 16,
+    "theme": "sains",
+    "query": "green leaves sun,photosynthesis,sunlight forest,leaf close up,plants sunlight,green leaves sun,green leaves sun,green leaves sun",
+    "fact_id": "sains-fotosintesis",
+    "hook": "Ilmuwan dibuat takjub saat mengamati daun yang tampak diam ternyata merakit gula.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "space-explorers.mp3",
+    "vo_duration": 64.11,
+    "timestamp": "2026-12-11T19:48:30+08:00",
+    "caption": "Ilmuwan dibuat takjub saat mengamati daun yang tampak diam ternyata merakit gula.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "queue_id": "rosa-ready-short-48609484753-1-sains-fotosintesis",
+    "youtube": {
+      "ok": true,
+      "video_id": "Qkyzgx8PpIU",
+      "url": "https://www.youtube.com/shorts/Qkyzgx8PpIU",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    }
   }
 ]
