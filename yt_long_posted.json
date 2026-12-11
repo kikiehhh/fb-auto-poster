@@ -417,6 +417,27 @@
       "video_id": "SgACx4g7lHc",
       "url": "https://www.youtube.com/watch?v=SgACx4g7lHc",
       "privacy": "public"
+    },
+    {
+      "theme": "nature",
+      "topic_id": "kilas-balik-nature-330bf69e33cd",
+      "fact_ids": [
+        "kucing-dan-kotak",
+        "burung-melawan-cermin",
+        "anjing-tertangkap-basah",
+        "kambing-dan-bidang-miring",
+        "danau-kelimutu-warna",
+        "fly-geyser",
+        "lembah-yueyaquan-atau-oasis"
+      ],
+      "title": "Kilas Balik Alam | Kucing yang kalah oleh kotak kosong",
+      "duration_sec": 755.91,
+      "music": "when-trees-complain.mp3",
+      "timestamp": "2026-12-11T11:29:52+08:00",
+      "date_wita": "2026-12-11",
+      "video_id": "Fh9GHylW53k",
+      "url": "https://www.youtube.com/watch?v=Fh9GHylW53k",
+      "privacy": "public"
     }
   ]
 }
