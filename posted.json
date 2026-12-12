@@ -2433,5 +2433,47 @@
       "locked_private": false,
       "upload_status": "uploaded"
     }
+  },
+  {
+    "id": 173085,
+    "clip_ids": [
+      173085,
+      102404,
+      3830,
+      83279,
+      102405,
+      174489,
+      134591,
+      327,
+      173085,
+      102404,
+      3830,
+      83279,
+      102405,
+      174489,
+      134591
+    ],
+    "n_clips": 15,
+    "theme": "nature",
+    "query": "monarch butterfly,monarch butterflies,butterflies flowers,orange butterfly,butterflies,butterfly close up,monarch butterfly,monarch butterfly",
+    "fact_id": "nature-kupu-kupu-monark",
+    "hook": "Ribuan kilometer perjalanan migrasi kupu-kupu monark diselesaikan oleh beberapa generasi yang berbeda.",
+    "hook_style": "number",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "forest-night.mp3",
+    "vo_duration": 66.05,
+    "timestamp": "2026-12-12T12:32:49+08:00",
+    "caption": "Ribuan kilometer perjalanan migrasi kupu-kupu monark diselesaikan oleh beberapa generasi yang berbeda.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "queue_id": "rosa-ready-short-48703688229-1-nature-kupu-kupu-monark",
+    "youtube": {
+      "ok": true,
+      "video_id": "piSWqj6J2Wo",
+      "url": "https://www.youtube.com/shorts/piSWqj6J2Wo",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    }
   }
 ]
