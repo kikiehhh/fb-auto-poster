@@ -2475,5 +2475,45 @@
       "locked_private": false,
       "upload_status": "uploaded"
     }
+  },
+  {
+    "id": 229497,
+    "clip_ids": [
+      229497,
+      106136,
+      284835,
+      237451,
+      9011,
+      144121,
+      44830,
+      9012,
+      229497,
+      106136,
+      284835,
+      237451,
+      9011
+    ],
+    "n_clips": 13,
+    "theme": "mystery",
+    "query": "stonehenge,stonehenge sunrise,standing stones,stone circle,stonehenge,ancient monument,stonehenge,stonehenge",
+    "fact_id": "mystery-stonehenge",
+    "hook": "Bagaimana bisa batu seberat itu diangkut dari Wales dan sejajar dengan matahari?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu percaya itu bukan sihir? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "ambient-anxiety.mp3",
+    "vo_duration": 56.47,
+    "timestamp": "2026-12-12T19:59:17+08:00",
+    "caption": "Bagaimana bisa batu seberat itu diangkut dari Wales dan sejajar dengan matahari?\n\nFollow, like, dan komen. Kamu percaya itu bukan sihir? Tulis di komentar!\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "queue_id": "rosa-ready-short-48742695906-1-mystery-stonehenge",
+    "youtube": {
+      "ok": true,
+      "video_id": "WUqOSMMAlec",
+      "url": "https://www.youtube.com/shorts/WUqOSMMAlec",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    }
   }
 ]
