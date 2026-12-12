@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "space-cahaya-masa-lalu",
-      "style": "number",
-      "spoken": "Angkanya bikin merinding: mungkin sudah berusia ribuan tahun.",
-      "screen": "mungkin sudah berusia\nribuan tahun",
-      "source": "fallback",
-      "at": "2026-12-02T09:26:00+00:00"
-    },
-    {
       "id": "mystery-machu-picchu",
       "style": "ilmuwan",
       "spoken": "Arkeolog dibuat terpukau oleh kota batu Inka yang tersimpan di atas awan.",
@@ -191,6 +183,14 @@
       "screen": "Batu Stonehenge dari Wales?\nSejajar dengan matahari?",
       "source": "llm",
       "at": "2026-12-11T08:12:30+00:00"
+    },
+    {
+      "id": "ocean-bioluminesensi",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau di tempat tanpa matahari, hewan membuat cahayanya sendiri.",
+      "screen": "HEWAN BIKIN CAHAYA\nDI LAUT GELAP",
+      "source": "llm",
+      "at": "2026-12-12T01:52:54+00:00"
     }
   ]
 }
