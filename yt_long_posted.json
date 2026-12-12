@@ -438,6 +438,28 @@
       "video_id": "Fh9GHylW53k",
       "url": "https://www.youtube.com/watch?v=Fh9GHylW53k",
       "privacy": "public"
+    },
+    {
+      "theme": "nature",
+      "topic_id": "kilas-balik-nature-7096adfb2f08",
+      "fact_ids": [
+        "burung-melawan-cermin",
+        "anjing-tertangkap-basah",
+        "kambing-dan-bidang-miring",
+        "burung-mencuri-dari-udara",
+        "fly-geyser",
+        "lembah-yueyaquan-atau-oasis",
+        "pantai-pink-dan-batu-aneh"
+      ],
+      "title": "Kilas Balik Alam | Burung yang berkelahi dengan bayangannya sendiri",
+      "duration_sec": 762.12,
+      "music": "when-trees-complain.mp3",
+      "queue_id": "rosa-ready-long-48741656065-1-kilas-balik-nature-7096adfb2f08",
+      "timestamp": "2026-12-12T10:39:50+08:00",
+      "date_wita": "2026-12-12",
+      "video_id": "eAMIB2wu518",
+      "url": "https://www.youtube.com/watch?v=eAMIB2wu518",
+      "privacy": "public"
     }
   ]
 }
