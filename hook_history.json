@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-machu-picchu",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog dibuat terpukau oleh kota batu Inka yang tersimpan di atas awan.",
-      "screen": "KOTA BATU INKA\nDI ATAS AWAN",
-      "source": "llm",
-      "at": "2026-12-02T17:10:13+00:00"
-    },
-    {
       "id": "tubuh-sidik-jari",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau kembar identik ternyata punya sidik jari yang berbeda.",
@@ -191,6 +183,14 @@
       "screen": "HEWAN BIKIN CAHAYA\nDI LAUT GELAP",
       "source": "llm",
       "at": "2026-12-12T01:52:54+00:00"
+    },
+    {
+      "id": "tubuh-mata-cahaya",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan sampai dibuat takjub oleh kepekaan sel batang retina mata kita terhadap cahaya.",
+      "screen": "MATA KITA BISA MENANGKAP\nSETITIK CAHAYA LEMAH",
+      "source": "llm",
+      "at": "2026-12-12T20:02:39+00:00"
     }
   ]
 }
