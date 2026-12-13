@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "tubuh-sidik-jari",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau kembar identik ternyata punya sidik jari yang berbeda.",
-      "screen": "KEMBAR IDENTIK\nBEDA SIDIK JARI",
-      "source": "llm",
-      "at": "2026-12-02T22:45:48+00:00"
-    },
-    {
       "id": "tubuh-tulang-bayi",
       "style": "question",
       "spoken": "Kenapa jumlah tulang bayi yang baru lahir bisa lebih banyak dari orang dewasa?",
@@ -191,6 +183,14 @@
       "screen": "MATA KITA BISA MENANGKAP\nSETITIK CAHAYA LEMAH",
       "source": "llm",
       "at": "2026-12-12T20:02:39+00:00"
+    },
+    {
+      "id": "ocean-palung-mariana",
+      "style": "number",
+      "spoken": "Gunung Everest masih tenggelam di dalam Palung Mariana yang mencapai sebelas kilometer.",
+      "screen": "EVEREST TENGGELAM\nDI PALUNG MARIANA",
+      "source": "llm",
+      "at": "2026-12-13T09:47:11+00:00"
     }
   ]
 }
