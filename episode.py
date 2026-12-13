@@ -1494,15 +1494,8 @@ def _tts_cache_path(text: str, style: str, model: str, voice: str) -> Path:
 
 
 def _gemini_api_keys() -> list[str]:
-    keys: list[str] = []
-    import re as _re
-    names = sorted((n for n in os.environ if _re.fullmatch(r"GEMINI_API_KEY(_\d+)?", n)),
-                   key=lambda n: int(n.rsplit("_", 1)[1]) if n[-1].isdigit() else 0)
-    for name in names:
-        val = (os.environ.get(name) or "").strip()
-        if val and val not in keys:
-            keys.append(val)
-    return keys
+    from rosa_gemini_lane import ordered_keys
+    return ordered_keys()
 
 
 def _redact(text: str) -> str:

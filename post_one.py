@@ -2065,6 +2065,8 @@ def publish_short_reserve(records):
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    from rosa_gemini_lane import configure_job
+    configure_job("short", preview=args.dry_run or args.fill_queue or args.test_local)
     if getattr(args, "voice_candidate", None):
         episode.apply_voice_candidate(args.voice_candidate)
     if args.test_local:

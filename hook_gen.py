@@ -527,8 +527,8 @@ def _env_key(*names: str) -> str:
 
 
 def _gemini_complete(prompt: str) -> str:
-    keys = list(dict.fromkeys(v.strip() for k, v in os.environ.items()
-                              if re.fullmatch(r"GEMINI_API_KEY(_\d+)?", k) and v.strip()))
+    from rosa_gemini_lane import ordered_keys
+    keys = ordered_keys()
     if not keys:
         raise RuntimeError("no gemini key")
     models = [

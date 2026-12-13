@@ -1650,6 +1650,12 @@ def upload_ready(data, video, thumbnail, metadata):
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    from rosa_gemini_lane import configure_job, short_window
+    preview = args.dry_run or args.fill_queue or args.cta_sample
+    now = post_one.now_wita()
+    short_pending = (not preview and short_window(now) and
+                     not post_one.current_slot_youtube(post_one.load_posted(), now))
+    configure_job("long", preview=preview, short_pending=short_pending)
     if args.cta_sample:
         work = Path(tempfile.mkdtemp(prefix="ytlong_cta_"))
         try:
