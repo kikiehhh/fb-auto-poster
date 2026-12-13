@@ -2,16 +2,12 @@ name: Daily YouTube long-form
 
 on:
   schedule:
-    - cron: '17 4,6,8,12,14,16 * * *' # Isi cadangan secara bertahap (UTC)
     # Mulai 05:15 WITA (21:15 UTC). Render ~14 menit butuh waktu, plus antre GitHub
     # bisa telat, supaya unggahan tayang sekitar 07:00 WITA tanpa tabrakan dengan
     # job Shorts/FB jam 06:43 WITA.
     - cron: "15 21 * * *"
     # Catch-up (17:20 WITA, just after the Gemini TTS quota resets at 16:00 WITA): no-op if today already has a long-form.
     - cron: "20 9 * * *"
-  push:
-    branches: [main]
-    paths: [yt_long.py]
   repository_dispatch:
     types: [nicol-production-ready]
   workflow_dispatch:
@@ -36,6 +32,9 @@ permissions:
 concurrency:
   group: yt-long-form
   cancel-in-progress: false
+
+env:
+  ROSA_RESERVE_ENABLED: "0" # Render langsung pada slot; jangan gunakan artefak cadangan lama.
 
 jobs:
   yt-long:
@@ -96,17 +95,13 @@ jobs:
         run: |
           set -euo pipefail
           git pull --ff-only origin main
-          if [ "$EVENT_SCHEDULE" = "17 4,6,8,12,14,16 * * *" ]; then
-            python yt_long.py --fill-queue
-            exit 0
-          fi
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             hour=$((10#$(TZ=Asia/Makassar date +%H)))
             minute=$((10#$(TZ=Asia/Makassar date +%M)))
             if [ "$hour" -ge 7 ] && [ "$hour" -lt 22 ]; then
               python yt_long.py
             else
-              python yt_long.py --fill-queue
+              echo "Di luar slot publikasi Rosa; tidak menjalankan produksi."
             fi
             exit 0
           fi
@@ -130,17 +125,6 @@ jobs:
             fi
             python yt_long.py "${ARGS[@]}"
           fi
-
-      - name: Save rendered Rosa reserve
-        if: steps.production.outputs.artifact != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.production.outputs.artifact }}
-          path: .rosa-ready/long/
-          include-hidden-files: true
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 30
 
       - name: Email alert if long-form failed
         if: failure()

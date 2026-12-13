@@ -2,7 +2,6 @@ name: Post to Facebook, YouTube, and optional TikTok/Instagram
 
 on:
   schedule:
-    - cron: '37 4,6,8,12,14,16 * * *' # Isi cadangan secara bertahap (UTC)
     # ~06:43 WITA (antre GitHub bisa telat), target terbit sebelum 07:00
     - cron: "43 22 * * *"
     # ~19:43 WITA, target terbit sebelum 20:00
@@ -10,9 +9,6 @@ on:
     # Catch-ups: GitHub drops/delays crons. post_one skips a slot that already has a post, so these are no-ops unless a slot was missed.
     - cron: "13 1 * * *"
     - cron: "13 14 * * *"
-  push:
-    branches: [main]
-    paths: [.github/workflows/post.yml]
   repository_dispatch:
     types: [nicol-production-ready]
   workflow_dispatch:
@@ -33,6 +29,9 @@ permissions:
 concurrency:
   group: fb-auto-poster
   cancel-in-progress: false
+
+env:
+  ROSA_RESERVE_ENABLED: "0" # Render langsung pada slot; jangan gunakan artefak cadangan lama.
 
 jobs:
   post:
@@ -102,17 +101,13 @@ jobs:
         run: |
           set -euo pipefail
           git pull --ff-only origin main
-          if [ "${{ github.event_name }}" = "push" ] || [ "$EVENT_SCHEDULE" = "37 4,6,8,12,14,16 * * *" ]; then
-            python post_one.py --fill-queue
-            exit 0
-          fi
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             hour=$((10#$(TZ=Asia/Makassar date +%H)))
             minute=$((10#$(TZ=Asia/Makassar date +%M)))
             if { [ "$hour" -eq 6 ] && [ "$minute" -ge 43 ]; } || { [ "$hour" -ge 7 ] && [ "$hour" -lt 10 ]; } || { [ "$hour" -eq 19 ] && [ "$minute" -ge 43 ]; } || { [ "$hour" -ge 20 ] && [ "$hour" -lt 23 ]; }; then
               python post_one.py
             else
-              python post_one.py --fill-queue
+              echo "Di luar slot publikasi Rosa; tidak menjalankan produksi."
             fi
             exit 0
           fi
@@ -130,17 +125,6 @@ jobs:
               python post_one.py
             fi
           fi
-
-      - name: Save rendered Rosa reserve
-        if: steps.production.outputs.artifact != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.production.outputs.artifact }}
-          path: .rosa-ready/short/
-          include-hidden-files: true
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 30
 
       - name: Email alert if the poster failed
         if: failure()

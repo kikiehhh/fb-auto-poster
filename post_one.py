@@ -2146,7 +2146,8 @@ def main(argv: list[str] | None = None) -> int:
             result = publish_short_reserve(records)
             if result is not None:
                 return result
-            if os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch":
+            if (os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch"
+                    and os.environ.get("ROSA_RESERVE_ENABLED", "1") != "0"):
                 log("INFO", "Estafet Rosa: menunggu Short cadangan selesai.")
                 return 0
         if existing_fb:

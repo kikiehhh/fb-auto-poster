@@ -62,8 +62,12 @@ def _gh(*args):
     return subprocess.check_output(("gh", *args), text=True)
 
 
+def enabled():
+    return os.environ.get("ROSA_RESERVE_ENABLED", "1") != "0"
+
+
 def queued(kind, records):
-    if not os.environ.get("GITHUB_ACTIONS"):
+    if not enabled() or not os.environ.get("GITHUB_ACTIONS"):
         return []
     # Raise on inventory failure: an API error must not look like zero stock.
     pages = json.loads(_gh("api", "--paginate", "--slurp",
@@ -113,6 +117,8 @@ def load(item, target):
 
 
 def stage(kind, video, metadata, thumbnail=None):
+    if not enabled():
+        raise RuntimeError("Cadangan render Rosa dinonaktifkan.")
     run_id = os.environ["GITHUB_RUN_ID"]
     attempt = os.environ["GITHUB_RUN_ATTEMPT"]
     item_id = str(metadata.get(KIND_FIELDS[kind]) or "")
