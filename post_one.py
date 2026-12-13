@@ -1041,7 +1041,7 @@ def assemble_episode(
 
     stitched, used_hits = _stitch_from_voice(srt, vo, "social")
     stitched_yt, _used_yt = _stitch_from_voice(srt_yt, vo_yt, "yt")
-    music = pick_music(theme)
+    music = pick_music(theme, context=str(fact.get("id") or ""))
     if not music or not music.is_file():
         raise PostError("Musik latar gagal dipilih; video tanpa musik tidak akan dirender.")
     log("INFO", f"Background music={music.name} theme={theme} (ducked under VO, {episode.MUSIC_DUCK_DB} dB)")
@@ -1197,8 +1197,13 @@ def _music_in(*folders: Path) -> list[Path]:
     return files
 
 
-def pick_music(theme: str) -> Path:
-    """Pick a theme bed like the gurita video. Tracks may vary; music is never optional."""
+def pick_music(theme: str, context: str = "") -> Path:
+    """Prefer Rosa's mood rotation, then preserve the established fallback."""
+    import rosa_music
+
+    original = rosa_music.pick(BASE, theme, _usable_music, context=context)
+    if original is not None:
+        return original
     names = THEME_MUSIC_DIRS.get(theme) or [theme]
     files = _music_in(*(MUSIC_DIR / name for name in names))
     if files:
