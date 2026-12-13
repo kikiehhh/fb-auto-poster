@@ -1143,17 +1143,6 @@ def media_duration(path: Path) -> float:
         raise PostError(f"Could not read duration: {out!r}") from exc
 
 
-THEME_MUSIC_DIRS: dict[str, list[str]] = {
-    "space": ["space"],
-    "mystery": ["mystery"],
-    "nature": ["nature"],
-    "ocean": ["ocean"],
-    "tubuh": ["nature", "cinematic"],
-    "sains": ["space", "mystery"],
-}
-FALLBACK_MUSIC = MUSIC_DIR / "ocean" / "bavarian-seascape.mp3"
-
-
 def _music_mean_volume(path: Path, ss: float | None = None, dur: float | None = None) -> float | None:
     """Return ffmpeg volumedetect mean_volume in dB, or None."""
     cmd = ["ffmpeg", "-hide_banner"]
@@ -1189,38 +1178,14 @@ def _usable_music(path: Path) -> bool:
     return True
 
 
-def _music_in(*folders: Path) -> list[Path]:
-    files: list[Path] = []
-    for folder in folders:
-        if folder.is_dir():
-            files.extend(p for p in folder.iterdir() if _usable_music(p))
-    return files
-
-
 def pick_music(theme: str, context: str = "") -> Path:
-    """Prefer Rosa's mood rotation, then preserve the established fallback."""
+    """Use only the reviewed Rosa bank for Shorts and long-form."""
     import rosa_music
 
-    original = rosa_music.pick(BASE, theme, _usable_music, context=context)
-    if original is not None:
-        return original
-    names = THEME_MUSIC_DIRS.get(theme) or [theme]
-    files = _music_in(*(MUSIC_DIR / name for name in names))
-    if files:
-        return random.choice(files)
-    files = _music_in(*(MUSIC_DIR / name for name in ("ocean", "space", "nature", "mystery")))
-    if files:
-        log("WARN", f"No music in theme={theme}; using another theme folder")
-        return random.choice(files)
-    if _usable_music(FALLBACK_MUSIC):
-        log("WARN", f"Using fallback music {FALLBACK_MUSIC.name}")
-        return FALLBACK_MUSIC
-    if MUSIC_DIR.is_dir():
-        any_files = [p for p in MUSIC_DIR.rglob("*") if _usable_music(p)]
-        if any_files:
-            log("WARN", f"Using last-resort music {any_files[0].name}")
-            return any_files[0]
-    raise PostError("Tidak ada musik latar. Video tanpa musik tidak akan dirender.")
+    track = rosa_music.pick(BASE, theme, _usable_music, context=context)
+    if track is not None:
+        return track
+    raise PostError("Tidak ada musik latar Rosa yang lolos pengecekan. Render ditahan.")
 
 
 def _loudnorm_filter() -> str:

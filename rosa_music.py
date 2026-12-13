@@ -35,6 +35,9 @@ HINTS = {
     4: r"\b(satwa|hewan|burung|kucing|anjing|kelelawar|serangga|monark)\b",
     5: r"\b(laut|samudra|penyu|karang|palung|pasang|ombak)\b",
 }
+# These approved originals are non-horror. In particular #6 is light
+# investigative music, not a horror bed. Never search legacy or unknown files.
+SAFE_FALLBACK_ORDER = (1, 2, 3, 10, 8, 7, 4, 9, 5, 6)
 DONT_REPEAT = 4
 
 
@@ -77,8 +80,16 @@ def pick(base, theme, usable, context="", seed=None):
     base = Path(base)
     choices, preferred = candidate_ids(theme, context)
     folder = base / "music" / "rosa-original"
-    paths = [folder / FILES[i] for i in choices]
-    usable_paths = [p for p in paths if p.is_file() and usable(p)]
+    music_root = folder.parent
+    if music_root.is_symlink() or folder.is_symlink():
+        return None
+    def usable_from(ids):
+        paths = [folder / FILES[i] for i in ids]
+        return [p for p in paths if not p.is_symlink() and p.is_file() and usable(p)]
+
+    usable_paths = usable_from(choices)
+    if not usable_paths:
+        usable_paths = usable_from(i for i in SAFE_FALLBACK_ORDER if i not in choices)
     if not usable_paths:
         return None
     last = {}
