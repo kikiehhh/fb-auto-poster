@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import base64
+from contextlib import contextmanager
+from contextvars import ContextVar
 import hashlib
 import json
 import os
@@ -1218,6 +1220,22 @@ def _concat_wavs(parts: list[Path], dest: Path) -> None:
     ])
 
 
+_STRICT_ROSA_SHORT = ContextVar("strict_rosa_short", default=None)
+ROSA_SHORT_TTS_MODEL = "gemini-3.8-flash-lite-tts"  # approved Bioluminesensi reference
+
+
+@contextmanager
+def strict_rosa_short_voice():
+    """Lock this production Short to Charon and verify each audible phrase."""
+    token = _STRICT_ROSA_SHORT.set(set())
+    try:
+        yield
+        if NARRATION_ENGINE != "gemini" or NARRATION_MODEL != ROSA_SHORT_TTS_MODEL:
+            raise RuntimeError("Rosa Short did not finish with locked Gemini Charon")
+    finally:
+        _STRICT_ROSA_SHORT.reset(token)
+
+
 def render_script_with_pauses(
     text: str,
     voice: str,
@@ -1239,7 +1257,8 @@ def render_script_with_pauses(
         for unit in units:
             if unit.get("kind") == "speech":
                 unit["kind"] = default_kind
-    groups = _group_units(units)
+    strict = _STRICT_ROSA_SHORT.get()
+    groups = [[u] for u in units if u["text"].strip()] if strict is not None else _group_units(units)
     wavs: list[Path] = []
     cues: list[tuple[float, float, str]] = []
     timeline: list[dict] = []
@@ -1264,10 +1283,12 @@ def render_script_with_pauses(
         wav = work / f"{prefix}_{gi}.wav"
         cache_model = NARRATION_MODEL or (os.environ.get("ROSA_GEMINI_TTS_MODEL") or "") or GEMINI_TTS_MODELS[0]
         cache_path = _tts_cache_path(spoken, style, cache_model, GEMINI_TTS_VOICE)
-        used_cache = False
+        if strict is not None:
+            cache_model = ROSA_SHORT_TTS_MODEL
+            # Verified renders use their own cache and reverify cache audio on read.
+            cache_path = _tts_cache_path(spoken, style, cache_model, f"{GEMINI_TTS_VOICE}-rosa-qa-v1")
         if cache_path.is_file() and cache_path.stat().st_size > 1000:
             shutil.copyfile(cache_path, wav)
-            used_cache = True
             # Cache is Gemini/Charon audio; don't let a no-API retry report Edge.
             if NARRATION_ENGINE is None:
                 NARRATION_ENGINE = "gemini"
@@ -1303,13 +1324,15 @@ def render_script_with_pauses(
                     wav = leveled
             except Exception as exc:  # noqa: BLE001
                 print(f"TTS_LOUDNORM_SKIP={exc}", flush=True)
-            try:
-                locked_model = NARRATION_MODEL or cache_model
-                dest_cache = _tts_cache_path(spoken, style, locked_model, GEMINI_TTS_VOICE)
-                if wav.is_file() and wav.stat().st_size > 1000:
-                    shutil.copyfile(wav, dest_cache)
-            except Exception as exc:  # noqa: BLE001
-                print(f"TTS_CACHE_STORE_SKIP={exc}", flush=True)
+            if strict is None:
+                try:
+                    locked_model = NARRATION_MODEL or cache_model
+                    dest_cache = _tts_cache_path(spoken, style, locked_model, GEMINI_TTS_VOICE)
+                    if wav.is_file() and wav.stat().st_size > 1000:
+                        shutil.copyfile(wav, dest_cache)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"TTS_CACHE_STORE_SKIP={exc}", flush=True)
+        unpaced_wav = wav
         if (pace or "normal") in {"shorts", "slightly_slow", "slow"} and abs(SHORTS_SPEAKING_TEMPO - 1.0) >= 0.01:
             paced = work / f"{prefix}_{gi}_pace.wav"
             try:
@@ -1319,6 +1342,21 @@ def render_script_with_pauses(
                     print(f"TTS_TAKE_TEMPO i={gi} tempo={SHORTS_SPEAKING_TEMPO:.3f}", flush=True)
             except Exception as exc:  # noqa: BLE001
                 print(f"TTS_TAKE_TEMPO_SKIP={exc}", flush=True)
+        if strict is not None:
+            import rosa_voice_qa
+            evidence = (spoken, hashlib.sha256(wav.read_bytes()).digest())
+            if evidence not in strict:
+                if not rosa_voice_qa.verify(wav, spoken, _gemini_api_keys()):
+                    # Force a clean same-voice take on the caller's normal retry.
+                    cache_path.unlink(missing_ok=True)
+                    raise rosa_voice_qa.VoiceQAError(f"Rosa ASR word mismatch: {prefix} phrase {gi+1}")
+                strict.add(evidence)
+            # Store pre-tempo audio, so future sessions apply pace exactly once.
+            if not cache_path.is_file():
+                model = NARRATION_MODEL or cache_model
+                verified_cache = _tts_cache_path(spoken, style, model, f"{GEMINI_TTS_VOICE}-rosa-qa-v1")
+                shutil.copyfile(unpaced_wav, verified_cache)
+            print(f"ROSA_ASR_OK part={prefix} phrase={gi+1}", flush=True)
         dur = ffprobe_duration(wav)
         # Map the take across its sentences, proportional to character length,
         # so captions and punchline cuts stay aligned.
@@ -1928,9 +1966,12 @@ def _gemini_tts_to(text: str, dest: Path, style: str, voice_name: str = GEMINI_T
     preferred = [m.strip() for m in preferred if m and m.strip()]
     seen: set[str] = set()
     preferred = [m for m in preferred if not (m in seen or seen.add(m))]
-    if NARRATION_MODEL:
-        # Prefer the locked model, but keep other Charon models as same-voice fallback
-        # if this one is out of daily quota.
+    if _STRICT_ROSA_SHORT.get() is not None:
+        # Same approved voice AND model; rotate configured keys only.
+        if voice_name != GEMINI_TTS_VOICE or NARRATION_MODEL not in (None, ROSA_SHORT_TTS_MODEL):
+            raise RuntimeError("Rosa Short refuses an unapproved narrator or model")
+        models = [ROSA_SHORT_TTS_MODEL]
+    elif NARRATION_MODEL:
         models = [NARRATION_MODEL] + [m for m in preferred if m != NARRATION_MODEL]
     else:
         models = preferred
@@ -2069,6 +2110,9 @@ def _tts_to(text: str, voice: str, mp3: Path, srt: Path,
     srt.parent.mkdir(parents=True, exist_ok=True)
     if not srt.exists():
         srt.write_text("", encoding="utf-8")
+    strict = _STRICT_ROSA_SHORT.get() is not None
+    if strict and NARRATION_ENGINE not in (None, "gemini"):
+        raise RuntimeError("Rosa Short refuses a non-Charon engine")
     want_gemini = NARRATION_ENGINE in (None, "gemini")
     if want_gemini:
         try:
@@ -2078,7 +2122,7 @@ def _tts_to(text: str, voice: str, mp3: Path, srt: Path,
         except Exception as exc:  # noqa: BLE001
             # Never switch actors mid-video. By default also refuse Edge at the
             # start so every Rosa video stays on Charon; the scheduler retries later.
-            if NARRATION_ENGINE == "gemini" or not _edge_fallback_allowed():
+            if strict or NARRATION_ENGINE == "gemini" or not _edge_fallback_allowed():
                 raise RuntimeError(
                     f"gemini tts unavailable (Charon only; delaying episode): {exc}"
                 ) from exc
@@ -2232,10 +2276,12 @@ def synthesize_voice(
     fact = re.sub(r"\s+", " ", fact).strip()
     hook_text = re.sub(r"\s+", " ", (hook or "").strip())
     cta_text = re.sub(r"\s+", " ", (cta or "").strip())
-    if hook_text:
-        hook_text = to_spoken_indonesian(hook_text)
-    if fact:
-        fact = to_spoken_indonesian(fact)
+    # Preserve approved Short script/captions; don't permit a model rewrite.
+    if _STRICT_ROSA_SHORT.get() is None:
+        if hook_text:
+            hook_text = to_spoken_indonesian(hook_text)
+        if fact:
+            fact = to_spoken_indonesian(fact)
     if hook_text and fact.lower().startswith(hook_text.lower().rstrip(" .")):
         # Avoid speaking the same opening twice if the script already starts that way.
         hook_text = ""
@@ -2570,7 +2616,8 @@ def synthesize_voice(
                     return f"gemini:{GEMINI_TTS_VOICE}"
                 return candidate
             except Exception as exc:  # noqa: BLE001
-                print(f"TTS_CANDIDATE_FAIL voice={candidate}: {exc}", flush=True)
+                label = f"gemini:{GEMINI_TTS_VOICE}" if _STRICT_ROSA_SHORT.get() is not None else candidate
+                print(f"TTS_CANDIDATE_FAIL voice={label}: {exc}", flush=True)
                 last_exc = exc
                 continue
         raise RuntimeError(f"edge-tts failed: {last_exc}")

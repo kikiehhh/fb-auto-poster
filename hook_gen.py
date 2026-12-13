@@ -646,7 +646,15 @@ def generate_hook(
     history = load_history(history_path)
     style = pick_style(fact, history)
     hook: dict | None = None
-    if use_llm:
+    if fact.get("id") == "ocean-palung-mariana":
+        # This is a size comparison, not a claim that Mount Everest is underwater.
+        hook = {
+            "style": "number",
+            "spoken": "Kalau Everest diletakkan di dasar Palung Mariana, puncaknya masih di bawah permukaan laut.",
+            "screen": "PALUNG MARIANA\nLEBIH DALAM DARI TINGGI EVEREST",
+            "source": "editorial",
+        }
+    if use_llm and hook is None:
         try:
             raw = llm_hook_text(_llm_prompt(fact, style, recent_styles(history)))
             data = _parse_llm_json(raw) or {}
