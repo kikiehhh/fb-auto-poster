@@ -1,0 +1,58 @@
+{
+ "name": "nasi uduk",
+ "slug": "nasi_uduk",
+ "aliases": [
+  "nasi bungkus",
+  "nasi uduk",
+  "nasi uduk bungkus"
+ ],
+ "aliases_en": [
+  "wrapped rice"
+ ],
+ "anchor": "held",
+ "height_world": 60,
+ "width_world": 100,
+ "scale": "tiny",
+ "anchor_px": [
+  144.0,
+  161.0
+ ],
+ "px_per_world": 2.8667,
+ "grip": [
+  0.5,
+  0.45
+ ],
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.674,
+   "semi_alpha": 0.033,
+   "ink_ratio": 0.309,
+   "edge_fill": 0.0,
+   "size": [
+    288,
+    172
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a stylized, flat-vector illustration of nasi uduk wrapped in a banana leaf",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect adherence to the flat-vector style guide with clean lines and no gradients.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:42 WITA",
+ "version": "bt62-v1"
+}

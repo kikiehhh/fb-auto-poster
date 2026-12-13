@@ -1,0 +1,53 @@
+{
+ "name": "lilin",
+ "slug": "lilin",
+ "aliases": [
+  "lilin"
+ ],
+ "aliases_en": [
+  "candle"
+ ],
+ "anchor": "table",
+ "height_world": 120,
+ "width_world": 76,
+ "scale": "small",
+ "anchor_px": [
+  67.5,
+  202.0
+ ],
+ "px_per_world": 1.775,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.441,
+   "semi_alpha": 0.047,
+   "ink_ratio": 0.532,
+   "edge_fill": 0.0,
+   "size": [
+    135,
+    213
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a candle with a flame on a small base",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean edges, fits the flat-vector aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:39 WITA",
+ "version": "bt62-v1"
+}

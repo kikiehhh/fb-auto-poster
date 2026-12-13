@@ -1,0 +1,55 @@
+{
+ "name": "gerobak",
+ "slug": "gerobak",
+ "aliases": [
+  "gerobak",
+  "gerobak jualan",
+  "gerobak warkop"
+ ],
+ "aliases_en": [
+  "food cart"
+ ],
+ "anchor": "floor",
+ "height_world": 470,
+ "width_world": 572,
+ "scale": "large",
+ "anchor_px": [
+  383.0,
+  713.0
+ ],
+ "px_per_world": 1.5191,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.738,
+   "semi_alpha": 0.011,
+   "ink_ratio": 0.182,
+   "edge_fill": 0.008,
+   "size": [
+    869,
+    714
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "Indonesian food cart (gerobak)",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean lines, and fits the aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:42 WITA",
+ "version": "bt62-v1"
+}

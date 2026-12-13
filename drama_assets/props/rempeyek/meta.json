@@ -1,0 +1,58 @@
+{
+ "name": "rempeyek",
+ "slug": "rempeyek",
+ "aliases": [
+  "peyek",
+  "rempeyek",
+  "toples rempeyek"
+ ],
+ "aliases_en": [
+  "peanut cracker jar"
+ ],
+ "anchor": "held",
+ "height_world": 100,
+ "width_world": 79,
+ "scale": "small",
+ "anchor_px": [
+  127.5,
+  305.0
+ ],
+ "px_per_world": 3.13,
+ "grip": [
+  0.5,
+  0.45
+ ],
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.931,
+   "semi_alpha": 0.028,
+   "ink_ratio": 0.252,
+   "edge_fill": 0.0,
+   "size": [
+    248,
+    313
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a jar filled with star-shaped crackers labeled 'PEYEK'",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match. The star shape is a creative interpretation of rempeyek, and the cutout is clean.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:45 WITA",
+ "version": "bt62-v1"
+}

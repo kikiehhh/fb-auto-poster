@@ -374,6 +374,13 @@ def build_module(ep: dict, num: int, roster: dict, path: Path, cfg=None, epid=No
         if sc["set"] in SK_SCALED:         # fixed wide cam on the cutaway (the whole stairwell stays in frame)
             beats = [("cam", "wide") if b[0] == "cam" else b for b in beats]
         scn = dict(bg=sc["set"], grade=grade, music=music, actors=actors, beats=beats)
+        if (cfg or {}).get("props_gate", True):   # BT-62 (t875u): referenced objects really next to the character
+            try:
+                import drama_props_auto as PA
+                PA.stage_scene(sc, scn, log=log)
+            except Exception as _e:  # noqa
+                sc.setdefault("_prop_needs", [])
+                log(f"  props staging error scene {si + 1}: {type(_e).__name__}: {str(_e)[:80]}")
         if sc.get("ride"):
             scn["ride"] = sc["ride"]
             scn["beats"] = [("cam", "wide") if b[0] == "cam" else b for b in beats]
@@ -663,6 +670,19 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
         if not prod["voice"].get("judge_available"):
             import drama_auto_review as _RV
             raise _RV.ReviewDeferred(out_id, "penilai suara produser (Gemini audio) tidak tersedia")
+    # ---- BT-62 PROPS gate (t875u): every object a character touches / points at must exist (set, rig, vehicle,
+    # or the prop library - missing ones are generated) and is staged next to that character in build_module.
+    prop_rep = None
+    if cfg.get("props_gate", True):
+        try:
+            import drama_props_auto as PA
+            prop_rep = PA.gate_episode(ep, use_ai=not offline, generate=True, names=names, log=log,
+                                       judge=bool(cfg.get("props_judge", True)) and not offline)
+            jsave(OUT / f"{out_id}_props.json", prop_rep)
+            log(f"  PROPS {out_id}: generated={prop_rep['generated']} reused={prop_rep['reused']} "
+                f"hold={len(prop_rep['hold_reasons'])} flags={len(prop_rep['flags'])}")
+        except Exception as _e:  # noqa  (the gate itself failing never blocks production; it is logged)
+            log(f"  PROPS gate error: {type(_e).__name__}: {str(_e)[:120]}")
     fixes = SP.auto_fix(ep, names, places)
     sp = dict(episode=out_id, fixes=fixes)
     sp["script_problems"] = SP.check_script(ep, names)
@@ -675,6 +695,11 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
     held = sp["script_problems"] + asr_probs
     if prod:
         held += [f"(produser) {r}" for r in prod["hold_reasons"]]
+    if prop_rep and cfg.get("props_gate_mode", "hold") == "hold":
+        held += [f"(produser) {r}" for r in prop_rep["hold_reasons"]]
+    if prod is not None and prop_rep is not None:
+        prod["props"] = dict(generated=prop_rep["generated"], reused=prop_rep["reused"], flags=prop_rep["flags"][:8],
+                             hold=prop_rep["hold_reasons"][:8])
     rc = None
     if not held:
         # ---- part 2 (geometry on the compiled timeline); one auto-fix re-render with safe staging
@@ -696,6 +721,11 @@ def finish_episode(epid, num, ep, roster, cfg, offline, release_name=None, write
                 break
             log(f"  satpam: geometry failed {geo.get('problems', [])[:3]} -> re-render with safe staging")
         ep.pop("_safe_staging", None)
+        if prop_rep is not None and cfg.get("props_gate_mode", "hold") == "hold":
+            import drama_props_auto as PA
+            held += [f"(produser) {r}" for r in PA.staging_problems(ep)]
+        for _s in ep.get("scenes") or []:     # the staging plan is per-run; never persisted into the episode JSON
+            _s.pop("_prop_needs", None)
         if rc == 3:
             held.append("(b) " + "; ".join((sp.get("geometry_safe") or {}).get("problems", [])[:4]))
     sp["ok"] = not held

@@ -1,0 +1,56 @@
+{
+ "name": "sapu",
+ "slug": "sapu",
+ "aliases": [
+  "sapu"
+ ],
+ "aliases_en": [
+  "broom"
+ ],
+ "anchor": "held",
+ "height_world": 360,
+ "width_world": 115,
+ "scale": "medium",
+ "anchor_px": [
+  55.0,
+  555.0
+ ],
+ "px_per_world": 1.5722,
+ "grip": [
+  0.5,
+  0.45
+ ],
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.339,
+   "semi_alpha": 0.028,
+   "ink_ratio": 0.368,
+   "edge_fill": 0.037,
+   "size": [
+    181,
+    566
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a simple flat-vector broom",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean edges, fits the Indonesian cartoon aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:40 WITA",
+ "version": "bt62-v1"
+}

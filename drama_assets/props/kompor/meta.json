@@ -1,0 +1,53 @@
+{
+ "name": "kompor",
+ "slug": "kompor",
+ "aliases": [
+  "kompor"
+ ],
+ "aliases_en": [
+  "stove"
+ ],
+ "anchor": "table",
+ "height_world": 75,
+ "width_world": 193,
+ "scale": "small",
+ "anchor_px": [
+  173.5,
+  127.0
+ ],
+ "px_per_world": 1.8,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.915,
+   "semi_alpha": 0.04,
+   "ink_ratio": 0.319,
+   "edge_fill": 0.0,
+   "size": [
+    347,
+    135
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a two-burner gas stove",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean lines, and fits the flat-vector aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:40 WITA",
+ "version": "bt62-v1"
+}

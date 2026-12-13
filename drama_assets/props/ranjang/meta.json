@@ -1,0 +1,56 @@
+{
+ "name": "ranjang",
+ "slug": "ranjang",
+ "aliases": [
+  "dipan",
+  "kasur",
+  "ranjang",
+  "tempat tidur"
+ ],
+ "aliases_en": [
+  "bed"
+ ],
+ "anchor": "floor",
+ "height_world": 330,
+ "width_world": 573,
+ "scale": "large",
+ "anchor_px": [
+  443.5,
+  503.0
+ ],
+ "px_per_world": 1.5485,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.522,
+   "semi_alpha": 0.014,
+   "ink_ratio": 0.221,
+   "edge_fill": 0.0,
+   "size": [
+    887,
+    511
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a side-view flat vector bed with a pillow and blanket",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean lines, and fits the aesthetic requirements perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:38 WITA",
+ "version": "bt62-v1"
+}

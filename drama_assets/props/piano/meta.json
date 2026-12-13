@@ -1,0 +1,57 @@
+{
+ "name": "piano",
+ "slug": "piano",
+ "aliases": [
+  "organ",
+  "piano",
+  "piano hantu",
+  "piano tua"
+ ],
+ "aliases_en": [
+  "piano",
+  "upright piano"
+ ],
+ "anchor": "floor",
+ "height_world": 420,
+ "width_world": 508,
+ "scale": "large",
+ "anchor_px": [
+  391.0,
+  639.0
+ ],
+ "px_per_world": 1.5405,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.853,
+   "semi_alpha": 0.014,
+   "ink_ratio": 0.627,
+   "edge_fill": 0.0,
+   "size": [
+    782,
+    647
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "upright piano",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean edges, and fits the aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:36 WITA",
+ "version": "bt62-v1"
+}

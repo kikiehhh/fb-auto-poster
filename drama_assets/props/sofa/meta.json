@@ -1,0 +1,55 @@
+{
+ "name": "sofa",
+ "slug": "sofa",
+ "aliases": [
+  "kursi tamu",
+  "sofa"
+ ],
+ "aliases_en": [
+  "sofa",
+  "couch"
+ ],
+ "anchor": "floor",
+ "height_world": 260,
+ "width_world": 587,
+ "scale": "large",
+ "anchor_px": [
+  457.5,
+  398.0
+ ],
+ "px_per_world": 1.5615,
+ "grip": null,
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.806,
+   "semi_alpha": 0.021,
+   "ink_ratio": 0.199,
+   "edge_fill": 0.0,
+   "size": [
+    916,
+    406
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "blue sofa",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match for the flat-vector aesthetic.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:41 WITA",
+ "version": "bt62-v1"
+}

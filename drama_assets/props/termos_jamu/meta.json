@@ -1,0 +1,58 @@
+{
+ "name": "termos jamu",
+ "slug": "termos_jamu",
+ "aliases": [
+  "jamu",
+  "termos",
+  "termos jamu"
+ ],
+ "aliases_en": [
+  "herbal drink thermos"
+ ],
+ "anchor": "held",
+ "height_world": 130,
+ "width_world": 83,
+ "scale": "small",
+ "anchor_px": [
+  74.0,
+  383.0
+ ],
+ "px_per_world": 3.0077,
+ "grip": [
+  0.5,
+  0.45
+ ],
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.676,
+   "semi_alpha": 0.037,
+   "ink_ratio": 0.312,
+   "edge_fill": 0.0,
+   "size": [
+    250,
+    391
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a green thermos with a handle and a small glass of herbal drink",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match, clean lines, and fits the Indonesian cartoon aesthetic perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:42 WITA",
+ "version": "bt62-v1"
+}

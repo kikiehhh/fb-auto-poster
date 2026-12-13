@@ -285,7 +285,8 @@ def compile_episode(ep):
             S["walks"][cid] = []
             S["peaks"][cid] = []
         for pid, pa in sc.get("props", {}).items():
-            S["props"][pid] = dict(kind=pa["kind"], x=pa["x"], y=pa["y"], vis=Track(pa.get("visible", True)))
+            S["props"][pid] = dict(kind=pa["kind"], x=pa["x"], y=pa["y"], vis=Track(pa.get("visible", True)),
+                                   lift=float(pa.get("lift") or 0.0))   # BT-62: lift = standing on a table
         for b in sc["beats"]:
             op = b[0]
             if op == "cam":
@@ -1063,7 +1064,13 @@ def draw_prop_world(frame, S, pid, t, cam):
             elif f["kind"] == "hop":
                 y -= 90 * math.sin(math.pi * u)
                 ang = 8 * math.sin(2 * math.pi * u)
+    y -= float(pr.get("lift") or 0.0)
     sx, sy = (x - cx) * z + W / 2, (y - cy) * z + H / 2
+    if str(pr["kind"]).startswith("lib:"):     # BT-62: prop library (drama_props_auto), world-scaled sprite
+        import drama_props_auto as _PA
+        spr = _PA.sprite(pr["kind"], z)
+        R._paste_rot(frame, spr[0], spr[1], ang, (sx, sy))
+        return
     k = round(PPU * z * 1.25, 2)
     spr = R.prop_sprite(pr["kind"], k)
     R._paste_rot(frame, spr[0], spr[1], ang, (sx, sy))

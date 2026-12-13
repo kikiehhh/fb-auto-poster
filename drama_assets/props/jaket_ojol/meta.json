@@ -1,0 +1,58 @@
+{
+ "name": "jaket ojol",
+ "slug": "jaket_ojol",
+ "aliases": [
+  "jaket hijau",
+  "jaket ojol"
+ ],
+ "aliases_en": [
+  "ojol jacket",
+  "green jacket"
+ ],
+ "anchor": "held",
+ "height_world": 260,
+ "width_world": 295,
+ "scale": "medium",
+ "anchor_px": [
+  251.0,
+  431.0
+ ],
+ "px_per_world": 1.7038,
+ "grip": [
+  0.5,
+  0.45
+ ],
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.763,
+   "semi_alpha": 0.016,
+   "ink_ratio": 0.177,
+   "edge_fill": 0.0,
+   "size": [
+    502,
+    443
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "green ojol jacket with white chest stripes",
+   "style_match": 9,
+   "clean_cutout": 9,
+   "notes": "Good flat vector style, thick outlines and solid green color fits the cartoon aesthetic well.",
+   "via": "gemini-flash-lite-latest",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:45 WITA",
+ "version": "bt62-v1"
+}

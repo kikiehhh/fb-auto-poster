@@ -1,0 +1,60 @@
+{
+ "name": "pas foto",
+ "slug": "pas_foto",
+ "aliases": [
+  "foto 4x6",
+  "foto ktp",
+  "pas foto",
+  "pasfoto"
+ ],
+ "aliases_en": [
+  "passport photo",
+  "id photo"
+ ],
+ "anchor": "held",
+ "height_world": 60,
+ "width_world": 51,
+ "scale": "tiny",
+ "anchor_px": [
+  95.5,
+  197.0
+ ],
+ "px_per_world": 3.4167,
+ "grip": [
+  0.5,
+  0.45
+ ],
+ "style": "pararel",
+ "style_tags": [
+  "flat-vector",
+  "ink-outline #261C1E",
+  "muted palette",
+  "pararel-story"
+ ],
+ "source": "recipe",
+ "qa": {
+  "deterministic": {
+   "coverage": 0.958,
+   "semi_alpha": 0.041,
+   "ink_ratio": 0.316,
+   "edge_fill": 0.0,
+   "size": [
+    173,
+    205
+   ],
+   "ok": true
+  },
+  "judge": {
+   "recognisable": true,
+   "seen": "a stack of three passport-style photos with red backgrounds",
+   "style_match": 10,
+   "clean_cutout": 10,
+   "notes": "Perfect style match. The flat vector aesthetic and thick outline fit the Indonesian cartoon style perfectly.",
+   "via": "gemini-3.1-flash-lite",
+   "ok": true
+  },
+  "tried": []
+ },
+ "created": "2026-12-09 22:41 WITA",
+ "version": "bt62-v1"
+}

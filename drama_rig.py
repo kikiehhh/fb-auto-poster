@@ -1932,6 +1932,13 @@ def draw_character(frame, cid, ppu, fx, fy, st):
             elif prop == "cat":
                 p = prop_sprite("cat", kk)
                 _paste_rot(frame, p[0], p[1], 0, S(hx - 0.5, hy - 2.0))
+            elif str(prop).startswith("lib:"):   # BT-62: prop-library object in the hand (drama_props_auto)
+                try:
+                    import drama_props_auto as _PA
+                    p = _PA.held_sprite(prop, ppu * float(st.get("scale", 1.0)))
+                    _paste_rot(frame, p[0], p[1], 0, S(hx, hy - 1.0))
+                except Exception:  # noqa  (a missing library file never breaks a render)
+                    pass
         h = hand_sprite(cid, kk, kind)
         _paste_rot(frame, h[0], h[1], seg_angle(ex, ey, hx, hy), S(hx, hy))
     return {"head": S(nx, ny - 14 + head_dy), "hand_r": S(*arm_draws[0][4:6]), "mouth": S(nx, ny - 6 + head_dy)}
