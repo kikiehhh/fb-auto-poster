@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T11:22:04Z",
+ "generated": "2026-12-13T09:15:04Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -10,15 +10,45 @@
    "match": true,
    "subs": 54,
    "subs_hidden": false,
-   "views": 36953,
-   "videos": 58,
+   "views": 39434,
+   "videos": 61,
    "recent": [
+    {
+     "id": "LLz3fqGjuxE",
+     "title": "Kamu pasti nggak tahu kalau di tempat tanpa matahari, hewan membuat cahayanya sendiri. #Shorts",
+     "published": "2026-12-13T03:19:09Z",
+     "views": 701,
+     "likes": 10,
+     "comments": 0,
+     "dur": 60,
+     "privacy": "public"
+    },
+    {
+     "id": "ajfQk-iNeZE",
+     "title": "Kilas Balik Alam | Anjing yang tertangkap setelah membuat kekacauan",
+     "published": "2026-12-13T01:23:22Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "dur": 769,
+     "privacy": "public"
+    },
+    {
+     "id": "WUqOSMMAlec",
+     "title": "Bagaimana bisa batu seberat itu diangkut dari Wales dan sejajar dengan matahari? #Shorts",
+     "published": "2026-12-12T11:59:35Z",
+     "views": 1111,
+     "likes": 17,
+     "comments": 0,
+     "dur": 57,
+     "privacy": "public"
+    },
     {
      "id": "piSWqj6J2Wo",
      "title": "Ribuan kilometer perjalanan migrasi kupu-kupu monark diselesaikan oleh beberapa generasi ya… #Shorts",
      "published": "2026-12-12T04:33:07Z",
-     "views": 238,
-     "likes": 3,
+     "views": 643,
+     "likes": 7,
      "comments": 0,
      "dur": 67,
      "privacy": "public"
@@ -27,7 +57,7 @@
      "id": "eAMIB2wu518",
      "title": "Kilas Balik Alam | Burung yang berkelahi dengan bayangannya sendiri",
      "published": "2026-12-12T02:40:26Z",
-     "views": 7,
+     "views": 54,
      "likes": 0,
      "comments": 0,
      "dur": 763,
@@ -37,8 +67,8 @@
      "id": "Qkyzgx8PpIU",
      "title": "Ilmuwan dibuat takjub saat mengamati daun yang tampak diam ternyata merakit gula. #Shorts",
      "published": "2026-12-11T11:48:56Z",
-     "views": 983,
-     "likes": 13,
+     "views": 1025,
+     "likes": 14,
      "comments": 0,
      "dur": 65,
      "privacy": "public"
@@ -47,7 +77,7 @@
      "id": "Fh9GHylW53k",
      "title": "Kilas Balik Alam | Kucing yang kalah oleh kotak kosong",
      "published": "2026-12-11T03:30:18Z",
-     "views": 19,
+     "views": 26,
      "likes": 3,
      "comments": 0,
      "dur": 756,
@@ -57,8 +87,8 @@
      "id": "RHO2UcHuUcg",
      "title": "Kamu pasti nggak tahu, batu Rosetta memuat satu teks… dalam tiga tulisan sekaligus. #Shorts",
      "published": "2026-12-11T00:33:28Z",
-     "views": 558,
-     "likes": 10,
+     "views": 773,
+     "likes": 11,
      "comments": 0,
      "dur": 63,
      "privacy": "public"
@@ -87,8 +117,8 @@
      "id": "u2ygI3rhUrQ",
      "title": "Abu vulkanik Vesuvius berhasil mengawetkan seluruh detail kota Pompeii secara sempurna. #Shorts",
      "published": "2026-12-10T00:44:59Z",
-     "views": 1074,
-     "likes": 14,
+     "views": 1080,
+     "likes": 15,
      "comments": 0,
      "dur": 60,
      "privacy": "public"
@@ -102,39 +132,9 @@
      "comments": 0,
      "dur": 59,
      "privacy": "public"
-    },
-    {
-     "id": "T-xz4kMtuCk",
-     "title": "Kamu pasti nggak tahu kalau pelajaran peta lidah di sekolah ternyata mitos. #Shorts",
-     "published": "2026-12-08T22:49:13Z",
-     "views": 1056,
-     "likes": 8,
-     "comments": 0,
-     "dur": 58,
-     "privacy": "public"
-    },
-    {
-     "id": "i3MmNpMyLGY",
-     "title": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari? #Shorts",
-     "published": "2026-12-08T12:02:34Z",
-     "views": 1299,
-     "likes": 24,
-     "comments": 1,
-     "dur": 58,
-     "privacy": "public"
-    },
-    {
-     "id": "qveH-ePa2ok",
-     "title": "Ilmuwan sampai bingung soal ini: bayi lahir dengan lebih banyak tulang… lalu sebagian menya… #Shorts",
-     "published": "2026-12-08T00:57:47Z",
-     "views": 959,
-     "likes": 21,
-     "comments": 0,
-     "dur": 66,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 305.7,
+   "hours_365_est": 318.5,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -170,16 +170,16 @@
    "handle": "@pararelstory",
    "token_channel": "UCsYXONkxl1DxkmvkLUdhmnA",
    "match": true,
-   "subs": 39,
+   "subs": 40,
    "subs_hidden": false,
-   "views": 21251,
+   "views": 23784,
    "videos": 34,
    "recent": [
     {
      "id": "QkH-YZjXqOs",
      "title": "Ojol Bertato Diinterogasi Pak RT dan Bu Darmi. Pembelaan Udin Malah Bi | Kisah Nicol Eps. 3",
      "published": "2026-12-12T01:32:15Z",
-     "views": 7,
+     "views": 32,
      "likes": 2,
      "comments": 2,
      "dur": 261,
@@ -189,7 +189,7 @@
      "id": "NoaIlUljl6Q",
      "title": "Salah Dengar Gara-Gara Funkot! | Bayu Vlog Eps. 16 #Shorts",
      "published": "2026-12-12T00:33:28Z",
-     "views": 1221,
+     "views": 1744,
      "likes": 8,
      "comments": 1,
      "dur": 17,
@@ -199,8 +199,8 @@
      "id": "stKXObN1dj4",
      "title": "Angkotnya Kelewatan Terus Mundur, Musiknya Bikin Budek | Bayu Vlog Eps. 16",
      "published": "2026-12-12T00:30:34Z",
-     "views": 10,
-     "likes": 2,
+     "views": 31,
+     "likes": 3,
      "comments": 0,
      "dur": 218,
      "privacy": "public"
@@ -209,7 +209,7 @@
      "id": "uogkYjAar6Y",
      "title": "Cowok Rambut Goku Ini Ngitung Semuanya! | Bayu Vlog Eps. 15 #Shorts",
      "published": "2026-12-11T13:24:42Z",
-     "views": 1087,
+     "views": 1134,
      "likes": 5,
      "comments": 0,
      "dur": 19,
@@ -219,8 +219,8 @@
      "id": "Z-y9qREwtkI",
      "title": "Eh, Salah Lagu Lagi, Cong?! | Bayu Vlog Eps. 14 #Shorts",
      "published": "2026-12-11T13:22:55Z",
-     "views": 1118,
-     "likes": 8,
+     "views": 1226,
+     "likes": 9,
      "comments": 0,
      "dur": 17,
      "privacy": "public"
@@ -229,8 +229,8 @@
      "id": "_EDY26syV1E",
      "title": "Ketemu Abang Bertato di Pos Satpam, Ternyata Abangnya Udin | Bayu Vlog Eps. 15",
      "published": "2026-12-11T13:09:26Z",
-     "views": 48,
-     "likes": 2,
+     "views": 177,
+     "likes": 3,
      "comments": 0,
      "dur": 287,
      "privacy": "public"
@@ -239,7 +239,7 @@
      "id": "qmVzL9wm_QE",
      "title": "Allyss Minta Sepi, Kok Malah Dia yang Banyak Tanya? | Kisah Nicol Eps. 2",
      "published": "2026-12-11T12:21:18Z",
-     "views": 13,
+     "views": 50,
      "likes": 2,
      "comments": 2,
      "dur": 221,
@@ -249,7 +249,7 @@
      "id": "yNPYyUGm73I",
      "title": "Terpojok di Lorong Buntu, Ternyata Cuma Ada Satu Permintaan... | Bayu Vlog Eps. 14",
      "published": "2026-12-11T01:58:19Z",
-     "views": 82,
+     "views": 171,
      "likes": 3,
      "comments": 1,
      "dur": 261,
@@ -259,7 +259,7 @@
      "id": "nkoSU4gAKt0",
      "title": "Lagi Genting-Gentingnya, Bayu Malah Minta Waktu Benerin Live | Bayu Vlog Eps. 13",
      "published": "2026-12-09T14:25:51Z",
-     "views": 127,
+     "views": 228,
      "likes": 4,
      "comments": 3,
      "dur": 217,
@@ -269,7 +269,7 @@
      "id": "FyeT0xaf-dU",
      "title": "Ngomong Tujuan Aja Harus Teriak! | Bayu Vlog Eps. 11 #Shorts",
      "published": "2026-12-08T11:00:44Z",
-     "views": 1263,
+     "views": 1265,
      "likes": 6,
      "comments": 0,
      "dur": 21,
@@ -279,7 +279,7 @@
      "id": "87tGVG6u49A",
      "title": "Udin Ketiduran Pas Diajak Serius! | Bayu Vlog Eps. 10 #Shorts",
      "published": "2026-12-06T12:17:45Z",
-     "views": 1205,
+     "views": 1206,
      "likes": 6,
      "comments": 0,
      "dur": 25,
@@ -296,7 +296,7 @@
      "privacy": "public"
     }
    ],
-   "hours_365_est": 188.1,
+   "hours_365_est": 203.5,
    "hours_source": "perkiraan"
   }
  }
