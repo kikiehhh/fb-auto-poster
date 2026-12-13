@@ -949,3 +949,8 @@ try:   # BT-56: vehicle interiors (sedan / pickup / KRL / eksekutif / pesawat) r
     import drama_vehicle_interiors  # noqa: F401
 except Exception:   # noqa
     pass
+
+try:   # t859u: RS Harapan Kota interiors, pos perbatasan, Warkop Mbak Tari
+    import drama_sets_rs  # noqa: F401
+except Exception:   # noqa
+    pass

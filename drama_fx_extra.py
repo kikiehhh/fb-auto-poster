@@ -313,6 +313,11 @@ def draw_front(frame, f, t, u, anchors, fonts):
 
     def txt(xy, s, font, fill, stroke=5, anchor="mm"):
         d.text(xy, s, font=font, fill=fill[:3] + (A,), anchor=anchor, stroke_width=stroke, stroke_fill=INK + (A,))
+    if k == "flicker":   # t859u: hospital tube lights flicker / brown out (black pulses over the whole frame)
+        on = (int(t * 13) % 5) in (0, 2) or int(t * 7) % 9 == 4
+        if on:
+            d.rectangle([0, 0, W, H], fill=(0, 0, 0, int(210 * a_in)))
+        return
     if k == "angkot_door_fg":
         cam = (anchors or {}).get("_cam") or (960, 540, 1.0)
         _parked_blit(frame, cam, (f.get("p") or {}).get("bg") or "", doors=_doors_from_fx(f, t), layer="doors")

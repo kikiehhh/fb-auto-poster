@@ -1,1 +1,2 @@
 dj_*.mp3, chase_ngeri.mp3: original tracks synthesized by drama_music_synth.py (oscillators + noise, no samples, no existing melodies). Owned by the channel; no third-party license, safe for YouTube (no Content ID).
+dj_funkot_jedag.mp3, dj_funkot_kentongan.mp3, dj_funkot_sirene.mp3, rs_horor_lorong.mp3: original tracks synthesized by drama_music_rs.py (oscillators + noise, no samples, no existing melodies). Owned by the channel; safe for YouTube.

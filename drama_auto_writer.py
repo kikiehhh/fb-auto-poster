@@ -20,7 +20,7 @@ import title_pool
 
 ROOT = Path(__file__).resolve().parent
 A = ROOT / "drama_auto"
-EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared"]
+EMOS = ["normal", "happy", "shock", "angry", "sad", "smug", "worried", "talk", "scared", "strain"]
 GESTURES = sorted(g for g in R.GESTURES if g not in ("hold_box", "box_offer"))
 SFX = ["boing", "sting", "sad_trombone", "ding", "giggle", "gulp", "thump", "crickets", "pop", "creak", "token_beep"]
 SETS_DESC = {   # fallback descriptions; the live list comes from drama_auto/world/bible.json places
@@ -255,7 +255,13 @@ KETENTUAN:
 - "enter": true pada baris pertama tokoh yang masuk ke scene di tengah adegan; "exit": true jika tokoh pergi setelah baris itu.
 - time: "day" atau "night". card (opsional) = teks transisi pendek seperti "SORE HARINYA..." sebelum scene.
 - ANTI-SPOILER: kalau ada hantu, judul/yt_title/thumb_text/recap/hook JANGAN menyebut hantu/kunti/setan atau apa yang terjadi (contoh terlarang: 'Dikejar Hantu'). Buat misterius tapi samar ("SIAPA ITU??", "Penontonnya Nambah Satu??"). Scene 0 (pembuka) dan momen short TIDAK BOLEH memperlihatkan hantu; di pembuka cukup bayangannya: {{"do":"fx","kind":"ghost_shadow","dur":4,"x0":1700,"x1":200,"sfx":"ghost_reveal"}}. Hantu baru muncul utuh di tengah episode.
-- KARAKTER KHAS: Mas Suzuki (sopir Angkot Goyang, logat Madura) dapat cameo atau angkotnya lewat di sebagian besar episode, dengan gag "Ma'! Salah lagu!".
+- {_opener_rule(ep_num)}
+- EKSPRESI SESUAI LOGIKA ADEGAN (dicek bot produser, wajah senyum di adegan seram = DITOLAK): lari -> emo "strain" (ngos-ngosan) atau "scared"; ada hantu / adegan seram / tegang -> "scared", "shock" atau "worried", JANGAN "happy"/"smug"/"normal"/"talk". Senyum hanya di momen lucu/senang; kalau di adegan seram ada momen lucu yang memang boleh senyum, tulis "beat": "joke" di baris itu.
+- LARI = PINDAH TEMPAT SUNGGUHAN: pakai langkah run (direction + distance >= 900) di shot wide, lalu scene berikutnya di LATAR LAIN dengan "run_continuation": true dan langkah run ke arah yang sama. Dilarang lari di tempat.
+- SUARA HATI / LAMUNAN (gaya Tekotok): baris yang hanya dipikirkan tokoh tulis "inner": true (mulut tertutup, subtitle "(dalam hati)"); pakai 1-2 kali per episode untuk lamunan lucu.
+- PENAKUT: Udin dan Iqbal sama-sama penakut (gemetar, sembunyi di belakang orang, teriak duluan); Bayu sok berani tapi ikut kabur.
+- WARKOP: kalau ngopi di warung_kopi, pemiliknya SELALU Tari (Warkop Mbak Tari) dan Tari ada di cast scene itu.
+- KARAKTER KHAS: Mas Suzuki (sopir Angkot Goyang, logat Madura) SELALU memutar lagu ACAK dengan volume MENTOK setiap ada penumpang (langkah music track acak dari dj_*, gain 1.0, label judul lucu); semua harus teriak dan saling salah dengar. Mas Suzuki (sopir Angkot Goyang, logat Madura) dapat cameo atau angkotnya lewat di sebagian besar episode, dengan gag "Ma'! Salah lagu!".
 - "recap": satu kalimat ringkas (maks 56 huruf, KAPITAL boleh) tentang apa yang terjadi sebelumnya (kosongkan bila arc baru).
 - "short": momen paling lucu 2-5 baris berurutan DALAM SATU scene dialog (untuk dipotong jadi YouTube Shorts ~30 detik): {{"scene": indeks scene (mulai 0, hitung semua scene termasuk silent), "from_line": indeks baris, "to_line": indeks baris, "hook": "teks pancingan maks 34 huruf KAPITAL"}}.
 - "memory": 2-4 hal baru yang akan DIINGAT karakter (who + remembers). "relations": perubahan hubungan (a, b, note), boleh kosong. "events": 1-3 kejadian penting untuk catatan dunia.
@@ -279,6 +285,14 @@ SKEMA JSON:
  ]}}
 """
     return system, user
+
+
+def _opener_rule(ep_num):
+    try:
+        import drama_openers as OP
+        return OP.prompt_rule(ep_num)
+    except Exception:  # noqa
+        return "PEMBUKA BAYU: kalimat pertama Bayu harus beda tiap episode, jangan 'penonton... rekor baru'."
 
 
 def validate(ep: dict, min_est: float = 230.0) -> list[str]:
@@ -346,6 +360,11 @@ def validate(ep: dict, min_est: float = 230.0) -> list[str]:
         errs += SP.check_script(ep, names)
     except Exception as e:  # noqa
         errs.append(f"satpam check error: {type(e).__name__}")
+    try:   # t859u: Bayu's opener changes every episode (no 'penonton... rekor baru' formula)
+        import drama_openers as OP
+        errs += OP.problems(OP.first_bayu_line(ep), OP.recent_openers(4, before=ep.get("id")))
+    except Exception:  # noqa
+        pass
     try:
         probe = sanitize(json.loads(json.dumps(ep)))
         est = est_seconds(probe)

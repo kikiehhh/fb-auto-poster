@@ -212,7 +212,7 @@ def demo(path, fps=20, log=print):
            ("matic_ojol", {"pengemudi": "joko_ojol"}, 3.0, 3.0, 700, "Motor ojol (jaket hijau + box)"),
            ("sport_biru", {"pengemudi": "kevin"}, 2.5, 3.0, 900, "Motor sport"),
            ("sedan_biru", {"driver": "gondo", "front": "ratna", "rear": "bayu"}, 2.5, 2.2, 800, "Mobil sedan"),
-           ("mpv_putih", {"driver": "udin", "front": "ratna"}, 2.5, 2.2, 800, "MPV putih Nicol"),
+           ("mpv_putih", {"driver": "udin", "front": "ratna"}, 2.5, 2.2, 800, "MPV putih sewaan"),
            ("pickup_hijau", {"driver": "harjo", "front": "ningsih"}, 2.5, 2.1, 700, "Pickup"),
            ("angkot_hijau", {"driver": "ujang", "mid": "ningsih", "rear": "tole"}, 2.5, 2.2, 700, "Angkot")]
     for vid, riders, secs, ppc, sp, title in seq:

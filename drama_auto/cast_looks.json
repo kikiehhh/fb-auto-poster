@@ -1,328 +1,380 @@
 {
-  "_help": "Override tampilan tokoh (dibaca drama_rig._apply_cast_looks). Warna [R,G,B].",
-  "looks": {
-    "nicol": {
-      "base": "udin",
-      "hair2": null,
-      "chubby": null,
-      "belly": null,
-      "graphic": "pad",
-      "head_wear": "shiny",
-      "blush": null,
-      "shoe2": [
-        70,
-        230,
-        170
-      ],
-      "headset": null,
-      "headset_led": null,
-      "name": "Nicol",
-      "skin": [
-        176,
-        120,
-        82
-      ],
-      "face": "wide",
-      "beard": null,
-      "stache": "thin",
-      "rest_mouth": "flat",
-      "brow_w": 1.9,
-      "brow_c": [
-        30,
-        24,
-        22
-      ],
-      "stern": 1,
-      "top": "kaos",
-      "top_c": [
-        30,
-        30,
-        36
-      ],
-      "top_c2": [
-        70,
-        230,
-        170
-      ],
-      "sleeve": "short",
-      "lower": "pants",
-      "low_c": [
-        56,
-        66,
-        58
-      ],
-      "shoe": [
-        30,
-        30,
-        34
-      ],
-      "tattoo": [
-        22,
-        120,
-        136
-      ],
-      "height": 1.03,
-      "width": 1.15
-    },
-    "sarah": {
-      "base": "udin",
-      "hair2": null,
-      "chubby": null,
-      "belly": null,
-      "graphic": null,
-      "head_wear": "hijab",
-      "blush": true,
-      "shoe2": null,
-      "headset": null,
-      "headset_led": null,
-      "name": "Sarah",
-      "skin": [
-        222,
-        170,
-        128
-      ],
-      "face": "oval",
-      "hijab_style": "pashmina",
-      "hijab": [
-        120,
-        70,
-        160
-      ],
-      "hijab2": [
-        236,
-        222,
-        246
-      ],
-      "pin": [
-        250,
-        230,
-        120
-      ],
-      "top": "gamis",
-      "top_c": [
-        236,
-        236,
-        240
-      ],
-      "top_c2": [
-        170,
-        130,
-        200
-      ],
-      "sleeve": "long",
-      "lower": "dress",
-      "low_c": [
-        236,
-        236,
-        240
-      ],
-      "low_c2": [
-        210,
-        206,
-        222
-      ],
-      "shoe": [
-        120,
-        80,
-        110
-      ],
-      "height": 0.93,
-      "width": 0.97
-    },
-    "burhan": {
-      "base": "udin",
-      "hair2": null,
-      "chubby": null,
-      "belly": true,
-      "graphic": null,
-      "head_wear": "cap",
-      "blush": null,
-      "shoe2": null,
-      "headset": null,
-      "headset_led": null,
-      "name": "Pak Burhan",
-      "skin": [
-        182,
-        126,
-        86
-      ],
-      "hair": [
-        120,
-        118,
-        114
-      ],
-      "face": "wide",
-      "cap": [
-        30,
-        56,
-        110
-      ],
-      "top": "kemeja",
-      "top_c": [
-        120,
-        170,
-        214
-      ],
-      "top_c2": [
-        90,
-        140,
-        190
-      ],
-      "badge": [
-        240,
-        202,
-        92
-      ],
-      "sleeve": "short",
-      "lower": "pants",
-      "low_c": [
-        30,
-        50,
-        96
-      ],
-      "shoe": [
-        24,
-        24,
-        28
-      ],
-      "stache": "thick",
-      "height": 0.98,
-      "width": 1.12
-    },
-    "dedi": {
-      "base": "udin",
-      "hair2": null,
-      "chubby": null,
-      "belly": true,
-      "graphic": null,
-      "head_wear": "bald",
-      "blush": null,
-      "shoe2": null,
-      "headset": null,
-      "headset_led": null,
-      "name": "Om Dedi",
-      "skin": [
-        196,
-        140,
-        98
-      ],
-      "hair": [
-        30,
-        26,
-        24
-      ],
-      "face": "wide",
-      "beard": "goatee",
-      "top": "kemeja",
-      "top_c": [
-        30,
-        150,
-        150
-      ],
-      "top_c2": [
-        250,
-        210,
-        70
-      ],
-      "sleeve": "short",
-      "lower": "pants",
-      "low_c": [
-        210,
-        200,
-        170
-      ],
-      "shoe": [
-        80,
-        60,
-        50
-      ],
-      "glasses": true,
-      "glasses_c": [
-        30,
-        30,
-        34
-      ],
-      "height": 1,
-      "width": 1.15
-    },
-    "petugas": {
-      "base": "udin",
-      "hair2": null,
-      "chubby": null,
-      "belly": null,
-      "graphic": null,
-      "head_wear": "cap",
-      "blush": null,
-      "shoe2": null,
-      "headset": null,
-      "headset_led": null,
-      "name": "Petugas",
-      "skin": [
-        176,
-        125,
-        86
-      ],
-      "cap": [
-        58,
-        65,
-        78
-      ],
-      "top": "kemeja",
-      "top_c": [
-        171,
-        181,
-        189
-      ],
-      "top_c2": [
-        105,
-        129,
-        157
-      ],
-      "lower": "pants",
-      "low_c": [
-        63,
-        68,
-        80
-      ],
-      "shoe": [
-        35,
-        37,
-        41
-      ]
-    },
-    "iqbal": {
-      "height": 1.0,
-      "base": "bayu",
-      "name": "Iqbal"
-    },
-    "niko": {
-      "hair": [
-        24,
-        22,
-        26
-      ],
-      "head_wear": "short",
-      "top": "jacket",
-      "lower": "pants",
-      "top_c": [
-        40,
-        150,
-        70
-      ],
-      "low_c": [
-        24,
-        22,
-        26
-      ],
-      "skin": [
-        196,
-        140,
-        98
-      ],
-      "width": 1.0,
-      "height": 1.08,
-      "base": "bayu",
-      "name": "Nicol"
-    }
+ "_help": "Override tampilan tokoh (dibaca drama_rig._apply_cast_looks). Warna [R,G,B].",
+ "looks": {
+  "nicol": {
+   "base": "udin",
+   "hair2": null,
+   "chubby": null,
+   "belly": null,
+   "graphic": "pad",
+   "head_wear": "shiny",
+   "blush": null,
+   "shoe2": [
+    70,
+    230,
+    170
+   ],
+   "headset": null,
+   "headset_led": null,
+   "name": "Nicol",
+   "skin": [
+    176,
+    120,
+    82
+   ],
+   "face": "wide",
+   "beard": null,
+   "stache": "thin",
+   "rest_mouth": "flat",
+   "brow_w": 1.9,
+   "brow_c": [
+    30,
+    24,
+    22
+   ],
+   "stern": 1,
+   "top": "kaos",
+   "top_c": [
+    30,
+    30,
+    36
+   ],
+   "top_c2": [
+    70,
+    230,
+    170
+   ],
+   "sleeve": "short",
+   "lower": "pants",
+   "low_c": [
+    56,
+    66,
+    58
+   ],
+   "shoe": [
+    30,
+    30,
+    34
+   ],
+   "tattoo": [
+    22,
+    120,
+    136
+   ],
+   "height": 1.03,
+   "width": 1.15
+  },
+  "sarah": {
+   "base": "udin",
+   "hair2": null,
+   "chubby": null,
+   "belly": null,
+   "graphic": null,
+   "head_wear": "hijab",
+   "blush": true,
+   "shoe2": null,
+   "headset": null,
+   "headset_led": null,
+   "name": "Sarah",
+   "skin": [
+    222,
+    170,
+    128
+   ],
+   "face": "oval",
+   "hijab_style": "pashmina",
+   "hijab": [
+    120,
+    70,
+    160
+   ],
+   "hijab2": [
+    236,
+    222,
+    246
+   ],
+   "pin": [
+    250,
+    230,
+    120
+   ],
+   "top": "gamis",
+   "top_c": [
+    236,
+    236,
+    240
+   ],
+   "top_c2": [
+    170,
+    130,
+    200
+   ],
+   "sleeve": "long",
+   "lower": "dress",
+   "low_c": [
+    236,
+    236,
+    240
+   ],
+   "low_c2": [
+    210,
+    206,
+    222
+   ],
+   "shoe": [
+    120,
+    80,
+    110
+   ],
+   "height": 0.93,
+   "width": 0.97
+  },
+  "burhan": {
+   "base": "udin",
+   "hair2": null,
+   "chubby": null,
+   "belly": true,
+   "graphic": null,
+   "head_wear": "cap",
+   "blush": null,
+   "shoe2": null,
+   "headset": null,
+   "headset_led": null,
+   "name": "Pak Burhan",
+   "skin": [
+    182,
+    126,
+    86
+   ],
+   "hair": [
+    120,
+    118,
+    114
+   ],
+   "face": "wide",
+   "cap": [
+    30,
+    56,
+    110
+   ],
+   "top": "kemeja",
+   "top_c": [
+    120,
+    170,
+    214
+   ],
+   "top_c2": [
+    90,
+    140,
+    190
+   ],
+   "badge": [
+    240,
+    202,
+    92
+   ],
+   "sleeve": "short",
+   "lower": "pants",
+   "low_c": [
+    30,
+    50,
+    96
+   ],
+   "shoe": [
+    24,
+    24,
+    28
+   ],
+   "stache": "thick",
+   "height": 0.98,
+   "width": 1.12
+  },
+  "dedi": {
+   "base": "udin",
+   "hair2": null,
+   "chubby": null,
+   "belly": true,
+   "graphic": null,
+   "head_wear": "bald",
+   "blush": null,
+   "shoe2": null,
+   "headset": null,
+   "headset_led": null,
+   "name": "Om Dedi",
+   "skin": [
+    196,
+    140,
+    98
+   ],
+   "hair": [
+    30,
+    26,
+    24
+   ],
+   "face": "wide",
+   "beard": "goatee",
+   "top": "kemeja",
+   "top_c": [
+    30,
+    150,
+    150
+   ],
+   "top_c2": [
+    250,
+    210,
+    70
+   ],
+   "sleeve": "short",
+   "lower": "pants",
+   "low_c": [
+    210,
+    200,
+    170
+   ],
+   "shoe": [
+    80,
+    60,
+    50
+   ],
+   "glasses": true,
+   "glasses_c": [
+    30,
+    30,
+    34
+   ],
+   "height": 1,
+   "width": 1.15
+  },
+  "petugas": {
+   "base": "udin",
+   "hair2": null,
+   "chubby": null,
+   "belly": null,
+   "graphic": null,
+   "head_wear": "cap",
+   "blush": null,
+   "shoe2": null,
+   "headset": null,
+   "headset_led": null,
+   "name": "Petugas",
+   "skin": [
+    176,
+    125,
+    86
+   ],
+   "cap": [
+    58,
+    65,
+    78
+   ],
+   "top": "kemeja",
+   "top_c": [
+    171,
+    181,
+    189
+   ],
+   "top_c2": [
+    105,
+    129,
+    157
+   ],
+   "lower": "pants",
+   "low_c": [
+    63,
+    68,
+    80
+   ],
+   "shoe": [
+    35,
+    37,
+    41
+   ]
+  },
+  "iqbal": {
+   "base": "bayu",
+   "name": "Iqbal",
+   "skin": [
+    206,
+    152,
+    110
+   ],
+   "hair": [
+    16,
+    14,
+    20
+   ],
+   "hair2": null,
+   "face": "young",
+   "head_wear": "goku",
+   "glasses": true,
+   "glasses_style": "bold",
+   "glasses_c": [
+    22,
+    22,
+    26
+   ],
+   "top": "kaos",
+   "graphic": "text:GG",
+   "top_c": [
+    34,
+    38,
+    62
+   ],
+   "top_c2": [
+    96,
+    240,
+    170
+   ],
+   "sleeve": "short",
+   "lower": "pants",
+   "low_c": [
+    78,
+    82,
+    94
+   ],
+   "shoe": [
+    250,
+    250,
+    250
+   ],
+   "shoe2": [
+    236,
+    64,
+    56
+   ],
+   "blush": null,
+   "height": 0.99,
+   "width": 0.9,
+   "desc": "Iqbal, 18 th, gamer anak Komplek Diamond. Rambut hitam jabrik besar ala anime shonen (gaya Goku), kacamata frame tebal keren, kaos gamer GG, sneakers putih-merah. Penakut tapi ceria, pintar, ramah, gila hal baru."
+  },
+  "niko": {
+   "hair": [
+    24,
+    22,
+    26
+   ],
+   "head_wear": "short",
+   "top": "jacket",
+   "lower": "pants",
+   "top_c": [
+    40,
+    150,
+    70
+   ],
+   "low_c": [
+    24,
+    22,
+    26
+   ],
+   "skin": [
+    196,
+    140,
+    98
+   ],
+   "width": 1.0,
+   "height": 1.08,
+   "base": "bayu",
+   "name": "Nicol"
   }
+ }
 }

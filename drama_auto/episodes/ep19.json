@@ -1,0 +1,656 @@
+{
+  "title": "SUARA SERETAN DI LORONG",
+  "yt_title": "Ada Suara Seretan di Lorong Rumah Sakit Lama...",
+  "thumb_text": "SRET... SRET... SIAPA ITU??",
+  "description": "Live dari gedung lama Rumah Sakit Harapan Kota. Aplikasi baru Iqbal bunyi makin cepat, lantai lorong penuh bekas seretan, dan Udin malah pamit ke toilet. Lalu ada yang memanggil dari ujung lorong...",
+  "tags": [
+    "bayu vlog",
+    "kartun lucu",
+    "animasi indonesia",
+    "komedi indonesia",
+    "udin",
+    "iqbal",
+    "angkot goyang",
+    "uji nyali",
+    "rumah sakit",
+    "komplek diamond",
+    "lorong rumah sakit",
+    "horor komedi"
+  ],
+  "end_question": "KAMU BERANI LEWAT LORONG RUMAH SAKIT MALAM-MALAM?",
+  "recap": "MASUK GEDUNG LAMA RUMAH SAKIT",
+  "summary": "Di lobi, aplikasi pendeteksi baru Iqbal berbunyi makin cepat. Di lorong lantai dua ada bekas seretan merah; Udin pamit ke toilet, lalu suster ngesot muncul dan mengejar Bayu dan Iqbal sampai ke bangsal. Udin datang dengan polos, lalu tertidur di ranjang pasien, dan terdengar ketukan visite tengah malam.",
+  "cliffhanger": "Bayangan berjas putih berjalan masuk bangsal: visite tengah malam.",
+  "facts": [
+    "Suster ngesot menghuni lorong lantai dua RS Harapan Kota dan menyeret badan sangat cepat.",
+    "Iqbal punya aplikasi pendeteksi hantu baru.",
+    "Udin tertidur di ranjang pasien bangsal."
+  ],
+  "memory": [
+    {
+      "who": "iqbal",
+      "remembers": "Dikejar suster ngesot; aplikasinya bunyi makin cepat."
+    },
+    {
+      "who": "udin",
+      "remembers": "Ke toilet, lalu ketiduran di ranjang bangsal."
+    },
+    {
+      "who": "bayu",
+      "remembers": "Pura-pura berani demi penonton, lalu kabur paling depan."
+    }
+  ],
+  "relations": [
+    {
+      "a": "bayu",
+      "b": "suster_ngesot",
+      "note": "Dikejar suster ngesot di lorong lantai dua."
+    }
+  ],
+  "events": [
+    "Suster ngesot muncul dan mengejar Bayu dan Iqbal.",
+    "Udin tertidur di ranjang pasien."
+  ],
+  "short": {
+    "scene": 6,
+    "from_line": 0,
+    "to_line": 6,
+    "hook": "TIDUR DI TEMPAT PALING SALAH!"
+  },
+  "subs_after": 24,
+  "live_viewers": [
+    7,
+    11
+  ],
+  "scenes": [
+    {
+      "set": "rs_lobi",
+      "time": "night",
+      "card": "LANJUTAN LIVE...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "bayu",
+          "text": "Psst... guys, aku bisik-bisik ya. Barusan ada bayangan lewat... sambil duduk.",
+          "emo": "scared",
+          "gesture": "phone_r",
+          "dir": "berbisik, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "before": [
+            {
+              "do": "music",
+              "track": "rs_horor_lorong",
+              "label": "",
+              "gain": 0.7,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            },
+            {
+              "do": "fx",
+              "kind": "live_hud",
+              "dur": 5.0,
+              "wait": false,
+              "viewers": 7,
+              "subs": 22
+            }
+          ]
+        },
+        {
+          "who": "iqbal",
+          "text": "Duduk tapi lewat? Itu nggak masuk akal. Kecuali... dia ngesot.",
+          "emo": "scared",
+          "gesture": "explain",
+          "dir": "berbisik cepat",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Bang, Udin mau pipis. Tapi toiletnya di lorong.",
+          "emo": "scared",
+          "gesture": "clasp",
+          "dir": "lambat, menahan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Tunggu! Aku baru download aplikasi pendeteksi hantu. Bintang lima!",
+          "emo": "worried",
+          "gesture": "phone_r",
+          "dir": "berbisik antusias, suka hal baru",
+          "sfx": "token_beep",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Bal... bunyinya kenapa makin cepat?",
+          "emo": "scared",
+          "gesture": "shock",
+          "dir": "berbisik, gemetar",
+          "sfx": "heartbeat",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Artinya dia makin dekat. Atau... baterai HP-ku mau habis.",
+          "emo": "scared",
+          "gesture": "shrug",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, bingung, takut",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ],
+      "mood": "spooky",
+      "face_rest": "scared"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lorong",
+      "time": "night",
+      "mood": "spooky",
+      "card": "LORONG LANTAI DUA...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "fx",
+          "kind": "flicker",
+          "dur": 1.2,
+          "wait": true,
+          "sfx": "hum"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "worried",
+          "dur": 1.4,
+          "gesture": "clasp",
+          "sfx": "creak"
+        },
+        {
+          "do": "react",
+          "who": "udin",
+          "emo": "scared",
+          "dur": 1.2,
+          "gesture": "clasp",
+          "sfx": "gulp"
+        }
+      ],
+      "lines": [],
+      "pos": {
+        "udin": 260,
+        "iqbal": 520,
+        "bayu": 780
+      },
+      "face_rest": "worried"
+    },
+    {
+      "set": "rs_lorong",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "lines": [
+        {
+          "who": "iqbal",
+          "text": "Kak, lihat lantainya. Bekas seretan. Panjang banget.",
+          "emo": "scared",
+          "gesture": "point_r",
+          "dir": "berbisik, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Paling bekas pel. Petugas kebersihan yang... malas angkat pel.",
+          "emo": "worried",
+          "gesture": "shrug",
+          "dir": "sok logis, suara goyah",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "udin",
+          "text": "Bang, kalau bekas pel, kenapa warnanya merah?",
+          "emo": "scared",
+          "gesture": "point_l",
+          "dir": "polos, pelan",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "bayu",
+          "text": "Jangan panik, Bayu. Penonton lagi naik. Kalau kabur sekarang, citra pemberani hancur.",
+          "emo": "scared",
+          "gesture": "think_r",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, suara hati, pelan dan heboh di dalam kepala",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "inner": true
+        },
+        {
+          "who": "udin",
+          "text": "Udin pipis dulu ya, Bang. Sebentar.",
+          "emo": "worried",
+          "gesture": "clasp",
+          "dir": "lambat, menahan",
+          "sfx": "",
+          "enter": false,
+          "exit": true
+        },
+        {
+          "who": "bayu",
+          "text": "Din! Jangan pisah! Itu aturan nomor satu film horor!",
+          "emo": "scared",
+          "gesture": "both_out",
+          "dir": "berbisik keras",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        }
+      ],
+      "mood": "spooky",
+      "face_rest": "worried"
+    },
+    {
+      "set": "rs_lorong",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "suster_ngesot",
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "suster_ngesot",
+          "text": "Pasien... baru...?",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "serak, pelan, menggema dari jauh",
+          "sfx": "ghost_reveal",
+          "enter": true,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "Kak... itu suster. Tapi kenapa... ngesot?!",
+          "emo": "scared",
+          "gesture": "shock",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berbisik, gemetar",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suster_ngesot",
+          "text": "Kaki suster... sakit. Kaki kalian... sehat...?",
+          "emo": "angry",
+          "gesture": "point_l",
+          "dir": "serak, menyeret tiap kata, makin dekat",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "walk",
+              "who": "suster_ngesot",
+              "to": "center",
+              "dur": 2.4,
+              "sfx": "creak"
+            }
+          ]
+        },
+        {
+          "who": "bayu",
+          "text": "Sehat, Sus! Sehat semua! Kami pamit!",
+          "emo": "scared",
+          "gesture": "both_out",
+          "dir": "panik, napas tersengal",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "suster_ngesot",
+          "text": "Sini... suster... PERIKSA!",
+          "emo": "angry",
+          "gesture": "both_out",
+          "dir": "berbisik serak lalu membentak tiba-tiba",
+          "sfx": "scream_f",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "iqbal",
+          "text": "LARIII!",
+          "emo": "scared",
+          "gesture": "shock",
+          "dir": "panik ketakutan, napas terengah-engah, berteriak cepat, berteriak ketakutan",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "music",
+              "track": "chase_ngeri",
+              "label": "",
+              "gain": 0.85,
+              "mode": "loop",
+              "dur": 0.0,
+              "wait": false,
+              "offset": 0.0
+            },
+            {
+              "do": "run",
+              "who": "iqbal",
+              "direction": "left",
+              "distance": 1100,
+              "dur": 1.6,
+              "with": [
+                "bayu",
+                "suster_ngesot"
+              ],
+              "emo": "scared"
+            }
+          ]
+        }
+      ],
+      "mood": "spooky",
+      "pos": {
+        "iqbal": 420,
+        "bayu": 760
+      },
+      "face_rest": "scared"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_lobi",
+      "time": "night",
+      "mood": "spooky",
+      "card": "KABUR LEWAT LOBI...",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "suster_ngesot"
+      ],
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 1150,
+          "dur": 1.5,
+          "with": [
+            "iqbal",
+            "suster_ngesot"
+          ],
+          "emo": "scared"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "scared",
+          "dur": 1.0,
+          "gesture": "shock",
+          "sfx": "scream_f"
+        }
+      ],
+      "lines": [],
+      "run_continuation": true,
+      "pos": {
+        "bayu": 1350,
+        "iqbal": 1650,
+        "suster_ngesot": 2050
+      },
+      "face_rest": "scared"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_bangsal",
+      "time": "night",
+      "mood": "spooky",
+      "card": "BANGSAL...",
+      "cast": [
+        "bayu",
+        "iqbal"
+      ],
+      "steps": [
+        {
+          "do": "run",
+          "who": "bayu",
+          "direction": "left",
+          "distance": 1000,
+          "dur": 1.4,
+          "with": [
+            "iqbal"
+          ],
+          "emo": "scared"
+        },
+        {
+          "do": "caption",
+          "text": "NGUMPET DI BALIK TIRAI...",
+          "dur": 2.0,
+          "sfx": "heartbeat"
+        },
+        {
+          "do": "fx",
+          "kind": "ghost_shadow",
+          "dur": 4.0,
+          "wait": true,
+          "ghost": "suster_ngesot",
+          "x0": 2000,
+          "x1": 300,
+          "y": 990,
+          "sfx": "creak"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "scared",
+          "dur": 1.6,
+          "gesture": "clasp",
+          "sfx": "gulp"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "worried",
+          "dur": 1.2,
+          "gesture": "clasp"
+        }
+      ],
+      "lines": [],
+      "run_continuation": true,
+      "pos": {
+        "bayu": 1500,
+        "iqbal": 1800
+      },
+      "face_rest": "scared"
+    },
+    {
+      "set": "rs_bangsal",
+      "time": "night",
+      "card": "",
+      "cast": [
+        "udin",
+        "bayu",
+        "iqbal"
+      ],
+      "lines": [
+        {
+          "who": "udin",
+          "text": "Bang? Kok ngumpet? Main petak umpet, ya?",
+          "emo": "normal",
+          "gesture": "scratch_r",
+          "dir": "polos, keras, tidak sadar bahaya",
+          "sfx": "",
+          "enter": true,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "bayu",
+          "text": "Din! Jangan keras-keras! Ada suster... ngesot!",
+          "emo": "scared",
+          "gesture": "both_out",
+          "dir": "berbisik keras, panik",
+          "sfx": "",
+          "enter": false,
+          "exit": false
+        },
+        {
+          "who": "udin",
+          "text": "Suster? Udin mau minta obat ngantuk.",
+          "emo": "normal",
+          "gesture": "explain",
+          "dir": "polos",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Kamu sudah ngantuk terus, Din! Jangan ditambah!",
+          "emo": "worried",
+          "gesture": "facepalm_r",
+          "dir": "berbisik kesal",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        },
+        {
+          "who": "udin",
+          "text": "Udin capek, Bang. Rebahan sebentar, ya.",
+          "emo": "normal",
+          "gesture": "idle",
+          "dir": "lambat, menguap",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "after": [
+            {
+              "do": "fx",
+              "kind": "zzz",
+              "dur": 2.6,
+              "wait": true,
+              "who": "udin",
+              "sfx": "snore"
+            }
+          ],
+          "beat": "joke"
+        },
+        {
+          "who": "iqbal",
+          "text": "Dia tidur. Di rumah sakit angker. Di ranjang pasien.",
+          "emo": "shock",
+          "gesture": "shock",
+          "dir": "berbisik tidak percaya",
+          "sfx": "",
+          "enter": false,
+          "exit": false,
+          "beat": "joke"
+        }
+      ],
+      "mood": "spooky",
+      "face_rest": "worried"
+    },
+    {
+      "kind": "silent",
+      "set": "rs_bangsal",
+      "time": "night",
+      "mood": "spooky",
+      "card": "",
+      "cast": [
+        "bayu",
+        "iqbal",
+        "udin"
+      ],
+      "steps": [
+        {
+          "do": "fx",
+          "kind": "ghost_shadow",
+          "dur": 4.4,
+          "wait": true,
+          "ghost": "hantu_dokter",
+          "x0": 1800,
+          "x1": 700,
+          "y": 990,
+          "sfx": "ghost_reveal"
+        },
+        {
+          "do": "caption",
+          "text": "TOK... TOK... VISITE TENGAH MALAM...",
+          "dur": 2.6,
+          "sfx": "thump"
+        },
+        {
+          "do": "react",
+          "who": "bayu",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "shock",
+          "sfx": "heartbeat"
+        },
+        {
+          "do": "react",
+          "who": "iqbal",
+          "emo": "scared",
+          "dur": 1.4,
+          "gesture": "clasp",
+          "sfx": "gulp"
+        },
+        {
+          "do": "fx",
+          "kind": "zzz",
+          "dur": 2.0,
+          "wait": true,
+          "who": "udin",
+          "sfx": "snore"
+        }
+      ],
+      "lines": [],
+      "face_rest": "scared"
+    }
+  ],
+  "id": "ep19",
+  "status": "script",
+  "final": false,
+  "arc": {
+    "id": "arc_rs",
+    "title": "Uji Nyali Rumah Sakit Harapan Kota",
+    "index": 3,
+    "total": 5
+  },
+  "written_wita": "2026-12-09 21:00",
+  "author": "owner arc (t859u)",
+  "cold_open": true
+}

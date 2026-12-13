@@ -1,22 +1,48 @@
 {
  "_help": "Status arc. current = arc yang sedang berjalan; episodes yang sudah ditulis tercatat di eps_done. Otomatis diperbarui.",
  "current": {
-  "id": "loki261203163859",
-  "title": "Konten Angkot dan Dendeng Udin",
-  "eps": 1,
-  "logline": "Bayu berusaha menaikkan pamor vlogger-nya dengan konten angkot, namun terhambat oleh selera musik Suzuki yang nyeleneh dan dengkuran Udin yang memekakkan telinga.",
+  "id": "arc_rs",
+  "title": "Uji Nyali Rumah Sakit Harapan Kota",
+  "eps": 5,
+  "logline": "Bayu dan Udin kedatangan anggota tim baru: Iqbal, gamer delapan belas tahun dari Komplek Diamond yang pintar berhitung tapi penakut parah. Setelah kenalan dengan Bang Nicol yang mau bikin SKCK, mereka diantar Angkot Goyang Mas Suzuki ke gedung lama Rumah Sakit Harapan Kota, lalu dikejar suster ngesot dan hantu dokter jaga. Bang Nicol, yang baru dapat motor pinjaman, datang menjemput bersama dua ojol temannya (satu motor maksimal dua orang)... di titik yang salah.",
   "beats": [
-   "Vlog Angkot Paling Berisik Se-RT: Bayu ingin membuat konten vlog estetik bertema 'Chill in Angkot' untuk menaikkan jumlah penontonnya yang stagnan. Ia mengajak Udin masuk ke Angkot Goyang milik Mas Suzuki untuk syuting. Bukannya suasana santai, Mas Suzuki malah memutar lagu reggae dengan volume maksimal yang membuat kamera Bayu bergetar hebat. Udin yang merasa suasana sangat nyaman malah tertidur pulas dan mendengkur dengan suara yang lebih keras dari musik Suzuki. Bayu mencoba tetap profesional"
+   "Siang di Warkop Mbak Tari: kenalan dengan Iqbal; ke pos depan, kenalan dengan Bang Nicol yang mau bikin SKCK; angkot Suzuki kelewatan.",
+   "Angkot mundur; funkot full volume, semua salah dengar; Nicol turun di polres; malam tiba di rumah sakit lama; ada suara seretan di lobi.",
+   "Lorong lantai dua: bekas seretan; suster ngesot muncul; kejar-kejaran pindah ke bangsal; Udin tidur di ranjang pasien; ada yang visite.",
+   "Hantu dokter jaga; kabur, terjepit di lorong; sembunyi di kamar mayat; Udin menelepon Bang Nicol.",
+   "Funkot Mas Suzuki mengusir hantu; kabur ke parkiran - salah titik jemput; Nicol menjemput, bukan order; pagi di warkop. TAMAT."
   ],
   "sets": [
+   "warung_kopi",
+   "pos_perbatasan",
+   "jalan_angkot",
    "angkot_dalam",
-   "jalan_angkot"
+   "polres_skck",
+   "jalan",
+   "rumah_sakit",
+   "rs_lobi",
+   "rs_lorong",
+   "rs_bangsal",
+   "rs_kamar_mayat",
+   "rs_parkir",
+   "bengkel"
   ],
-  "ghost": false,
-  "new_cast": [],
-  "eps_done": [],
-  "start_ep": 17,
-  "by": "loki-v1"
+  "ghost": true,
+  "new_cast": [
+   "iqbal",
+   "tari",
+   "nicol",
+   "suster_ngesot",
+   "hantu_dokter"
+  ],
+  "eps_done": [
+   "ep17",
+   "ep18",
+   "ep19",
+   "ep20",
+   "ep21"
+  ],
+  "start_ep": 17
  },
  "completed": [
   {
@@ -68,8 +94,25 @@
   "arc02",
   "arc03",
   "arc_udin",
-  "loki261203163859"
+  "arc_rs"
  ],
- "generated": [],
+ "generated": [
+  {
+   "id": "loki261203163859",
+   "title": "Konten Angkot dan Dendeng Udin",
+   "eps": 1,
+   "logline": "Bayu berusaha menaikkan pamor vlogger-nya dengan konten angkot, namun terhambat oleh selera musik Suzuki yang nyeleneh dan dengkuran Udin yang memekakkan telinga.",
+   "beats": [
+    "Vlog Angkot Paling Berisik Se-RT: Bayu ingin membuat konten vlog estetik bertema 'Chill in Angkot' untuk menaikkan jumlah penontonnya yang stagnan. Ia mengajak Udin masuk ke Angkot Goyang milik Mas Suzuki untuk syuting. Bukannya suasana santai, Mas Suzuki malah memutar lagu reggae dengan volume maksimal yang membuat kamera Bayu bergetar hebat. Udin yang merasa suasana sangat nyaman malah tertidur pulas dan mendengkur dengan suara yang lebih keras dari musik Suzuki. Bayu mencoba tetap profesional"
+   ],
+   "sets": [
+    "angkot_dalam",
+    "jalan_angkot"
+   ],
+   "ghost": false,
+   "new_cast": [],
+   "by": "loki-v1"
+  }
+ ],
  "used_premises": []
 }
