@@ -460,6 +460,28 @@
       "video_id": "eAMIB2wu518",
       "url": "https://www.youtube.com/watch?v=eAMIB2wu518",
       "privacy": "public"
+    },
+    {
+      "theme": "nature",
+      "topic_id": "kilas-balik-nature-c73f118b70c4",
+      "fact_ids": [
+        "anjing-tertangkap-basah",
+        "kambing-dan-bidang-miring",
+        "burung-mencuri-dari-udara",
+        "hewan-vs-benda-manusia",
+        "lembah-yueyaquan-atau-oasis",
+        "pantai-pink-dan-batu-aneh",
+        "gunung-tebing-vertikal"
+      ],
+      "title": "Kilas Balik Alam | Anjing yang tertangkap setelah membuat kekacauan",
+      "duration_sec": 768.8,
+      "music": "when-trees-complain.mp3",
+      "queue_id": "rosa-ready-long-48913591609-1-kilas-balik-nature-c73f118b70c4",
+      "timestamp": "2026-12-13T09:22:45+08:00",
+      "date_wita": "2026-12-13",
+      "video_id": "ajfQk-iNeZE",
+      "url": "https://www.youtube.com/watch?v=ajfQk-iNeZE",
+      "privacy": "public"
     }
   ]
 }
