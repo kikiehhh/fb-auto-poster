@@ -482,6 +482,27 @@
       "video_id": "ajfQk-iNeZE",
       "url": "https://www.youtube.com/watch?v=ajfQk-iNeZE",
       "privacy": "public"
+    },
+    {
+      "theme": "space",
+      "topic_id": "rosa-jupiter",
+      "fact_ids": [
+        "rosa-jupiter-1",
+        "rosa-jupiter-2",
+        "rosa-jupiter-3",
+        "rosa-jupiter-4",
+        "rosa-jupiter-5",
+        "rosa-jupiter-6",
+        "rosa-jupiter-7"
+      ],
+      "title": "Misteri Badai Raksasa dan Sabuk Awan Jupiter",
+      "duration_sec": 811.251,
+      "music": "rosa-bed-08-arus-digital.mp3",
+      "timestamp": "2026-12-14T09:32:27+08:00",
+      "date_wita": "2026-12-14",
+      "video_id": "NFzjxluU33M",
+      "url": "https://www.youtube.com/watch?v=NFzjxluU33M",
+      "privacy": "public"
     }
   ]
 }
