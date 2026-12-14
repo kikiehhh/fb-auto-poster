@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "nature-pando",
-      "style": "number",
-      "spoken": "Ribuan batang pohon di hutan ini sebenarnya tersambung pada satu sistem akar.",
-      "screen": "RIBUAN POHON\nSATU AKAR",
-      "source": "llm",
-      "at": "2026-12-03T13:51:30+00:00"
-    },
-    {
-      "id": "space-venus-hari",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan mendapati keanehan saat Venus menyelesaikan satu tahun sebelum satu hari penuh berakhir.",
-      "screen": "TAHUN LEBIH CEPAT\nDARI HARI DI VENUS",
-      "source": "llm",
-      "at": "2026-12-03T21:47:44+00:00"
-    },
-    {
       "id": "nature-bunglon",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau warna bunglon bukan cuma buat bersembunyi.",
@@ -191,6 +175,22 @@
       "screen": "BAMBU TUMBUH\nSATU METER SEHARI?",
       "source": "llm",
       "at": "2026-12-14T02:39:49+00:00"
+    },
+    {
+      "id": "mystery-borobudur",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau Candi Borobudur dibangun dari jutaan batu tanpa perekat modern.",
+      "screen": "CANDI BOROBUDUR\nJUTAAN BATU TANPA PEREKAT",
+      "source": "llm",
+      "at": "2026-12-14T10:13:35+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "ilmuwan",
+      "spoken": "Arkeolog dibuat takjub karena Angkor Wat ternyata hanyalah sebagian kecil dari kota air raksasa.",
+      "screen": "ANGKOR WAT\nKOTA AIR RAKSASA",
+      "source": "llm",
+      "at": "2026-12-14T10:14:39+00:00"
     }
   ]
 }
