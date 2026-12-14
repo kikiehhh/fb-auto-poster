@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "nature-bunglon",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau warna bunglon bukan cuma buat bersembunyi.",
-      "screen": "WARNA BUNGLON\nBUKAN CUMA KAMUFLASE",
-      "source": "llm",
-      "at": "2026-12-04T11:16:09+00:00"
-    },
-    {
       "id": "sains-lempeng-benua",
       "style": "question",
       "spoken": "Tahukah kamu kalau daratan yang kita pijak sebenarnya sedang bergerak pelan?",
@@ -191,6 +183,14 @@
       "screen": "ANGKOR WAT\nKOTA AIR RAKSASA",
       "source": "llm",
       "at": "2026-12-14T10:14:39+00:00"
+    },
+    {
+      "id": "nature-aurora",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau cahaya aurora di kutub itu sebenarnya adalah tabrakan partikel Matahari.",
+      "screen": "CAHAYA AURORA\nBUKAN SIHIR",
+      "source": "llm",
+      "at": "2026-12-14T11:54:38+00:00"
     }
   ]
 }
