@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "tubuh-tulang-bayi",
-      "style": "question",
-      "spoken": "Kenapa jumlah tulang bayi yang baru lahir bisa lebih banyak dari orang dewasa?",
-      "screen": "JUMLAH TULANG BAYI\nBERBEDA DARI DEWASA?",
-      "source": "llm",
-      "at": "2026-12-03T01:57:44+00:00"
-    },
-    {
       "id": "nature-pando",
       "style": "number",
       "spoken": "Ribuan batang pohon di hutan ini sebenarnya tersambung pada satu sistem akar.",
@@ -191,6 +183,14 @@
       "screen": "EVEREST TENGGELAM\nDI PALUNG MARIANA",
       "source": "llm",
       "at": "2026-12-13T09:47:11+00:00"
+    },
+    {
+      "id": "nature-bambu",
+      "style": "question",
+      "spoken": "Tahukah kamu ada jenis bambu yang bisa tumbuh hampir satu meter dalam sehari?",
+      "screen": "BAMBU TUMBUH\nSATU METER SEHARI?",
+      "source": "llm",
+      "at": "2026-12-14T02:39:49+00:00"
     }
   ]
 }

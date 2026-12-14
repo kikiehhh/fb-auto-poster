@@ -2618,5 +2618,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 44881,
+    "clip_ids": [
+      44881,
+      128180,
+      222334,
+      146738,
+      3405,
+      217903,
+      124349,
+      45788,
+      44881,
+      128180,
+      222334,
+      146738,
+      3405
+    ],
+    "n_clips": 13,
+    "theme": "nature",
+    "query": "bamboo forest,bamboo stems,bamboo,bamboo grove,green bamboo,bamboo forest,bamboo,bamboo",
+    "fact_id": "nature-bambu",
+    "hook": "Tahukah kamu ada jenis bambu yang bisa tumbuh hampir satu meter dalam sehari?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-02-kaca-pembesar.mp3",
+    "vo_duration": 52.63,
+    "timestamp": "2026-12-14T10:49:20+08:00",
+    "caption": "Tahukah kamu ada jenis bambu yang bisa tumbuh hampir satu meter dalam sehari?\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AXv7a8G1lfRwsegxdcj8snc\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AXv7a8G1lfRwsegxdcj8snc\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "aPXmN_pCn9A",
+      "url": "https://www.youtube.com/shorts/aPXmN_pCn9A",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7718986142535911444",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
