@@ -503,6 +503,27 @@
       "video_id": "NFzjxluU33M",
       "url": "https://www.youtube.com/watch?v=NFzjxluU33M",
       "privacy": "public"
+    },
+    {
+      "theme": "ocean",
+      "topic_id": "rosa-turtle",
+      "fact_ids": [
+        "rosa-turtle-1",
+        "rosa-turtle-2",
+        "rosa-turtle-3",
+        "rosa-turtle-4",
+        "rosa-turtle-5",
+        "rosa-turtle-6",
+        "rosa-turtle-7"
+      ],
+      "title": "Dari Pantai ke Samudra: Perjalanan Penyu Hijau",
+      "duration_sec": 793.801,
+      "music": "rosa-bed-07-orbit-jauh.mp3",
+      "timestamp": "2026-12-15T15:19:05+08:00",
+      "date_wita": "2026-12-15",
+      "video_id": "nmmLqrQA4dk",
+      "url": "https://www.youtube.com/watch?v=nmmLqrQA4dk",
+      "privacy": "public"
     }
   ]
 }
