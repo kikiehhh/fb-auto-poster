@@ -2793,5 +2793,66 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 258171,
+    "clip_ids": [
+      258171,
+      372645,
+      49981,
+      83880,
+      166320,
+      258171,
+      372645,
+      49981,
+      83880,
+      166320,
+      258171,
+      372645,
+      49981,
+      83880,
+      166320,
+      258171
+    ],
+    "n_clips": 16,
+    "theme": "mystery",
+    "query": "borobudur,borobudur sunrise,buddhist temple,stone stupa,java temple,borobudur,borobudur sunrise,borobudur sunrise",
+    "fact_id": "mystery-borobudur",
+    "hook": "Jutaan batu andesit disusun tanpa perekat modern untuk mendirikan Candi Borobudur.",
+    "hook_style": "number",
+    "comment_prompt": "Kamu kagum nggak sama kejeniusan leluhur kita? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-09-halaman-lama.mp3",
+    "vo_duration": 60.58,
+    "timestamp": "2026-12-15T17:06:59+08:00",
+    "caption": "Jutaan batu andesit disusun tanpa perekat modern untuk mendirikan Candi Borobudur.\n\nFollow, like, dan komen. Kamu kagum nggak sama kejeniusan leluhur kita? Tulis di komentar!\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A412Vr4WRObJ6F0y3qeaRJn\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A412Vr4WRObJ6F0y3qeaRJn\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "-GRa8v31waU",
+      "url": "https://www.youtube.com/shorts/-GRa8v31waU",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7719454786995669013",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
