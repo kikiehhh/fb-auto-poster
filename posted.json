@@ -2734,5 +2734,64 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 6574,
+    "clip_ids": [
+      6574,
+      116245,
+      127694,
+      52053,
+      115936,
+      77082,
+      7807,
+      6574,
+      116245,
+      127694,
+      52053,
+      115936,
+      77082,
+      7807
+    ],
+    "n_clips": 14,
+    "theme": "tubuh",
+    "query": "human eye,eye close up,iris eye,night vision stars,pupil eye,human eye,human eye,human eye",
+    "fact_id": "tubuh-mata-cahaya",
+    "hook": "Kamu pasti nggak tahu kalau mata kita bisa mendeteksi cahaya yang sangat lemah.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-10-ide-menyala.mp3",
+    "vo_duration": 54.96,
+    "timestamp": "2026-12-15T11:22:55+08:00",
+    "caption": "Kamu pasti nggak tahu kalau mata kita bisa mendeteksi cahaya yang sangat lemah.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #TubuhManusia #Sains #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AgRmiFhwIVRdCQnNUlgvewW\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AgRmiFhwIVRdCQnNUlgvewW\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "y2o6xsP759s",
+      "url": "https://www.youtube.com/shorts/y2o6xsP759s",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7719365860598499349",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

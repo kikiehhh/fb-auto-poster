@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "sains-lempeng-benua",
-      "style": "question",
-      "spoken": "Tahukah kamu kalau daratan yang kita pijak sebenarnya sedang bergerak pelan?",
-      "screen": "BENUA BERGESER\nSETIAP TAHUN",
-      "source": "llm",
-      "at": "2026-12-04T21:58:51+00:00"
-    },
-    {
-      "id": "nature-aurora",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau aurora lahir dari partikel Matahari yang menabrak atmosfer.",
-      "screen": "AURORA BUKAN SIHIR\nPARTIKEL MATAHARI MENABRAK ATMOSFER",
-      "source": "llm",
-      "at": "2026-12-05T09:40:58+00:00"
-    },
-    {
       "id": "space-andromeda",
       "style": "number",
       "spoken": "Angkanya bikin merinding: Andromeda dan Bima Sakti tertarik satu sama lain oleh gravitasi, dengan kecepatan sekitar seratus sepuluh kilometer.",
@@ -191,6 +175,22 @@
       "screen": "CAHAYA AURORA\nBUKAN SIHIR",
       "source": "llm",
       "at": "2026-12-14T11:54:38+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "question",
+      "spoken": "Kenapa ikan terbesar di lautan justru hanya makan plankton yang sangat kecil?",
+      "screen": "IKAN TERBESAR\nMAKAN PLANNKTON?",
+      "source": "llm",
+      "at": "2026-12-15T03:12:35+00:00"
+    },
+    {
+      "id": "tubuh-mata-cahaya",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau mata kita bisa mendeteksi cahaya yang sangat lemah.",
+      "screen": "MATA KITA BISA DETEKSI\nCAHAYA SANGAT LEMAH",
+      "source": "llm",
+      "at": "2026-12-15T03:13:05+00:00"
     }
   ]
 }
