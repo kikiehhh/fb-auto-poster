@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "sains-fotosintesis",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan dibuat takjub saat mengamati daun yang tampak diam ternyata merakit gula.",
-      "screen": "DAUN TAMPAK DIAM\nTAPI MERAKIT GULA",
-      "source": "llm",
-      "at": "2026-12-10T17:55:14+00:00"
-    },
-    {
-      "id": "nature-kupu-kupu-monark",
-      "style": "number",
-      "spoken": "Ribuan kilometer perjalanan migrasi kupu-kupu monark diselesaikan oleh beberapa generasi yang berbeda.",
-      "screen": "MIGRASI RIBUAN KILOMETER\nBEBERAPA GENERASI",
-      "source": "llm",
-      "at": "2026-12-11T03:12:22+00:00"
-    },
-    {
       "id": "mystery-stonehenge",
       "style": "question",
       "spoken": "Bagaimana bisa batu seberat itu diangkut dari Wales dan sejajar dengan matahari?",
@@ -191,6 +175,22 @@
       "screen": "IKAN PURBA KEMBALI DITEMUKAN\nSETELAH JUTAAN TAHUN",
       "source": "llm",
       "at": "2026-12-16T22:11:46+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "ilmuwan",
+      "spoken": "Peneliti menemukan ikan terbesar di lautan ternyata bertahan hidup hanya dengan menyaring organisme mikroskopis.",
+      "screen": "IKAN TERBESAR\nMAKAN PLANKTON",
+      "source": "llm",
+      "at": "2026-12-16T23:31:35+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian kecil dari kota air raksasa.",
+      "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
+      "source": "llm",
+      "at": "2026-12-16T23:32:11+00:00"
     }
   ]
 }
