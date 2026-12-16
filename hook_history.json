@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "tubuh-sel-mikroba",
-      "style": "number",
-      "spoken": "Tubuhmu ternyata dihuni oleh jumlah sel mikroba yang sebanding dengan sel manusiamu.",
-      "screen": "JUMLAH SEL MIKROBA\nSEBANDING DENGAN SEL MANUSIA",
-      "source": "llm",
-      "at": "2026-12-09T12:48:34+00:00"
-    },
-    {
-      "id": "mystery-pompeii",
-      "style": "ilmuwan",
-      "spoken": "Abu vulkanik Vesuvius berhasil mengawetkan seluruh detail kota Pompeii secara sempurna.",
-      "screen": "POMPEII TERAWETKAN\nSEJAK TAHUN 79 M",
-      "source": "llm",
-      "at": "2026-12-10T00:36:38+00:00"
-    },
-    {
       "id": "ocean-udang-mantis",
       "style": "question",
       "spoken": "Kenapa pukulan hewan sekecil ini bisa menciptakan nyala api di dalam air?",
@@ -191,6 +175,22 @@
       "screen": "Tahun 1938, seekor\ntertangkap di dekat\nAfrika Selatan, lalu populasi lain ditemukan di Indonesia",
       "source": "fallback",
       "at": "2026-12-16T12:27:46+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "ilmuwan",
+      "spoken": "Arkeolog menemukan jaringan kanal raksasa yang membuktikan Angkor bukan sekadar satu candi.",
+      "screen": "ANGKOR BUKAN\nCANDI BIASA",
+      "source": "llm",
+      "at": "2026-12-16T15:35:22+00:00"
+    },
+    {
+      "id": "mystery-garis-nazca",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau gambar raksasa di gurun Nazca hanya terlihat dari atas.",
+      "screen": "GAMBAR RAKSASA NAZCA\nHANYA TERLIHAT DARI ATAS",
+      "source": "llm",
+      "at": "2026-12-16T15:37:08+00:00"
     }
   ]
 }
