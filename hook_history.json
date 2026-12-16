@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-ventilasi-hidrotermal",
-      "style": "question",
-      "spoken": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari?",
-      "screen": "MAKHLUK HIDUP\nTANPA MATAHARI?",
-      "source": "llm",
-      "at": "2026-12-08T11:53:00+00:00"
-    },
-    {
-      "id": "tubuh-peta-lidah-mitos",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau pelajaran peta lidah di sekolah ternyata mitos.",
-      "screen": "PETA LIDAH\nADALAH MITOS",
-      "source": "llm",
-      "at": "2026-12-08T22:38:06+00:00"
-    },
-    {
       "id": "tubuh-sel-mikroba",
       "style": "number",
       "spoken": "Tubuhmu ternyata dihuni oleh jumlah sel mikroba yang sebanding dengan sel manusiamu.",
@@ -191,6 +175,22 @@
       "screen": "IKAN TERBESAR\nCUMA MAKAN PLANKTON",
       "source": "llm",
       "at": "2026-12-16T09:59:01+00:00"
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "style": "question",
+      "spoken": "Tahukah kamu, machu Picchu tersembunyi di puncak Andes… hingga awal abad kedua puluh?",
+      "screen": "Tahukah kamu, machu\nPicchu tersembunyi\ndi puncak Andes hingga awal abad kedua puluh?",
+      "source": "fallback",
+      "at": "2026-12-16T12:26:35+00:00"
+    },
+    {
+      "id": "ocean-coelacanth",
+      "style": "number",
+      "spoken": "Angkanya bikin merinding: Tahun 1938, seekor tertangkap di dekat Afrika Selatan, lalu populasi lain ditemukan di sekitar Indonesia.",
+      "screen": "Tahun 1938, seekor\ntertangkap di dekat\nAfrika Selatan, lalu populasi lain ditemukan di Indonesia",
+      "source": "fallback",
+      "at": "2026-12-16T12:27:46+00:00"
     }
   ]
 }
