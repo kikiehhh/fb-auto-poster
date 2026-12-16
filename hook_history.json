@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "tubuh-otak-energi",
-      "style": "number",
-      "spoken": "Angkanya bikin merinding: Otak hanya sekitar dua persen dari berat tubuh….",
-      "screen": "Otak dua persen\ndari berat tubuh",
-      "source": "fallback",
-      "at": "2026-12-07T09:52:02+00:00"
-    },
-    {
-      "id": "tubuh-tulang-bayi",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan sampai bingung soal ini: bayi lahir dengan lebih banyak tulang… lalu sebagian menyatu saat ia tumbuh.",
-      "screen": "Ilmuwan sampai bingung\nbayi lahir dengan lebih\nbanyak tulang lalu sebagian menyatu saat ia tumbuh",
-      "source": "fallback",
-      "at": "2026-12-08T00:46:53+00:00"
-    },
-    {
       "id": "ocean-ventilasi-hidrotermal",
       "style": "question",
       "spoken": "Bagaimana bisa ada makhluk hidup di dasar laut yang sama sekali tidak butuh cahaya matahari?",
@@ -191,6 +175,22 @@
       "screen": "ZAT PERUSAK\nDI DALAM LAMBUNG",
       "source": "llm",
       "at": "2026-12-16T05:14:39+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "ilmuwan",
+      "spoken": "Para peneliti dibuat terperanga saat tahu ikan terbesar di laut justru hanya makan plankton.",
+      "screen": "IKAN TERBESAR\nMAKAN PLANKTON",
+      "source": "llm",
+      "at": "2026-12-16T09:57:58+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau ikan terbesar di laut ternyata cuma makan plankton.",
+      "screen": "IKAN TERBESAR\nCUMA MAKAN PLANKTON",
+      "source": "llm",
+      "at": "2026-12-16T09:59:01+00:00"
     }
   ]
 }
