@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "tubuh-hati-regenerasi",
-      "style": "question",
-      "spoken": "Bagaimana bisa sebagian organ hati manusia yang telah diangkat mampu tumbuh kembali?",
-      "screen": "ORGAN TUBUH BISA\nTUMBUH KEMBALI?",
-      "source": "llm",
-      "at": "2026-12-06T08:52:57+00:00"
-    },
-    {
-      "id": "ocean-terumbu-karang",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau kota terbesar di laut dibangun oleh hewan sekecil ini.",
-      "screen": "KOTA TERBESAR\nDI LAUT\\nDIBANGUN\nHEWAN KECIL",
-      "source": "llm",
-      "at": "2026-12-06T21:49:03+00:00"
-    },
-    {
       "id": "tubuh-otak-energi",
       "style": "number",
       "spoken": "Angkanya bikin merinding: Otak hanya sekitar dua persen dari berat tubuh….",
@@ -191,6 +175,22 @@
       "screen": "JUTAAN BATU TANPA PEREKAT\nBAGAIMANA BISA KOKOH?",
       "source": "llm",
       "at": "2026-12-15T08:58:23+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "question",
+      "spoken": "Tahukah kamu kalau Angkor Wat sebenarnya cuma bagian kecil dari sebuah kota air raksasa?",
+      "screen": "ANGKOR WAT BUKAN CUMA\nSATU KUIL",
+      "source": "llm",
+      "at": "2026-12-16T05:13:42+00:00"
+    },
+    {
+      "id": "tubuh-asam-lambung",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau lambungmu sebenarnya punya zat perusak yang sangat kuat.",
+      "screen": "ZAT PERUSAK\nDI DALAM LAMBUNG",
+      "source": "llm",
+      "at": "2026-12-16T05:14:39+00:00"
     }
   ]
 }
