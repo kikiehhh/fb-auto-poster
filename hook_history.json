@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-udang-mantis",
-      "style": "question",
-      "spoken": "Kenapa pukulan hewan sekecil ini bisa menciptakan nyala api di dalam air?",
-      "screen": "PUKULAN UDANG MANTIS\nBISA MENYALA DI AIR?",
-      "source": "llm",
-      "at": "2026-12-10T10:48:15+00:00"
-    },
-    {
-      "id": "mystery-batu-rosetta",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu, batu Rosetta memuat satu teks… dalam tiga tulisan sekaligus.",
-      "screen": "Kamu pasti nggak tahu\nbatu Rosetta memuat satu\nteks dalam tiga tulisan sekaligus",
-      "source": "fallback",
-      "at": "2026-12-10T15:32:45+00:00"
-    },
-    {
       "id": "sains-fotosintesis",
       "style": "ilmuwan",
       "spoken": "Ilmuwan dibuat takjub saat mengamati daun yang tampak diam ternyata merakit gula.",
@@ -191,6 +175,22 @@
       "screen": "GAMBAR RAKSASA NAZCA\nHANYA TERLIHAT DARI ATAS",
       "source": "llm",
       "at": "2026-12-16T15:37:08+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "question",
+      "spoken": "Kenapa ikan terbesar di lautan justru hanya makan plankton yang sangat kecil?",
+      "screen": "IKAN TERBESAR\nMAKAN PLANKTON",
+      "source": "llm",
+      "at": "2026-12-16T22:11:10+00:00"
+    },
+    {
+      "id": "ocean-coelacanth",
+      "style": "number",
+      "spoken": "Tahun 1938, satu jenis ikan purba yang dikira punah jutaan tahun lalu akhirnya tertangkap nelayan.",
+      "screen": "IKAN PURBA KEMBALI DITEMUKAN\nSETELAH JUTAAN TAHUN",
+      "source": "llm",
+      "at": "2026-12-16T22:11:46+00:00"
     }
   ]
 }
