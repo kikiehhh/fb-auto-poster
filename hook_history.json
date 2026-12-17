@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "tubuh-mata-cahaya",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan sampai dibuat takjub oleh kepekaan sel batang retina mata kita terhadap cahaya.",
-      "screen": "MATA KITA BISA MENANGKAP\nSETITIK CAHAYA LEMAH",
-      "source": "llm",
-      "at": "2026-12-12T20:02:39+00:00"
-    },
-    {
-      "id": "ocean-palung-mariana",
-      "style": "number",
-      "spoken": "Gunung Everest masih tenggelam di dalam Palung Mariana yang mencapai sebelas kilometer.",
-      "screen": "EVEREST TENGGELAM\nDI PALUNG MARIANA",
-      "source": "llm",
-      "at": "2026-12-13T09:47:11+00:00"
-    },
-    {
       "id": "nature-bambu",
       "style": "question",
       "spoken": "Tahukah kamu ada jenis bambu yang bisa tumbuh hampir satu meter dalam sehari?",
@@ -191,6 +175,22 @@
       "screen": "ANGKOR WAT BUKAN HANYA SATU KUIL\nTAPI KOTA AIR RAKSASA",
       "source": "llm",
       "at": "2026-12-17T02:49:29+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan baru tahu kalau ikan terbesar di laut ini ternyata hanya makan plankton.",
+      "screen": "IKAN TERBESAR\nHANYA MAKAN PLANKTON",
+      "source": "llm",
+      "at": "2026-12-17T03:28:52+00:00"
+    },
+    {
+      "id": "ocean-coelacanth",
+      "style": "number",
+      "spoken": "Hewan ini dikira punah jutaan tahun lalu, tapi tiba-tiba tertangkap di tahun 1938.",
+      "screen": "IKAN PURBA KEMBALI HIDUP",
+      "source": "llm",
+      "at": "2026-12-17T03:29:15+00:00"
     }
   ]
 }
