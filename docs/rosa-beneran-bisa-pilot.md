@@ -19,4 +19,8 @@ Format tambahan di YouTube Rosa / Rahasia Dunia saja. Video vertikal 30–45 det
 - Pastikan target `@rahasiaduniaxyz`, cap satu per hari WITA, tidak ada video dengan checksum sama, dan tidak ada rilis ambigu yang belum diperiksa. Gunakan pemeriksaan duplikat produksi sebelum unggahan.
 - Catat link publik setelah YouTube mengonfirmasi. Nilai tujuh pilot pada umur tayang setara (48 jam per Short): memilih menonton, retensi, komentar yang mengusulkan tes, dan penonton kembali. Evaluasi terakhir paling cepat 48 jam setelah pilot terakhir.
 
-Status: draf produksi dan rilis. Tidak mengaktifkan atau mengubah penerbit yang sedang berjalan.
+## Sampel siap review: es di logam vs kayu
+
+Judul: **Es Lebih Cepat Cair di Logam atau Kayu? Coba Tebak!** Pilot ini boleh mendahului jembatan kertas karena rekaman yang boleh disunting sudah tersedia. Hasil dinarasikan sebagai demonstrasi sumber, bukan pengujian Rosa. Sumber: [Conduction – which ice will melt first?](https://commons.wikimedia.org/wiki/File:Conduction_-_which_ice_will_melt_first-.webm), ScienceCOLA, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Perubahan: diringkas, ditata vertikal, diberi teks Indonesia, dan audio asli diganti. Jangan unggah sumber mentah atau salinan tanpa atribusi.
+
+Status: sampel sudah dirender dan lulus pemeriksaan teknis; belum dipublikasikan. Jadwal pilot belum diaktifkan; workflow lama tidak diubah.
