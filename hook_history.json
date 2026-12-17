@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-hiu-paus",
-      "style": "ilmuwan",
-      "spoken": "Para peneliti dibuat terperanga saat tahu ikan terbesar di laut justru hanya makan plankton.",
-      "screen": "IKAN TERBESAR\nMAKAN PLANKTON",
-      "source": "llm",
-      "at": "2026-12-16T09:57:58+00:00"
-    },
-    {
-      "id": "ocean-hiu-paus",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau ikan terbesar di laut ternyata cuma makan plankton.",
-      "screen": "IKAN TERBESAR\nCUMA MAKAN PLANKTON",
-      "source": "llm",
-      "at": "2026-12-16T09:59:01+00:00"
-    },
-    {
       "id": "mystery-machu-picchu",
       "style": "question",
       "spoken": "Tahukah kamu, machu Picchu tersembunyi di puncak Andes… hingga awal abad kedua puluh?",
@@ -191,6 +175,22 @@
       "screen": "KOTA BATU DI ATAS AWAN\nBARU MUNCUL TAHUN 1911",
       "source": "llm",
       "at": "2026-12-17T20:01:54+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "ilmuwan",
+      "spoken": "Arkeolog baru saja mengungkap Angkor Wat sebenarnya pusat kota air raksasa di Kamboja.",
+      "screen": "ANGKOR WAT BUKAN HANYA SATU KUIL\nMELAINKAN KOTA AIR RAKSASA",
+      "source": "llm",
+      "at": "2026-12-17T23:09:04+00:00"
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau kota batu Inca ini sempat lama hilang dari peta dunia.",
+      "screen": "KOTA BATU HILANG\nDI PUNCAK ANDES",
+      "source": "llm",
+      "at": "2026-12-17T23:09:32+00:00"
     }
   ]
 }
