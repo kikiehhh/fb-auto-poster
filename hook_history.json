@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-stonehenge",
-      "style": "question",
-      "spoken": "Bagaimana bisa batu seberat itu diangkut dari Wales dan sejajar dengan matahari?",
-      "screen": "Batu Stonehenge dari Wales?\nSejajar dengan matahari?",
-      "source": "llm",
-      "at": "2026-12-11T08:12:30+00:00"
-    },
-    {
-      "id": "ocean-bioluminesensi",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau di tempat tanpa matahari, hewan membuat cahayanya sendiri.",
-      "screen": "HEWAN BIKIN CAHAYA\nDI LAUT GELAP",
-      "source": "llm",
-      "at": "2026-12-12T01:52:54+00:00"
-    },
-    {
       "id": "tubuh-mata-cahaya",
       "style": "ilmuwan",
       "spoken": "Ilmuwan sampai dibuat takjub oleh kepekaan sel batang retina mata kita terhadap cahaya.",
@@ -191,6 +175,22 @@
       "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
       "source": "llm",
       "at": "2026-12-16T23:32:11+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "question",
+      "spoken": "Tahukah kamu, hiu paus adalah ikan terbesar di laut… tetapi ia makan dengan menyaring plankton?",
+      "screen": "Tahukah kamu, hiu paus\nikan terbesar di laut",
+      "source": "fallback",
+      "at": "2026-12-17T02:48:36+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian dari kota air raksasa di Kamboja.",
+      "screen": "ANGKOR WAT BUKAN HANYA SATU KUIL\nTAPI KOTA AIR RAKSASA",
+      "source": "llm",
+      "at": "2026-12-17T02:49:29+00:00"
     }
   ]
 }
