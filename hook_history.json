@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-hiu-paus",
-      "style": "question",
-      "spoken": "Kenapa ikan terbesar di lautan justru hanya makan plankton yang sangat kecil?",
-      "screen": "IKAN TERBESAR\nMAKAN PLANNKTON?",
-      "source": "llm",
-      "at": "2026-12-15T03:12:35+00:00"
-    },
-    {
-      "id": "tubuh-mata-cahaya",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau mata kita bisa mendeteksi cahaya yang sangat lemah.",
-      "screen": "MATA KITA BISA DETEKSI\nCAHAYA SANGAT LEMAH",
-      "source": "llm",
-      "at": "2026-12-15T03:13:05+00:00"
-    },
-    {
       "id": "mystery-angkor",
       "style": "ilmuwan",
       "spoken": "Arkeolog menemukan bukti bahwa Angkor bukan sekadar kuil, melainkan kota air raksasa.",
@@ -191,6 +175,22 @@
       "screen": "Tahun 1938, seekor\ntertangkap di dekat\nAfrika Selatan, lalu populasi lain ditemukan di Indonesia",
       "source": "fallback",
       "at": "2026-12-17T07:20:39+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "question",
+      "spoken": "Kenapa hewan terbesar di lautan justru hanya makan plankton yang sangat kecil?",
+      "screen": "HEWAN TERBESAR DI LAUT\nMAKAN PLANKTON?",
+      "source": "llm",
+      "at": "2026-12-17T17:20:24+00:00"
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau kota batu Inka ini sempat hilang dari peta dunia.",
+      "screen": "KOTA BATU INKA\nSEMPAT HILANG",
+      "source": "llm",
+      "at": "2026-12-17T17:20:52+00:00"
     }
   ]
 }
