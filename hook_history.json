@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-angkor",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog dibuat takjub karena Angkor Wat ternyata hanyalah sebagian kecil dari kota air raksasa.",
-      "screen": "ANGKOR WAT\nKOTA AIR RAKSASA",
-      "source": "llm",
-      "at": "2026-12-14T10:14:39+00:00"
-    },
-    {
-      "id": "nature-aurora",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau cahaya aurora di kutub itu sebenarnya adalah tabrakan partikel Matahari.",
-      "screen": "CAHAYA AURORA\nBUKAN SIHIR",
-      "source": "llm",
-      "at": "2026-12-14T11:54:38+00:00"
-    },
-    {
       "id": "ocean-hiu-paus",
       "style": "question",
       "spoken": "Kenapa ikan terbesar di lautan justru hanya makan plankton yang sangat kecil?",
@@ -191,6 +175,22 @@
       "screen": "IKAN PURBA KIRA PUNAH\nTERNYATA MASIH HIDUP",
       "source": "llm",
       "at": "2026-12-17T06:04:36+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan dibuat penasaran bagaimana ikan terbesar di laut justru hidup hanya dengan menyaring plankton.",
+      "screen": "IKAN TERBESAR\nMAKAN PLANKTON?",
+      "source": "llm",
+      "at": "2026-12-17T07:20:14+00:00"
+    },
+    {
+      "id": "ocean-coelacanth",
+      "style": "number",
+      "spoken": "Angkanya bikin merinding: Tahun 1938, seekor tertangkap di dekat Afrika Selatan, lalu populasi lain ditemukan di sekitar Indonesia.",
+      "screen": "Tahun 1938, seekor\ntertangkap di dekat\nAfrika Selatan, lalu populasi lain ditemukan di Indonesia",
+      "source": "fallback",
+      "at": "2026-12-17T07:20:39+00:00"
     }
   ]
 }
