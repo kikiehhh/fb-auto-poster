@@ -1,0 +1,22 @@
+# Rosa: Beneran Bisa? (pilot 7 hari)
+
+Format tambahan di YouTube Rosa / Rahasia Dunia saja. Video vertikal 30–45 detik, close-up alat dan tangan asli, tanpa karakter atau narasi cerita Bayu/Nicol. Tidak mengubah jadwal Shorts fakta atau video panjang Rosa, dan tidak dikirim ke Facebook, Instagram, atau TikTok. Maksimal satu Short pilot per hari WITA, tujuh hari berturut-turut sejak rilis pertama terverifikasi. Rilis pertama boleh langsung setelah video asli tersedia dan lolos pemeriksaan; usulan slot lanjutan 12.00 WITA, bukan jadwal aktif. Slot tanpa paket lolos pemeriksaan dilewati, tidak dikejar dengan dua unggahan.
+
+## Urutan dan bahan rekam
+
+1. Jembatan kertas: rata vs lipat kipas. Dua lembar dari jenis yang sama, penyangga berjarak sama, koin satu jenis ditambah satu per satu dalam satu shot. Hook: "Satu lembar kertas bisa nahan berapa koin?" Rekam kedua hasil; tahan angka di layar saat runtuh. Jangan isi angka sebelum pengujian.
+2. Es di logam vs kayu. Es ukuran sama, bahan di ruangan yang sama, mulai bersamaan, satu timer di frame. Sebut waktu hanya jika terlihat pada rekaman.
+3. Koin di lemon mengambang. Rekam maksimal tiga percobaan dengan sudut sama; tampilkan hasil apa adanya, termasuk bila semuanya gagal.
+4. Tutup botol: alas halus vs kasar. Uji jarak luncur dengan kemiringan awal sama.
+5. Tisu: lembar kering vs lembap. Bandingkan berapa koin yang bertahan pada tisu sejenis dengan penyangga sama.
+6. Gelas terbalik dan kertas. Rekam di atas baskom dari samping supaya kondisi saat kertas dilepas terbaca jelas.
+7. Ulang satu pilihan penonton dengan satu perubahan saja; bila belum ada pilihan jelas, bandingkan jembatan lipat kipas dengan tabung kertas dari ukuran awal yang sama.
+
+## Pemeriksaan sebelum setiap rilis
+
+- Rekaman milik sendiri atau jelas berizin, lembaga/sumber yang dirujuk diberi atribusi tanpa mengaku sebagai pelaksana bila tesnya milik pihak lain. Tidak memakai cuplikan viral yang disalin atau hasil sintetis yang diklaim sebagai pengujian nyata.
+- Pastikan MP4 vertikal dapat didekode, narasi terbaca, penghitung/timer jelas, dan hasil cocok dengan video. Simpan bahan mentah di tempat privat, bukan GitHub.
+- Pastikan target `@rahasiaduniaxyz`, cap satu per hari WITA, tidak ada video dengan checksum sama, dan tidak ada rilis ambigu yang belum diperiksa. Gunakan pemeriksaan duplikat produksi sebelum unggahan.
+- Catat link publik setelah YouTube mengonfirmasi. Nilai tujuh pilot pada umur tayang setara (48 jam per Short): memilih menonton, retensi, komentar yang mengusulkan tes, dan penonton kembali. Evaluasi terakhir paling cepat 48 jam setelah pilot terakhir.
+
+Status: draf produksi dan rilis. Tidak mengaktifkan atau mengubah penerbit yang sedang berjalan.
