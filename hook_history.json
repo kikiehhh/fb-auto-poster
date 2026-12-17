@@ -2,22 +2,6 @@
   "hooks": [
     {
       "id": "mystery-angkor",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog menemukan bukti bahwa Angkor bukan sekadar kuil, melainkan kota air raksasa.",
-      "screen": "ANGKOR BUKAN HANYA SATU KUIL\nKOTA AIR RAKSASA",
-      "source": "llm",
-      "at": "2026-12-15T08:56:58+00:00"
-    },
-    {
-      "id": "mystery-borobudur",
-      "style": "number",
-      "spoken": "Jutaan batu andesit disusun tanpa perekat modern untuk mendirikan Candi Borobudur.",
-      "screen": "JUTAAN BATU TANPA PEREKAT\nBAGAIMANA BISA KOKOH?",
-      "source": "llm",
-      "at": "2026-12-15T08:58:23+00:00"
-    },
-    {
-      "id": "mystery-angkor",
       "style": "question",
       "spoken": "Tahukah kamu kalau Angkor Wat sebenarnya cuma bagian kecil dari sebuah kota air raksasa?",
       "screen": "ANGKOR WAT BUKAN CUMA\nSATU KUIL",
@@ -191,6 +175,22 @@
       "screen": "KOTA BATU INKA\nSEMPAT HILANG",
       "source": "llm",
       "at": "2026-12-17T17:20:52+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "ilmuwan",
+      "spoken": "Arkeolog membuktikan Angkor bukan sekadar kuil tunggal, melainkan kota air raksasa.",
+      "screen": "ANGKOR BUKAN\nCANDI BIASA",
+      "source": "llm",
+      "at": "2026-12-17T19:00:06+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian kecil dari kota air raksasa.",
+      "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
+      "source": "llm",
+      "at": "2026-12-17T19:01:15+00:00"
     }
   ]
 }
