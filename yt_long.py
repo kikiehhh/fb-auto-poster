@@ -1696,6 +1696,27 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DURATION={existing.get('duration_sec') or ''}", flush=True)
         return 0
 
+    # Rosa long-form: at least two calendar days between successful uploads (WITA).
+    # Applies to scheduled runs, retries, and repository_dispatch; manual --force
+    # remains an explicit operator override. Shorts are unaffected.
+    if not (args.dry_run or args.force or args.cta_sample or args.fill_queue):
+        from datetime import date, timedelta
+        published_days = []
+        for rec in data.get("videos") or []:
+            if not isinstance(rec, dict) or not (rec.get("url") or rec.get("video_id")):
+                continue
+            try:
+                published_days.append(date.fromisoformat(rec["date_wita"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+        if published_days:
+            next_day = max(published_days) + timedelta(days=2)
+            if now_wita().date() < next_day:
+                log("INFO", f"Rosa long-form setiap 2 hari; berikutnya {next_day.isoformat()} WITA")
+                print("SLOT_SKIP=1", flush=True)
+                print(f"NEXT_DATE_WITA={next_day.isoformat()}", flush=True)
+                return 0
+
     reserves = rosa_queue.queued("long", data.get("videos", [])) if not args.dry_run else []
     if args.fill_queue and len(reserves) >= rosa_queue.LIMIT:
         log("INFO", "Cadangan Rosa video panjang penuh.")
