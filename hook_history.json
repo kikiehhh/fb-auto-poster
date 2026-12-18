@@ -2,22 +2,6 @@
   "hooks": [
     {
       "id": "ocean-hiu-paus",
-      "style": "question",
-      "spoken": "Kenapa ikan terbesar di lautan justru hanya makan plankton yang sangat kecil?",
-      "screen": "IKAN TERBESAR\nMAKAN PLANKTON",
-      "source": "llm",
-      "at": "2026-12-16T22:11:10+00:00"
-    },
-    {
-      "id": "ocean-coelacanth",
-      "style": "number",
-      "spoken": "Tahun 1938, satu jenis ikan purba yang dikira punah jutaan tahun lalu akhirnya tertangkap nelayan.",
-      "screen": "IKAN PURBA KEMBALI DITEMUKAN\nSETELAH JUTAAN TAHUN",
-      "source": "llm",
-      "at": "2026-12-16T22:11:46+00:00"
-    },
-    {
-      "id": "ocean-hiu-paus",
       "style": "ilmuwan",
       "spoken": "Peneliti menemukan ikan terbesar di lautan ternyata bertahan hidup hanya dengan menyaring organisme mikroskopis.",
       "screen": "IKAN TERBESAR\nMAKAN PLANKTON",
@@ -191,6 +175,22 @@
       "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
       "source": "llm",
       "at": "2026-12-18T06:37:51+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "question",
+      "spoken": "Kenapa Angkor Wat yang terkenal itu sebenarnya cuma bagian dari kota air raksasa?",
+      "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
+      "source": "llm",
+      "at": "2026-12-18T10:45:21+00:00"
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "style": "number",
+      "spoken": "Kota batu Machu Picchu baru diperkenalkan ke dunia luar pada tahun 1911.",
+      "screen": "KOTA BATU MACHU PICCHU\nBARU DIKENAL TAHUN 1911",
+      "source": "llm",
+      "at": "2026-12-18T10:46:11+00:00"
     }
   ]
 }
