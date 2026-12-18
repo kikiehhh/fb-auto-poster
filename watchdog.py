@@ -30,11 +30,11 @@ CHANNELS = [
         ("post.yml", {"dry_run": "false"}),
         ("yt_long.yml", {"dry_run": "false"}),
     ]),
-    ("Pararel Story (Bayu Vlog)", "UCsYXONkxl1DxkmvkLUdhmnA", 2, [
-        ("drama_yt.yml", {"task": "publish", "mode": "full", "gated": "true"}),
-    ]),
+    # Pararel moved to bayu-projek and nicolas-projek; their Satpam jobs handle retries.
+    # Keep the RSS signal, but never dispatch the legacy drama-yt publisher here.
+    ("Pararel Story (Bayu Vlog & Nicol)", "UCsYXONkxl1DxkmvkLUdhmnA", 2, []),
 ]
-WATCH_WORKFLOWS = ["post.yml", "yt_long.yml", "drama_yt.yml"]
+WATCH_WORKFLOWS = ["post.yml", "yt_long.yml"]
 
 
 def gh(*a: str, inp: str | None = None) -> tuple[int, str, str]:
