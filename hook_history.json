@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-machu-picchu",
-      "style": "question",
-      "spoken": "Tahukah kamu, machu Picchu tersembunyi di puncak Andes… hingga awal abad kedua puluh?",
-      "screen": "Tahukah kamu, machu\nPicchu tersembunyi\ndi puncak Andes hingga awal abad kedua puluh?",
-      "source": "fallback",
-      "at": "2026-12-16T12:26:35+00:00"
-    },
-    {
-      "id": "ocean-coelacanth",
-      "style": "number",
-      "spoken": "Angkanya bikin merinding: Tahun 1938, seekor tertangkap di dekat Afrika Selatan, lalu populasi lain ditemukan di sekitar Indonesia.",
-      "screen": "Tahun 1938, seekor\ntertangkap di dekat\nAfrika Selatan, lalu populasi lain ditemukan di Indonesia",
-      "source": "fallback",
-      "at": "2026-12-16T12:27:46+00:00"
-    },
-    {
       "id": "mystery-angkor",
       "style": "ilmuwan",
       "spoken": "Arkeolog menemukan jaringan kanal raksasa yang membuktikan Angkor bukan sekadar satu candi.",
@@ -191,6 +175,22 @@
       "screen": "KOTA BATU HILANG\nDI PUNCAK ANDES",
       "source": "llm",
       "at": "2026-12-17T23:09:32+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "question",
+      "spoken": "Kenapa bangunan terkenal di Kamboja ini ternyata cuma bagian dari kota air raksasa?",
+      "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
+      "source": "llm",
+      "at": "2026-12-18T01:45:40+00:00"
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "style": "number",
+      "spoken": "Machu Picchu baru diperkenalkan ke dunia luar pada tahun 1911 setelah berabad-abad tersembunyi.",
+      "screen": "SEBERAPA LAMA MACHU PICCHU\nTERSEMBUNYI?",
+      "source": "llm",
+      "at": "2026-12-18T01:46:56+00:00"
     }
   ]
 }
