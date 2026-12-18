@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-angkor",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog menemukan jaringan kanal raksasa yang membuktikan Angkor bukan sekadar satu candi.",
-      "screen": "ANGKOR BUKAN\nCANDI BIASA",
-      "source": "llm",
-      "at": "2026-12-16T15:35:22+00:00"
-    },
-    {
-      "id": "mystery-garis-nazca",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau gambar raksasa di gurun Nazca hanya terlihat dari atas.",
-      "screen": "GAMBAR RAKSASA NAZCA\nHANYA TERLIHAT DARI ATAS",
-      "source": "llm",
-      "at": "2026-12-16T15:37:08+00:00"
-    },
-    {
       "id": "ocean-hiu-paus",
       "style": "question",
       "spoken": "Kenapa ikan terbesar di lautan justru hanya makan plankton yang sangat kecil?",
@@ -191,6 +175,22 @@
       "screen": "SEBERAPA LAMA MACHU PICCHU\nTERSEMBUNYI?",
       "source": "llm",
       "at": "2026-12-18T01:46:56+00:00"
+    },
+    {
+      "id": "mystery-machu-picchu",
+      "style": "ilmuwan",
+      "spoken": "Arkeolog dibuat terpukau karena kota batu Inca ini sempat hilang dari peta dunia.",
+      "screen": "KOTA INCA\nHILANG DARI PETA",
+      "source": "llm",
+      "at": "2026-12-18T06:37:15+00:00"
+    },
+    {
+      "id": "mystery-angkor",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian dari satu kota air raksasa di Kamboja.",
+      "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
+      "source": "llm",
+      "at": "2026-12-18T06:37:51+00:00"
     }
   ]
 }
