@@ -117,8 +117,8 @@ SIDECHAIN_COMPRESS = (
 # sentences. Same gaps for hook, body, punchline, CTA, and outro.
 # Never time-stretch speech to close a gap.
 COMMA_GAP = 0.18
-PERIOD_GAP = 0.26
-PUNCH_PRE_GAP = 0.28
+PERIOD_GAP = 0.29
+PUNCH_PRE_GAP = 0.30
 OUTRO_COMMA_GAP = COMMA_GAP
 OUTRO_PERIOD_GAP = PERIOD_GAP
 SENTENCE_GAP = PERIOD_GAP  # backward-compatible alias
@@ -1419,9 +1419,11 @@ NARRATION_STYLE = (
     "same warm Indonesian male narrator in every line, identical timbre, "
     "volume, pitch, and speaking pace, same distance from the mic, "
     "not a different character, not theatrical, not robotic. "
-    "Natural conversational speech. Speak each sentence in one continuous flow: "
-    "do not pause between words or at commas, only a brief pause after a period "
-    "or question mark"
+    "Explain it as if to one curious friend. Enunciate unfamiliar terms, numbers, "
+    "and the ends of words clearly. Give each idea room to land, and sound gently "
+    "encouraging when giving a practical takeaway, never preachy or salesy. "
+    "Keep phrases connected. Take a short natural breath at a full stop or "
+    "question mark. Do not pause in the middle of a phrase"
 )
 SHORTS_PACE_NOTE = (
     "Speak a little slower than a brisk read, about twelve percent slower, "
