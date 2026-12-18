@@ -2974,5 +2974,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 290038,
+    "clip_ids": [
+      290038,
+      293763,
+      171197,
+      139278,
+      176088,
+      309573,
+      290038,
+      293763,
+      171197,
+      139278,
+      176088,
+      309573,
+      290038
+    ],
+    "n_clips": 13,
+    "theme": "mystery",
+    "query": "angkor wat,khmer temple,tree temple ruins,angkor,jungle temple,stone temple,angkor wat,angkor wat",
+    "fact_id": "mystery-angkor",
+    "hook": "Arkeolog menemukan Angkor Wat sebenarnya adalah bagian dari kota air raksasa.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Menurutmu kenapa kota canggih ini bisa runtuh? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-06-bayang-di-arsip.mp3",
+    "vo_duration": 49.69,
+    "timestamp": "2026-12-19T01:07:38+08:00",
+    "caption": "Arkeolog menemukan Angkor Wat sebenarnya adalah bagian dari kota air raksasa.\n\nFollow, like, dan komen. Menurutmu kenapa kota canggih ini bisa runtuh? Tulis di komentar!\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AKpUvsuGD2h2uFYLzLelFpt\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AKpUvsuGD2h2uFYLzLelFpt\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "tZ5dXZK_L_E",
+      "url": "https://www.youtube.com/shorts/tZ5dXZK_L_E",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7720691972532668437",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
