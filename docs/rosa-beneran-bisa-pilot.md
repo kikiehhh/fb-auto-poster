@@ -2,6 +2,10 @@
 
 Format tambahan di YouTube Rosa / Rahasia Dunia saja. Video vertikal 30–45 detik, close-up alat dan tangan asli, tanpa karakter atau narasi cerita Bayu/Nicol. Tidak mengubah jadwal Shorts fakta atau video panjang Rosa, dan tidak dikirim ke Facebook, Instagram, atau TikTok. Maksimal satu Short pilot per hari WITA, tujuh hari berturut-turut sejak rilis pertama terverifikasi. Rilis pertama boleh langsung setelah video asli tersedia dan lolos pemeriksaan; usulan slot lanjutan 12.00 WITA, bukan jadwal aktif. Slot tanpa paket lolos pemeriksaan dilewati, tidak dikejar dengan dua unggahan.
 
+## Format mulai pilot ketiga
+
+Mulai pilot ketiga (19 Des 2026), tampilkan label «Beneran Bisa?» dan judul eksperimen sebagai teks besar di dalam video pada 0–3 detik, di atas rekaman yang sudah bergerak. Judul harus terbaca di HP, maksimal dua baris, kontras, tidak tertutup tombol YouTube, dan tidak menutupi alat/hasil. Pertahankan caption untuk isi. Kunci narator Indonesia ke Gemini TTS Charon, suara Rosa reguler: santai, jelas, tak seperti membaca, dengan tempo Shorts yang sama dari awal sampai akhir dan antar episode. Jangan sengaja berpindah pembicara atau mesin suara; jika Charon belum tersedia, siapkan draf dan tunda publikasi. Backsound asli tetap halus dan terdengar, direndahkan saat narasi. QA wajib: periksa judul pada frame awal dan dengarkan hasil audio untuk identitas suara, tempo, sinkron, serta BGM; cek bahwa narasi tidak mengarang hasil. Jangan unggah ulang dua Short pilot yang sudah publik. Jadwal/format Rosa–Rahasia Dunia reguler, channel tujuan, satu pilot per hari, dan akhir uji coba 23 Des tidak berubah.
+
 ## Urutan dan bahan rekam
 
 1. Jembatan kertas: rata vs lipat kipas. Dua lembar dari jenis yang sama, penyangga berjarak sama, koin satu jenis ditambah satu per satu dalam satu shot. Hook: "Satu lembar kertas bisa nahan berapa koin?" Rekam kedua hasil; tahan angka di layar saat runtuh. Jangan isi angka sebelum pengujian.
@@ -23,4 +27,4 @@ Format tambahan di YouTube Rosa / Rahasia Dunia saja. Video vertikal 30–45 det
 
 Judul: **Es Lebih Cepat Cair di Logam atau Kayu? Coba Tebak!** Pilot ini boleh mendahului jembatan kertas karena rekaman yang boleh disunting sudah tersedia. Hasil dinarasikan sebagai demonstrasi sumber, bukan pengujian Rosa. Sumber: [Conduction – which ice will melt first?](https://commons.wikimedia.org/wiki/File:Conduction_-_which_ice_will_melt_first-.webm), ScienceCOLA, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Perubahan: diringkas, ditata vertikal, diberi teks Indonesia, dan audio asli diganti. Jangan unggah sumber mentah atau salinan tanpa atribusi.
 
-Status: sampel sudah dirender dan lulus pemeriksaan teknis; belum dipublikasikan. Jadwal pilot belum diaktifkan; workflow lama tidak diubah.
+Status 18 Des 2026: [uji es](https://www.youtube.com/shorts/AYluKguPG-4) dan [uji cuka + soda kue](https://www.youtube.com/shorts/pp8lmt-of9c) sudah publik. Pemeriksaan pilot berjalan harian sampai 23 Des; workflow dan jadwal reguler tidak diubah.
