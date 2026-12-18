@@ -1605,7 +1605,7 @@
         {
           "id": "gelas-dingin",
           "title": "Kenapa gelas es basah di luar?",
-          "script": "Mulailah dari dua gelas yang bagian luarnya sudah dilap. Isi yang satu dengan air biasa dan yang satu lagi dengan air dingin. Taruh keduanya bersebelahan supaya udara di sekitarnya sama. Sebelum menunggu tetesan, lihat tepi masing-masing gelas. Catat permukaan mana yang mulai berkabut dulu dan seberapa tinggi kabut itu muncul. Kalau kamu hanya melihat satu gelas, mudah sekali mengira ada air yang merembes. Gelas kedua memberi pembanding yang bisa kamu lihat langsung. Udara di sekitar gelas membawa uap air. Dinding gelas dingin mendinginkan udara tipis yang bersentuhan dengannya. Ketika cukup dingin, sebagian uap berubah menjadi tetes cair di luar gelas. Itu disebut kondensasi. Kalau beberapa tetes menyatu, beratnya bertambah, lalu air bisa mengalir sampai meja. Jumlahnya bisa berbeda di ruangan yang berbeda. Udara, suhu gelas, dan waktu sejak gelas diisi ikut memengaruhi hasil. Setelah itu, lap kedua gelas sekali lagi. Lihat apakah tetesan muncul kembali saat permukaannya masih dingin. Perhatikan juga apakah ada air tercecer dari bibir gelas sebelum menarik kesimpulan. Kalau kamu pernah melihat kacamata berkabut setelah keluar dari ruangan berpendingin, perhatikan kesamaannya. Permukaan yang masih dingin bertemu udara yang membawa uap air. Buat catatan sederhana dengan dua kolom, gelas biasa dan gelas dingin. Hasil yang kamu cari adalah beda waktu munculnya tetesan, tanpa perlu mengukur berapa banyak uap di ruangan.",
+          "script": "Mulailah dari dua gelas yang bagian luarnya sudah dilap. Isi yang satu dengan air biasa dan yang satu lagi dengan air dingin. Taruh keduanya bersebelahan supaya udara di sekitarnya sama. Sebelum menunggu tetesan, lihat tepi masing-masing gelas. Catat permukaan mana yang mulai berkabut dulu dan seberapa tinggi kabut itu muncul. Kalau kamu hanya melihat satu gelas, mudah sekali mengira ada air yang merembes. Gelas kedua memberi pembanding yang bisa kamu lihat langsung. Udara di sekitar gelas membawa uap air. Dinding gelas dingin mendinginkan udara tipis yang bersentuhan dengannya. Ketika cukup dingin, sebagian uap berubah menjadi tetes cair di luar gelas. Itu disebut kondensasi. Kalau beberapa tetes menyatu, beratnya bertambah, lalu air bisa mengalir sampai meja. Jumlahnya bisa berbeda di ruangan yang berbeda. Udara, suhu gelas, dan waktu sejak gelas diisi ikut memengaruhi hasil. Setelah itu, lap kedua gelas sekali lagi. Lihat apakah tetesan muncul kembali saat permukaannya masih dingin. Perhatikan juga apakah ada air tercecer dari bibir gelas sebelum menarik kesimpulan. Kalau kamu pernah melihat kacamata berkabut setelah keluar dari ruangan berpendingin, perhatikan kesamaannya. Permukaan yang masih dingin bertemu udara yang membawa uap air. Buat catatan sederhana dengan dua kolom, gelas biasa dan gelas dingin. Hasil yang kamu cari adalah beda waktu munculnya tetesan, tanpa perlu mengukur berapa banyak uap di ruangan. Supaya embun tidak disangka kebocoran, isi gelas dingin dengan air biasa dan letakkan di atas piring kering. Bandingkan letak tetes pertama di dinding dengan suhu permukaannya. Kalau gelas retak, percobaan itu tentu tidak cocok. Pakai gelas yang utuh dan jangan menuang air mendidih ke gelas yang baru didinginkan.",
           "queries": [
             "cold glass condensation",
             "ice water glass",
@@ -1615,7 +1615,7 @@
         {
           "id": "air-di-piring",
           "title": "Air menguap lebih cepat dari wadah mana?",
-          "script": "Gunakan dua wadah bersih yang berbeda bentuk. Yang pertama piring dengan permukaan lebar, yang kedua gelas ramping. Tuang air dengan volume yang sama, misalnya diukur dengan gelas takar. Tempatkan keduanya di meja yang sama, jauh dari kipas yang hanya mengarah ke salah satunya. Foto dari atas untuk membandingkan luas air yang menyentuh udara. Foto ini membantu memisahkan yang kita ukur dari tinggi air yang terlihat dari samping. Air cair bisa berubah menjadi uap dari permukaannya, termasuk pada suhu ruang. Ketika banyak bagian air bersentuhan dengan udara, ada lebih banyak area tempat penguapan berlangsung. Suhu, gerak udara, dan kelembapan ikut menentukan hasilnya. Wadah lebar memberi satu perbedaan yang sedang kita uji selama kondisi sekitarnya sebanding. Perhatikan bahwa batas ukuran percobaan ini adalah suhu dan kondisi meja tertentu. Pada percobaan lain, satu wadah yang jauh lebih panas dapat memberi hasil yang berbeda. Setelah beberapa jam, ukur sisa volume dari masing-masing wadah. Jika ada timbangan dapur, catat berat awal dan berat akhir tanpa memindahkan isi wadah. Jangan menilai hasil hanya dari tinggi air. Satu sentimeter di piring dan satu sentimeter di gelas mewakili jumlah air yang berbeda. Bila selisihnya terlalu kecil, ulangi dengan waktu lebih lama di tempat yang aman dari tumpahan. Perbandingan ini juga menjelaskan mengapa membentangkan permukaan kain yang basah membantu airnya kontak dengan lebih banyak udara.",
+          "script": "Gunakan dua wadah bersih yang berbeda bentuk. Yang pertama piring dengan permukaan lebar, yang kedua gelas ramping. Tuang air dengan volume yang sama, misalnya diukur dengan gelas takar. Tempatkan keduanya di meja yang sama, jauh dari kipas yang hanya mengarah ke salah satunya. Foto dari atas untuk membandingkan luas air yang menyentuh udara. Foto ini membantu memisahkan yang kita ukur dari tinggi air yang terlihat dari samping. Air cair bisa berubah menjadi uap dari permukaannya, termasuk pada suhu ruang. Ketika banyak bagian air bersentuhan dengan udara, ada lebih banyak area tempat penguapan berlangsung. Suhu, gerak udara, dan kelembapan ikut menentukan hasilnya. Wadah lebar memberi satu perbedaan yang sedang kita uji selama kondisi sekitarnya sebanding. Perhatikan bahwa batas ukuran percobaan ini adalah suhu dan kondisi meja tertentu. Pada percobaan lain, satu wadah yang jauh lebih panas dapat memberi hasil yang berbeda. Setelah beberapa jam, ukur sisa volume dari masing-masing wadah. Jika ada timbangan dapur, catat berat awal dan berat akhir tanpa memindahkan isi wadah. Jangan menilai hasil hanya dari tinggi air. Satu sentimeter di piring dan satu sentimeter di gelas mewakili jumlah air yang berbeda. Bila selisihnya terlalu kecil, ulangi dengan waktu lebih lama di tempat yang aman dari tumpahan. Perbandingan ini juga menjelaskan mengapa membentangkan permukaan kain yang basah membantu airnya kontak dengan lebih banyak udara. Setelah menimbang, perhatikan juga apakah ada tetesan yang tertinggal di luar wadah. Kalau air berasal dari tumpahan, berat yang berkurang bukan seluruhnya karena penguapan. Gunakan baki di bawah wadah agar tumpahan mudah dikenali. Catatan seperti ini membantu memisahkan pengukuran dari dugaan.",
           "queries": [
             "shallow plate water",
             "glass of water",
@@ -1625,7 +1625,7 @@
         {
           "id": "arah-genangan",
           "title": "Ikuti arah air di permukaan",
-          "script": "Pilih bagian halaman yang bisa dilihat dari rumah saat hujan ringan. Ada baiknya memilih satu batas yang jelas, misalnya garis antara paving dan tanah. Lihat air pertama kali mengumpul di mana, lalu perhatikan aliran kecil yang berangkat dari situ. Coba gambarkan bagian yang terlihat dengan panah dari titik masuk menuju titik berkumpul. Lakukan dari tempat kering dan aman. Air jalanan dapat membawa kotoran dan permukaan basah bisa licin. Air yang bergerak di atas permukaan disebut limpasan. Kemiringan membantu menentukan arah geraknya. Permukaan yang licin dan rapat biasanya memberi sedikit ruang untuk air masuk. Di tanah bervegetasi, sebagian air bisa tertahan atau masuk melalui celah. Bila hujannya deras atau tanah sudah jenuh, bahkan permukaan yang tampak menyerap dapat menghasilkan aliran di atasnya. Jadi, bentuk permukaan dan intensitas hujan sama-sama bisa mengubah peta panahmu. Pilih satu titik rendah yang terlihat setiap kali hujan. Lihat apakah genangan di situ mulai saat hujan turun atau baru setelah air dari tempat lain tiba. Dua pengamatan itu membantu membedakan air yang jatuh langsung dari air yang bergerak masuk. Kalau mau membandingkan hari, catat juga keadaan saluran sekitar dan seberapa lama hujan berlangsung. Tanda yang mudah diingat adalah arah gerak air, tempat ia melambat, dan lokasi ia berkumpul. Dengan tiga tanda itu, halaman yang semula terlihat rata bisa terbaca sebagai beberapa jalur kecil.",
+          "script": "Pilih bagian halaman yang bisa dilihat dari rumah saat hujan ringan. Ada baiknya memilih satu batas yang jelas, misalnya garis antara paving dan tanah. Lihat air pertama kali mengumpul di mana, lalu perhatikan aliran kecil yang berangkat dari situ. Coba gambarkan bagian yang terlihat dengan panah dari titik masuk menuju titik berkumpul. Lakukan dari tempat kering dan aman. Air jalanan dapat membawa kotoran dan permukaan basah bisa licin. Air yang bergerak di atas permukaan disebut limpasan. Kemiringan membantu menentukan arah geraknya. Permukaan yang licin dan rapat biasanya memberi sedikit ruang untuk air masuk. Di tanah bervegetasi, sebagian air bisa tertahan atau masuk melalui celah. Bila hujannya deras atau tanah sudah jenuh, bahkan permukaan yang tampak menyerap dapat menghasilkan aliran di atasnya. Jadi, bentuk permukaan dan intensitas hujan sama-sama bisa mengubah peta panahmu. Pilih satu titik rendah yang terlihat setiap kali hujan. Lihat apakah genangan di situ mulai saat hujan turun atau baru setelah air dari tempat lain tiba. Dua pengamatan itu membantu membedakan air yang jatuh langsung dari air yang bergerak masuk. Kalau mau membandingkan hari, catat juga keadaan saluran sekitar dan seberapa lama hujan berlangsung. Tanda yang mudah diingat adalah arah gerak air, tempat ia melambat, dan lokasi ia berkumpul. Dengan tiga tanda itu, halaman yang semula terlihat rata bisa terbaca sebagai beberapa jalur kecil. Perhatikan perbedaan antara tanah yang sudah basah dan tanah yang baru terkena hujan. Kalau kedua jalur mempunyai kemiringan yang mirip, salah satunya masih bisa mengumpulkan air lebih cepat. Itu sebabnya kondisi sebelum hujan layak dicatat bersama bentuk permukaannya.",
           "queries": [
             "rain puddle pavement",
             "rain water gutter",
@@ -1987,6 +1987,1276 @@
       "sources": [
         "https://www.energy.gov/eere/wind/how-do-wind-turbines-work",
         "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+      ]
+    },
+    {
+      "intro": "Kulit kambing yang belum lahir dan bulu angsa ternyata menjadi rahasia mengejutkan di balik manuskrip abad pertengahan yang bertahan ratusan tahun. Sejarah tidak sekadar dicatat di atas kertas biasa, melainkan diolah dari bahan-bahan alam yang menakjubkan. Melalui pameran The Making of a Medieval Book dari Getty, kita akan menelusuri bagaimana proses pembuatan, penulisan, pemberian iluminasi, hingga penjilidan mengubah kulit dan mineral menjadi karya seni abadi yang menyimpan pengetahuan berharga masa lalu bagi kehidupan kita saat ini.",
+      "title": "Bagaimana Bahan Kertas dan Tinta Menyimpan Sejarah Manuskrip",
+      "items": [
+        {
+          "script": "Bagaimana sebuah kulit hewan mentah bisa disulap menjadi lembaran halaman buku yang bertahan hingga ratusan tahun tanpa rusak? Jawabannya terletak pada teknik pembuatan perkamen yang sangat teliti dan membutuhkan waktu berhari-hari. Sebagian besar manuskrip abad pertengahan ditulis di atas kulit hewan yang telah diberi perlakuan khusus yang disebut perkamen atau vellum, karena kertas baru menjadi umum di Eropa sekitar tahun 1450. Proses ini dimulai ketika kulit hewan direndam dalam larutan kapur untuk melonggarkan bulunya agar mudah dibersihkan. Setelah itu, dalam keadaan basah di atas bingkai peregangan, kulit dikikis menggunakan pisau berbilah melengkung dengan sangat hati-hati. Saat kulit mengering, pembuat perkamen terus menyesuaikan ketegangannya agar kulit tetap tegang sempurna sepanjang waktu. Siklus pengikisan dan peregangan ini diulang selama beberapa hari berturut-turut sampai ketebalan yang diinginkan benar-benar tercapai dengan baik. Sebagai contoh spesifik, kulit anak kambing yang masih lahir sangat dihargai karena kehalusannya yang luar biasa untuk dijadikan halaman buku doa. Kulit pilihan ini direntangkan pada bingkai modern untuk menggambarkan seluruh proses melelahkan namun bernilai seni tinggi ini. Melalui metode yang diwariskan turun-temurun ini, bahan dasar organik diubah menjadi media tulis yang sangat kuat dan tahan lama. Pengetahuan tentang pengolahan kulit ini menunjukkan betapa besar usaha manusia masa lalu dalam mengawetkan catatan sejarah mereka. Tanpa ketelatenan dalam mengolah perkamen, warisan teks kuno mungkin akan hancur lebur dimakan zaman sebelum sempat terbaca. Oleh karena itu, perkamen bukan sekadar alas tulis, melainkan perisai tangguh yang menjaga memori kolektif peradaban tetap utuh hingga era modern.",
+          "queries": [
+            "medieval parchment making animal skin stretching",
+            "historical skin scraping knife frame technique",
+            "stillborn goat skin smoothness manuscript preparation",
+            "ancient parchment drying tension process workshop",
+            "medieval book material preparation historic craft"
+          ],
+          "title": "Pembuatan Perkamen Kulit Hewan",
+          "id": "rosa-writing-1"
+        },
+        {
+          "script": "Bagaimana para juru tulis masa lalu bisa menghasilkan tulisan tangan yang begitu rapi dan konsisten di setiap halaman manuskrip? Rahasianya ada pada kombinasi garis panduan yang presisi dan potongan ujung pena bulu angsa yang ahli. Setelah permukaan perkamen selesai dipersiapkan dengan matang, perkamen tersebut diberi garis terlebih dahulu menggunakan timah hitam atau tinta berwarna. Sebagai contoh nyata, dalam sebuah buku doa kuno, Anda dapat melihat garis panduan yang dibuat dengan menggunakan tinta merah yang indah. Garis-garis ini membantu penulis untuk menulis secara merata dan sekaligus menjadi bagian dari desain estetika halaman tersebut. Penulis menggunakan pena bulu yang dibuat khusus dari bulu angsa atau burung angsa untuk menorehkan setiap hurufnya. Bagian ujung bulu dipotong sedemikian rupa untuk membentuk mata pena yang berfungsi mengalirkan tinta dengan lancar. Sebuah celah kecil yang dipotong tepat di tengah mata pena memungkinkan tinta mengalir secara mulus ke ujung pena saat menulis. Penampilan dari tulisan tangan itu sendiri, apakah terlihat membulat atau menyudut, padat atau terbuka, sangat bergantung pada bentuk dan sudut mata pena. Penggunaan alat tulis sederhana ini membuktikan bahwa presisi tinggi dapat dicapai melalui penguasaan teknik manual yang mendalam. Juru tulis menghabiskan waktu berjam-jam untuk memastikan setiap baris teks tersusun harmonis tanpa cela sedikit pun. Ketepatan dalam merancang garis dan memotong pena membuat teks keagamaan maupun sekuler terbaca jelas oleh generasi penerus. Keahlian ini memastikan bahwa pesan di dalam manuskrip tersampaikan secara akurat melintasi batas-batas abad dan wilayah.",
+          "queries": [
+            "medieval scribe writing with quill pen",
+            "manuscript page ruling red ink leadpoint",
+            "goose feather quill nib preparation historical",
+            "scribe handwriting technique medieval prayer book",
+            "historical calligraphy tool setup parchment lines"
+          ],
+          "title": "Teknik Penulisan dengan Pena Bulu",
+          "id": "rosa-writing-2"
+        },
+        {
+          "script": "Bagaimana lembaran manuskrip kuno bisa memancarkan kilau cahaya keemasan yang seolah menghidupkan setiap gambar di dalamnya? Efek bercahaya ini berasal dari seni iluminasi yang memanfaatkan emas murni, perak, serta pigmen warna alami pilihan. Istilah iluminasi sendiri berasal dari bahasa Latin illuminare yang berarti menerangi, untuk menggambarkan cahaya yang terpancar dari warna-warni manuskrip. Dalam membuat sebuah iluminasi, seniman pertama-tama membuat gambar garis besar menggunakan timah hitam atau pena bulu beserta tinta. Selanjutnya, seniman melukis area yang akan menerima lembaran emas menggunakan bahan lengket seperti tanah liat merah atau getah ammoniak. Lembaran emas kemudian diletakkan di atasnya dan digosok hingga mengkilap untuk menciptakan permukaan yang memantulkan cahaya saat halaman dibuka. Akhirnya, sang iluminator mengaplikasikan cat yang terbuat dari berbagai agen pewarna seperti mineral hancur dan pewarna organik dari tumbuhan. Pigmen-pigmen ini biasanya dicampur dengan putih telur untuk membentuk jenis cat khusus yang dikenal dengan sebutan tempera. Sebagai contoh, warna biru tua yang mendalam pada iluminasi tersebut kemungkinan besar dibuat dari batu yang dihancurkan secara manual. Sementara itu, bagian latar belakangnya dipenuhi oleh massa padat dari lembaran emas yang bersinar terang tanpa tandingan. Perpaduan bahan tambang dan keahlian seni tingkat tinggi ini menciptakan kemewahan visual yang tidak lekang oleh waktu. Setiap kilauan emas menceritakan status sosial dan religius yang sangat tinggi dari pemesan manuskrip tersebut pada masa lampau.",
+          "queries": [
+            "medieval manuscript illumination gold leaf burnishing",
+            "artist painting with tempera medieval pigments",
+            "gold leaf application manuscript historic technique",
+            "crushed stone blue pigment medieval art",
+            "illuminated manuscript page glowing gold details"
+          ],
+          "title": "Seni Iluminasi dan Emas Murni",
+          "id": "rosa-writing-3"
+        },
+        {
+          "script": "Bagaimana ratusan lembar perkamen yang rapuh bisa disatukan menjadi sebuah buku utuh yang kuat dan terlindungi dengan baik? Jawabannya terletak pada teknik penjilidan rumit yang melibatkan tali kulit, papan kayu, serta ornamen logam pelindung. Setelah proses penulisan dan pemberian iluminasi selesai sepenuhnya, lembaran-lembaran perkamen dilipat dan dimasukkan ke dalam kelompok yang disebut kelompok lembaran. Kelompok-kelompok ini kemudian disusun dalam urutan yang tepat dan dijahit bersama-sama pada tali atau selendang kulit sebagai penyangga utama. Setelah proses menjahit selesai, ujung-ujung tali penyangga tersebut dimasukkan melalui saluran yang dipahat pada papan kayu sampul buku. Papan kayu inilah yang membentuk sampul bagian depan serta bagian belakang dari buku tebal tersebut agar tidak mudah melengkung. Penjilidan itu kemudian biasanya ditutupi dengan kulit asli atau kain dekoratif yang memiliki nilai estetika tinggi dan tahan lama. Sebagai contoh yang memukau, hiasan paling menakjubkan pada penjilidan ini adalah potongan sudut logam dan medali terangkat yang melindungi sampul. Potongan perkamen berwarna yang disisipkan di dalam medali pusat dulunya berwarna kuning, hijau, dan biru cerah yang memukau. Kombinasi warna ini menciptakan efek jendela kaca patri yang indah pada bagian sampul luar dari manuskrip berharga tersebut. Seluruh struktur penjilidan dirancang bukan hanya untuk keindahan semata, melainkan untuk memastikan buku bertahan dari kerusakan fisik. Perlindungan maksimal ini memungkinkan teks-teks kuno selamat dari bencana dan perpindahan tangan selama ratusan tahun lamanya.",
+          "queries": [
+            "medieval book binding leather wooden boards",
+            "sewing parchment gatherings cords historical technique",
+            "metal corner pieces medieval manuscript binding",
+            "stained glass effect manuscript cover decoration",
+            "historic book binding process leather fabric"
+          ],
+          "title": "Proses Penjilidan Buku Abad Pertengahan",
+          "id": "rosa-writing-4"
+        },
+        {
+          "script": "Bagaimana pameran seni internasional mampu membuka mata kita terhadap teknik historis di balik pembuatan karya agung masa lalu? Pameran museum memberikan kesempatan langka untuk melihat dari dekat warisan material yang membentuk peradaban tulis-menulis manusia. Pembuatan Buku Abad Pertengahan merupakan bagian dari seri pembuatan karya seni Getty yang mengeksplorasi teknik historis di balik berbagai bentuk seni. Pameran ini melengkapi pameran internasional besar tentang lukisan manuskrip Flandria di Eropa yang berlangsung dari bulan Juni hingga September. Melalui pameran semacam ini, pengunjung dapat menyaksikan langsung bahan-bahan asli seperti kulit hewan, bulu angsa, dan lembaran emas murni. Contoh nyata dari karya-karya yang dipamerkan memperlihatkan betapa tingginya tingkat peradaban dalam memadukan ilmu pengetahuan alam dan seni rupa. Kurator museum bekerja keras meneliti setiap detail artefak agar informasi yang disampaikan akurat dan bermanfaat bagi dunia pendidikan. Pengunjung dapat memahami bahwa sebuah buku kuno bukan sekadar lembaran teks, melainkan akumulasi teknologi masa lampau yang luar biasa. Pengetahuan ini memperkaya apresiasi kita terhadap buku fisik di era digital yang perkembangannya berakar dari tradisi panjang ini. Konservasi dan pameran publik memastikan bahwa generasi masa kini tetap terhubung dengan akar sejarah intelektual mereka secara nyata. Dengan demikian, artefak-artefak bisu ini berbicara kembali menceritakan kisah ketekunan manusia dalam merawat ilmu pengetahuan.",
+          "queries": [
+            "museum exhibition medieval manuscripts display gallery",
+            "getty making of a medieval book exhibition",
+            "flemish manuscript painting exhibition museum hall",
+            "historical art exhibition visitors viewing manuscripts",
+            "ancient book conservation display cultural heritage"
+          ],
+          "title": "Peran Pameran Seni dan Sejarah",
+          "id": "rosa-writing-5"
+        },
+        {
+          "script": "Bagaimana dunia barat akhirnya beralih dari penggunaan kulit hewan yang mahal menuju produksi kertas yang lebih masif dan terjangkau? Perubahan besar dalam sejarah literasi ini didorong oleh kebutuhan akan media tulis yang lebih efisien dan mudah diproduksi secara massal. Selama berabad-abad, perkamen kulit hewan menjadi satu-satunya pilihan utama sebelum kertas menjadi umum di Eropa sekitar tahun 1450. Transisi ini mengubah lanskap pembuatan buku secara drastis, memungkinkan lebih banyak orang mengakses tulisan dan ilmu pengetahuan. Meskipun demikian, teknik pengolahan bahan tulis tradisional tetap meninggalkan warisan mendalam tentang arti penting sebuah informasi. Pembuatan perkamen yang memerlukan waktu berhari-hari dengan kikisan pisau meluncurkan standar kualitas tinggi dalam dunia penerbitan kuno. Contoh sejarah membuktikan bahwa inovasi bahan selalu berjalan seiring dengan perkembangan peradaban dan kebutuhan komunikasi manusia dari masa ke masa. Dari kulit kambing hingga serat tumbuhan pembuat kertas, setiap tahap evolusi mencerminkan pencarian bahan yang paling andal. Manuskrip-manuskrip awal yang bertahan hingga kini menjadi saksi bisu atas ketangguhan media simpan informasi di masa lalu. Pemahaman tentang sejarah bahan ini memberi kita perspektif baru dalam menghargai setiap lembar kertas yang kita gunakan hari ini. Tanpa evolusi bahan tulis yang panjang dan penuh tantangan ini, penyebaran ilmu pengetahuan modern tentu tidak akan secepat sekarang.",
+          "queries": [
+            "historical paper making transition medieval europe",
+            "ancient paper mill historic press production",
+            "early printing press paper sheets stacking",
+            "historic library manuscript collection shelves",
+            "evolution of writing materials parchment to paper"
+          ],
+          "title": "Evolusi Transisi Menuju Kertas Modern",
+          "id": "rosa-writing-6"
+        },
+        {
+          "script": "Bagaimana ketekunan para pembuat manuskrip kuno terus memberikan manfaat nyata bagi pelestarian memori kolektif umat manusia? Jawabannya terletak pada ketahanan fisik material mereka yang berhasil menyelamatkan teks-teks penting dari kepunahan total akibat waktu. Setiap elemen mulai dari kulit perkamen, tinta buatan tangan, hingga sampul berlapis logam bekerja sama melindungi isi sejarah. Manuskrip-manuskrip indah ini kini menjadi jembatan penghubung yang kokoh antara dunia modern dan kearifan masyarakat masa lampau. Kita dapat mempelajari teknik seni, sistem kepercayaan, dan tingkat ketrampilan tangan manusia berkat pengawetan yang luar biasa ini. Contoh nyata dari buku-buku doa dan naskah iluminasi membuktikan bahwa dedikasi tinggi membuahkan hasil yang melintasi zaman. Nilai edukasi dari artefak tersebut menginspirasi para seiman, sejarawan, dan desainer grafis masa kini untuk terus berkarya. Pelestarian warisan budaya ini mengingatkan kita bahwa informasi adalah aset berharga yang harus dijaga dengan sungguh-sungguh. Melalui pemahaman mendalam tentang sejarah pembuatan buku, kita belajar menghargai setiap proses kreatif di balik sebuah karya. Warisan abadi ini membuktikan bahwa karya yang dibuat dengan ketulusan dan ketelitian akan selalu menemukan jalan untuk bertahan. Pada akhirnya, manuskrip abad pertengahan tetap menjadi monumen keemasan atas kecerdasan dan keindahan seni rupa sepanjang masa.",
+          "queries": [
+            "ancient manuscript preservation library climate control",
+            "historic book pages being carefully turned",
+            "archival storage room medieval manuscripts old",
+            "researcher studying historical manuscript with gloves",
+            "valuable ancient book collection heritage museum"
+          ],
+          "title": "Warisan Abadi Manuskrip bagi Literasi",
+          "id": "rosa-writing-7"
+        }
+      ],
+      "id": "rosa-writing",
+      "sources": [
+        "https://www.getty.edu/art/exhibitions/making/"
+      ],
+      "music": "mystery",
+      "title_variants": [
+        {
+          "title": "Bagaimana Bahan Kertas dan Tinta Menyimpan Sejarah Manuskrip",
+          "thumb": "BAGAIMANA BAHAN KERTAS DAN TINTA",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-file",
+      "title": "Foto Keluarga Sudah Dipindai, Kok Masih Susah Dicari?",
+      "music": "sains",
+      "sources": [
+        "https://www.archives.gov/preservation/family-archives/digitizing",
+        "https://www.archives.gov/preservation/family-archives/storing",
+        "https://www.archives.gov/preservation/family-archives/handling"
+      ],
+      "intro": "Kamu punya empat ribu foto di ponsel. Sekarang coba cari satu foto nenek di depan rumah lama dalam tiga puluh detik. Kalau yang muncul justru empat puluh tangkapan layar menu makan siang, kita punya pekerjaan kecil. Hari ini kita akan membangun arsip keluarga dari satu halaman album. Di akhir percobaan, orang lain harus bisa menemukan gambar yang kita maksud, membaca catatan di baliknya, dan membuka salinannya walaupun ponsel kita sedang mati. Mari mulai dengan satu halaman yang kelihatannya gampang.",
+      "items": [
+        {
+          "id": "rosa-file-1",
+          "title": "Satu halaman sebagai peta",
+          "script": "Di halaman ini ada tiga foto. Gambar pertama menunjukkan rumah, gambar kedua memperlihatkan orang membawa kursi, lalu ada potret keluarga besar di bawah pohon. Kalau tiap gambar langsung dipotret sendiri, kita memperoleh tiga berkas bagus. Tapi bagaimana besok kita tahu bahwa ketiganya pernah ditempatkan berdampingan? Ambil dulu satu gambar yang memperlihatkan seluruh halaman, termasuk tulisan di tepi dan ruang yang kosong. Beri halaman itu sebuah kode pendek. Misalnya album biru, halaman delapan. Selanjutnya beri posisi pada tiap gambar berdasarkan urutan baca yang kamu pilih. Kiri atas menjadi satu, kanan atas menjadi dua, dan gambar paling bawah menjadi tiga. Simpan aturan urutan ini dalam satu kalimat di catatan album. Kalau susunannya rumit, pakai keterangan posisi seperti tengah kiri. Kode cukup ditulis di catatan digital. Biarkan permukaan foto asli bersih dari tanda tambahan. Kini coba buka hanya gambar rumah. Lewat kode halaman, kamu bisa kembali melihat dua gambar di dekatnya. Kedekatan itu memberi bahan untuk bertanya kepada keluarga, meskipun belum membuktikan bahwa semua kejadian berlangsung pada hari yang sama. Ada alasan lain memulai dari halaman lengkap. Kalau kamu berhenti karena baterai habis, gambar pertama tadi membantu mengecek posisi mana yang sudah selesai dan mana yang terlewat saat kamu kembali.",
+          "queries": [
+            "family photo album",
+            "turning album pages",
+            "old photo collection",
+            "family scrapbook"
+          ]
+        },
+        {
+          "id": "rosa-file-2",
+          "title": "Pilih kamera atau pemindai",
+          "script": "Gambar rumah tadi ternyata menempel kuat di album. Di sebelahnya ada foto lepas yang diselipkan di antara halaman. Dua benda ini boleh diperlakukan berbeda. Untuk cetakan lepas yang rata dan kondisinya baik, cek dulu apakah seluruh tepinya muat di kaca pemindai. Kalau ada bagian menggantung keluar, tutup alat bisa menekan dan merusaknya. Pilih cara lain yang memberi cukup ruang. Untuk album berjilid, kita bisa memotret dari atas sambil menopang kedua sisi buku pada sudut bukaan yang nyaman bagi jilidnya. Biarkan foto yang melekat tetap di tempat. Di meja, singkirkan gelas minuman dan siapkan permukaan kerja yang bersih. Atur perangkat sebelum mengeluarkan koleksi supaya waktu memegang benda asli sesingkat mungkin. Ada mesin yang bisa menelan satu tumpuk kertas secara otomatis. Godaannya besar kalau kamu melihat dua kotak penuh kenangan menunggu giliran. Namun dokumen yang rapuh, terlipat atau berharga bisa tersangkut saat melewati mekanisme penarik. Kerjakan satu benda dulu dan lihat hasilnya. Jika album susah dibuka atau permukaan cetakan mulai terkelupas, hentikan penanganan dan minta bantuan petugas konservasi. Untuk halaman kita, kamera sudah cukup. Sekarang tantangannya membuat gambar persegi panjang itu tetap terlihat persegi panjang di layar, termasuk kedua sudut yang paling jauh dari tanganmu. Untuk menilai pilihan alat, catat juga waktu yang dibutuhkan sejak benda diletakkan hingga gambar berhasil dibuka. Cara yang paling cepat menyalin satu lembar bisa memakan waktu lebih lama kalau separuh hasilnya harus diulang. Hitung hanya gambar yang benar-benar lolos pemeriksaan ketika membandingkan dua alat.",
+          "queries": [
+            "flatbed scanner",
+            "photographing album",
+            "camera overhead",
+            "book cradle"
+          ]
+        },
+        {
+          "id": "rosa-file-3",
+          "title": "Tes tepi dan pantulan",
+          "script": "Perhatikan empat sisi halaman di layar kamera. Kalau sisi atas tampak jauh lebih pendek daripada sisi bawah, kemungkinan ponsel sedang miring terhadap halaman. Geser posisi kamera sehingga bidangnya sejajar dengan bagian yang ingin disalin. Aktifkan garis kisi jika tersedia. Pakai tepi cetakan sebagai acuan dan sisakan sedikit ruang di luar setiap sudut. Ruang tambahan bisa dipotong pada salinan kerja nanti. Selanjutnya cari pantulan. Pada foto mengilap, sebuah jendela terang kadang muncul tepat di wajah seseorang seperti stiker putih yang sangat percaya diri. Ubah posisi sumber cahaya atau pindahkan tempat kerja ke area dengan cahaya lebih merata. Coba dua hasil dengan posisi kamera yang sama. Bandingkan area yang paling gelap dan tulisan yang paling kecil. Apakah keduanya masih bisa dibaca? Perbesar sudut kiri dan kanan secara bergantian. Fokus yang tajam di tengah bisa membuat kita melewatkan sisi halaman yang sedikit terangkat. Kalau album melengkung mengikuti jilid, ambil gambar tambahan khusus untuk detail yang sulit terbaca dari atas. Jangan paksa jilidnya rata demi satu gambar. Untuk pemeriksaan terakhir, buka hasil foto melalui galeri. Tampilan pratinjau kecil bisa menyembunyikan goyangan tangan yang baru terlihat setelah gambar diperbesar. Setelah satu halaman lolos pemeriksaan, barulah kita memakai pengaturan itu untuk halaman berikutnya.",
+          "queries": [
+            "smartphone photography",
+            "photo glare",
+            "camera tripod",
+            "photograph closeup"
+          ]
+        },
+        {
+          "id": "rosa-file-4",
+          "title": "Pasangkan bagian depan dan belakang",
+          "script": "Foto lepas yang tadi terselip ternyata punya pesan di belakangnya. Ada nama panggilan, sebuah alamat lama, dan tulisan kecil yang sudah mulai samar. Begitu foto dibalik, kamera akan memberi nomor baru pada gambar berikutnya. Kalau urutan otomatis terganggu satu foto tambahan, pasangan depan dan belakang bisa tertukar. Coba pakai satu nama dasar untuk benda yang sama, kemudian tambahkan kata depan dan belakang pada akhir nama masing-masing berkas. Sebut saja album biru halaman delapan sisipan satu. Nama panjang ini cukup ditulis sekali lalu disalin. Sebelum menyimpan foto lepas kembali, buka kedua gambar berdampingan dan pastikan kode dasarnya sama. Bagaimana jika di belakang ada catatan yang memuat alamat pribadi? Simpan versi lengkap di arsip keluarga dengan akses terbatas. Untuk dibagikan lebih luas, siapkan salinan terpisah yang hanya menampilkan bagian yang disetujui keluarga. Ada juga detail yang mudah terlewat ketika mengetik ulang tulisan tangan. Misalnya huruf awal nama yang bisa terbaca sebagai dua huruf berbeda. Simpan gambar tulisan aslinya bersama hasil ketikan dan beri tanda pada bagian yang masih meragukan. Nanti saudara yang mengenal tulisan itu bisa membantu membaca tanpa harus membongkar kotak lagi. Kini satu benda memiliki lebih dari satu berkas. Saatnya memberi setiap berkas tempat yang mudah dipahami orang lain.",
+          "queries": [
+            "handwritten postcard",
+            "old family pictures",
+            "photo back handwriting",
+            "digital file folders"
+          ]
+        },
+        {
+          "id": "rosa-file-5",
+          "title": "Uji nama dengan pencarian",
+          "script": "Bayangkan kamu menerima sebuah folder bernama foto lama final paling final revisi dua. Mungkin pembuatnya tahu persis arti nama itu pada hari Selasa kemarin. Tahun depan situasinya bisa berbeda. Kita bisa mulai dengan satu folder untuk album biru, lalu satu folder untuk setiap halaman. Pakai angka dengan jumlah digit yang seragam. Jika ada seratus halaman, nomor delapan bisa ditulis nol nol delapan. Dengan begitu, saat nama diurutkan sebagai teks, halaman sembilan tetap berada sebelum halaman sepuluh. Di dalamnya, pertahankan kode posisi yang kita buat tadi. Untuk informasi yang lebih panjang, buat sebuah daftar sederhana dengan kolom kode, isi gambar, orang yang terlihat, dan keterangan tambahan. Masukkan istilah yang mungkin dipakai keluargamu ketika mencari. Rumah lama mungkin disebut rumah kebun oleh sepupumu. Dua istilah itu dapat tinggal di kolom keterangan yang sama. Sekarang tutup semua folder dan ketik rumah kebun di pencarian daftar. Hasilnya seharusnya mengarahkanmu ke kode foto yang tepat. Lakukan juga percobaan sebaliknya. Pilih satu berkas secara acak lalu cari kodenya di daftar. Kalau muncul dua baris untuk dua benda berbeda, perbaiki kodenya sebelum menambah halaman lain. Saat kedua arah pencarian bekerja, kita sudah punya cara menemukan gambar meskipun nama panggilan tempat berubah dari satu generasi ke generasi berikutnya.",
+          "queries": [
+            "laptop folders",
+            "computer file search",
+            "typing keyboard",
+            "family photos laptop"
+          ]
+        },
+        {
+          "id": "rosa-file-6",
+          "title": "Pisahkan master dari hasil edit",
+          "script": "Ada garis putih di pinggir foto rumah. Saat memperbesar gambar, kelihatan garis itu berasal dari lipatan pada cetakan. Kamu mungkin ingin langsung memotong pinggirnya, memperbaiki warna, dan menutup bagian yang rusak. Sebelum melakukannya, simpan hasil pemindaian atau pemotretan yang utuh sebagai master. Buat salinan kerja untuk setiap perubahan yang ingin dicoba. Misalnya satu versi untuk dicetak dan satu lagi untuk dibagikan lewat grup keluarga. Masukkan kata cetak atau bagikan pada namanya agar tujuan tiap salinan mudah dikenali. Apa gunanya menyimpan garis yang jelek tadi? Ternyata di sudut dekat lipatan ada ujung papan nama toko. Saat keluarga mencoba mengenali jalan pada gambar, potongan kecil itu bisa berguna. Jika versi yang sudah dipotong menjadi satu-satunya berkas, kamu perlu kembali mencari cetakan asli. Perubahan warna juga membawa keputusan pribadi. Foto yang menurutmu terlalu kuning mungkin tampak pas bagi orang yang ingat suasana ruangan saat itu. Catat penyesuaian besar yang dilakukan, terutama jika memakai alat yang mengisi bagian gambar yang hilang secara otomatis. Orang yang melihat hasil edit perlu tahu bagian mana yang berasal dari perkiraan perangkat lunak. Setelah semua versi beres, buka folder master dan cek lagi. Foto lengkap, termasuk sudut papan nama, harus masih ada di sana.",
+          "queries": [
+            "photo editing screen",
+            "image cropping",
+            "vintage photo restoration",
+            "digital photo comparison"
+          ]
+        },
+        {
+          "id": "rosa-file-7",
+          "title": "Simulasi ponsel hilang",
+          "script": "Sekarang masuk ke ujian terakhir. Anggap ponsel yang dipakai memotret tadi sedang dipinjam dan kamu tidak bisa membukanya. Dari perangkat lain yang memang punya izin, bisakah kamu mengambil satu gambar lengkap beserta catatan dan pasangan belakangnya? Arsip Nasional Amerika Serikat menyarankan pola tiga, dua, satu untuk salinan digital. Sediakan tiga salinan di dua jenis media, dengan satu salinan berada di lokasi lain. Sebagai contoh, satu koleksi ada di komputer, satu di penyimpanan eksternal, dan satu lagi di penyimpanan daring keluarga yang aksesnya dibatasi. Pastikan daftar keterangan ikut tersalin. Tiga salinan gambar tanpa daftar bisa membuat kita kembali ke permainan mencari jarum dalam tumpukan foto. Untuk menguji pemulihan, ambil satu folder dari cadangan ke lokasi kosong. Buka berkasnya, periksa apakah tulisan kecil tetap terbaca, lalu cocokkan jumlah gambar dengan daftar. Biarkan arsip utama tetap di tempatnya selama percobaan. Terakhir, beri seorang anggota keluarga yang berwenang satu tugas. Cari foto nenek di depan rumah lama. Amati kata yang dia pilih pertama kali dan bagian yang membuatnya berhenti. Kalau ternyata dia mengetik nama kampung, tambahkan nama kampung ke daftar. Itulah ukuran keberhasilan halaman pertama kita. Seseorang yang tidak ikut menyusun arsip bisa menemukan kenangan yang tepat tanpa harus menelepon pembuatnya.",
+          "queries": [
+            "external hard drive",
+            "file backup laptop",
+            "cloud storage computer",
+            "family looking photographs"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Foto Keluarga Sudah Dipindai, Kok Masih Susah Dicari?",
+          "thumb": "FOTO KELUARGA HILANG?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-seasons",
+      "title": "Desember di Sydney dan Tokyo, Mengapa Musimnya Terbalik?",
+      "music": "space",
+      "sources": [
+        "https://spaceplace.nasa.gov/seasons/en/",
+        "https://www.weather.gov/cle/seasons",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "intro": "Dua teman mengirim foto liburan pada hari yang sama di bulan Desember. Yang satu memakai mantel di Tokyo, yang lain membawa papan selancar ke pantai Sydney. Keduanya sedang berdiri di planet yang sama, pada jarak yang hampir sama dari Matahari. Jadi apa yang membuat kalender musim mereka berlawanan? Kita akan memakai sebuah bola, satu lampu, dan dua tanda kecil untuk mencari jawabannya. Siapkan juga selembar kertas. Ada satu gambar orbit yang sering membuat kita salah menebak sejak awal.",
+      "items": [
+        {
+          "id": "rosa-seasons-1",
+          "title": "Uji dugaan jarak",
+          "script": "Coba gambar lintasan Bumi mengelilingi Matahari seperti yang kamu ingat dari buku sekolah. Banyak orang menggambar bentuk lonjong yang sangat panjang. Di satu ujungnya Bumi tampak hampir menyentuh Matahari, di ujung lain seperti sudah pindah kecamatan. Dari gambar seperti itu, dugaan bahwa musim panas terjadi saat Bumi dekat Matahari terdengar sangat masuk akal. Sekarang kita uji dugaan itu dengan pertanyaan sederhana. Kalau jarak menjadi penyebab utama, apa yang seharusnya dialami dua kota di belahan Bumi berbeda pada tanggal yang sama? Keduanya ikut mendekat dan menjauh bersama. Padahal ketika sebagian besar belahan utara menjalani musim dingin, bagian selatan justru mengalami musim panas. Ada petunjuk tambahan dari pengukuran orbit. Bumi biasanya mencapai posisi paling dekat dengan Matahari pada awal Januari. Pada awal Juli jaraknya justru berada di sekitar nilai terbesar. Jarak memang memengaruhi banyaknya energi yang sampai ke Bumi, tetapi pola itu sendirian gagal menjelaskan musim yang berlawanan. Saat melihat ilustrasi orbit, periksa apakah gambar dibuat sesuai skala. Lingkaran yang dilihat miring pun bisa terlihat lonjong di layar. Kita membutuhkan satu informasi yang belum masuk ke gambar tadi. Ke arah mana kutub Bumi menunjuk sepanjang perjalanan itu? Jawabannya bisa diperagakan di meja tanpa menunggu datangnya bulan Januari.",
+          "queries": [
+            "earth orbit animation",
+            "earth from space",
+            "tokyo winter street",
+            "sydney summer beach"
+          ]
+        },
+        {
+          "id": "rosa-seasons-2",
+          "title": "Kesalahan saat memindahkan bola",
+          "script": "Letakkan lampu di tengah meja dan pilih satu benda jauh di ruangan sebagai patokan arah, misalnya ujung atas lemari. Ambil bola dunia atau bola biasa yang sudah diberi tanda kutub utara dan selatan. Miringkan bagian atas sumbunya ke arah lemari itu. Sekarang pindahkan bola ke sisi berlawanan dari lampu. Perhatikan tanganmu. Apakah kamu tanpa sadar memutar bola supaya kutub utara selalu menghadap lampu? Kalau iya, kita baru saja membuat planet dengan aturan gerak yang berbeda dari Bumi. Selama satu perjalanan mengelilingi Matahari, arah sumbu putar Bumi terhadap bintang jauh kurang lebih tetap. Kemiringannya sekitar dua puluh tiga setengah derajat dari garis tegak lurus bidang orbit. Untuk peragaan ini, arah lemari yang tetap sudah cukup. Coba sekali lagi sambil menjaga ujung sumbu menunjuk ke arah ruangan yang sama. Pada satu sisi meja, kutub utara condong mendekati lampu. Setelah bola berpindah ke sisi berlawanan, kutub yang sama condong menjauhinya. Tandai kedua posisi itu dengan dua kertas kecil. Tulis Juni pada posisi utara condong ke lampu dan Desember di seberangnya. Putar bola pada porosnya satu kali di masing-masing posisi. Sekarang kita bisa melihat dua perubahan berbeda, yaitu sudut datang cahaya dan lamanya sebuah lokasi berada di bagian terang.",
+          "queries": [
+            "globe tilted axis",
+            "earth globe rotation",
+            "table lamp globe",
+            "earth model"
+          ]
+        },
+        {
+          "id": "rosa-seasons-3",
+          "title": "Satu berkas di dua permukaan",
+          "script": "Untuk melihat perubahan pertama, kita bisa meninggalkan bola sebentar. Ambil selembar kertas putih dan senter kecil. Arahkan cahaya tegak lurus ke tengah kertas. Tandai batas bercak terang dengan pensil di beberapa titik. Pertahankan posisi senter, lalu miringkan kertas dengan bagian tengah bercak sebagai poros. Sekarang perhatikan seberapa jauh cahaya menyebar ke samping. Bercaknya memanjang. Bagian permukaan yang menerima berkas tadi menjadi lebih luas. Bayangkan kamu punya dua belas keping kertas kuning untuk mewakili sejumlah energi. Sebarkan merata ke empat kotak. Setiap kotak mendapat tiga keping. Jika jumlah yang sama dibagikan ke enam kotak, masing-masing hanya mendapat dua. Itulah ide di balik energi yang diterima tiap satuan luas. Di tempat yang menerima sinar lebih tegak, energi dari berkas yang sama terkumpul pada bidang lebih kecil. Pada sudut rendah, energinya tersebar lebih lebar. Senter sungguhan punya berkas yang bisa melebar dengan jarak dan kecerahannya sering berbeda antara tengah dan tepi. Pakai bentuk bercaknya sebagai alat bantu memahami geometri. Untuk mengukur energi Matahari secara teliti kita membutuhkan alat ukur yang sesuai. Kembali ke bola, lihat posisi Juni. Pada lintang utara tertentu, Matahari tengah hari tampak lebih tinggi dibanding saat Desember. Masih ada pengaruh lain meskipun kita menyimpan senternya sekarang.",
+          "queries": [
+            "flashlight beam paper",
+            "light angle experiment",
+            "sunshine on wall",
+            "sunlight through window"
+          ]
+        },
+        {
+          "id": "rosa-seasons-4",
+          "title": "Hitung berapa lama kota mendapat cahaya",
+          "script": "Tempelkan dua titik kecil pada bola, satu di utara dan satu di selatan dengan jarak yang sama dari khatulistiwa. Anggap keduanya dua kota percobaan. Pilih posisi Juni lalu putar bola perlahan. Saat titik utara melewati batas dari gelap ke terang, mulai hitung. Berhenti saat titik itu kembali masuk ke sisi gelap. Ulangi dengan titik selatan. Kalau kecepatan putaran tangan berubah, menghitung detik menjadi kurang adil. Ada trik yang lebih rapi. Bagi lingkaran di sekitar sumbu menjadi delapan langkah putaran yang kira-kira sama. Pada setiap langkah, catat apakah masing-masing titik terkena cahaya. Hasilnya memberikan perkiraan kasar bagian hari yang terang. Sekarang tukar posisi Juni dengan Desember sambil mempertahankan arah sumbu. Kota yang tadi mendapat lebih banyak langkah terang akan kehilangan sebagian gilirannya. Pergantian ini memberi gambaran panjang siang. Ketika suatu daerah mengalami musim panas, ia bisa menerima sinar dengan sudut lebih tegak sekaligus menikmati waktu penyinaran lebih panjang. Kedua pengaruh itu bekerja bersama. Dalam pengamatan asli, kita bisa mengambil jam terbit dan terbenam Matahari dari tabel kota yang sama pada dua tanggal berbeda. Kurangi jam terbenam dengan jam terbit pada masing-masing tanggal. Hasil selisih itulah yang bisa dibandingkan langsung, meskipun angka pada jam dinding berbeda antarnegara. Misalnya, dalam contoh rekaan, kota pertama mendapat cahaya dari pukul enam pagi sampai pukul enam sore. Kota kedua dari pukul lima pagi sampai pukul tujuh malam. Kota pertama memiliki dua belas jam siang, sedangkan kota kedua mendapat empat belas jam. Dengan cara ini, angka waktu yang tampak berbeda di kedua ujung hari berubah menjadi satu ukuran yang mudah dibandingkan.",
+          "queries": [
+            "earth day night animation",
+            "globe spinning",
+            "sunrise timelapse",
+            "sunset city"
+          ]
+        },
+        {
+          "id": "rosa-seasons-5",
+          "title": "Apa yang istimewa pada empat tanggal",
+          "script": "Dua kertas bertuliskan Juni dan Desember sudah ada di meja. Tambahkan dua lagi di tengah perjalanan masing-masing setengah putaran. Tuliskan Maret dan September. Empat posisi ini membantu membaca istilah yang muncul pada berita astronomi. Di sekitar titik balik Juni, bagian utara memperoleh rentang siang terpanjang dalam setahun di banyak lokasi, sementara bagian selatan mendapat yang terpendek. Pada titik balik Desember urutannya berbalik. Untuk mengetahui titik balik mana yang dimaksud sebuah artikel, lihat bulannya dan belahan Bumi yang sedang dibahas. Sebutan titik balik musim panas saja dapat membingungkan pembaca lintas negara. Sekarang pindahkan bola ke posisi Maret. Arah kutub masih menunjuk ke lemari, tetapi kedua kutub tidak lagi condong secara khusus menuju atau menjauhi lampu. Batas terang dan gelap lewat dekat kedua kutub. Kondisi serupa muncul pada posisi September. Di sekitar kedua ekuinoks, panjang siang dan malam mendekati seimbang di banyak tempat. Bila tabel kota menunjukkan selisih beberapa menit, jangan buru-buru menyimpulkan tabelnya rusak. Model bola membagi terang dan gelap dengan batas sederhana. Cara kita menentukan terbit dan terbenam dari tepi piringan Matahari serta pembiasan cahaya di atmosfer ikut memengaruhi panjang siang yang tercatat. Jadi untuk perbandingan rinci, gunakan tabel yang menjelaskan metode perhitungannya.",
+          "queries": [
+            "season calendar",
+            "earth equinox animation",
+            "summer solstice",
+            "autumn landscape"
+          ]
+        },
+        {
+          "id": "rosa-seasons-6",
+          "title": "Mengapa dekat khatulistiwa terasa berbeda",
+          "script": "Geser salah satu titik percobaan ke garis khatulistiwa. Taruh titik lain jauh ke utara, dekat kutub. Kali ini amati hanya bentuk lintasan kedua titik saat bola berputar. Titik di khatulistiwa menempuh lingkaran besar dan menghabiskan sekitar separuh satu putaran di sisi terang sepanjang tahun. Di dekat kutub, lintasannya berupa lingkaran kecil. Dalam salah satu posisi bola, seluruh lingkaran kecil itu bisa berada di sisi terang. Putar lagi kalau belum percaya. Titiknya tetap tersinari meskipun telah menyelesaikan satu putaran penuh. Di sisi meja yang berlawanan, lintasan kecil tadi justru bisa seluruhnya berada di bagian gelap. Inilah cara sederhana membayangkan Matahari tengah malam dan malam kutub. Untuk kota dekat khatulistiwa, perubahan panjang siang jauh lebih kecil dibandingkan kota pada lintang tinggi. Pengalaman sehari-hari di Indonesia juga sering dibicarakan lewat datangnya hujan atau berakhirnya masa kering. Bola dan lampu kita hanya menggambarkan penyinaran. Untuk menentukan kapan hujan turun di suatu wilayah, kita perlu memperhatikan pergerakan udara, keadaan laut, dan kondisi setempat. Bahkan dua kota yang lintangnya hampir sama bisa mendapat jumlah hujan berbeda. Jadi saat membandingkan musim lewat foto, pilih dulu petunjuk yang ingin dicari. Lama siang dan banyaknya hujan merupakan dua pengamatan yang perlu dicatat secara terpisah.",
+          "queries": [
+            "equator globe",
+            "tropical city Indonesia",
+            "arctic midnight sun",
+            "polar landscape"
+          ]
+        },
+        {
+          "id": "rosa-seasons-7",
+          "title": "Membaca kalender perjalanan dua kota",
+          "script": "Kembali ke dua teman di Tokyo dan Sydney. Misalkan kamu hendak menjadwalkan panggilan video saat keduanya masih bisa memperlihatkan pemandangan luar dalam cahaya siang. Mulai dengan satu tanggal yang disepakati. Cari waktu terbit dan terbenam setempat untuk kedua kota pada tanggal itu. Gambar dua garis mendatar di kertas, masing-masing mewakili satu kota. Ubah semua jam ke zona waktu yang sama sebelum mewarnai bagian dari matahari terbit sampai terbenam. Tempat kedua warna bertumpuk memberi jendela panggilan yang mungkin. Kalau perjalanan berlangsung beberapa bulan, ulangi langkah tadi untuk tanggal terakhir. Kamu mungkin perlu memindahkan jadwal agar keduanya masih mendapat cahaya. Perhatikan pula aturan perubahan jam setempat supaya perbandingan waktunya konsisten. Sekarang lihat lagi foto pantai dan mantel di awal. Kita bisa menjelaskan mengapa pola penyinaran kedua kota bergerak berlawanan sepanjang tahun. Untuk mengetahui mengapa seseorang memakai mantel tepat pada hari pemotretan, kita tetap butuh cuaca hari itu. Bisa saja dia baru keluar dari ruangan yang pendinginnya kelewat rajin. Saat menemukan berita pergantian musim berikutnya, coba tandai kotanya pada bola, cari posisi bulan yang sesuai di meja, dan ikuti satu putaran titik tersebut. Kamu sudah punya cara menguji arah perubahan panjang siang sebelum membuka tabel untuk melihat hasil sebenarnya.",
+          "queries": [
+            "world map travel",
+            "sydney harbour daylight",
+            "tokyo skyline sunset",
+            "travel planning notebook"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Desember di Sydney dan Tokyo, Mengapa Musimnya Terbalik?",
+          "thumb": "SATU BUMI DUA MUSIM",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-whale",
+      "title": "Satu Paus atau Tiga? Membaca Identitas dari Foto Ekor",
+      "music": "ocean",
+      "sources": [
+        "https://www.fisheries.noaa.gov/species/humpback-whale",
+        "https://www.nps.gov/common/uploads/teachers/lessonplans/02_Fluke%20ID%20Chart.pdf"
+      ],
+      "intro": "Tiga foto ekor paus masuk ke meja peneliti. Satu diambil pagi hari, satu lagi menjelang siang, dan foto terakhir datang dari kapal lain. Berapa ekor paus yang terlihat hari itu? Jawabannya bisa satu, dua, atau tiga. Bahkan mungkin ada paus lain yang sama sekali tidak terpotret. Hari ini kita akan bermain menjadi pencocok foto paus bungkuk. Pakai gambar dari katalog pendidikan Taman Nasional Glacier Bay untuk latihan. Kita akan mencari ciri yang bisa diperiksa orang lain dan menemukan kapan jawaban paling teliti justru berbunyi, masih belum tahu.",
+      "items": [
+        {
+          "id": "rosa-whale-1",
+          "title": "Cari sisi yang benar",
+          "script": "Saat paus bungkuk melengkungkan punggung lalu menyelam, kadang ekornya terangkat tinggi sebelum hilang ke bawah air. Pada momen itu bagian bawah lembar ekor bisa menghadap kamera. Di sanalah pola gelap dan terang yang kita cari sering terlihat jelas. Coba bayangkan dua sayap lebar dengan lekukan di tengah. Dari jarak jauh kita bisa mengenali bentuk keseluruhan, tetapi untuk membandingkan individu kita perlu melihat detail pada kedua sisi lekukan. Mulailah dengan memilih gambar yang memperlihatkan bidang bawah ekor seluas mungkin. Foto percikan air mungkin lebih dramatis untuk dijadikan sampul. Sayangnya air yang menutup separuh ekor bisa menyembunyikan petunjuk paling berharga. Ada juga foto yang memperlihatkan sisi atas ketika ekor baru mulai muncul. Simpan foto seperti itu sebagai bagian urutan kejadian dan cari bingkai berikutnya yang lebih jelas. Untuk percobaan ini kita bisa menggunakan foto yang sudah tersedia dari peneliti. Tidak perlu mengejar hewan atau mengubah jalur kapal untuk memperoleh sudut tertentu. Kalau kamu punya rekaman lama, putar perlahan dari saat punggung muncul sampai ekor menghilang. Tandai satu bingkai ketika lekukan tengah dan kedua ujung ekor terlihat serentak. Simpan pula beberapa bingkai sebelum dan sesudahnya. Sebentar lagi kita akan menggunakan perbedaan antarbingkai untuk mengecek apakah sebuah bercak memang menempel pada ekor.",
+          "queries": [
+            "humpback whale diving",
+            "whale fluke underside",
+            "humpback whale surface",
+            "whale tail ocean"
+          ]
+        },
+        {
+          "id": "rosa-whale-2",
+          "title": "Kelompokkan berdasarkan pola besar",
+          "script": "Bayangkan harus mencari satu gambar di antara ratusan cetakan yang berserakan di meja. Memeriksa setiap titik kecil sejak awal bisa membuat mata lelah sebelum makan siang. Mari buat langkah penyaringan yang lebih sederhana. Lihat bagian bawah ekor secara keseluruhan dan perkirakan seberapa banyak bidang putih yang tampak. Dalam bahan latihan Glacier Bay ada kelompok foto yang bagian bawah ekornya didominasi warna putih. Coba letakkan semua contoh dari kelompok itu bersebelahan. Dari kejauhan kesannya seragam. Begitu dilihat lebih dekat, sebagian punya tepian gelap lebar, sebagian lagi memiliki pulau gelap terpisah di tengah bidang putih. Untuk latihan pribadi, kamu bisa menambahkan kelompok campuran dan kelompok dominan gelap. Sediakan pula tempat untuk gambar yang pencahayaannya terlalu buruk. Kalau sebuah ekor berada di batas antara dua kelompok, cari di keduanya. Tujuan tahap ini memperpendek daftar pemeriksaan tanpa kehilangan pasangan yang masuk akal. Ingat bahwa kamera yang menghadap cahaya bisa membuat permukaan terang tampak gelap. Perhatikan bagian lain dalam bingkai, seperti buih putih di sekitar ekor. Jika buih pun terlihat abu-abu pekat, kurangi keyakinan pada penilaian warna. Sekarang pilih dua gambar dengan luas putih hampir sama. Kita akan melihat bagaimana dua ekor dengan jumlah warna yang mirip bisa memiliki peta bercak yang sama sekali berbeda.",
+          "queries": [
+            "humpback flukes",
+            "white whale tail",
+            "black whale fluke",
+            "whale tail close up"
+          ]
+        },
+        {
+          "id": "rosa-whale-3",
+          "title": "Gambar peta bercak",
+          "script": "Buat garis tipis pada salinan gambar dari lekukan tengah menuju pangkal ekor. Garis itu membagi gambar menjadi kiri dan kanan menurut pandangan kita. Bagi masing-masing sisi lagi menjadi bagian dekat tengah dan bagian dekat ujung. Sekarang cari satu bercak yang bentuknya mudah disebut. Misalnya ada bidang hitam mirip setetes tinta di dekat lekukan dan garis terang memanjang di dekat ujung kanan gambar. Alih-alih menulis ekor bercak hitam, tulis posisi dan bentuknya. Kalau memakai catatan digital, tambahkan panah kecil pada salinan gambar. Simpan berkas asli agar orang berikutnya bisa memeriksa detail tanpa terhalang panah. Selanjutnya tutup gambar pertama dan cobalah menemukan pasangannya hanya dari catatan tadi. Kalau lima foto masih cocok, tambahkan satu petunjuk tentang hubungan antarbercak. Apakah garis terang menyentuh tepi? Apakah dua bintik kecil terpisah oleh jalur gelap yang sambung sampai ke pangkal? Pertanyaan seperti ini lebih mudah diuji daripada kesan umum bahwa kedua ekor terasa mirip. Ada satu jebakan saat berpindah dari foto ke video media sosial. Sebuah gambar bisa dibalik secara mendatar dalam proses penyuntingan. Kalau semua ciri tampak bertukar sisi, cari informasi mengenai orientasi gambar asli. Catat setiap pembalikan yang kamu lakukan supaya pencocok berikutnya tahu mengapa posisi kanan dan kiri berubah.",
+          "queries": [
+            "whale tail markings",
+            "whale photography",
+            "marine research photos",
+            "humpback tail pattern"
+          ]
+        },
+        {
+          "id": "rosa-whale-4",
+          "title": "Periksa garis tepi",
+          "script": "Pindah ke bagian ekor yang terakhir terlihat saat paus menghilang. Ikuti garis tepi dari ujung kiri menuju lekukan tengah, kemudian lanjutkan ke ujung kanan. Ada bagian yang terlihat halus, ada bagian yang berombak, dan kadang ada takik yang mudah dibedakan. Pada salinan foto, tandai takik paling jelas. Daripada mengukur jaraknya dalam sentimeter di layar, nyatakan letaknya sebagai bagian dari panjang sisi tersebut. Contohnya, kira-kira sepertiga perjalanan dari lekukan tengah menuju ujung. Dengan cara ini foto kecil dan besar masih bisa dibandingkan meski ukuran cetakannya berbeda. Berikutnya, lihat bentuk tepi di sekitar takik. Apakah ada dua cekungan berdekatan atau hanya satu? Cari juga bercak yang posisinya tepat di bawah bagian tersebut. Kesesuaian beberapa petunjuk memberi alasan lebih kuat untuk mempertahankan sebuah kandidat. Namun tepi ekor mudah terganggu oleh percikan air dan latar ombak. Sebuah celah putih pada satu bingkai bisa berasal dari aliran air yang jatuh di depan ekor. Di sinilah beberapa bingkai tambahan yang kita simpan tadi berguna. Jika bentuknya berubah setiap kali air bergerak sementara ekornya tetap terlihat, tandai detail itu sebagai meragukan. Tahan dulu keinginan memberi nama. Kita masih harus menguji bagaimana sudut pengambilan dapat mengubah bentuk yang tadi terlihat begitu meyakinkan.",
+          "queries": [
+            "whale fluke edge",
+            "whale tail silhouette",
+            "diving humpback whale",
+            "ocean spray whale"
+          ]
+        },
+        {
+          "id": "rosa-whale-5",
+          "title": "Mengapa satu ekor bisa tampak berbeda",
+          "script": "Ambil kertas bekas dan gambar dua bagian ekor sederhana yang lebarnya sama. Tambahkan lingkaran kecil di dekat ujung masing-masing. Pegang kertas menghadap kamera dan ambil gambar pertama. Sekarang putar sedikit sehingga salah satu ujung lebih jauh dari lensa. Dalam gambar kedua, satu sisi bisa terlihat lebih sempit, dan lingkaran yang tadinya bulat ikut tampak lonjong. Bentuk asli di kertas tetap sama. Pada paus sungguhan, situasinya lebih rumit karena ekor juga bisa melengkung ketika bergerak. Itu sebabnya membandingkan lebar mutlak dari dua potret yang sangat berbeda sudut perlu dilakukan dengan hati-hati. Coba pilih bagian yang terlihat cukup datar di kedua gambar. Lihat urutan bercak dari lekukan tengah ke ujung dan periksa hubungan bercak itu dengan garis tepi. Kalau seluruh bagian kanan tertutup ombak, tulis bagian kanan tidak terlihat. Mengosongkan keterangan kadang dibaca orang lain sebagai tidak ada bercak. Kedua pernyataan itu punya arti sangat berbeda. Sebagai latihan, tutup separuh gambar kertas dengan buku, lalu minta teman menggambarkan ulang bagian yang terlihat. Perhatikan apakah dia otomatis melengkapi sisi yang tersembunyi secara simetris. Otak kita memang suka menyelesaikan gambar. Dalam catatan pengamatan, bagian yang belum terlihat sebaiknya dibiarkan menjadi pertanyaan sampai ada sudut lain yang memperlihatkannya.",
+          "queries": [
+            "whale tail side view",
+            "whale diving slow motion",
+            "camera angle demonstration",
+            "paper model hands"
+          ]
+        },
+        {
+          "id": "rosa-whale-6",
+          "title": "Uji pasangan tanpa bocoran",
+          "script": "Kini kita bisa mengadakan tes kecil dengan dua orang. Orang pertama memilih satu foto dari katalog lalu menutup nomor pengenalnya pada salinan. Orang kedua menerima gambar itu bersama beberapa kandidat yang urutannya sudah diacak. Sisipkan beberapa kandidat dengan pola besar serupa supaya permainannya cukup menantang. Gunakan kertas dengan tiga kolom. Kolom pertama untuk ciri yang cocok, kolom kedua untuk ciri yang jelas berbeda, dan kolom ketiga untuk bagian yang sulit dinilai. Pada akhir pemeriksaan, tuliskan pilihan beserta dua alasan yang paling mudah diperiksa ulang. Kemudian buka nomor foto asli dan lihat hasilnya. Di putaran kedua, orang pertama boleh sengaja menyimpan pasangan yang benar di luar kumpulan kandidat. Apakah pemeriksa tetap memaksakan satu jawaban? Situasi seperti ini penting karena katalog bisa saja belum memuat individu yang sedang diamati. Satu gambar yang paling mirip di antara pilihan terbatas masih bisa berasal dari paus lain. Untuk menguji cara kerja kita, catat berapa kali pasangan yang tersedia berhasil ditemukan dan berapa kali kita keliru memasangkan foto saat jawabannya memang tidak tersedia. Dua jenis kesalahan itu bisa bergerak ke arah berbeda. Memilih setiap kandidat yang agak mirip mungkin membuat kita jarang melewatkan pasangan, tetapi juga menambah jumlah kecocokan yang keliru. Mari bawa hasil tes ini kembali ke tiga foto awal. Sebelum membuka nomor terakhir, tukar peran. Pemeriksa yang sekarang memilih gambar sering kali menemukan betapa mudahnya memberi petunjuk tanpa sengaja, misalnya selalu menaruh jawaban di tengah.",
+          "queries": [
+            "marine biologist laptop",
+            "whale research boat",
+            "photograph comparison",
+            "scientist taking notes"
+          ]
+        },
+        {
+          "id": "rosa-whale-7",
+          "title": "Dari foto menjadi catatan perjalanan",
+          "script": "Anggap foto pagi dan siang memperlihatkan pola yang sama di kedua sisi, termasuk satu takik dan dua bercak yang letaknya cocok. Foto dari kapal kedua hanya berisi bagian kecil ekor di balik buih. Laporan yang jujur bisa menyebut dua foto pertama sebagai dugaan kuat individu yang sama, sementara gambar ketiga belum dapat dicocokkan. Sekarang tambahkan waktu, lokasi, dan nama pengamat untuk setiap berkas. Jika identitas dikonfirmasi oleh pemeriksa katalog, perjumpaan pada waktu berbeda dapat dihubungkan menjadi riwayat pengamatan seekor paus. Dua lokasi memberi tahu kita di mana paus itu pernah terlihat. Garis lurus yang kita tarik di peta hanya penghubung antartitik. Pausnya bisa berbelok, berhenti mencari makan, atau mengikuti jalur lain selama tidak teramati. Hal serupa berlaku ketika sebuah lokasi tampak dipenuhi titik. Bisa jadi banyak paus datang ke sana, bisa pula lebih banyak kapal penelitian menghabiskan waktu di kawasan tersebut. Cari catatan tentang seberapa sering lokasi dikunjungi sebelum menafsirkan kepadatan titik. Dari tiga foto sederhana, pertanyaan kita akhirnya menjadi lebih tajam. Berapa individu yang bisa dibedakan dengan bukti yang tersedia, dan informasi apa yang masih kurang? Kalau suatu hari kamu melihat potret ekor paus di museum, mulailah dari lekukan tengah. Coba temukan satu ciri yang bisa kamu jelaskan cukup jelas sehingga orang lain dapat menunjukkannya kembali.",
+          "queries": [
+            "humpback whale ocean aerial",
+            "whale migration map",
+            "research vessel sea",
+            "humpback whale surfacing"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Satu Paus atau Tiga? Membaca Identitas dari Foto Ekor",
+          "thumb": "PAUS YANG SAMA?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-mars",
+      "title": "Sungainya Sudah Hilang, Mengapa Jezero Disebut Bekas Danau?",
+      "music": "space",
+      "sources": [
+        "https://science.nasa.gov/mars/facts/",
+        "https://science.nasa.gov/mission/mars-2020-perseverance/science/",
+        "https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/",
+        "https://science.nasa.gov/resource/perseverance-view-of-the-delta-in-jezero-crater/"
+      ],
+      "intro": "Sebuah kendaraan beroda enam mencari jejak danau di tempat yang sekarang dipenuhi batu dan debu. Namanya Perseverance. Ketika mendarat di Kawah Jezero di Mars, kendaraan ini sudah punya petunjuk dari langit. Ada jalur berkelok yang berakhir pada hamparan berbentuk kipas. Apakah bentuk itu cukup untuk menyimpulkan pernah ada danau? Mari kita periksa seperti tim yang harus memilih tempat pengamatan berikutnya. Setiap kali berpindah dari peta ke batu yang lebih kecil, kita akan mencari satu bukti yang bisa membedakan cerita air dari penjelasan lain.",
+      "items": [
+        {
+          "id": "rosa-mars-1",
+          "title": "Membaca cekungan dari orbit",
+          "script": "Di foto dari atas, kawah tampak seperti lingkaran besar dengan bagian tepi yang lebih menonjol. Sebelum mencari air, coba cari dulu bagian yang berpotensi menampungnya. Pada peta ketinggian, ikuti warna dari luar kawah menuju bagian dalam sambil melihat legenda. Warna yang berbeda mewakili nilai tertentu sesuai pilihan pembuat peta. Biru di sini bisa berarti tempat rendah walaupun permukaannya kering kerontang. Sekarang ikuti jalur sempit yang memotong tepian kawah. Apakah jalurnya menyambung dari daerah yang lebih tinggi menuju dasar cekungan? Di Jezero, para ilmuwan mengenali lembah yang berkaitan dengan aliran masuk dan jalur yang menunjukkan air pernah keluar dari cekungan. Bayangkan mangkuk dengan satu lekukan pada bibirnya. Lokasi lekukan membantu membayangkan ke mana air berlebih akan mengalir saat mencapai ketinggian itu. Mangkuk masih terlalu sederhana untuk menggambarkan perubahan permukaan planet selama waktu yang sangat panjang. Namun perumpamaan tadi memberi kita pertanyaan yang bisa diperiksa pada peta. Apakah jalur yang tampak seperti saluran keluar terletak pada ketinggian yang masuk akal untuk permukaan air masa lalu? Sampai di sini kita punya cekungan dan beberapa jalur penghubung. Kita masih membutuhkan bukti bahwa ada material yang terbawa dari jalur masuk lalu tertinggal di dalam kawah. Arahkan perhatian ke ujung lembah yang melebar. Saat menelusuri bentuk itu, pakai dua salinan peta. Tandai dugaan jalur air pada satu salinan dan biarkan salinan lain bersih agar kita bisa melihat apakah garis yang kita buat justru menutupi percabangan kecil.",
+          "queries": [
+            "Mars crater aerial",
+            "Jezero crater",
+            "Mars satellite surface",
+            "Mars landscape"
+          ]
+        },
+        {
+          "id": "rosa-mars-2",
+          "title": "Kipas yang tumbuh di muara",
+          "script": "Dari udara, sebagian muara sungai di Bumi tampak seperti pohon yang rebah. Batangnya datang dari daratan, lalu bercabang menjadi beberapa jalur kecil mendekati perairan yang lebih luas. Sungai membawa butiran batuan dan lumpur. Ketika aliran memasuki lingkungan yang lebih tenang, sebagian material mengendap. Endapan yang terus bertambah dapat membuat jalur air bergeser. Dalam jangka panjang terbentuklah bagian daratan yang kita sebut delta. Untuk melihat hubungan antara bentuk dan prosesnya, bayangkan satu cabang lama perlahan terisi endapan. Aliran berikutnya bisa mencari jalur lain di sampingnya. Kalau semua jalur dari waktu berbeda kita gambar sekaligus, hasilnya bisa terlihat seperti kipas lebar. Di Jezero, bentuk di ujung lembah menjadi alasan kuat untuk memeriksa kemungkinan delta kuno. Tetapi kumpulan material yang terbawa aliran di lereng kering juga bisa membentuk kipas. Bagaimana membedakannya ketika airnya sudah lama hilang? Salah satu jalan keluarnya adalah melihat susunan lapisan dari samping. Sebagian material yang ditambahkan di tepi delta dapat membentuk lapisan miring ke arah perairan yang lebih dalam. Foto dari atas sulit memperlihatkan bagian itu. Kita perlu mencari tebing yang terbuka secara alami agar susunan di dalam kipas bisa terlihat. Di sinilah posisi kamera di permukaan Mars menjadi sangat berharga bagi peneliti.",
+          "queries": [
+            "river delta aerial",
+            "sediment river mouth",
+            "branching river channels",
+            "Mars delta"
+          ]
+        },
+        {
+          "id": "rosa-mars-3",
+          "title": "Tebing sebagai potongan melintang",
+          "script": "Bayangkan kamu melihat bolu lapis dari atas. Kita bisa mengenali hiasannya, tetapi berapa kali adonannya dituang baru terlihat ketika sepotong bolu diangkat. Di Mars, pengikisan telah membuka sebagian tepi endapan sehingga lapisan di dalamnya bisa dipelajari dari jarak tertentu. Kamera pada Perseverance memungkinkan tim memeriksa pola tersebut. Mulailah dari garis yang bisa diikuti cukup jauh di sepanjang tebing. Apakah garisnya mendatar, miring, atau berubah arah di tengah? Cari sekumpulan garis yang mengikuti kemiringan serupa. Lapisan miring yang tersusun berurutan dapat merekam pertumbuhan bagian depan delta saat material ditambahkan ke arah danau. Pada foto yang sama, periksa apakah ada lapisan lain di atasnya dengan bentuk berbeda. Perubahan susunan bisa menunjukkan perubahan cara material diangkut dan diletakkan. Tentu kita harus hati-hati dengan sudut kamera. Sebuah garis bisa terlihat miring karena seluruh foto sedikit berputar. Geometri permukaan dan informasi posisi kamera membantu tim menilai arah lapisan secara lebih tepat. Untuk latihan, putar sebuah foto tebing sampai satu garis terlihat datar. Perhatikan bahwa sudut antara dua kelompok lapisan masih bisa dibandingkan meskipun orientasi seluruh foto berubah. Setelah memahami bentuk besar susunannya, mari perbesar bagian yang seperti ditaburi batu jauh lebih besar daripada butiran di bawahnya. Apa yang berhasil mengantar batu itu sampai ke sana?",
+          "queries": [
+            "sedimentary rock layers",
+            "rock cliff strata",
+            "Mars rocky outcrop",
+            "Mars rover camera"
+          ]
+        },
+        {
+          "id": "rosa-mars-4",
+          "title": "Batu besar di tempat yang tenang",
+          "script": "Jika kamu melihat aliran sungai yang pelan membawa daun, mungkin sulit membayangkan aliran itu juga bisa memindahkan bongkah batu. Untuk menggerakkan material besar diperlukan kondisi berbeda dari yang membuat butiran sangat halus terbawa. Di bagian tertentu endapan Jezero, peneliti menemukan bongkah besar yang berkaitan dengan episode aliran berenergi tinggi. Salah satu penjelasannya adalah banjir kuat pada suatu tahap sejarah kawasan tersebut. Lalu bagaimana dengan cerita danau yang tenang tadi? Pertanyaan ini menjadi lebih mudah kalau kita mengganti satu foto dengan urutan waktu. Bayangkan lapisan pertama terbentuk saat material masuk dan mengendap secara bertahap. Jauh sesudahnya, aliran deras tiba membawa potongan batu lebih besar dan meninggalkannya di atas lapisan lama. Sebuah tebing hari ini bisa memperlihatkan kedua kejadian itu sekaligus, meski orang yang menyaksikan kejadian pertama mungkin tidak pernah melihat kejadian kedua. Dalam membaca foto, cari dulu benda yang memberi skala. Bongkah yang tampak sebesar kepalan tangan di layar bisa memiliki ukuran sebenarnya yang sangat berbeda. Lalu periksa posisi bongkah terhadap batas lapisan. Batu yang baru saja jatuh dari tebing dapat berada di kaki lereng tanpa menjadi bagian dari endapan yang sedang dinilai. Letak asli sebuah temuan sama pentingnya dengan ukurannya. Sekarang kita beralih ke petunjuk yang sulit dikenali lewat bentuk saja.",
+          "queries": [
+            "large boulders river",
+            "flood sediment",
+            "river pebbles close up",
+            "rocky Mars surface"
+          ]
+        },
+        {
+          "id": "rosa-mars-5",
+          "title": "Warna batu dan susunan kimia",
+          "script": "Dua batu yang warnanya hampir sama bisa menyimpan susunan mineral berbeda. Permukaan yang tertutup debu juga bisa membuat batu dari daerah berbeda terlihat seragam. Karena itu tim Perseverance membawa beberapa cara untuk memeriksa bahan penyusun batuan. Salah satu instrumennya bernama PIXL. Alat ini membantu memetakan unsur kimia pada area kecil permukaan batu dengan memanfaatkan sinar X. Bayangkan sebuah foto butiran batu yang di atasnya kita letakkan peta transparan untuk tiap unsur. Pada satu peta ada kelompok titik terang di sudut kiri. Pada peta lain kelompoknya mengikuti batas butiran yang berbeda. Hubungan posisi itu membantu peneliti menyelidiki bagaimana mineral tersusun. Instrumen lain bernama SHERLOC membantu mempelajari mineral dan senyawa organik. Hasil pengukuran tersebut perlu dibaca bersama tekstur batu serta lingkungan tempat ditemukannya. Beberapa mineral dapat terbentuk atau berubah saat berinteraksi dengan air. Dengan mengenali mineral dan posisinya, ilmuwan bisa meneliti apakah air memengaruhi batu ketika endapan terbentuk atau justru lewat celah setelah batu mengeras. Kalau melihat peta kimia berwarna mencolok di berita, baca dulu keterangan warnanya. Kuning terang mungkin menandai sebaran unsur tertentu yang sengaja diberi warna oleh peneliti. Permukaan batu yang dilihat mata bisa berwarna abu-abu biasa. Salah membaca legenda bisa membuat kisahnya berubah total sebelum kita sampai ke hasil penelitian.",
+          "queries": [
+            "rock mineral closeup",
+            "Mars rover robotic arm",
+            "geology mineral sample",
+            "Mars rock texture"
+          ]
+        },
+        {
+          "id": "rosa-mars-6",
+          "title": "Mengintip lapisan di bawah roda",
+          "script": "Tebing yang terbuka memberi gambaran bagian dalam batu, tetapi bagaimana dengan dataran yang tertutup debu dan tidak punya tebing? Perseverance membawa radar penembus tanah bernama RIMFAX. Alat ini mengirim gelombang ke bawah permukaan lalu merekam pantulan yang kembali saat gelombang bertemu perubahan sifat bahan. Saat kendaraan bergerak, pengukuran dari banyak posisi bisa disusun menjadi gambar penampang sepanjang lintasan. Coba bayangkan kamu berjalan di atas lantai yang menutupi beberapa lapisan berbeda. Setiap langkah memberi satu kolom informasi. Saat kolom-kolom itu disandingkan, bagian yang semula terpisah bisa membentuk garis sambung di bawah jalur berjalan. Pada pembacaan radar, salah satu ukuran penting adalah waktu perjalanan sinyal pulang pergi. Untuk mengubah waktu menjadi perkiraan kedalaman, peneliti perlu memperkirakan kecepatan rambat gelombang dalam bahan tersebut. Ada batas lain yang sering kurang terlihat dalam ilustrasi. Kendaraan hanya mengukur sepanjang jalur yang dilewatinya. Garis yang tampak jelas pada satu penampang belum tentu menerus dengan bentuk yang sama sampai ke sisi lain kawah. Ketika lintasan radar bertemu kawasan yang lapisannya juga terlihat di tebing, kedua jenis pengamatan dapat dibandingkan. Jika urutan yang teramati cocok, kita mempunyai landasan lebih baik untuk menafsirkan bagian yang tersembunyi. Sekarang saatnya menyatukan semua catatan dari orbit sampai ke bawah roda kendaraan.",
+          "queries": [
+            "Mars rover wheels",
+            "ground radar survey",
+            "desert geology layers",
+            "rover Mars terrain"
+          ]
+        },
+        {
+          "id": "rosa-mars-7",
+          "title": "Apa yang bisa dikatakan tentang kehidupan",
+          "script": "Kita punya bentuk cekungan, jalur aliran, lapisan miring, bongkah besar, dan informasi tentang susunan batu. Jika berita besok mengatakan peneliti menemukan bukti baru tentang danau purba, bagian mana yang perlu kamu periksa? Pertama, cari objek yang benar-benar diukur. Apakah itu susunan lapisan, hasil pemeriksaan mineral, atau pola pantulan radar? Kedua, lihat penjelasan yang sedang diuji dengan ukuran itu. Lingkungan yang dahulu mengandung air bisa menjadi tempat yang menarik untuk mencari tanda kehidupan mikroba masa lalu. Membuktikan bahwa tempat itu pernah dihuni membutuhkan bukti tambahan. Senyawa organik pun dapat muncul melalui proses tanpa makhluk hidup. Salah satu pekerjaan Perseverance adalah mengambil contoh batuan terpilih dan menyimpannya dalam tabung untuk kemungkinan pemeriksaan lebih jauh. Pemilihan lokasi memberi arti pada isi tabung. Potongan kecil yang berasal dari lapisan tertentu dapat dikaitkan dengan catatan kamera, peta unsur, dan posisi di delta. Kalau seluruh catatan lokasinya hilang, pertanyaan yang bisa diajukan pada contoh itu menjadi lebih sempit. Lihat lagi gambar kipas di awal. Sekarang kita bisa menyebut alasan bentuk itu menarik, menjelaskan apa yang dibawa aliran, dan menunjukkan bagian yang masih perlu diteliti. Bahkan tanpa setetes air danau terlihat di layar, lapisan batu telah memberi kita urutan peristiwa yang bisa diuji satu per satu.",
+          "queries": [
+            "Mars sample tube",
+            "Mars rock core",
+            "Perseverance rover landscape",
+            "planet Mars space"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Sungainya Sudah Hilang, Mengapa Jezero Disebut Bekas Danau?",
+          "thumb": "DANAU DI MARS?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-geothermal",
+      "title": "Mengapa Pembangkit Panas Bumi Memompa Air Kembali ke Tanah?",
+      "music": "sains",
+      "sources": [
+        "https://www.energy.gov/eere/geothermal/geothermal-basics",
+        "https://www.energy.gov/eere/geothermal/geothermal-electricity-generation",
+        "https://www.energy.gov/eere/geothermal/geothermal-faqs"
+      ],
+      "intro": "Air panas sudah berhasil dibawa dari jauh di bawah tanah. Kenapa setelah bersusah payah mengangkatnya, pengelola pembangkit malah mengirim air itu kembali ke bawah? Dari luar, jaringan pipa di lapangan panas bumi memang tampak seperti labirin. Ada jalur yang membawa uap, ada yang mengalirkan air, dan pada beberapa pembangkit ada cairan kedua yang sama sekali terpisah. Mari baca jaringan itu seperti peta perjalanan. Pilih satu pipa, lihat apa yang masuk ke dalamnya, dan cari tahu apa yang benar-benar diambil saat fluida melewati setiap bagian mesin.",
+      "items": [
+        {
+          "id": "rosa-geothermal-1",
+          "title": "Tiga petunjuk di bawah kaki",
+          "script": "Pemandangan pertama yang sering muncul saat orang mendengar panas bumi adalah sumber air mengepul di pegunungan. Namun untuk membayangkan sebuah lapangan pembangkit, kita perlu melihat tiga hal dalam gambar potongan tanah. Yang pertama adalah batuan dengan suhu yang memadai untuk tujuan kita. Yang kedua adalah fluida yang dapat membawa energi panas, misalnya air. Yang ketiga adalah jalur yang memungkinkan fluida bergerak melewati batuan. Pada sistem hidrotermal alami, rekahan dan ruang yang saling terhubung dapat menyediakan jalur tersebut. Bayangkan dua balok batu yang sama panasnya. Balok pertama memiliki celah dari satu sisi sampai ke sisi lain. Balok kedua punya banyak kantong kecil yang tertutup sendiri. Meskipun gambar keduanya sama-sama memperlihatkan ruang kosong, kemampuan mengalirkan air bisa sangat berbeda. Dalam penjelasan geologi, kemampuan bahan meloloskan fluida disebut permeabilitas. Sekarang lihat gambar yang memperlihatkan kantong besar berwarna merah di bawah bukit. Warna itu sering dipakai untuk menyederhanakan daerah bersuhu tinggi. Membayangkannya sebagai kolam air mendidih di dalam gua raksasa bisa membuat kita keliru tentang cara alirannya. Air dapat berada dalam banyak rekahan sempit yang tersebar di batuan. Peneliti perlu mengetahui sifat batuan dan kondisi fluida di kedalaman sebelum memperkirakan kegunaan sebuah lokasi. Bahkan dua sumur di kawasan yang sama dapat bertemu jalur aliran berbeda. Saat membaca laporan survei, cari kedalaman tempat suhu diukur dan apakah ada hasil uji aliran. Kedua data itu membantu menilai arti angka suhu yang ditonjolkan pada judul berita.",
+          "queries": [
+            "geothermal landscape",
+            "volcanic mountain aerial",
+            "hot spring steam",
+            "geological rock fracture"
+          ]
+        },
+        {
+          "id": "rosa-geothermal-2",
+          "title": "Kenali sumur dari arah panah",
+          "script": "Pada diagram lapangan panas bumi, cari dua garis panjang yang menembus permukaan. Ikuti arah anak panah pada masing-masing garis. Jika panahnya mengarah naik membawa fluida panas menuju fasilitas di permukaan, kamu menemukan sumur produksi. Jika panahnya mengarah turun mengembalikan fluida ke batuan bawah tanah, itu jalur injeksi. Warna pipa dalam gambar bisa berbeda tergantung ilustrator, jadi arah alirannya sering menjadi petunjuk lebih andal. Mengapa jalur kembali diperlukan? Setelah sebagian energi panas diambil di permukaan, air yang tersisa masih memiliki massa dan membawa bahan terlarut. Mengembalikan fluida ke bawah tanah dapat membantu menjaga jumlah fluida serta tekanan dalam sistem dan mengurangi kebutuhan membuang air ke permukaan. Lokasi sumur kembali juga berpengaruh. Bayangkan air yang lebih dingin menemukan jalan yang sangat cepat menuju sumur produksi. Waktu untuk menyerap panas dari batuan menjadi lebih pendek. Pengelolaan lapangan perlu mempertimbangkan hubungan antarrekahan, suhu, dan laju aliran yang terukur. Gambar dengan dua sumur dan satu panah melengkung merupakan cara mudah menunjukkan prinsipnya. Di bawah tanah sebenarnya ada banyak kemungkinan lintasan. Kalau kamu melihat pipa berbelok mengitari lereng di foto, kamu juga belum tahu jalur mana yang membawa air kembali. Untuk itu kita perlu menemukan komponen yang berada sebelum dan sesudah pipa pada diagram proses.",
+          "queries": [
+            "geothermal pipelines",
+            "geothermal wellhead",
+            "power plant aerial",
+            "industrial pipe network"
+          ]
+        },
+        {
+          "id": "rosa-geothermal-3",
+          "title": "Ketika uap datang langsung",
+          "script": "Mari mulai dengan rancangan yang jalurnya paling mudah diikuti. Di beberapa tempat, fluida dari sumber bawah tanah sudah tersedia terutama dalam bentuk uap. Pada pembangkit uap kering, uap dari sumber dimanfaatkan untuk menggerakkan turbin. Bayangkan deretan sudu yang menempel pada bagian mesin yang dapat berputar. Saat uap melewati susunan sudu dan mengembang, sebagian energinya berpindah menjadi kerja mekanis yang memutar poros. Poros itu terhubung dengan generator yang menghasilkan energi listrik. Supaya gambarnya mudah dibaca, tutup dulu separuh diagram di sisi setelah turbin. Ikuti saja jalur dari sumur ke pintu masuk turbin. Di mana uap yang menggerakkan mesin terbentuk? Pada rancangan ini jawabannya ada di sumber bawah tanah. Sekarang buka bagian gambar yang tadi tertutup. Kamu bisa menemukan peralatan yang membantu mengubah uap bekas menjadi air cair lagi melalui pelepasan panas. Air hasil pengembunan dapat dialirkan ke bagian berikutnya dalam sistem pengelolaan air. Kalau kamu pernah melihat awan putih mengepul dari area pembangkit, jangan langsung menyamakannya dengan seluruh uap yang keluar dari turbin. Foto dari luar bisa memperlihatkan bagian sistem pendinginan. Untuk menentukan jalur sebenarnya, kita perlu melihat sambungan di diagram. Pertanyaan berikutnya muncul ketika sumur justru membawa air yang sangat panas dalam keadaan cair. Bagaimana turbin mendapatkan uapnya?",
+          "queries": [
+            "geothermal steam field",
+            "steam turbines",
+            "power station generator",
+            "steam pipes"
+          ]
+        },
+        {
+          "id": "rosa-geothermal-4",
+          "title": "Air panas berubah saat tekanan turun",
+          "script": "Bayangkan mengikuti satu bagian air pada perjalanan naik dari kedalaman. Di bawah tanah tekanannya bisa cukup tinggi untuk mempertahankan air sebagai cairan pada suhu yang di permukaan biasa sudah membuatnya mendidih. Hubungan antara titik didih dan tekanan inilah yang dimanfaatkan pada pembangkit jenis flash. Ketika air panas memasuki bagian bertekanan lebih rendah, sebagian air berubah cepat menjadi uap. Energi untuk perubahan itu berasal dari energi yang sudah dibawa air panas. Dalam satu bejana pemisah, kita sekarang memiliki dua jalur keluar. Jalur pertama membawa uap untuk memutar turbin. Jalur kedua membawa cairan yang masih tersisa. Pada beberapa rancangan, cairan tersebut dapat melewati tahap dengan tekanan yang lebih rendah lagi untuk menghasilkan tambahan uap. Di gambar teknik, cari apakah ada dua bejana yang tersusun berurutan dan bagaimana keluaran masing-masing terhubung. Jalur cairan yang diteruskan ke bejana kedua sering membantu menjelaskan mengapa satu sumur dapat memasok lebih dari satu tahap pemisahan. Cara mudah mengingat desain ini adalah menempelkan satu pertanyaan di atas gambar pemisah. Apa yang berubah di sini hingga sebagian air menjadi uap? Jawabannya adalah kondisi tekanan. Kita bisa mempelajari peristiwa itu cukup dari diagram dan data operasi yang tersedia. Pada rancangan berikutnya, fluida dari bawah tanah bahkan bisa menyelesaikan perjalanannya di permukaan tanpa pernah masuk ke turbin.",
+          "queries": [
+            "geothermal separator",
+            "steam industrial plant",
+            "geothermal power station",
+            "industrial process tanks"
+          ]
+        },
+        {
+          "id": "rosa-geothermal-5",
+          "title": "Dua cairan yang bertukar panas",
+          "script": "Ambil dua pensil warna dan gambar dua lintasan terpisah. Garis pertama berangkat dari sumur produksi, melewati sebuah kotak, lalu kembali ke sumur injeksi. Garis kedua membentuk putaran yang melewati kotak yang sama, turbin, bagian pendinginan, dan pompa sebelum kembali ke kotak tadi. Kotak itu mewakili penukar panas. Di dalamnya, panas berpindah melalui dinding pemisah sementara aliran pada kedua sisi dijaga terpisah. Pada pembangkit siklus biner, fluida kedua dipilih agar bisa menguap pada kondisi yang sesuai dengan panas yang tersedia dari sumber. Uap fluida kedua itulah yang menggerakkan turbin. Setelah melewati turbin, fluida kerja didinginkan hingga kembali menjadi cairan dan dapat diedarkan lagi. Coba telusuri diagram dengan ujung pensil pertama. Jika kamu sampai ke turbin lewat jalur air dari sumur, cek apakah tadi kamu tanpa sengaja menyeberang di kotak penukar panas. Kesalahan kecil itu mudah terjadi karena dua garis pada gambar sering diletakkan sangat berdekatan. Keuntungan rancangan ini adalah kemampuan memanfaatkan sebagian sumber yang suhunya lebih rendah daripada yang biasa dibutuhkan pada sistem uap tertentu. Sekarang kita punya tiga jawaban berbeda untuk pertanyaan tentang asal uap. Ia bisa datang dari bawah tanah, muncul saat tekanan air turun, atau terbentuk dari fluida kedua yang menerima panas lewat dinding.",
+          "queries": [
+            "heat exchanger plant",
+            "geothermal binary plant",
+            "industrial pipes closeup",
+            "turbine generator"
+          ]
+        },
+        {
+          "id": "rosa-geothermal-6",
+          "title": "Saat pengguna hanya perlu hangat",
+          "script": "Di sebuah rumah kaca, tujuan pengelola mungkin sesederhana menjaga tanaman tetap berada dalam rentang suhu yang sesuai ketika udara di luar dingin. Jika ada sumber panas yang cocok di dekat lokasi, energi itu bisa dimanfaatkan secara langsung untuk pemanasan. Pada salah satu rancangan, air panas dari sumber mengalir ke penukar panas. Air pada jalur terpisah kemudian membawa panas ke pipa yang tersebar di dalam rumah kaca. Bandingkan dengan dua garis yang kita gambar untuk pembangkit biner. Keduanya bisa memiliki penukar panas, tetapi tujuan jalur kedua berbeda. Di rumah kaca ini jalur kedua berakhir pada sistem yang menghangatkan ruang. Pertanyaan yang menentukan adalah bentuk energi apa yang dibutuhkan pengguna pada akhirnya. Pada skala lebih luas, jaringan pemanas kawasan bisa membawa panas ke sejumlah gedung melalui pipa. Jarak antargedung, kebutuhan pada musim berbeda dan kehilangan panas sepanjang perjalanan perlu dipertimbangkan dalam rancangan tersebut. Ada pula pompa kalor yang memanfaatkan suhu tanah dangkal yang relatif stabil untuk membantu menghangatkan atau mendinginkan bangunan. Perangkat itu menggunakan energi untuk memindahkan panas. Jadi saat melihat kata geotermal dalam deskripsi sebuah rumah, cari tahu apakah pemiliknya memakai jaringan air panas, pompa kalor, atau listrik dari sebuah pembangkit. Ketiganya berhubungan dengan panas Bumi melalui jalur yang berbeda.",
+          "queries": [
+            "geothermal greenhouse",
+            "greenhouse heating pipes",
+            "district heating pipeline",
+            "heated greenhouse winter"
+          ]
+        },
+        {
+          "id": "rosa-geothermal-7",
+          "title": "Cara membaca berita proyek baru",
+          "script": "Misalkan sebuah berita menyebut sumber panas baru ditemukan di dekat kota. Dalam gambar ada air mengepul, deretan pipa, dan seorang insinyur memegang peta. Sebelum membayangkan semua lampu kota langsung menyala, periksa tiga keterangan dalam berita itu. Pertama, proyeknya sudah mencapai tahap apa? Pengukuran awal di permukaan, hasil pengujian sumur, dan produksi listrik yang sudah dicatat memberi tingkat informasi berbeda. Kedua, cari tujuan pemanfaatannya. Bila artikel membahas jaringan pemanas gedung, angka kapasitas panas perlu dibaca sesuai fungsinya. Jika yang dibahas pembangkit listrik, lihat apakah angka yang diumumkan merupakan perkiraan potensi atau keluaran yang sudah diukur. Ketiga, cari bagaimana air dikelola setelah panasnya digunakan. Diagram yang memperlihatkan sumur injeksi memberi kesempatan untuk mengikuti perjalanan fluida lebih lengkap. Sekarang kembali ke pertanyaan kita tentang air yang dipompa turun. Dalam satu putaran perjalanan, yang ingin diambil adalah sebagian energi panas yang dibawanya. Air yang sudah melewati mesin masih bisa berperan dalam menjaga kondisi sumber di bawah tanah. Jika kamu hanya sempat melihat satu potongan diagram, cari tempat turbin berada dan telusuri jalur masuknya ke belakang. Begitu menemukan asal uapnya, kamu sudah bisa membedakan beberapa rancangan yang dari foto udara terlihat hampir sama. Pipa yang tadi tampak seperti labirin sekarang punya arah dan fungsi yang bisa diikuti.",
+          "queries": [
+            "geothermal power plant aerial",
+            "technical drawings engineer",
+            "energy grid mountains",
+            "geothermal landscape sunset"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Mengapa Pembangkit Panas Bumi Memompa Air Kembali ke Tanah?",
+          "thumb": "AIRNYA KEMBALI KE MANA?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-infrared",
+      "title": "Kalau Inframerah Tak Terlihat, Dari Mana Warna Foto Webb?",
+      "music": "space",
+      "sources": [
+        "https://science.nasa.gov/ems/07_infraredwaves/",
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-are-webbs-full-color-images-made/",
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-stay-cold/",
+        "https://science.nasa.gov/mission/webb/faqs-full/"
+      ],
+      "intro": "Teleskop James Webb menangkap cahaya yang sebagian besar tidak bisa dilihat mata kita. Lalu kenapa gambarnya punya warna merah, biru, bahkan keemasan yang begitu jelas? Kalau dua tim mengolah data yang sama, mungkinkah hasilnya berbeda warna dan tetap berguna secara ilmiah? Kita akan menyusun satu foto ruang angkasa imajiner dari tiga lembar gambar abu-abu. Di sepanjang jalan, kita juga akan mencari alasan sebuah teleskop membutuhkan pelindung sebesar lapangan tenis dan mengapa bintang terang dalam fotonya punya ujung runcing seperti hiasan pesta.",
+      "items": [
+        {
+          "id": "rosa-infrared-1",
+          "title": "Apa yang terjadi sesudah merah",
+          "script": "Kalau seberkas cahaya putih dilewatkan melalui prisma dalam kondisi yang sesuai, kita bisa melihat rentang warna dari ungu sampai merah. Bayangkan deretan itu diteruskan melewati ujung merah. Di sana ada radiasi elektromagnetik dengan panjang gelombang lebih besar yang disebut inframerah. Mata manusia tidak memberikan pengalaman warna untuk sebagian besar wilayah ini, tetapi detektor yang sesuai bisa meresponsnya. Salah satu cara memahami keterbatasan mata adalah membayangkan sebuah radio. Ketika penerima hanya bisa disetel pada rentang tertentu, sebuah siaran di luar rentang itu tetap dapat membawa informasi walaupun kita tidak mendengarnya. Perbandingan ini sekadar membantu membayangkan rentang penerimaan. Teleskop mengukur cahaya yang tiba dari arah tertentu di langit. Alat di dalamnya dirancang untuk bekerja pada bagian spektrum yang dipilih sesuai pertanyaan penelitian. Pada sebuah artikel tentang Webb, kamu mungkin melihat angka panjang gelombang dalam mikrometer. Satu mikrometer sama dengan sepersejuta meter. Saat membandingkan dua angka dalam satuan yang sama, nilai yang lebih besar menunjukkan panjang gelombang yang lebih panjang. Ingat hubungan itu karena kita akan memakainya saat memilih warna layar. Sekarang kita sudah punya penggaris yang panjangnya melampaui pelangi. Pertanyaan berikutnya adalah apa yang bisa ditemukan di sana sampai para ilmuwan bersedia mengirim teleskop besar jauh dari Bumi.",
+          "queries": [
+            "visible light spectrum",
+            "glass prism rainbow",
+            "infrared astronomy",
+            "space telescope mirror"
+          ]
+        },
+        {
+          "id": "rosa-infrared-2",
+          "title": "Apa yang tersembunyi di balik debu",
+          "script": "Bayangkan melihat sebuah daerah pembentukan bintang di dua foto. Di gambar pertama terlihat pita hitam lebar di antara bagian yang bercahaya. Pada gambar kedua muncul banyak titik terang tepat di lokasi pita itu. Apakah bintang-bintang baru lahir di antara dua pemotretan? Ada kemungkinan lain yang perlu diperiksa lebih dulu. Butiran debu di ruang angkasa dapat menyerap dan menghamburkan cahaya. Besarnya pengaruh bergantung pada sifat butiran dan panjang gelombang cahaya yang melaluinya. Dalam kondisi tertentu, cahaya inframerah dapat melewati sebagian daerah berdebu dengan lebih mudah dibanding cahaya tampak. Karena itu benda di balik debu bisa muncul lebih jelas dalam pengamatan inframerah. Sebagian debu juga memancarkan radiasi inframerah sendiri sehingga struktur debunya dapat dipelajari pada rentang yang sesuai. Kini dua hal bisa muncul dalam satu kawasan, yaitu sumber cahaya yang semula tersembunyi dan bahan yang menghalanginya. Untuk membandingkan dua foto, cari pola beberapa bintang yang terlihat di keduanya. Periksa apakah orientasi dan perbesarannya sama sebelum menunjuk lokasi yang berubah. Kalau gambar kedua memperlihatkan wilayah yang jauh lebih kecil, sebuah bintang yang tampak baru mungkin berada di luar potongan pertama. Setelah kedua bingkai cocok, baca jenis instrumen serta rentang cahaya yang digunakan. Informasi tersebut membantu membedakan perubahan pada objek dari perubahan cara kita melihatnya.",
+          "queries": [
+            "space dust nebula",
+            "star formation cloud",
+            "infrared nebula",
+            "young stars"
+          ]
+        },
+        {
+          "id": "rosa-infrared-3",
+          "title": "Mengapa teleskop perlu berteduh",
+          "script": "Ada masalah ketika membuat alat untuk menerima radiasi inframerah yang lemah. Benda yang hangat di dekat detektor juga memancarkan radiasi. Ini termasuk bagian teleskop sendiri. Bayangkan mencoba mendengar orang berbisik di ujung ruangan sambil berdiri di samping kipas yang berisik. Kita bisa meminta orang itu bicara lebih keras, tetapi galaksi jauh tentu tidak menerima permintaan semacam itu. Pilihan yang tersisa adalah mengurangi gangguan di sekitar penerima. Pada Webb, pelindung besar berlapis membantu menjaga bagian optik dan instrumen tetap dingin dengan membatasi panas dari arah Matahari, Bumi, dan Bulan. Dalam ilustrasi, perhatikan sisi yang memuat panel surya dan sisi yang memuat cermin utama. Kedua sisi tersebut punya kebutuhan suhu berbeda. Pelindung memiliki lima lapisan tipis yang dipisahkan ruang. Rancangannya membantu panas keluar ke ruang angkasa sebelum mencapai sisi terdingin. Untuk instrumen inframerah menengah bernama MIRI, ada pula pendingin khusus agar alat dapat beroperasi pada suhu yang lebih rendah lagi. Jika melihat animasi Webb bergerak, perhatikan posisi pelindung terhadap sumber panas. Cara mengarahkan seluruh wahana ikut memengaruhi bagian langit yang bisa diamati pada waktu tertentu. Setelah gangguan panas ditekan, apa sebenarnya yang dicatat detektor ketika teleskop diarahkan ke suatu nebula? Kita akan mulai dengan satu gambar yang hanya punya tingkat terang dan gelap.",
+          "queries": [
+            "James Webb sunshield",
+            "space telescope animation",
+            "satellite thermal shield",
+            "telescope instrument"
+          ]
+        },
+        {
+          "id": "rosa-infrared-4",
+          "title": "Satu filter satu peta terang",
+          "script": "Siapkan tiga lembar kertas berkotak dengan jumlah baris dan kolom yang sama. Anggap masing-masing kotak menunjuk satu bagian kecil langit. Pada lembar pertama, arsir sebuah lingkaran besar di tengah. Di lembar kedua, arsir hanya bagian tepi lingkaran. Di lembar ketiga, beri beberapa titik kuat di sisi kirinya. Untuk latihan ini, semakin tebal arsiran berarti semakin tinggi sinyal yang kita catat. Tiga lembar itu mewakili pengamatan pada tiga rentang panjang gelombang. Sebuah filter membantu memilih bagian cahaya yang mencapai detektor. Setiap hasil pengukuran bisa ditampilkan sebagai tingkat kecerahan, sehingga kita dapat melihat lokasi sinyal kuat dan lemah tanpa memberi warna pada gambar. Dalam data teleskop sungguhan ada langkah pengolahan untuk memperhitungkan respons alat, gangguan dan posisi gambar. Pada latihan kertas, kita meniru satu bagian pentingnya dengan memastikan kotak yang sama pada setiap lembar mengacu pada lokasi langit yang sama. Geser satu lembar sejauh dua kotak. Tepi lingkaran kini meleset dari pusatnya. Jika langsung diberi warna, geseran itu akan terlihat seperti lapisan berwarna yang sebenarnya berasal dari kesalahan penyelarasan. Kembalikan garis kisi ke posisi semula. Sekarang pilih satu kotak di tepi lingkaran yang mendapat arsiran dari dua lembar. Di layar berwarna, kotak itu akan memberikan hasil yang berbeda dari kotak yang hanya berisi satu sinyal.",
+          "queries": [
+            "telescope camera filter",
+            "monochrome stars",
+            "astronomy data computer",
+            "space image processing"
+          ]
+        },
+        {
+          "id": "rosa-infrared-5",
+          "title": "Meracik warna tanpa mengubah letak bintang",
+          "script": "Pada layar, cahaya merah, hijau, dan biru dapat digabungkan dengan intensitas berbeda untuk menghasilkan banyak warna yang kita lihat. Misalkan lembar pertama tadi mewakili panjang gelombang terpendek di antara ketiganya. Kita tampilkan lembar pertama sebagai biru, lembar kedua sebagai hijau, dan lembar ketiga yang panjang gelombangnya terbesar sebagai merah. Lihat bagian yang mendapat sinyal kuat dari lembar pertama dan kedua, tetapi hampir kosong di lembar ketiga. Gabungan cahaya biru dan hijau akan tampak mendekati sian. Jika ketiga saluran sama kuat dan cukup terang, hasilnya bisa mendekati putih. Ini pencampuran cahaya pada layar. Kalau kamu mencoba mencampur tiga cat di atas kertas, perilakunya akan berbeda. Sekarang bayangkan kita menukar penugasan merah dan biru pada layar. Titik yang sebelumnya merah berubah menjadi biru meskipun lokasinya tetap sama. Keterangan pemetaan warna menjadi sangat penting agar pembaca dapat menelusuri sinyal asalnya. Dalam banyak gambar Webb, urutan panjang gelombang dipertahankan dengan memberi warna relatif lebih merah pada gelombang yang lebih panjang. Ada juga gambar gabungan yang memakai lebih dari tiga filter. Beberapa rentang dapat diberi warna antara atau digabung dalam penyajian akhir. Sebelum menyimpulkan bahwa satu awan lebih panas hanya karena warnanya merah, cari tahu dahulu rentang apa yang sebenarnya ditampilkan dengan merah pada gambar tersebut. Simpan legenda warna bersama gambar ketika membuat presentasi. Tanpa legenda itu, temanmu hanya akan melihat hasil akhirnya dan kehilangan hubungan dengan masing-masing pengamatan.",
+          "queries": [
+            "rgb color mixing",
+            "digital image layers",
+            "colorful nebula",
+            "computer photo editing"
+          ]
+        },
+        {
+          "id": "rosa-infrared-6",
+          "title": "Bintang dengan delapan ujung",
+          "script": "Perbesar sebuah bintang yang terang dalam gambar Webb. Ada garis panjang yang memancar dari pusatnya, sering disertai sepasang garis lebih pendek. Kalau setiap garis itu adalah semburan dari bintang, mengapa banyak bintang dalam satu foto memiliki garis yang arahnya begitu seragam? Petunjuknya justru muncul saat kita melihat foto teleskop. Cahaya yang memasuki alat mengalami difraksi, yaitu perilaku gelombang yang berkaitan dengan bentuk bukaan dan penghalang pada jalurnya. Susunan cermin utama Webb yang tersusun dari segmen heksagonal serta penyangga cermin sekunder ikut membentuk pola khas pada sumber terang yang tampak seperti titik. Dalam banyak gambar, kamu bisa mengenali enam garis kuat dan dua garis tambahan yang lebih pendek. Pilih beberapa bintang berjauhan di seluruh bingkai. Bandingkan arah garis masing-masing dengan menggunakan ujung kertas sebagai penggaris di depan layar. Lalu cari galaksi yang tampak sebagai bercak melebar. Cahaya dari area yang luas dapat menghasilkan penampilan berbeda dari cahaya sumber titik yang sangat terang. Jangan memakai jumlah garis saja sebagai penentu jenis setiap benda. Kecerahan sumber dan cara gambar ditampilkan turut memengaruhi bagian pola yang terlihat. Namun ketika garis serupa muncul berkali-kali dengan arah yang sama, kita mendapat alasan kuat untuk melihat karakteristik alat terlebih dahulu sebelum menafsirkan garis tersebut sebagai struktur asli di sekitar bintang.",
+          "queries": [
+            "Webb diffraction spikes",
+            "bright star telescope",
+            "hexagonal mirror telescope",
+            "star field night"
+          ]
+        },
+        {
+          "id": "rosa-infrared-7",
+          "title": "Cara membaca foto baru dari Webb",
+          "script": "Misalkan sebuah gambar baru muncul di beranda dengan tulisan bahwa Webb menemukan cincin biru misterius. Sebelum meneruskan kabar itu, cari halaman gambar dari lembaga yang merilisnya. Mulai dengan mencocokkan nama objek dan bagian langit yang dipotret. Kadang sebuah unggahan hanya menampilkan potongan kecil dari mozaik yang jauh lebih luas. Cari keterangan tentang filter dan warna. Jika halaman tersebut menyediakan gambar untuk masing-masing filter, pilih dua yang paling berjauhan panjang gelombangnya lalu cari posisi cincin pada keduanya. Apakah cincin terlihat jelas di satu gambar dan hampir hilang di gambar lain? Catat perbedaan itu sebagai hasil pengamatan. Untuk mencari penyebabnya, lanjutkan ke uraian tim peneliti. Mereka mungkin menggunakan pengamatan tambahan yang memisahkan cahaya dalam rentang panjang gelombang lebih rinci untuk mempelajari bahan penyusunnya. Perhatikan juga apakah gambar dilabeli sebagai ilustrasi seniman, hasil simulasi, atau pengamatan teleskop. Ketiganya bisa tampil sangat meyakinkan di layar kecil. Kembali ke tiga lembar kertas kita. Setiap lembar menyimpan letak dan kekuatan sinyal. Warna memberi cara melihat hubungan ketiganya dalam sekali pandang. Dua gambar dengan pilihan warna berbeda bisa berguna untuk menonjolkan dua struktur berbeda selama kita tahu bagaimana membacanya. Sekarang ketika melihat warna keemasan yang indah, kamu punya pertanyaan yang jauh lebih menarik. Cahaya dari rentang mana yang membuat bagian itu menonjol?",
+          "queries": [
+            "space observatory computer",
+            "deep field galaxies",
+            "nebula zoom",
+            "astronomy research"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Kalau Inframerah Tak Terlihat, Dari Mana Warna Foto Webb?",
+          "thumb": "SIAPA MEWARNAI ANGKASA?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-charts",
+      "title": "Grafik Naik Tajam, Padahal Selisihnya Cuma Dua?",
+      "music": "sains",
+      "sources": [
+        "https://service-manual.ons.gov.uk/data-visualisation/chart-types/bar-charts",
+        "https://service-manual.ons.gov.uk/data-visualisation/guidance",
+        "https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines"
+      ],
+      "intro": "Dua warung menjual sembilan puluh delapan dan seratus gelas es teh. Di sebuah grafik, batang warung kedua terlihat tiga kali lebih tinggi. Angkanya benar, judulnya rapi, bahkan warnanya cocok dengan warna tehnya. Kok bisa? Hari ini kita akan menggambar ulang laporan penjualan warung rekaan itu dari beberapa sudut. Sediakan kertas kotak atau buka aplikasi lembar kerja. Setiap angka yang kita gunakan adalah contoh untuk latihan, jadi kamu bisa mengubahnya sendiri dan melihat kapan kesan pertama dari sebuah grafik mulai berbeda dari isi tabelnya.",
+      "items": [
+        {
+          "id": "rosa-charts-1",
+          "title": "Cari titik awal batang",
+          "script": "Gambar dua garis tegak yang berdampingan dan beri angka sembilan puluh tujuh di dasar keduanya. Setiap kotak ke atas mewakili satu gelas. Batang pertama berhenti pada sembilan puluh delapan, sehingga tingginya satu kotak. Batang kedua berhenti pada seratus, jadi tingginya tiga kotak. Di layar ponsel, mata kita menangkap perbandingan satu lawan tiga hampir seketika. Padahal yang kita ukur lewat panjang batang tadi hanyalah jumlah gelas yang melampaui sembilan puluh tujuh. Kalau judulnya total penjualan, ada masalah dengan cara kita menggambarnya. Sekarang buat ulang dengan dasar nol. Agar muat di satu halaman, pakai satu kotak untuk sepuluh gelas. Kedua batang terlihat hampir sama tinggi dan ada sedikit ruang di antara kedua ujungnya. Selisih dua gelas tetap bisa dibuat jelas dengan menuliskan nilai persis di ujung setiap batang. Pedoman visualisasi dari kantor statistik Inggris menganjurkan sumbu angka pada grafik batang dimulai dari nol karena panjang batang digunakan untuk membandingkan besaran. Jika tujuanmu justru memperlihatkan jarak terhadap target sembilan puluh tujuh, beri judul yang menyebut kelebihan terhadap target dan tampilkan nilai satu serta tiga. Sekarang bentuk gambar dan pertanyaan yang dijawabnya cocok. Kita masih bisa menunjukkan bahwa dua gelas itu penting untuk lomba penjualan tanpa membuat salah satu warung terlihat menjual tiga kali lebih banyak.",
+          "queries": [
+            "bar chart animation",
+            "iced tea stand",
+            "graph paper pencil",
+            "spreadsheet chart"
+          ]
+        },
+        {
+          "id": "rosa-charts-2",
+          "title": "Periksa arti satu gelas",
+          "script": "Pemilik warung pertama mengangkat tangan. Katanya, gelas di tempatnya lebih besar. Nah, ini pertanyaan yang tidak akan selesai hanya dengan memperbaiki sumbu. Misalkan setiap gelas warung pertama berisi tiga ratus mililiter minuman, sedangkan warung kedua memakai ukuran dua ratus lima puluh mililiter. Untuk memudahkan hitungan, anggap semua gelas terisi sesuai ukuran dan abaikan es yang mencair. Kalikan sembilan puluh delapan dengan tiga ratus. Hasilnya dua puluh sembilan ribu empat ratus mililiter, atau dua puluh sembilan koma empat liter. Warung kedua menjual seratus kali dua ratus lima puluh mililiter, yaitu dua puluh lima liter. Sekarang urutannya terbalik ketika yang dihitung volume minuman. Kalau pertanyaannya berapa banyak gelas kosong yang harus disiapkan besok, hitungan awal tetap berguna. Kalau pertanyaannya berapa liter teh yang perlu dibuat, grafik volume lebih cocok. Kamu bisa mencoba hal serupa saat melihat perbandingan jumlah paket, jumlah perjalanan, atau jumlah tayangan. Cari satuan yang dihitung dan periksa apakah ukuran setiap unit cukup sebanding untuk keputusan yang mau diambil. Dalam contoh warung, kita membuat dua grafik berdampingan dengan satuan tertulis jelas di atas masing-masing. Satu grafik diberi judul jumlah gelas terjual, satu lagi volume teh terjual dalam liter. Barulah kedua pemilik warung bisa sama-sama tersenyum karena masing-masing unggul pada pertanyaan berbeda.",
+          "queries": [
+            "drink cups different sizes",
+            "tea pouring glass",
+            "market drinks stall",
+            "measuring jug"
+          ]
+        },
+        {
+          "id": "rosa-charts-3",
+          "title": "Waktu buka mengubah perbandingan",
+          "script": "Tiba-tiba ada kabar bahwa warung pertama hanya buka tujuh jam, sedangkan warung kedua buka sepuluh jam. Kita kembali memakai jumlah gelas karena sekarang ingin mengatur jadwal penjaga kasir. Berapa gelas rata-rata yang dilayani tiap jam? Bagikan sembilan puluh delapan dengan tujuh. Hasilnya empat belas gelas per jam. Di tempat kedua, seratus dibagi sepuluh menghasilkan sepuluh gelas per jam. Kalau hanya melihat total harian, beban rata-rata per jam tadi mudah terlewat. Tetapi hati-hati saat memakai rata-rata untuk menyusun jadwal. Mungkin selama satu jam setelah sekolah bubar, pembeli datang bersamaan. Bisa juga sebagian besar gelas terjual melalui satu pesanan besar sebelum makan siang. Untuk melihat perbedaan itu kita perlu catatan yang lebih rinci. Buat kolom per jam dan tandai jam ketika toko tutup dengan keterangan tutup. Angka nol pada jam toko buka memberi informasi berbeda. Toko siap melayani, tetapi tidak ada gelas terjual selama waktu itu. Kalau keduanya dicampur, kita bisa keliru menebak kapan pelanggan sepi. Coba baca judul laporan lain yang memakai kata paling ramai. Apakah ukurannya total pembeli, transaksi per jam, atau antrean terpanjang pada satu waktu? Dengan menyebut pembaginya, kita bisa menilai apakah data yang tersedia memang cukup untuk menentukan kapan perlu tambahan orang di kasir. Kalau kamu punya data transaksi, kelompokkan dahulu berdasarkan waktu pembayaran. Satu struk berisi sepuluh gelas berarti satu transaksi dan sepuluh unit minuman yang perlu dibuat.",
+          "queries": [
+            "shop open sign",
+            "cafe clock",
+            "busy tea shop",
+            "hourly sales chart"
+          ]
+        },
+        {
+          "id": "rosa-charts-4",
+          "title": "Persentase yang punya dua cerita",
+          "script": "Di papan promosi tertulis pesanan teh tanpa gula naik seratus persen. Angka itu terdengar seperti seluruh pelanggan mendadak sepakat meninggalkan gula di rumah. Buka catatannya. Kemarin ada dua pesanan tanpa gula, hari ini ada empat. Kenaikannya dua pesanan. Dibagi jumlah awal dua, kenaikan relatifnya memang seratus persen. Sekarang anggap total pesanan setiap hari selalu seratus. Porsi tanpa gula berubah dari dua persen menjadi empat persen. Selisih antara kedua persentase itu adalah dua poin persentase. Sebuah perubahan yang sama bisa dijelaskan sebagai tambahan dua pesanan, pertumbuhan seratus persen, atau kenaikan dua poin persentase dalam pangsa pesanan. Pilihan kalimat tergantung pertanyaan pembaca. Untuk menyiapkan persediaan bahan, pemilik warung mungkin lebih membutuhkan jumlah gelas tambahan. Untuk membandingkan pilihan rasa di antara dua kedai dengan jumlah pelanggan berbeda, bagian dari seluruh pesanan bisa membantu. Ada satu pertanyaan tambahan yang sering menyelamatkan kita dari kebingungan. Berapa angka awalnya? Kalau hari sebelumnya sama sekali belum ada pesanan, rumus perubahan relatif tadi meminta kita membagi dengan nol. Dalam kasus itu lebih jelas mengatakan ada empat pesanan pertama hari ini. Saat melihat panah pertumbuhan yang sangat besar di layar, cari nilai awal dan akhir. Jika keduanya tersedia, coba hitung selisih dalam satuan asli sebelum menarik kesimpulan.",
+          "queries": [
+            "percentage chart",
+            "calculator closeup",
+            "paper receipts",
+            "cafe customers"
+          ]
+        },
+        {
+          "id": "rosa-charts-5",
+          "title": "Hari kosong di tengah garis",
+          "script": "Kita sekarang punya laporan tujuh hari. Senin terjual delapan puluh gelas, Selasa sembilan puluh, lalu data Rabu hilang karena buku catatan tertinggal. Kamis tercatat seratus sepuluh. Kalau titik Selasa dan Kamis disambung dengan garis lurus, mata kita mudah menempatkan Rabu tepat di tengah pada seratus gelas. Padahal tidak ada orang yang tahu angka hari itu. Mungkin hujan deras membuat pelanggan sepi, mungkin ada rombongan besar yang datang. Pertahankan posisi Rabu di sumbu waktu dan beri celah pada garis atau catatan jelas tentang data yang hilang. Jika kamu membuat perkiraan untuk kebutuhan perencanaan, gunakan penanda yang membedakannya dari pengamatan nyata dan jelaskan caranya. Sekarang coba hilangkan seluruh hari Rabu dari grafik lalu rapatkan posisi Selasa dan Kamis. Jarak dua hari kini terlihat sama dengan jarak satu hari dari Senin ke Selasa. Kemiringan garis pun bisa memberi kesan laju perubahan yang keliru. Untuk membaca grafik waktu, pilih tiga label yang berurutan dan cek selang waktunya. Perhatikan juga apakah lingkup laporan berubah di tengah jalan. Jika mulai Kamis pesanan lewat aplikasi baru ikut dihitung, kenaikan bisa dipengaruhi oleh cara pencatatan. Sebelum bertanya promosi apa yang berhasil, pastikan dulu peristiwa yang dihitung pada awal dan akhir minggu masih sebanding.",
+          "queries": [
+            "line graph screen",
+            "calendar dates",
+            "sales ledger",
+            "closing cafe door"
+          ]
+        },
+        {
+          "id": "rosa-charts-6",
+          "title": "Saat gambar gelas ikut membesar",
+          "script": "Seorang teman menawarkan membuat grafik yang lebih lucu. Setiap angka penjualan akan diganti gambar gelas berisi teh. Untuk penjualan dua kali lipat, dia membuat gelas dua kali lebih tinggi dan dua kali lebih lebar. Coba gambar persegi sederhana sebagai pengganti gelas. Persegi pertama punya sisi dua kotak sehingga luasnya empat kotak. Persegi kedua bersisi empat kotak sehingga luasnya enam belas kotak. Tingginya naik dua kali, tetapi luas bidang yang memenuhi layar naik empat kali. Kalau orang membaca besarnya gambar dari ruang yang ditempati, kesannya bisa berlebihan. Ada pilihan sederhana agar gelas tetap ikut tampil. Gunakan ikon dengan ukuran yang sama dan sepakati satu ikon mewakili sepuluh gelas. Empat puluh gelas mendapat empat ikon, delapan puluh gelas mendapat delapan ikon. Tambahkan legenda agar pembaca tahu berapa nilai satu gambar. Jika jumlahnya sembilan puluh delapan, memotong ikon menjadi delapan persepuluh mungkin membuat pembaca bekerja terlalu keras. Pada keadaan itu batang biasa dengan label angka dan satu ikon kecil di judul bisa lebih mudah dibaca. Tes hasil desain dengan menampilkan gambar selama beberapa detik kepada teman. Tanyakan berapa kira-kira perbandingan dua nilai yang dia lihat. Kalau jawabannya jauh melenceng padahal datanya benar, ubah cara menampilkan ukurannya lalu coba sekali lagi.",
+          "queries": [
+            "infographic icons",
+            "square grid drawing",
+            "drink glass illustration",
+            "graphic design laptop"
+          ]
+        },
+        {
+          "id": "rosa-charts-7",
+          "title": "Satu keputusan dari satu grafik",
+          "script": "Besok kedua warung akan memesan gelas kosong. Grafik mana yang perlu dikirim ke pemasok? Kita sudah punya data volume teh, rata-rata per jam, perubahan pesanan tanpa gula, dan jumlah gelas harian. Untuk keputusan ini, mulai dari jumlah gelas per ukuran yang terpakai. Tulis tanggal pengamatan di bagian atas. Pisahkan ukuran tiga ratus mililiter dari ukuran dua ratus lima puluh mililiter supaya pesanan barangnya tepat. Kalau ada data yang belum masuk, tandai hari tersebut dan hindari menyebut jumlah mingguan sebagai total lengkap. Sekarang cek gambar di layar kecil. Apakah label satuannya masih terbaca? Apakah kedua batang dimulai dari titik yang sama? Bisakah orang melihat nilai persisnya tanpa harus menaksir jarak antargaris? Sebagai tes terakhir, tulis satu kalimat yang ingin kamu sampaikan tanpa memakai kata meningkat tajam atau sangat besar. Misalnya, pada hari yang dicatat, warung kedua memakai dua gelas lebih banyak dengan ukuran lebih kecil. Lalu minta teman membaca grafik tanpa melihat kalimatmu. Jika dia sampai pada kesimpulan yang sejalan, gambar itu sudah menjalankan tugasnya. Di awal tadi selisih dua gelas sempat tampak seperti kemenangan telak. Sekarang kita tahu ke mana harus melihat saat angka di judul terasa terlalu hebat. Mulai dari dasar batang, satuan, pembagi, dan rentang waktunya. Baru setelah itu putuskan apakah perlu memesan satu dus gelas tambahan.",
+          "queries": [
+            "cafe business owner",
+            "notebook chart",
+            "small shop inventory",
+            "tea preparation"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Grafik Naik Tajam, Padahal Selisihnya Cuma Dua?",
+          "thumb": "GRAFIKNYA MENIPU MATA",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-argo",
+      "title": "Sepuluh Hari Bersama Robot Laut yang Sengaja Dibiarkan Hanyut",
+      "music": "ocean",
+      "sources": [
+        "https://argo.ucsd.edu/how-do-floats-work/",
+        "https://oceanservice.noaa.gov/education/tutorial_currents/06measure4.html"
+      ],
+      "intro": "Di peta samudra, sebuah titik menghilang selama berhari-hari. Ketika muncul lagi, posisinya sudah berpindah puluhan kilometer. Apakah alat penelitinya kehilangan arah? Dalam program pengamatan laut Argo, hanyut justru bagian dari pekerjaan. Kita akan mengikuti contoh perjalanan satu pelampung pengukur selama sepuluh hari. Sebagian besar waktunya dihabiskan dalam gelap, jauh dari tempat antenanya bisa mengirim kabar. Saat ia kembali, kita akan membaca kirimannya dan mencari tahu mengapa dua titik di peta bisa menyimpan informasi tentang air sampai kedalaman dua kilometer.",
+      "items": [
+        {
+          "id": "rosa-argo-1",
+          "title": "Satu pertanyaan yang sulit dijawab kapal",
+          "script": "Bayangkan kamu diminta mencatat suhu laut setiap sepuluh hari selama beberapa tahun. Kalau hanya ingin mengetahui suhu air di satu dermaga, kamu bisa kembali ke tempat yang sama. Sekarang bayangkan tugas itu diperluas ke tengah samudra dan mencakup air jauh di bawah permukaan. Kapal penelitian dapat menurunkan alat ukur dari geladak dan mengambil pengamatan yang sangat rinci. Begitu kapal melanjutkan perjalanan, untuk kembali ke titik tadi dibutuhkan waktu berlayar lagi. Bagaimana kalau sebagian alatnya kita tinggal di laut untuk bekerja sendiri? Itulah salah satu gagasan yang diwujudkan jaringan pelampung Argo. Setiap instrumen membawa sumber daya, sistem untuk mengubah kedalaman, sensor dan perangkat komunikasi. Sejumlah besar alat yang bekerja di lokasi berbeda memberi kesempatan mengamati banyak bagian samudra berulang kali. Ada harga yang harus dibayar untuk kebebasan bergerak itu. Pelampung dapat dibawa arus sehingga pasangan pengamatan berikutnya mungkin berasal dari tempat yang berbeda. Kalau pertanyaan kita khusus tentang apa yang terjadi tepat di depan satu pelabuhan setiap jam, alat yang dipasang menetap bisa lebih sesuai. Sementara untuk melihat perubahan struktur laut dalam kawasan luas, banyak pelampung bergerak bisa saling melengkapi. Sekarang pilih satu nomor identitas pada peta jaringan. Kita akan mengikuti satu alat itu saja supaya perpindahannya tidak tertukar dengan tetangganya yang sedang melintas.",
+          "queries": [
+            "ocean research vessel",
+            "oceanographic expedition",
+            "open ocean horizon",
+            "scientist ship deck"
+          ]
+        },
+        {
+          "id": "rosa-argo-2",
+          "title": "Bagaimana benda tertutup bisa tenggelam",
+          "script": "Saat pertama masuk ke air, pelampung Argo terlihat seperti tabung dengan beberapa bagian menonjol di ujungnya. Untuk bergerak turun dan naik, banyak rancangan memakai cara yang menarik. Alat mengubah volume luarnya sambil mempertahankan massa yang kira-kira sama. Pada salah satu mekanisme, cairan dipindahkan antara bagian dalam tabung dan kantong lentur di bagian luar. Ketika kantong luar mengembang, keseluruhan alat memindahkan lebih banyak air laut. Gaya apung yang diterimanya bertambah. Saat cairan ditarik kembali ke bagian dalam, volume luar mengecil dan gaya apung berkurang. Untuk membayangkan hubungan ini, gambar dua wadah tertutup dengan bobot yang sama di atas kertas. Satu ramping dan satu lebih besar. Ketika terendam penuh dalam air dengan kerapatan yang sama, wadah yang volumenya lebih besar mengambil tempat lebih banyak air. Perbedaan itulah yang sedang dimanfaatkan pelampung. Di laut, kerapatan air juga berubah bergantung pada suhu, kadar garam, dan tekanan. Maka untuk mencapai kedalaman yang diinginkan, alat perlu mengikuti kondisi yang diukur selama bergerak. Perubahan volume yang tampak kecil di permukaan perangkat bisa menentukan arah perjalanan berikutnya. Setelah meninggalkan cahaya di bagian atas laut, ia menuju sebuah kedalaman yang dalam penjelasan misi sering disebut kedalaman parkir. Kata parkir di sini ternyata punya arti yang cukup longgar.",
+          "queries": [
+            "ocean float deployment",
+            "underwater buoy",
+            "research equipment ocean",
+            "submerged instrument"
+          ]
+        },
+        {
+          "id": "rosa-argo-3",
+          "title": "Parkir sambil ikut arus",
+          "script": "Pada contoh misi standar, pelampung turun menuju kedalaman sekitar seribu meter dan menghabiskan kurang lebih sembilan hari mengikuti arus di sana. Kata parkir menggambarkan kedalaman yang sedang dipertahankan. Posisi mendatarnya tetap bisa berubah. Bayangkan kamu berdiri diam di atas jalur berjalan otomatis di bandara. Kamu tidak melangkah, tetapi papan petunjuk yang ada di dinding terus lewat. Di laut tidak ada papan yang bisa dipotret setiap beberapa meter. Peneliti menggunakan posisi yang diperoleh saat alat berada di permukaan untuk membantu memperkirakan perpindahan di antara dua kemunculan. Misalkan posisi kedua dalam contoh kita berada tiga puluh kilometer di sebelah timur posisi pertama setelah sepuluh hari. Perpindahan ke timur rata-ratanya tiga kilometer per hari untuk keseluruhan selang itu. Ada banyak perjalanan yang dapat menghasilkan angka tersebut. Alat mungkin sempat bergerak jauh ke utara lalu kembali ke selatan, atau melewati bagian arus yang berubah arah. Waktu turun dan naik pun ikut masuk dalam selang antara dua titik permukaan. Karena itu perhitungan sederhana tadi belum memberikan kecepatan arus yang persis pada kedalaman seribu meter. Kalau menjumpai peta dengan garis lurus panjang di antara titik, periksa kapan posisi dicatat. Semakin jarang penentuan posisi, semakin banyak bagian jalur yang perlu kita perlakukan sebagai perkiraan. Sekarang waktu parkir hampir habis.",
+          "queries": [
+            "deep ocean blue",
+            "underwater particle current",
+            "ocean circulation animation",
+            "oceanographic float"
+          ]
+        },
+        {
+          "id": "rosa-argo-4",
+          "title": "Mengapa harus turun lagi",
+          "script": "Pada akhir masa hanyut, kita mungkin mengira pelampung akan langsung naik untuk mengirim berita. Dalam siklus standar justru ada perjalanan tambahan ke bawah, menuju kedalaman sekitar dua ribu meter. Alasannya terkait bagian laut yang ingin dipotret lewat pengukuran. Kalau perjalanan mengukur dimulai dari kedalaman parkir seribu meter, seluruh lapisan antara seribu dan dua ribu meter akan terlewat pada perjalanan naik itu. Dengan memulai dari titik lebih dalam, satu lintasan naik bisa mencakup rentang yang lebih luas. Coba buat garis vertikal dari permukaan kertas ke bawah. Tandai permukaan laut, seribu meter, dan dua ribu meter pada jarak yang sebanding. Pakai garis putus-putus untuk bagian turun, lingkaran kecil tempat alat hanyut, dan garis utuh untuk perjalanan pengukuran ke atas. Diagram ini membantu menjelaskan mengapa kedalaman tempat pelampung menghabiskan sebagian besar waktunya berbeda dari batas terdalam data yang dikirim. Ada beragam misi dan jenis pelampung dalam jaringan Argo. Sebagian dirancang memeriksa lapisan yang lebih dalam lagi atau membawa sensor tambahan. Jadi sebelum membandingkan dua rekaman, buka keterangan alat dan periksa kedalaman maksimumnya. Jika satu grafik berhenti lebih awal, jangan isi bagian kosong dengan memperpanjang garis sesukamu. Kita perlu mengetahui apakah instrumen memang dirancang sampai sana atau ada bagian pengamatan yang gagal dikirim.",
+          "queries": [
+            "deep sea darkness",
+            "underwater ocean layers",
+            "ocean sensor equipment",
+            "ocean depth animation"
+          ]
+        },
+        {
+          "id": "rosa-argo-5",
+          "title": "Dari angka sensor menjadi profil",
+          "script": "Saat bergerak naik, perangkat mengukur suhu, tekanan, dan kemampuan air menghantarkan listrik yang disebut konduktivitas. Garam terlarut ikut memengaruhi konduktivitas. Dengan menggabungkan hasilnya bersama suhu dan tekanan, peneliti bisa menghitung salinitas air laut. Tekanan membantu menempatkan setiap pengukuran pada tingkat kedalaman yang sesuai. Kini kita menerima serangkaian titik yang dikenal sebagai profil. Pada grafik yang sering dipakai untuk menampilkannya, bagian atas mewakili laut dekat permukaan dan kedalaman bertambah ke bawah. Sumbu mendatar dapat menunjukkan suhu. Misalkan ada tiga titik contoh. Di dekat permukaan nilainya dua puluh delapan derajat Celsius, di bawahnya dua puluh tujuh, kemudian pada lapisan yang lebih dalam nilainya turun menjadi delapan belas. Untuk menilai lapisan mana yang mengalami perubahan paling cepat terhadap kedalaman, kita perlu tahu jarak vertikal antarukuran. Penurunan sembilan derajat dalam rentang sangat tebal bisa memiliki laju perubahan lebih kecil daripada penurunan beberapa derajat dalam lapisan tipis. Coba catat selisih suhu lalu bagi dengan ketebalan lapisan masing-masing. Bandingkan juga dengan grafik salinitas pada kedalaman yang sama. Dua lapisan dengan suhu mirip masih bisa berbeda kadar garamnya. Sekarang satu titik yang semula hanya kelihatan sebagai bulatan di peta sudah memberi kita cara untuk melihat susunan air di bawahnya, lengkap dengan batas seberapa rinci alat mengambil sampel. Pada cetakan grafik, garis bantu mendatar dari satu kedalaman ke kedua panel akan memudahkanmu memasangkan nilai suhu dan salinitas tanpa tertukar lapisan.",
+          "queries": [
+            "ocean temperature sensor",
+            "water conductivity meter",
+            "scientist ocean data",
+            "ocean depth chart"
+          ]
+        },
+        {
+          "id": "rosa-argo-6",
+          "title": "Kesempatan singkat mengirim kabar",
+          "script": "Begitu bagian antena berada di atas air, pelampung dapat berkomunikasi dengan satelit. Data yang dikumpulkan selama perjalanan naik dikirim bersama informasi yang membantu tim mengenali alat dan siklus pengukurannya. Sistem komunikasi pada banyak pelampung modern juga memungkinkan tim di darat mengirim perubahan pengaturan. Bandingkan waktu pengiriman dengan waktu pengambilan data. Sebuah berkas yang masuk ke pusat data hari ini bisa memuat pengukuran yang dilakukan sebelumnya, saat alat masih bergerak di bawah permukaan. Kalau kamu menyusun urutan pengamatan berdasarkan jam unduhan saja, kamu mungkin menukar urutan dua profil dari alat berbeda. Cari nomor pelampung, nomor siklus, serta waktu pengukuran atau penentuan posisi yang dijelaskan di catatan. Ada hal lain yang berguna ketika membaca data daring. Pengamatan yang baru tersedia bisa menjalani pemeriksaan otomatis terlebih dahulu dan kemudian diperiksa lebih teliti setelah ada data pembanding. Keterangan kualitas membantu pengguna memilih angka yang sesuai untuk analisisnya. Angka yang tampak sangat ganjil dapat menjadi petunjuk kondisi laut yang menarik, tetapi juga bisa muncul akibat persoalan sensor. Periksa tanda kualitasnya sebelum menjadikannya berita. Begitu pertukaran informasi selesai, alat kembali mengurangi daya apung dan memulai perjalanan berikut. Ia tidak perlu menunggu kapal datang menjemput setiap selesai mengukur satu kolom air di tengah samudra.",
+          "queries": [
+            "ocean buoy antenna",
+            "satellite earth orbit",
+            "ocean surface waves",
+            "satellite communication animation"
+          ]
+        },
+        {
+          "id": "rosa-argo-7",
+          "title": "Dua profil dan satu kesimpulan yang keliru",
+          "script": "Kita sudah menerima dua profil dari pelampung yang sama. Di kedalaman seratus meter, angka pada profil kedua lebih hangat dua derajat daripada profil pertama. Bisakah kita mengatakan air di tempat pertama menghangat dua derajat dalam sepuluh hari? Ingat tiga puluh kilometer perpindahan tadi. Ada dua hal yang berubah bersamaan, waktu dan tempat. Alat bisa memasuki kawasan air yang sejak awal memang lebih hangat. Untuk memeriksa kemungkinan itu, cari pengamatan lain di dekat posisi pertama pada tanggal kedua. Lalu cari pengamatan dekat posisi kedua pada tanggal pertama. Empat kombinasi lokasi dan waktu tadi memberi lebih banyak kesempatan memisahkan pengaruh gerak pelampung dari perubahan setempat. Data nyata mungkin tidak menyediakan semua pasangan yang kita inginkan. Di situlah kumpulan pengamatan dari banyak pelampung serta sumber lain membantu memberikan konteks. Untuk mencoba membaca sebuah profil sendiri, mulai dengan menyalin nomor alat dan tanggal ke catatan. Tandai satu kedalaman yang muncul di kedua grafik, periksa satuan, lalu buka peta lokasi sebelum membandingkan angkanya. Kembali ke titik yang menghilang dari layar pada awal perjalanan. Selama kita tidak mendengar kabar, ia bisa sedang hanyut di kedalaman, turun lebih jauh, atau sibuk mengumpulkan data saat naik. Sepuluh hari menunggu itu memberi kita sesuatu yang sulit didapat dengan hanya memandang permukaan laut dari atas kapal.",
+          "queries": [
+            "ocean current map",
+            "ocean research computer",
+            "sea temperature visualization",
+            "open sea aerial"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Sepuluh Hari Bersama Robot Laut yang Sengaja Dibiarkan Hanyut",
+          "thumb": "ROBOT INI SENGAJA HANYUT",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-bird",
+      "title": "Burungnya Keburu Terbang? Tujuh Petunjuk untuk Mengenalinya",
+      "music": "nature",
+      "sources": [
+        "https://www.audubon.org/content/how-identify-birds",
+        "https://www.audubon.org/magazine/how-identify-birds-8-clues-kenn-kaufman"
+      ],
+      "intro": "Seekor burung hinggap di pagar, menoleh sebentar, lalu terbang tepat ketika kamera ponselmu akhirnya terbuka. Foto yang tersisa memperlihatkan pagar dengan kualitas luar biasa. Masih bisakah kita mengenali burung tadi? Kita akan membuat catatan lapangan yang bisa dipakai bahkan saat fotonya gagal. Untuk latihan, pilih satu rekaman burung dari taman dekat rumah atau gunakan video yang sudah kamu punya. Putar lima detik pertama tanpa melihat judulnya. Setelah itu tutup layar dan tulis semua yang kamu ingat. Simpan catatan pertama itu sampai akhir karena kita akan membandingkannya dengan hasil percobaan kedua.",
+      "items": [
+        {
+          "id": "rosa-bird-1",
+          "title": "Pilih pembanding yang satu bidang",
+          "script": "Kata kecil bisa berarti banyak hal. Bagi orang yang baru melihat seekor kuntul, merpati mungkin terasa kecil. Bagi orang yang terbiasa memperhatikan burung mungil di semak, merpati malah tampak seperti penghuni taman yang kebanyakan makan siang. Untuk memberi arti pada ukuran, pilih burung pembanding yang sudah sangat kamu kenal di lingkunganmu. Misalnya burung gereja dan merpati. Saat mengamati burung asing, tentukan apakah panjang tubuhnya mendekati salah satunya atau berada di antara keduanya. Lebih bagus lagi kalau ada dua burung berbeda hinggap berdekatan pada kawat yang sama. Perhatikan bagian mana yang membuat burung tampak panjang. Ekor yang menjulur jauh bisa membuat dua burung dengan badan hampir sama besar terlihat sangat berbeda jika dihitung dari ujung paruh sampai ujung ekor. Bila hanya ada satu burung di pagar, catat berapa jarak antarjeruji yang tertutup badan saat tubuhnya menghadap ke samping. Gunakan jeruji yang memang dekat dengan tempatnya bertengger. Jeruji di latar belakang yang jauh bisa memberi perbandingan keliru karena perspektif. Kalau tidak ada patokan yang cukup dekat, tulis perkiraan kasar dan beri tanda tanya pada bagian ukuran. Pada tahap ini kamu sudah mempersempit pilihan tanpa harus mengarang angka sentimeter dari sebuah perjumpaan yang berlangsung sangat singkat. Kini kita akan menghilangkan warna dari gambar untuk melihat ciri lain.",
+          "queries": [
+            "small bird on fence",
+            "pigeon on roof",
+            "sparrow garden",
+            "birds on wire"
+          ]
+        },
+        {
+          "id": "rosa-bird-2",
+          "title": "Gambar bayangan dalam empat goresan",
+          "script": "Putar video sampai burung terlihat dari samping dan hentikan sebentar. Bayangkan seluruh tubuhnya diisi warna hitam. Kamu cukup menggambar satu bentuk untuk badan, satu untuk kepala, satu garis tebal untuk ekor, dan satu segitiga untuk paruh. Tidak perlu menggambar setiap bulu. Bahkan kalau hasilnya terlihat seperti kentang yang punya cita-cita terbang, kita masih bisa memakai perbandingan antarbagian. Perhatikan seberapa besar kepala terhadap badan. Apakah lehernya terlihat panjang atau kepala seperti langsung menempel pada bahu? Selanjutnya bandingkan panjang ekor dengan bagian tubuh dari pangkal ekor sampai dada. Tulis juga apakah ujungnya tampak rata, membulat, atau bercabang ketika terbuka. Posisi tubuh bisa mengubah siluet secara drastis. Seekor burung yang sedang merendahkan leher mungkin tampak berbeda beberapa detik kemudian saat berdiri tegak. Karena itu ambil dua gambar sederhana dari posisi berbeda jika rekamannya memungkinkan. Sekarang letakkan kedua sketsa bersebelahan. Lingkari ciri yang tetap terbaca pada keduanya. Bentuk paruh mungkin tetap panjang meskipun posisi leher berubah. Ekor yang tadinya tampak pendek bisa ternyata mengarah menjauhi kamera. Bagian yang tetap mudah dikenali dari beberapa sudut menjadi petunjuk yang lebih menjanjikan saat kamu mulai membuka panduan jenis burung. Kita akan memperbesar satu bagian yang ukurannya kecil tetapi sangat informatif, yaitu paruh. Untuk melatih ketelitian, minta teman membuat sketsa dari bingkai yang sama selama sepuluh detik. Bandingkan bagian yang digambar paling besar oleh masing-masing orang. Perbedaan itu memberi petunjuk tentang bagian yang sebaiknya kamu ukur ulang.",
+          "queries": [
+            "bird silhouette branch",
+            "kingfisher silhouette",
+            "long tailed bird",
+            "bird sketch notebook"
+          ]
+        },
+        {
+          "id": "rosa-bird-3",
+          "title": "Baca bentuk paruh sebelum menebak menu",
+          "script": "Pada gambar pertama terlihat paruh pendek yang tebal di dekat wajah lalu meruncing ke depan. Di gambar kedua ada paruh tipis yang melengkung turun. Gambar ketiga menunjukkan paruh panjang dan lurus seperti ujung tombak. Ketiga bentuk itu memberi kita pertanyaan tentang cara masing-masing burung berinteraksi dengan makanannya. Paruh yang tebal pada sejumlah pemakan biji membantu memecah bahan keras. Paruh ramping yang panjang pada beberapa pengunjung bunga memudahkan mereka menjangkau bagian dalam bunga. Sementara pada burung air tertentu, paruh panjang bisa dipakai menangkap mangsa. Gunakan dugaan itu untuk memilih perilaku yang akan diperhatikan pada rekaman selanjutnya. Coba lihat apakah burung membawa biji menuju paruhnya, memasukkan paruh ke dalam bunga, atau berdiri menunggu sebelum bergerak cepat ke air. Satu kunjungan ke bunga juga bisa berkaitan dengan serangga di sekitarnya. Jika makanannya tidak terlihat, tulis gerak yang benar-benar bisa diamati. Untuk membandingkan ukuran paruh tanpa penggaris, gunakan panjang kepala dari pangkal paruh sampai belakang kepala sebagai patokan kasar. Perhatikan sudutnya. Paruh yang tepat menghadap kamera akan terlihat lebih pendek. Satu gambar samping sering menyelesaikan kebingungan itu. Sekarang tutup foto lagi dan coba sebut bentuk paruh dalam tiga kata. Pendek, tebal, lurus sudah jauh lebih berguna daripada cuma mengatakan paruhnya lucu.",
+          "queries": [
+            "bird beak close up",
+            "finch eating seeds",
+            "sunbird flower",
+            "heron fishing"
+          ]
+        },
+        {
+          "id": "rosa-bird-4",
+          "title": "Cari pola yang tahan perubahan cahaya",
+          "script": "Coba pilih dua bingkai ketika burung yang sama berada di bawah daun dan saat berpindah ke cabang yang lebih terang. Pada satu bingkai dadanya tampak cokelat tua, pada bingkai berikutnya mendadak seperti berwarna jingga. Kamera bisa menyesuaikan paparan dan keseimbangan putih secara otomatis. Mata kita juga membaca warna dengan mempertimbangkan lingkungan sekelilingnya. Untuk mengurangi kebingungan, cari letak pola yang bisa diikuti di kedua bingkai. Mulai dari mata. Apakah ada garis terang di atasnya, lingkaran pucat di sekelilingnya, atau garis gelap yang menerus sampai belakang kepala? Lalu turun ke dada dan sayap. Tuliskan apakah bercaknya tersebar, membentuk garis melintang, atau memanjang dari atas ke bawah. Jika sayap tertutup, catat bagian mana yang masih terlihat. Pada saat burung terbang, bidang warna yang tersembunyi bisa muncul sekejap. Simpan satu bingkai ketika sayap terbuka dan cocokkan dengan gambar saat bertengger. Ada pula perbedaan penampilan antarusia, antara jantan dan betina pada jenis tertentu, serta perubahan bulu pada musim berbeda. Kalau panduan menampilkan beberapa gambar untuk satu jenis, periksa semuanya sebelum mencoret kandidat hanya karena satu gambar memiliki warna lebih mencolok. Dua ciri yang posisinya bisa ditunjukkan dengan jelas akan memudahkan orang lain memeriksa kembali pilihanmu ketika fotonya kurang tajam.",
+          "queries": [
+            "bird wing markings",
+            "bird eye stripe",
+            "bird feather closeup",
+            "bird perched shade"
+          ]
+        },
+        {
+          "id": "rosa-bird-5",
+          "title": "Putar ulang cara bergeraknya",
+          "script": "Untuk putaran ini, jauhkan ponsel sedikit supaya detail warna sulit terlihat. Ikuti jalur gerak burung selama sepuluh detik. Di tanah, apakah kedua kakinya sering bergerak bersamaan saat meloncat atau terlihat melangkah bergantian? Pada batang pohon, apakah ia bergerak naik, menyamping, atau turun dengan kepala menghadap tanah? Jika mengejar sesuatu di udara, apakah ia kembali ke cabang yang sama setelah terbang sebentar? Pilih satu tindakan yang terjadi beberapa kali. Misalnya setiap beberapa detik ekornya bergerak naik dan turun saat burung berjalan di tepi air. Catat kapan gerakan itu terjadi. Ekor yang bergerak sekali ketika burung baru mendarat bisa berkaitan dengan upaya menjaga keseimbangan. Pola berulang dalam beberapa kesempatan memberi bahan pembanding yang lebih kaya. Pada bagian terbang, cari urutan kepakan dan luncuran. Ada burung yang mengepak beberapa kali lalu menutup sayap sebentar, ada yang meluncur dengan sayap terbentang lama. Kondisi angin juga bisa memengaruhi cara terbang, jadi hindari membuat keputusan dari satu belokan mendadak. Sekarang coba gambarkan jalur burung dengan garis di atas kertas. Sebuah anak panah yang keluar dari cabang lalu kembali ke cabang semula bisa menyimpan lebih banyak informasi daripada lima kalimat yang hanya menceritakan bahwa burung itu sangat aktif sejak pagi.",
+          "queries": [
+            "bird hopping ground",
+            "wagtail walking",
+            "woodpecker trunk",
+            "swallow flight"
+          ]
+        },
+        {
+          "id": "rosa-bird-6",
+          "title": "Alamat lengkap seekor burung",
+          "script": "Kalau seseorang memberi alamat hanya dengan nama kota, kurir bisa berputar seharian. Begitu juga ketika catatan burung hanya menyebut taman. Coba bagi taman menjadi beberapa tempat kecil. Ada rumput yang baru dipotong, semak rapat, tajuk pohon tinggi, pinggir kolam berlumpur, dan kabel di atas jalan. Dua burung dapat berada dalam taman yang sama sambil memanfaatkan ruang yang sangat berbeda. Tuliskan lokasi saat pertama terlihat dan tempat yang dituju setelah berpindah. Tambahkan tanggal, jam, dan wilayah umum pengamatan. Informasi ini membantu saat membuka daftar jenis yang pernah tercatat di daerah tersebut. Kalau burung terlihat jauh di atas taman hanya dalam perjalanan melintas, beri keterangan terbang lewat. Kita belum melihatnya memakai taman untuk mencari makan atau bertengger. Bila ada rekaman suara, dengarkan apakah suara yang kamu tandai benar-benar bertepatan dengan gerakan paruh burung yang sedang diamati. Di balik semak bisa ada penyanyi kedua yang tidak masuk kamera. Simpan potongan suara bersama catatan jika sumbernya masih belum pasti. Untuk menjaga ketenangan satwa, lakukan pengamatan dari jarak yang membuat perilaku alaminya tetap berlangsung. Kita bisa memakai perbesaran gambar setelah pulang dan membiarkan lokasi sarang yang sensitif tetap pribadi. Dengan alamat pengamatan yang lebih rinci, sekarang saatnya membuka buku panduan dan menguji hasilnya.",
+          "queries": [
+            "park pond birds",
+            "mangrove birds",
+            "birds in grass",
+            "birds tree canopy"
+          ]
+        },
+        {
+          "id": "rosa-bird-7",
+          "title": "Buktikan tebakanmu bisa salah",
+          "script": "Ambil kembali catatan lima detik dari awal. Mungkin dulu kamu hanya menulis burung cokelat kecil. Sekarang di sebelahnya ada sketsa, bentuk paruh, posisi garis mata, cara bergerak, dan bagian taman tempat burung terlihat. Buka panduan yang mencakup wilayah pengamatanmu. Pilih dua atau tiga kandidat yang sesuai dengan ukuran dan bentuk umum. Untuk setiap kandidat, cari satu ciri yang seharusnya terlihat jika dugaanmu benar. Misalnya salah satu punya garis sayap terang pada posisi yang jelas terlihat di rekaman. Periksa ulang bingkai terbaik dan cari apakah garis itu memang ada. Jika sayap tertutup daun, beri tanda belum bisa diperiksa. Kalau seluruh bidang terlihat terang dan jelas tetapi garis yang diharapkan hilang, kamu punya alasan untuk meninjau kandidat tersebut lebih kritis. Ada kalanya hasil terbaik hanya sampai pada kelompok burung tertentu. Catatan yang menyebut dua kandidat beserta ciri pembeda yang masih dicari memberi tujuan jelas untuk perjumpaan berikutnya. Coba ulangi latihan dengan video kedua. Kali ini biarkan tayangan berjalan lima detik dan prioritaskan bentuk, gerakan, serta satu pola yang menonjol. Ketika kameramu kembali terlambat menangkap burung di pagar, kamu sudah tahu apa yang perlu segera ditulis. Bonusnya, foto pagar tadi akhirnya berguna juga sebagai gambar tempat pengamatan dan pembanding ukuran.",
+          "queries": [
+            "birdwatcher field guide",
+            "binoculars park",
+            "bird identification notebook",
+            "birdwatching garden"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Burungnya Keburu Terbang? Tujuh Petunjuk untuk Mengenalinya",
+          "thumb": "BURUNG APA TADI?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-globe",
+      "title": "Mengapa Greenland Bisa Terlihat Sebesar Afrika di Peta?",
+      "music": "sains",
+      "sources": [
+        "https://pro.arcgis.com/en/pro-app/3.4/help/mapping/properties/mercator.htm",
+        "https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/equal-earth.htm",
+        "https://pro.arcgis.com/en/pro-app/3.6/help/mapping/properties/azimuthal-equidistant.htm"
+      ],
+      "intro": "Coba letakkan ujung jarimu di Greenland pada peta dunia berbentuk persegi panjang. Sekarang geser ke Afrika. Pada beberapa peta, keduanya tampak seperti lawan yang seimbang dalam lomba luas daratan. Begitu kita melihat bola dunia, pertandingan itu terasa berat sebelah. Apa yang terjadi selama perjalanan dari bola ke kertas? Kita akan membongkar satu peta dunia lewat tujuh percobaan kecil. Siapkan bola, selembar kertas tipis, dan seutas benang. Di akhir perjalanan kamu bisa menentukan peta mana yang cocok untuk membandingkan luas, memeriksa arah, atau memperkirakan jarak dari satu kota.",
+      "items": [
+        {
+          "id": "rosa-globe-1",
+          "title": "Kertas yang selalu berkerut",
+          "script": "Tempelkan bagian tengah selembar kertas pada bola. Ratakan sedikit dengan telapak tangan lalu coba rapatkan bagian pinggirnya. Mula-mula kertas terlihat patuh. Begitu daerah yang ditutup makin lebar, ada bagian yang terangkat dan muncul lipatan. Sekarang bayangkan di atas kertas itu ada garis pantai yang harus tetap bersambung dan kotak-kotak kecil yang ukurannya ingin kita pertahankan. Lipatan akan menumpuk sebagian kotak, sedangkan merenggangkan bahan lentur akan mengubah panjang garis. Masalah yang dihadapi pembuat peta berjalan ke arah sebaliknya. Mereka harus membawa posisi di permukaan melengkung ke bidang datar. Untuk bola lengkap, semua sifat geometri aslinya tidak dapat dipertahankan sekaligus pada bidang tersebut. Pilihan aturan matematis untuk memindahkan posisi ini disebut proyeksi peta. Coba ulangi percobaan dengan menempelkan hanya sepotong kecil kertas seukuran perangko pada bola yang cukup besar. Kerutan kini jauh lebih sulit terlihat. Itu memberi gambaran mengapa peta satu lingkungan bisa tampak sangat wajar, sementara perbedaan bentuk pada peta seluruh dunia bisa mencolok. Wilayah yang digambar dan tujuan penggunaan menentukan perubahan mana yang perlu kita perhatikan. Untuk melihat dari mana perubahan itu muncul, cari garis khatulistiwa pada bola lalu ikuti dua garis yang berjalan dari sana menuju kutub utara. Amati ruang yang tersisa di antara keduanya sepanjang perjalanan. Lakukan sekali lagi dengan dua garis yang lebih berjauhan. Pola penyempitan yang sama akan tampak meskipun lebar awal daerah pilihanmu berbeda.",
+          "queries": [
+            "globe close up",
+            "paper wrapping ball",
+            "world map desk",
+            "globe rotating"
+          ]
+        },
+        {
+          "id": "rosa-globe-2",
+          "title": "Garis yang bertemu di kutub",
+          "script": "Dua garis bujur yang bersebelahan membatasi bagian khatulistiwa dengan lebar tertentu. Saat diikuti ke utara di atas bola dunia, keduanya semakin berdekatan sampai bertemu di kutub. Sekarang buka peta Mercator dengan khatulistiwa mendatar. Garis-garis bujur pada gambar ini berdiri lurus dan sejajar. Jarak mendatar di antara dua garis tadi tetap sama dari bawah sampai atas halaman. Bayangkan kita mengambil bagian sempit dekat kutub kemudian menarik kedua sisinya supaya memenuhi ruang selebar bagian khatulistiwa. Penarikan itu membantu kita memahami mengapa ukuran mendatar kawasan lintang tinggi tampak membesar. Pada proyeksi Mercator, jarak antargaris lintang juga berubah. Lihat rentang sepuluh derajat pertama dari khatulistiwa dan bandingkan dengan sepuluh derajat di wilayah jauh lebih utara. Jarak di kertas semakin lebar walaupun selisih angka derajatnya sama. Perubahan kedua arah itu berkaitan dengan sifat sudut yang ingin dipertahankan oleh rancangan ini. Tepat di kutub, rumus Mercator biasa tidak menghasilkan posisi berhingga. Karena itulah kamu akan melihat batas tertentu di bagian utara dan selatan peta dunia jenis ini. Kalau suatu peta tampak memiliki tepi atas yang rapi sekali, periksa angka lintang terakhir yang benar-benar ditampilkan. Bentuk persegi panjang layar bisa membuat kita mengira seluruh permukaan Bumi sudah termuat sampai kedua kutub.",
+          "queries": [
+            "globe latitude longitude",
+            "north pole globe",
+            "earth grid animation",
+            "world atlas"
+          ]
+        },
+        {
+          "id": "rosa-globe-3",
+          "title": "Mengapa memakai Mercator",
+          "script": "Untuk memahami alasan orang memilih rancangan tersebut, bayangkan kamu ingin menggambar garis perjalanan yang selalu membentuk sudut sama terhadap arah utara sejati setempat. Di atas peta Mercator biasa, jalur dengan arah tetap seperti itu muncul sebagai garis lurus. Garis bujur yang sejajar membuat sudut yang dibentuk garis perjalanan terhadap setiap garis bujur mudah dilihat. Ambil penggaris, letakkan miring di atas beberapa garis bujur, lalu perhatikan perpotongan yang terjadi. Kamu bisa mengukur sudut serupa di sepanjang garis tersebut. Dalam pembahasan navigasi, lintasan seperti ini sering disebut garis loxodrome atau jalur haluan tetap. Ini salah satu alasan proyeksi tersebut punya tempat penting dalam sejarah peta pelayaran. Mercator juga mempertahankan sudut secara lokal. Kalau dua jalan berpotongan di sudut tertentu pada permukaan, hubungan sudut di sekitar titik itu dapat digambarkan dengan baik pada proyeksi idealnya. Namun kita perlu berhati-hati menerjemahkan sifat lokal ini ke bentuk seluruh benua. Perbesaran yang berbeda sepanjang wilayah luas bisa mengubah penampilan keseluruhannya. Coba bayangkan mencetak gambar wajah dengan bagian dahi diperbesar lebih banyak daripada bagian dagu. Detail kecil di setiap bagian mungkin masih terlihat akrab, tetapi proporsi wajah secara keseluruhan berubah. Sekarang kita tahu mengapa peta yang berguna untuk urusan sudut bisa menjebak mata saat dipakai menjawab pertanyaan luas daratan.",
+          "queries": [
+            "nautical chart compass",
+            "ship navigation map",
+            "sailboat ocean aerial",
+            "compass on map"
+          ]
+        },
+        {
+          "id": "rosa-globe-4",
+          "title": "Pilih peta untuk membandingkan luas",
+          "script": "Kembali ke Greenland dan Afrika. Letakkan peta Mercator di samping peta dunia berproyeksi Equal Earth. Cari ujung selatan Greenland dan garis khatulistiwa yang melintasi Afrika untuk menyamakan orientasi. Pada peta kedua, perhatian pembuatnya ada pada perbandingan luas. Jika suatu bagian di permukaan Bumi dua kali seluas bagian lain, luas gambar keduanya pada peta setara luas juga memiliki perbandingan dua banding satu. Konsekuensinya, bentuk beberapa wilayah perlu berubah. Coba perhatikan lengkungan garis bujur di bagian luar peta dan bentuk kawasan dekat kutub. Sekarang kita bisa melihat lebih jelas mengapa hamparan Afrika jauh lebih luas dibanding Greenland meskipun perbandingan pada peta sebelumnya tampak dekat. Kalau ingin menguji cara membaca luas tanpa memakai angka resmi, letakkan kisi transparan di atas peta setara luas. Hitung kotak penuh yang masuk ke dalam satu wilayah dan perkirakan gabungan kotak yang hanya terisi sebagian di tepinya. Lakukan hal yang sama untuk wilayah kedua dengan kisi yang sama. Hasilnya kasar terutama di pantai berlekuk, tetapi cukup untuk menguji perbedaan yang mencolok. Saat melihat peta persebaran hutan, pertanian atau tutupan es global, cek proyeksi yang dipakai. Jika besarnya bidang warna menjadi dasar kesan pertama kita, rancangan yang menjaga perbandingan luas sangat membantu agar mata tidak memberikan bobot berlebih kepada kawasan tertentu.",
+          "queries": [
+            "equal area world map",
+            "Greenland ice aerial",
+            "Africa landscape aerial",
+            "world map continents"
+          ]
+        },
+        {
+          "id": "rosa-globe-5",
+          "title": "Benang dan rute yang melengkung",
+          "script": "Pilih dua kota yang letaknya jauh di belahan utara pada bola dunia. Usahakan keduanya kira-kira berada di lintang yang sama dan terpisah cukup lebar dari barat ke timur. Tahan satu ujung benang di kota pertama, lalu tarik perlahan mengikuti permukaan bola sampai kota kedua. Biarkan benang mencari jalur yang pendek sambil tetap menempel pada bola. Perhatikan apakah bagian tengahnya mengikuti garis lintang yang menghubungkan kedua kota atau melengkung ke arah kutub. Pada model bola, lintasan terpendek di permukaan antara dua titik yang tidak saling berseberangan tepat mengikuti busur pendek lingkaran besar. Bayangkan sebuah bidang yang melewati pusat bola dan kedua titik itu. Garis pertemuan bidang dengan permukaan bola membentuk lingkaran tersebut. Ketika lintasan benang dipindahkan ke peta Mercator, jalurnya bisa terlihat melengkung panjang. Sementara garis mendatar pada lintang tadi tampak lurus dan menggoda kita untuk memilihnya. Ini menjelaskan sebagian dari pengalaman melihat layar rute penerbangan. Pesawat yang sesungguhnya juga mempertimbangkan angin, aturan ruang udara, cuaca, dan berbagai kondisi operasi. Bentuk lintasan pada gambar saja belum cukup untuk menyimpulkan pilot mengambil jalan memutar. Untuk memeriksa dugaanmu, bandingkan rute yang sama pada bola dunia digital dan peta datar dengan pusat berbeda. Lihat bagaimana bentuk gambarnya berubah walaupun pasangan kotanya tetap.",
+          "queries": [
+            "flight route globe",
+            "airplane window clouds",
+            "globe string route",
+            "air travel map"
+          ]
+        },
+        {
+          "id": "rosa-globe-6",
+          "title": "Peta dengan satu kota di tengah",
+          "script": "Sekarang ubah pertanyaannya. Kamu ingin mengetahui kota mana yang lebih dekat dari tempat tinggalmu di antara beberapa tujuan yang tersebar ke segala arah. Ada jenis proyeksi yang menjaga jarak dan arah dari satu pusat pilihan, namanya azimutal berjarak sama. Bayangkan kota asal berada tepat di tengah halaman. Gambar satu lingkaran mengelilinginya untuk menandai jarak tertentu. Semua tempat di sepanjang lingkaran itu berada pada jarak permukaan yang sama dari pusat menurut model yang dipakai. Tambahkan lingkaran kedua dengan jari-jari dua kali lipat. Kamu sekarang punya cara cepat membandingkan jarak beberapa tujuan dari rumah. Tapi ada bagian penting dalam kalimat tadi, yaitu dari pusat. Jika kamu ingin mengetahui jarak antara dua kota yang sama-sama berada di tepi peta, mengukur garis lurus di antara keduanya memakai skala dari pusat bisa memberikan hasil keliru. Coba ubah pusat peta ke salah satu kota tersebut jika perangkat lunak memungkinkan. Posisi daerah lain akan ditata ulang dan hubungan jarak dari pusat baru bisa dibaca kembali. Contoh ini menjelaskan mengapa sebutan berjarak sama perlu disertai pertanyaan tambahan. Jarak mana yang dipertahankan oleh proyeksi tersebut? Untuk merencanakan waktu perjalanan di darat, kita tentu masih perlu jaringan jalan, kondisi medan dan pilihan kendaraan. Lingkaran tadi hanya memperlihatkan hubungan jarak di permukaan model Bumi.",
+          "queries": [
+            "azimuthal map",
+            "city map compass",
+            "distance rings map",
+            "world globe aerial"
+          ]
+        },
+        {
+          "id": "rosa-globe-7",
+          "title": "Tes tiga pertanyaan sebelum membagikan peta",
+          "script": "Mari bayangkan tiga pesan masuk ke grup keluarga. Pesan pertama menampilkan peta dunia dengan pertanyaan apakah negara di ujung utara benar-benar sebesar yang terlihat. Pesan kedua menunjukkan jalur pesawat melengkung dengan dugaan penumpangnya dibawa berputar. Pesan ketiga menawarkan perbandingan jarak dari satu kota menuju sejumlah tempat liburan. Untuk pesan pertama, cari nama proyeksi dan bandingkan wilayah yang sama pada peta setara luas. Untuk pesan kedua, ikuti jalurnya pada bola dunia sambil memeriksa titik keberangkatan dan tujuan yang dipakai. Untuk pesan ketiga, cari pusat peta dan pastikan jenis jarak yang sedang dibandingkan. Ada percobaan terakhir yang menyenangkan untuk dilakukan bersama teman. Minta dia memilih satu negara yang bentuknya mudah dikenali lalu cari negara itu pada tiga peta yang sudah kita bahas. Catat bagian mana yang berubah paling banyak dan bagian mana yang masih mudah dikenali. Jika bentuknya terlihat aneh, lihat letaknya terhadap tepi peta dan garis lintang. Kadang memindahkan pusat tampilan saja membuat sebuah kepulauan yang semula terpotong di dua ujung halaman kembali terlihat utuh. Dari satu lembar kertas yang berkerut tadi, kita sampai pada keterampilan membaca gambar dunia dengan tujuan yang jelas. Sebelum percaya pada kesan besar, dekat, atau lurus, cari tahu sifat mana yang sengaja dijaga oleh pembuat peta itu.",
+          "queries": [
+            "cartography workstation",
+            "atlas pages",
+            "digital globe laptop",
+            "world map classroom"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Mengapa Greenland Bisa Terlihat Sebesar Afrika di Peta?",
+          "thumb": "PETA MENGUBAH UKURAN?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-koran",
+      "title": "Mencari Bioskop yang Hilang lewat Iklan Koran Lama",
+      "music": "mystery",
+      "sources": [
+        "https://guides.loc.gov/chronicling-america/frequently-asked-questions",
+        "https://blogs.loc.gov/headlinesandheroes/2025/01/tips-for-searching-in-chronicling-america/?loclr=blogtea",
+        "https://loc.gov/ndnp/guidelines/docs/2026_Chronicling-America-for-Historical-Research.pdf#page=5",
+        "https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/guides/"
+      ],
+      "intro": "Kakek ingat pernah menonton film di bioskop dekat pasar. Nama jalan sudah berubah, gedungnya sudah hilang, dan satu-satunya petunjuk adalah potongan iklan yang bagian tanggalnya sobek. Bisakah kita menemukan kembali bioskop itu dari koran lama? Kita akan memakai kasus rekaan supaya kamu bisa mencoba langkahnya dengan nama tempat di kotamu sendiri. Untuk melihat bagaimana arsip koran digital bekerja, kita juga akan memakai petunjuk dari koleksi Chronicling America milik Perpustakaan Kongres Amerika Serikat. Siapkan satu halaman catatan. Penyelidikan kita dimulai dari kata yang tampaknya paling tidak penting di sudut iklan.",
+      "items": [
+        {
+          "id": "rosa-koran-1",
+          "title": "Pecah petunjuk menjadi kata yang bisa dicari",
+          "script": "Potongan iklan dalam cerita kita memuat tulisan pertunjukan malam, gambar dua pemain film, dan bagian bawah yang berbunyi dekat toko sepeda Melati. Nama bioskopnya sendiri hilang bersama bagian kertas yang sobek. Kalau kita langsung mengetik pertunjukan malam ke pencarian arsip, kemungkinan ada banyak acara lain yang ikut muncul. Toko sepeda Melati justru bisa menjadi petunjuk yang lebih khas. Buat tiga kelompok kata di catatan. Kelompok pertama memuat nama yang masih terbaca jelas. Kelompok kedua memuat jenis usaha dan tempat, seperti bioskop, pasar, toko sepeda, dan gedung pertunjukan. Kelompok ketiga khusus untuk bagian yang masih berupa dugaan, termasuk nama pemain yang mungkin dikenali kakek dari wajahnya. Mulai dengan satu nama dan satu jenis usaha. Jika hasilnya terlalu sedikit, coba nama tokonya saja dalam rentang tanggal yang masuk akal. Bila hasilnya terlalu banyak, tambahkan nama kota atau wilayah yang kamu cari lewat pilihan penyaring di arsip. Catat kata persis yang kamu masukkan pada setiap percobaan. Besok pagi kamu mungkin akan lupa apakah kemarin sudah mencoba nama pasar bersama nama toko. Ada manfaat lain dari memisahkan petunjuk. Kalau ternyata nama pemain yang ditebak keliru, kita masih bisa melanjutkan pencarian memakai tulisan yang memang terlihat pada kertas. Sekarang kita harus memastikan koran yang kita butuhkan tersedia untuk ditelusuri.",
+          "queries": [
+            "old newspaper advertisement",
+            "vintage cinema marquee",
+            "magnifying glass newspaper",
+            "handwritten research notes"
+          ]
+        },
+        {
+          "id": "rosa-koran-2",
+          "title": "Cari lubang dalam koleksi",
+          "script": "Bayangkan kamu mengetik nama toko dan memperoleh hasil dari tahun pertama serta tahun ketiga, tetapi tahun kedua kosong. Apakah tokonya sempat tutup selama setahun? Sebelum membuat cerita tentang nasib toko itu, buka daftar terbitan yang tersimpan di koleksi. Sebuah surat kabar mungkin pernah terbit setiap hari selama puluhan tahun, sementara arsip digital baru memiliki sebagian tahun atau beberapa edisi. Buat garis sederhana di kertas untuk menandai rentang waktu yang tersedia. Gunakan warna lain untuk bagian yang sudah kamu periksa. Jika arsip menampilkan kalender edisi, lihat apakah ada tanggal yang bisa dibuka pada bulan yang sedang dicari. Perhatikan pula nama koran. Ketika dua surat kabar bergabung atau sebuah penerbit mengganti nama, catatan katalog bisa terpisah menurut judul. Dalam contoh kita, pencarian akan dilanjutkan dengan koran kedua yang juga meliput daerah pasar. Koran itu mungkin punya halaman iklan lokal yang berbeda walaupun berita utamanya hampir serupa. Coba lihat juga kota terbit dan wilayah edar jika keterangannya tersedia. Sebuah koran yang dicetak di kota tetangga mungkin memuat pengumuman perdagangan dari daerah yang kamu teliti. Sekarang kita punya dua jenis kekosongan yang bisa dibedakan. Ada tanggal yang belum tersedia untuk dibaca dan ada halaman tersedia yang belum memberikan hasil pencarian. Jenis kedua mengajak kita melihat bagaimana mesin sebenarnya membaca huruf tua.",
+          "queries": [
+            "newspaper archive shelves",
+            "library microfilm",
+            "old newspaper stack",
+            "library computer screen"
+          ]
+        },
+        {
+          "id": "rosa-koran-3",
+          "title": "Saat mesin salah membaca tinta",
+          "script": "Di layar komputer ada dua versi halaman yang sama. Yang satu memperlihatkan gambar kertas dengan noda dan lipatan, sedangkan yang lain berupa deretan teks yang bisa disalin. Teks tersebut dapat dibuat dengan teknologi pengenalan karakter optis, sering disingkat OCR. Perangkat lunak mencoba mengenali bentuk huruf dari gambar. Kalau tinta melebar, dua huruf yang berdekatan bisa dianggap satu. Jika sepotong huruf hilang pada lipatan, hasil bacaan bisa menjadi kata lain. Coba lihat huruf kecil r dan n yang dicetak sangat rapat. Dalam jenis huruf tertentu keduanya bisa terlihat seperti huruf m. Sekarang bayangkan nama tempat yang hanya muncul satu kali di halaman mengalami kesalahan seperti itu. Pencarian berdasarkan ejaan sempurna bisa melewatkannya. Untuk mengetahui bagaimana kualitas bacaan pada edisi pilihanmu, cari judul besar yang mudah terlihat dengan mata lalu bandingkan dengan teks hasil pengenalan. Setelah itu pilih satu iklan kecil yang hurufnya lebih rapat. Perhatikan bagian mana yang paling sering berubah atau hilang. Jika nama Melati kacau tetapi kata sepeda terbaca, kita punya pintu masuk baru. Cari kata yang masih dikenali dan lihat iklan di sekitar hasil tersebut. Saat mencatat sebuah kutipan, kembali ke gambar halaman dan periksa teksnya di sana. Satu kesalahan huruf pada nama jalan bisa membawa pencarian kita ke bagian kota yang sama sekali berbeda.",
+          "queries": [
+            "newspaper print macro",
+            "old type letters",
+            "scanned text computer",
+            "library digitization"
+          ]
+        },
+        {
+          "id": "rosa-koran-4",
+          "title": "Masalah kecil bernama ejaan",
+          "script": "Sekarang kita menghadapi potongan yang terbaca jelas oleh mesin, tetapi istilahnya berbeda dari bahasa yang kita pakai hari ini. Orang yang memasang iklan mungkin memakai nama gedung, singkatan, atau sebutan setempat untuk pertunjukan film. Buka beberapa iklan dari masa dan daerah yang sama. Salin istilah yang benar-benar digunakan di halaman tersebut dan jadikan daftar kata pencarian tambahan. Untuk koleksi berbahasa Indonesia, kamu juga bisa menemukan ejaan lama pada nama orang atau tempat. Misalnya bunyi yang sekarang sering ditulis dengan huruf u bisa muncul sebagai pasangan huruf o dan e dalam dokumen tertentu. Nama usaha kadang mempertahankan ejaan khasnya bahkan setelah kebiasaan umum berubah. Periksa contoh yang tercetak sebelum mengganti semua huruf secara otomatis. Jika arsip menyediakan pencarian frasa persis, gunakan untuk pasangan kata yang sudah cukup kamu yakini. Bila tidak ada hasil, pisahkan kata tersebut. Iklan bergambar dapat menempatkan nama toko di dua baris berjauhan atau menyisipkan kata lain di antara nama dan jenis usahanya. Ada koleksi yang memungkinkan pencarian dua kata dalam jarak tertentu. Pilihan itu berguna ketika urutan katanya belum jelas. Pada catatan, pasangkan setiap ejaan yang kamu coba dengan halaman tempat kamu menemukannya. Dengan begitu, kita bisa menunjukkan alasan mencoba sebuah variasi dan menghindari daftar tebakan acak yang makin lama makin sulit diperiksa.",
+          "queries": [
+            "antique newspaper typography",
+            "vintage dictionary",
+            "typing search keyboard",
+            "historical documents"
+          ]
+        },
+        {
+          "id": "rosa-koran-5",
+          "title": "Jangan lepaskan iklan dari halamannya",
+          "script": "Akhirnya muncul iklan yang memuat toko sepeda dan nama gedung dalam satu bidang. Sebelum merayakan kemenangan, perkecil tampilan sampai seluruh halaman terlihat. Apakah tulisan dekat toko sepeda memang berada di dalam garis tepi iklan film? Atau jangan-jangan itu bagian dari iklan penjahit persis di bawahnya? Pada koran yang kolomnya rapat, hasil pencarian teks bisa menggabungkan beberapa bagian yang secara visual terpisah. Ikuti garis pembatas, periksa perubahan jenis huruf, dan lihat hubungan judul dengan kalimat paling bawah. Kemudian cari nama surat kabar, tanggal terbit, nomor halaman, serta penanda edisi bila ada. Simpan tautan yang membuka halaman itu langsung dan tulis lokasinya, misalnya kolom kedua bagian bawah. Sekarang baca keterangan waktu dalam iklan. Kata besok malam bergantung pada tanggal edisi yang dibaca. Kalau ada dua edisi berbeda yang memuat salinan iklan sama, periksa apakah tanggal acaranya ditulis lengkap atau ada kemungkinan iklan lama dicetak ulang. Untuk latihan, buat dua baris waktu. Baris pertama untuk kapan informasi diterbitkan. Baris kedua untuk kapan acara direncanakan berlangsung. Iklan itu membuktikan ada pengumuman pertunjukan pada halaman tersebut. Untuk mengetahui apakah acara benar-benar terjadi, kita perlu mencari catatan sesudahnya. Sebuah berita pembatalan kecil pada hari berikutnya bisa mengubah cerita yang baru saja kita susun.",
+          "queries": [
+            "newspaper layout columns",
+            "vintage movie advertisement",
+            "old newspaper date",
+            "cinema tickets vintage"
+          ]
+        },
+        {
+          "id": "rosa-koran-6",
+          "title": "Apakah dua koran berarti dua saksi",
+          "script": "Koran kedua juga memuat nama bioskop dan toko yang kita cari. Kedengarannya seperti dua bukti yang berdiri sendiri. Coba sejajarkan kedua iklan lalu periksa susunan kata, gambar, serta kesalahan cetaknya. Kalau bahkan satu huruf yang terbalik muncul di tempat persis sama, mungkin keduanya berasal dari bahan iklan yang sama. Kita punya bukti bahwa pengumuman itu tersebar di dua terbitan. Namun keduanya bisa saja mewarisi informasi alamat dari satu pemasang. Untuk menguji lokasi, cari jenis dokumen lain yang dibuat dengan tujuan berbeda. Sebuah daftar alamat usaha bisa mencatat nama toko dan nomor rumah. Berita tentang perbaikan jalan mungkin menyebut gedung yang terletak di dekat persimpangan. Peta kota yang dibuat pada masa berdekatan bisa membantu menunjukkan letak pasar terhadap jalan tersebut. Tuliskan tahun setiap dokumen karena toko bisa pindah dan nama gedung bisa dipakai kembali oleh usaha yang berbeda. Dalam kasus rekaan kita, anggap daftar alamat menyebut toko di sisi timur pasar, sementara iklan hanya mengatakan dekat pasar. Informasi baru mempersempit wilayah pencarian, meskipun belum menentukan pintu masuk bioskop secara tepat. Buat sketsa yang memperlihatkan bagian yang sudah cukup pasti menggunakan garis utuh. Pakai garis putus-putus untuk hubungan lokasi yang masih perlu diperiksa. Sekarang kita bisa kembali menemui kakek dengan pertanyaan yang lebih terarah.",
+          "queries": [
+            "newspapers side by side",
+            "historical city street",
+            "vintage storefront",
+            "archive research desk"
+          ]
+        },
+        {
+          "id": "rosa-koran-7",
+          "title": "Kembalikan cerita kepada pemilik ingatan",
+          "script": "Alih-alih langsung menunjukkan nama bioskop pilihan kita, coba minta kakek menceritakan perjalanan dari pasar ke tempat menonton. Apa yang dilewati setelah keluar dari pasar? Di sisi jalan mana orang membeli karcis? Adakah tempat yang biasa didatangi setelah pertunjukan? Beri kesempatan untuk menjawab dengan kata-katanya sendiri sebelum membuka potongan iklan baru. Kalau beliau ingat sebuah bengkel sepeda, tuliskan apakah ingatan itu muncul sebelum atau sesudah melihat gambar. Lalu tunjukkan dua atau tiga halaman yang kamu temukan dan tanyakan bagian mana yang terasa dikenal. Mungkin ada detail yang justru bertentangan dengan dugaan awal kita, seperti jalan yang dulu hanya bisa dilalui dengan berjalan kaki. Simpan perbedaan itu sebagai bahan pencarian berikutnya. Untuk merapikan hasil akhir, susun satu halaman berisi nama kandidat bioskop, kisaran tahun, petunjuk lokasi, dan tautan ke dokumen pendukung. Tambahkan bagian singkat berisi pertanyaan terbuka. Contohnya, apakah nama gedung berubah setelah direnovasi dan apakah pertunjukan yang diingat berlangsung pada edisi iklan yang kita temukan? Bahkan jika kedua hal itu belum terjawab, kini keluarga mempunyai jalan untuk melanjutkan pencarian. Potongan kecil yang mulanya hanya menyisakan nama toko sepeda sudah membawa kita ke halaman koran lengkap, lingkungan pasar, dan sebuah cerita perjalanan yang mungkin belum pernah diceritakan sebelumnya.",
+          "queries": [
+            "grandfather family conversation",
+            "old cinema building",
+            "family history notebook",
+            "vintage market street"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Mencari Bioskop yang Hilang lewat Iklan Koran Lama",
+          "thumb": "BIOSKOPNYA DI MANA?",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-barcode",
+      "title": "Kalau Kode Batangnya Sama, Kenapa Harga Kopi Berbeda?",
+      "music": "sains",
+      "sources": [
+        "https://support.gs1.org/support/solutions/articles/43000734158-are-the-description-and-price-of-the-item-included-in-the-barcode-",
+        "https://support.gs1.org/support/solutions/articles/43000734095-how-do-gs1-gtins-and-barcodes-work-",
+        "https://support.gs1.org/support/solutions/articles/43000734137-what-is-the-gs1-barcode-commonly-used-for-trade-item-identification-",
+        "https://support.gs1.org/support/solutions/articles/43000734188",
+        "https://support.gs1.org/support/solutions/articles/43000734141-what-should-i-check-to-ensure-good-quality-barcodes-",
+        "https://www.gs1.org/1/docs/GS1_GTIN_Allocation_Rules_Print_Version.pdf#page=16",
+        "https://support.gs1.org/support/solutions/articles/43000734396-what-is-a-variable-measure-trade-item-"
+      ],
+      "intro": "Dua bungkus kopi yang sama, dua toko berbeda. Angka di bawah garis hitamnya persis sama, tetapi harga di struk selisih empat ribu rupiah. Kalau harga memang tertulis di garis itu, bagaimana mungkin kedua kasir sama-sama benar? Ambil satu kemasan yang masih ada di dapur. Kalau kebetulan struk belanjanya masih terselip di tas, keluarkan juga. Kita akan mengikuti perjalanan satu bungkus kopi dari rak sampai ke layar kasir. Di ujung perjalanan ini, kamu bisa membedakan kapan perlu memeriksa kemasan, kapan harus membaca syarat promo, dan kapan sebaiknya meminta petugas mengecek data toko.",
+      "items": [
+        {
+          "id": "rosa-barcode-1",
+          "title": "Garis yang bisa dibaca mesin",
+          "script": "Balik bungkus kopi tadi. Cari deretan garis tegak yang tebalnya berbeda-beda dengan sederet angka di bawahnya. Untuk contoh kita, pilih kemasan dengan tiga belas angka. Kalau kamu melihat satu angka agak menjorok ke kiri dan dua kelompok berisi enam angka, hitung semuanya. Angka yang berdiri sendirian itu ikut masuk hitungan. Bentuk yang sering kita jumpai di rak seperti ini disebut EAN tiga belas. Coba perhatikan bagian putih yang menyela garis hitam. Lebarnya juga bervariasi. Mesin membaca pola bagian terang dan gelap beserta lebarnya. Jadi menghitung jumlah garis hitam saja tidak akan membantu kita menebak angkanya. Sekarang tutupi deretan angka di bawah dengan jari tanpa menutup garisnya. Kamu masih bisa melihat pola yang dibaca mesin. Geser jari ke atas sampai garisnya tertutup. Sekarang tinggal bagian yang bisa kita baca dengan mata. Dua cara tersebut menyampaikan nomor yang sama. Itu sebabnya ketika pemindai kesulitan membaca kemasan, kamu mungkin melihat petugas mengetik angka satu per satu. Ada baiknya menyimpan bagian kemasan ini tetap utuh kalau kamu hendak melaporkan masalah barang ke toko. Foto yang hanya memperlihatkan separuh garis dengan bagian bawah terpotong membuat petugas kehilangan cara mudah untuk membaca nomornya.",
+          "queries": [
+            "coffee bag barcode",
+            "linear barcode closeup",
+            "barcode numbers macro",
+            "supermarket scanner"
+          ]
+        },
+        {
+          "id": "rosa-barcode-2",
+          "title": "Nomor yang sama pada banyak bungkus",
+          "script": "Bayangkan kamu mengambil dua bungkus kopi dari barisan paling depan. Merek, rasa, ukuran, dan jenis kemasannya sama. Bandingkan angka di bawah kode batang dari kiri sampai kanan. Kalau keduanya sama, apakah salah satu kemasan hasil salinan ilegal? Justru kesamaan itu wajar. Nomor produk yang kita lihat dalam contoh ini disebut GTIN. Fungsinya mengenali jenis barang yang diperdagangkan. Di rak bisa ada tiga puluh bungkus dengan nomor yang sama. Kita bisa membayangkannya seperti nama menu di warung. Lima orang boleh memesan nasi goreng telur yang sama. Dapur tetap perlu tahu piring mana yang tadi diminta tanpa cabai. Pada kemasan kopi, informasi tambahan yang menarik sering tercetak di dekat sambungan atas atau bawah. Cari kode produksi dan tanggal yang tercetak dengan tinta kecil. Dua bungkus dengan nomor produk yang sama bisa berasal dari kelompok produksi berbeda. Kalau pernah muncul pemberitahuan penarikan produk yang menyebut kelompok produksi tertentu, kamu perlu mencocokkan rincian yang disebut dalam pemberitahuan itu. Nama merek saja terlalu luas. Begitu pula ketika kamu menghubungi layanan pelanggan tentang kemasan yang bocor. Foto nomor produk membantu mereka mengenali barangnya. Foto kode produksi memberi petunjuk tambahan untuk menelusuri kelompok barang yang sedang dibahas.",
+          "queries": [
+            "identical coffee packages",
+            "coffee shelf supermarket",
+            "coffee package label",
+            "coffee production batch"
+          ]
+        },
+        {
+          "id": "rosa-barcode-3",
+          "title": "Harga muncul setelah nomor ditemukan",
+          "script": "Sekarang kopi kita sampai di meja kasir. Bayangkan sebuah tabel sederhana dengan tiga kolom berisi nomor produk, nama barang, dan harga jual. Begitu nomor terbaca, sistem toko mencari baris yang cocok. Dari situ muncul nama kopi dan harga di layar. Coba buat dua tabel kecil di kertas. Di tabel pertama tulis kopi bubuk seharga tiga puluh dua ribu rupiah. Di tabel kedua tulis kopi yang sama seharga dua puluh delapan ribu rupiah. Pakai nomor dari kemasan yang sama untuk kedua baris tadi. Kalau kamu menyerahkan kertas pertama kepada kasir toko sebelah, lalu kertas kedua kepada kasir langganan, misteri selisih empat ribu rupiah tadi selesai. Masing-masing punya daftar harga sendiri. Bahkan satu toko bisa mengubah harga besok pagi sementara stok kemarin masih berjajar rapi di rak. Tidak perlu mencetak ulang seluruh bungkus kopi. Sekarang bayangkan nomor terbaca dengan baik tetapi belum ada baris yang cocok di tabel. Mengetik ulang nomor yang sama dengan benar tetap akan membawa petugas ke jalan buntu. Di sinilah perbedaan antara mesin yang kesulitan membaca garis dan sistem yang belum mengenali barang. Pertanyaan yang bisa kamu ajukan cukup sederhana. Tadi angkanya sudah terbaca atau barangnya belum ada di daftar? Ada pengecualian menarik di bagian buah. Apel yang ditimbang di toko bisa mendapat label khusus dari timbangan. Sistem tertentu dapat menyertakan informasi berat atau harga dalam kode untuk barang yang dijual berdasarkan ukuran. Jadi contoh kopi tadi berlaku untuk kemasan dengan isi tetap yang memakai nomor produk biasa.",
+          "queries": [
+            "checkout scanner coffee",
+            "cash register display",
+            "retail product database",
+            "supermarket receipt"
+          ]
+        },
+        {
+          "id": "rosa-barcode-4",
+          "title": "Kemasan mirip dan isi berbeda",
+          "script": "Di sebelah kopi langgananmu ada kemasan baru. Warna dan gambar cangkirnya nyaris sama. Harga yang tercetak di rak malah lebih rendah. Sebelum memasukkannya ke keranjang, cari tulisan berat bersih. Bungkus lama berisi dua ratus gram, sedangkan yang baru seratus enam puluh gram. Dalam aturan penomoran GS1, perubahan jumlah isi bersih yang dinyatakan pada kemasan memerlukan nomor produk baru. Ini membantu toko membedakan kedua ukuran ketika stok lama dan baru masih dijual bersamaan. Sekarang coba hitung mana yang lebih murah. Anggap dua ratus gram harganya tiga puluh ribu rupiah. Bagi harga itu dengan dua untuk mendapatkan harga seratus gram. Hasilnya lima belas ribu rupiah. Kemasan kecil dijual dua puluh lima ribu enam ratus rupiah. Bagi dengan seratus enam puluh lalu kalikan seratus. Hasilnya enam belas ribu rupiah untuk jumlah kopi yang sama. Selisih seribu rupiah per seratus gram mudah luput kalau kita hanya membandingkan uang yang keluar hari ini. Tentu kemasan kecil tetap masuk akal kalau anggaranmu terbatas atau kamu baru mencoba rasanya. Yang penting kamu tahu apa yang dibayar. Kalau label rak mencantumkan nomor produk, cocokkan juga dengan bungkus di tangan. Bisa saja pelanggan sebelumnya mengembalikan kopi ke barisan yang keliru. Kalau sering membandingkan ukuran di ponsel, kamu bisa menyimpan rumus sederhana di catatan belanja. Tulis harga dibagi berat dalam gram, lalu kalikan seratus. Untuk barang cair yang dijual dalam mililiter, lakukan perbandingan terpisah dengan satuan seratus mililiter supaya hasilnya mudah dibaca.",
+          "queries": [
+            "coffee net weight label",
+            "coffee bags sizes",
+            "supermarket unit price",
+            "coffee shelf labels"
+          ]
+        },
+        {
+          "id": "rosa-barcode-5",
+          "title": "Tiga angka yang sering disalahartikan",
+          "script": "Seseorang mengirim daftar awalan kode batang ke grup keluarga. Katanya, cukup lihat tiga angka pertama untuk mengetahui di negara mana kopi itu dibuat. Coba bayangkan sebuah perusahaan yang berkantor di satu negara, membeli biji kopi dari negara kedua, lalu memakai jasa pemanggangan di negara ketiga. Negara mana yang sebenarnya ingin kamu ketahui? Awalan GS1 memberi petunjuk tentang organisasi anggota GS1 yang mengalokasikan nomor terkait. Perusahaan yang memperoleh nomor itu bisa mengatur produksi di berbagai negara. Karena itu kita perlu membaca bagian lain pada bungkus kopi. Kalau penasaran dengan tempat bijinya tumbuh, cari keterangan asal biji atau daerah perkebunan. Kalau ingin mengetahui siapa yang mengolahnya, perhatikan tulisan diproduksi oleh atau disangrai oleh. Ada juga nama perusahaan yang tercetak sesudah kata didistribusikan oleh. Alamat distributor menjelaskan siapa yang menyalurkan produknya. Bayangkan betapa kagetnya penghuni gedung perkantoran kalau alamat kantor mereka tiba-tiba dianggap kebun kopi. Kalau kemasan hanya mencantumkan alamat distributor, kita belum punya jawaban tentang kebunnya. Kamu bisa mengirim pertanyaan yang lebih spesifik kepada produsen dengan menyertakan nama varian dan kode produksi. Dengan begitu jawaban yang kamu cari jelas, apakah tentang asal bahan baku, lokasi pengolahan, atau tempat pengemasan.",
+          "queries": [
+            "barcode prefix closeup",
+            "coffee origin label",
+            "coffee importer label",
+            "coffee roastery packaging"
+          ]
+        },
+        {
+          "id": "rosa-barcode-6",
+          "title": "Mengapa bungkus kusut susah dipindai",
+          "script": "Perhatikan ruang kosong di kiri dan kanan garis pada kemasan tadi. Sekilas bagian itu terasa cocok untuk menempelkan stiker diskon kecil. Padahal pemindai membutuhkan daerah kosong untuk membedakan batas simbol dari tulisan dan gambar di sekelilingnya. Ruang ini sering disebut zona tenang. Coba foto kode batang dengan menyisakan ruang di kedua sisi. Kemudian lihat salinan foto yang dipotong rapat sampai garis terluar menempel pada tepi gambar. Pada foto pertama, kamu bisa melihat dengan jelas di mana pola dimulai dan berakhir. Pada versi kedua, sulit memastikan apakah masih ada garis yang terpotong. Sekarang perhatikan kemasan yang terbuat dari bahan mengilap. Miringkan perlahan di dekat jendela. Pantulan terang bisa bergerak melintasi beberapa garis sekaligus sampai bagian gelapnya sulit dibedakan. Lipatan dalam juga bisa menyembunyikan sebagian pola. Kalau kamu diminta mengirim foto kode batang ke layanan pelanggan, pilih sisi kemasan yang rata, geser sudut kamera sampai pantulan menjauh, lalu periksa hasilnya dengan memperbesar foto. Pastikan angka kecil di bawah masih terbaca. Kalau stiker toko terlanjur menutupi sebagian kode, biarkan petugas menanganinya. Mengelupas sendiri bisa ikut mengangkat lapisan cetak dan malah membuat nomor yang tadinya masih jelas jadi hilang.",
+          "queries": [
+            "wrinkled barcode packaging",
+            "barcode white margin",
+            "glossy coffee pouch",
+            "checkout barcode reader"
+          ]
+        },
+        {
+          "id": "rosa-barcode-7",
+          "title": "Menelusuri selisih pada struk",
+          "script": "Kembali ke kasus di meja kasir. Kamu melihat papan bertuliskan dua puluh delapan ribu rupiah, tetapi layar menunjukkan tiga puluh dua ribu. Kali ini keduanya ada di toko yang sama. Mulailah dengan mencocokkan nama varian dan berat bersih pada bungkus dengan keterangan di papan. Kemudian baca tulisan kecil di bawah harga promo. Misalnya harga khusus berlaku untuk pembelian dua bungkus. Sepasang kopi seharusnya berjumlah lima puluh enam ribu rupiah. Di struk, kamu mungkin melihat dua baris masing-masing tiga puluh dua ribu, disusul satu baris potongan delapan ribu rupiah. Kalau hanya melihat baris pertama, rasanya kamu membayar terlalu mahal. Setelah potongannya ikut dihitung, jumlahnya sudah sesuai. Bagaimana kalau syarat terpenuhi tetapi potongannya tidak ada? Tunjukkan barang, label harga, serta baris yang dimaksud kepada petugas. Kamu bisa bilang, saya ambil dua bungkus ukuran ini dan promonya masih berlaku hari ini. Boleh dibantu cek apakah diskonnya sudah masuk? Pertanyaan itu memberi petugas titik awal yang jelas. Simpan struk sampai urusannya selesai. Saat membagikan foto untuk meminta bantuan, tutupi nomor anggota atau rincian pembayaran pribadi. Dari satu bungkus kopi, sekarang kamu tahu persis bagian mana yang menjawab setiap pertanyaan. Garisnya mengenali produk, kemasannya menjelaskan isi, dan struk menunjukkan berapa yang akhirnya kamu bayar.",
+          "queries": [
+            "coffee receipt closeup",
+            "supermarket promotion sign",
+            "cashier receipt discount",
+            "coffee bag checkout"
+          ]
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Kalau Kode Batangnya Sama, Kenapa Harga Kopi Berbeda?",
+          "thumb": "HARGANYA DI MANA?",
+          "shape": "plain"
+        }
       ]
     }
   ]
