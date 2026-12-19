@@ -3088,5 +3088,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 323882,
+    "clip_ids": [
+      323882,
+      327138,
+      340303,
+      371295,
+      131884,
+      323882,
+      327138,
+      340303,
+      371295,
+      131884,
+      323882,
+      327138,
+      340303
+    ],
+    "n_clips": 13,
+    "theme": "mystery",
+    "query": "machu picchu,inca ruins,peru ruins,andes mountains,inca stone,cloud mountains,andes ruins,andes ruins",
+    "fact_id": "mystery-machu-picchu",
+    "hook": "Bagaimana bisa sebuah kota batu di puncak Andes sempat hilang dari peta dunia?",
+    "hook_style": "question",
+    "comment_prompt": "Menurutmu kenapa bisa terlupakan? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-09-halaman-lama.mp3",
+    "vo_duration": 55.64,
+    "timestamp": "2026-12-20T00:15:09+08:00",
+    "caption": "Bagaimana bisa sebuah kota batu di puncak Andes sempat hilang dari peta dunia?\n\nFollow, like, dan komen. Menurutmu kenapa bisa terlupakan? Tulis di komentar!\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AKWgn02gtVcUcWz1XsX1Mbp\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AKWgn02gtVcUcWz1XsX1Mbp\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "RLC-6etTDxc",
+      "url": "https://www.youtube.com/shorts/RLC-6etTDxc",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7721049406723753992",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
