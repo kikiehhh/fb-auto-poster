@@ -3032,5 +3032,61 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 246856,
+    "clip_ids": [
+      246856,
+      326907,
+      229685,
+      139364,
+      110239,
+      262,
+      104255,
+      136014,
+      246856,
+      326907,
+      229685
+    ],
+    "n_clips": 11,
+    "theme": "nature",
+    "query": "rainbow moving in sky,sunlight entering water droplet,raindrops refracting sunlight,person walking looking at rainbow,colorful spectrum of rainbow,rainbow moving in sky,rainbow moving in sky,rainbow moving in sky",
+    "fact_id": "rosa-rainbow",
+    "hook": "Kenapa posisi pelangi selalu ikut bergeser saat kita berjalan?",
+    "hook_style": "question",
+    "comment_prompt": "Pernah merhatiin ini juga? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-10-ide-menyala.mp3",
+    "vo_duration": 43.3,
+    "timestamp": "2026-12-19T09:47:44+08:00",
+    "caption": "Kenapa posisi pelangi selalu ikut bergeser saat kita berjalan?\n\nFollow, like, dan komen. Pernah merhatiin ini juga? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Awxz7QeBzXOp30aEdEmvaal\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Awxz7QeBzXOp30aEdEmvaal\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "jIeHbjQ-D_U",
+      "url": "https://www.youtube.com/shorts/jIeHbjQ-D_U",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7720825600440551445",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

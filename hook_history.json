@@ -3,22 +3,6 @@
     {
       "id": "mystery-angkor",
       "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian kecil dari kota air raksasa.",
-      "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
-      "source": "llm",
-      "at": "2026-12-16T23:32:11+00:00"
-    },
-    {
-      "id": "ocean-hiu-paus",
-      "style": "question",
-      "spoken": "Tahukah kamu, hiu paus adalah ikan terbesar di laut… tetapi ia makan dengan menyaring plankton?",
-      "screen": "Tahukah kamu, hiu paus\nikan terbesar di laut",
-      "source": "fallback",
-      "at": "2026-12-17T02:48:36+00:00"
-    },
-    {
-      "id": "mystery-angkor",
-      "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian dari kota air raksasa di Kamboja.",
       "screen": "ANGKOR WAT BUKAN HANYA SATU KUIL\nTAPI KOTA AIR RAKSASA",
       "source": "llm",
@@ -191,6 +175,22 @@
       "screen": "KOTA AIR\nRAKSASA",
       "source": "llm",
       "at": "2026-12-18T16:55:58+00:00"
+    },
+    {
+      "id": "rosa-rainbow",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau pelangi itu bisa ikut bergerak saat kamu berjalan.",
+      "screen": "PELANGI BISA BERGERAK\nSAAT KAMU BERJALAN?",
+      "source": "llm",
+      "at": "2026-12-19T01:40:42+00:00"
+    },
+    {
+      "id": "rosa-rainbow",
+      "style": "question",
+      "spoken": "Kenapa posisi pelangi selalu ikut bergeser saat kita berjalan?",
+      "screen": "KENAPA PELANGI\nIKUT BERGESER?",
+      "source": "llm",
+      "at": "2026-12-19T01:41:01+00:00"
     }
   ]
 }
