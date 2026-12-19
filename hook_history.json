@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-angkor",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian dari kota air raksasa di Kamboja.",
-      "screen": "ANGKOR WAT BUKAN HANYA SATU KUIL\nTAPI KOTA AIR RAKSASA",
-      "source": "llm",
-      "at": "2026-12-17T02:49:29+00:00"
-    },
-    {
-      "id": "ocean-hiu-paus",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan baru tahu kalau ikan terbesar di laut ini ternyata hanya makan plankton.",
-      "screen": "IKAN TERBESAR\nHANYA MAKAN PLANKTON",
-      "source": "llm",
-      "at": "2026-12-17T03:28:52+00:00"
-    },
-    {
       "id": "ocean-coelacanth",
       "style": "number",
       "spoken": "Hewan ini dikira punah jutaan tahun lalu, tapi tiba-tiba tertangkap di tahun 1938.",
@@ -191,6 +175,22 @@
       "screen": "KENAPA PELANGI\nIKUT BERGESER?",
       "source": "llm",
       "at": "2026-12-19T01:41:01+00:00"
+    },
+    {
+      "id": "rosa-dolphin",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau lumba-lumba ternyata punya tubuh yang lebih ramping daripada porpoise.",
+      "screen": "LUMBA-LUMBA VS PORPOISE\nTUBUH LEBIH RAMPING",
+      "source": "llm",
+      "at": "2026-12-19T14:11:37+00:00"
+    },
+    {
+      "id": "ocean-coelacanth",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan sampai bingung saat ikan purba yang dikira punah justru tertangkap nelayan.",
+      "screen": "IKAN PURBA KEMBALI HIDUP",
+      "source": "llm",
+      "at": "2026-12-19T14:11:54+00:00"
     }
   ]
 }
