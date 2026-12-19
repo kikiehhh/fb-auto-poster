@@ -524,6 +524,27 @@
       "video_id": "nmmLqrQA4dk",
       "url": "https://www.youtube.com/watch?v=nmmLqrQA4dk",
       "privacy": "public"
+    },
+    {
+      "theme": "sains",
+      "topic_id": "7-jejak-air-di-rumah",
+      "fact_ids": [
+        "gelas-dingin",
+        "air-di-piring",
+        "arah-genangan",
+        "tanah-dan-resapan",
+        "air-naik-tisu",
+        "daun-melepas-uap",
+        "catatan-satu-genangan"
+      ],
+      "title": "Ke Mana Air Pergi? 7 Pengamatan dari Gelas Es sampai Genangan",
+      "duration_sec": 798.523,
+      "music": "rosa-bed-08-arus-digital.mp3",
+      "timestamp": "2026-12-19T23:40:26+08:00",
+      "date_wita": "2026-12-19",
+      "video_id": "oWRmtk4Fcm0",
+      "url": "https://www.youtube.com/watch?v=oWRmtk4Fcm0",
+      "privacy": "public"
     }
   ]
 }
