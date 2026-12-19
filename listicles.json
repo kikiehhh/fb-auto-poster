@@ -3258,6 +3258,202 @@
           "shape": "plain"
         }
       ]
+    },
+    {
+      "id": "rosa-laundry",
+      "title": "Dua Baju Sama-Sama Bertanda 30, Kenapa Harus Dipisah?",
+      "music": "sains",
+      "sources": [
+        "https://www.ginetex.net/gb/labelling/care-symbols.asp",
+        "https://www.ginetex.net/userfiles/files/gin_bro_gb_rz_brochure_web.pdf",
+        "https://www.ginetex.net/userfiles/files/Textile_care_symbols_en.pdf"
+      ],
+      "intro": "Kaos olahraga dan sweter kesayanganmu sama-sama punya gambar bak air dengan angka tiga puluh. Keduanya masuk ke mesin yang sama. Kaosnya keluar seperti biasa, tapi sweternya kini pas dipakai adik. Coba balik label kedua baju itu. Ada berapa garis pendek di bawah gambar bak masing-masing? Selisih dua garis saja bisa mengubah pilihan program cucimu. Sekarang ambil satu baju yang labelnya masih terbaca. Kita akan mengikuti petunjuknya dari keranjang sampai lemari, termasuk satu tanda yang sering disalahartikan ketika orang ingin cepat mengeringkan baju sebelum berangkat kerja.",
+      "items": [
+        {
+          "id": "rosa-laundry-1",
+          "title": "Angka di dalam bak",
+          "queries": [
+            "clothing care label",
+            "wash tub symbol",
+            "washer temperature dial",
+            "laundry sorting"
+          ],
+          "script": "Geser jari ke gambar yang bentuknya seperti wadah dengan permukaan air bergelombang. Pada label yang mengikuti sistem internasional Ginetex, angka di dalam bak menunjukkan suhu air maksimum dalam derajat Celsius untuk proses pencucian itu. Misalnya ada angka empat puluh. Kalau mesin menawarkan pilihan tiga puluh dan enam puluh, pilihan tiga puluh masih berada di bawah batas suhu tersebut. Enam puluh sudah melewatinya. Bagaimana kalau ada tiga baju dengan batas tiga puluh, empat puluh, dan enam puluh derajat? Untuk urusan suhu saja, pilihan bersama yang paling tinggi adalah tiga puluh. Ada yang melihat angka enam puluh lalu merasa sayang kalau bajunya dicuci lebih dingin. Padahal angka itu menjelaskan seberapa panas proses yang bisa diterima pakaian menurut label. Seberapa bersih hasilnya juga dipengaruhi jenis kotoran dan cara mencucinya. Kalau satu barang memerlukan perlakuan khusus, pisahkan dulu. Sekarang coba temukan tombol suhu di mesin. Pada sebagian mesin, angka yang terlihat pertama kali di layar justru menunjukkan lama program dalam menit. Cari lambang derajat di samping angkanya atau lihat keterangan pada panel. Bayangkan kita sudah teliti membaca label, lalu dengan penuh percaya diri memilih program tiga puluh menit yang airnya terlalu panas. Sebelum menekan tombol mulai, ada satu bagian lagi yang perlu dilihat tepat di bawah bak tadi. Kalau labelnya terlipat di jahitan samping, bentangkan seluruh lembar sampai ujung. Sering kali petunjuk dalam bahasa lain tercetak di baliknya. Kamu mungkin menemukan kalimat pendek seperti cuci bersama warna serupa. Ada baiknya memisahkan baju gelap yang baru dibeli dari pakaian putih meski angka dalam gambar bak cocok. Dua warna yang tampak akur di lemari belum tentu akur ketika berenang bersama di dalam tabung."
+        },
+        {
+          "id": "rosa-laundry-2",
+          "title": "Garis kecil di bawah bak",
+          "queries": [
+            "delicate wash label",
+            "wool sweater laundry",
+            "washing machine delicate cycle",
+            "washer drum clothing"
+          ],
+          "script": "Letakkan kedua label berdampingan dan tutupi angkanya sebentar. Bak tanpa garis bawah menunjukkan proses normal. Satu garis meminta proses lebih lembut dengan gerakan mekanis yang dikurangi. Dua garis meminta proses yang sangat lembut. Apa yang sebenarnya berubah ketika mesin bekerja lebih lembut? Bayangkan sehelai kain yang diangkat sisi tabung lalu jatuh menimpa cucian lain. Sekarang bayangkan kain yang sama lebih banyak terendam dengan gerakan sesekali. Keduanya bisa berada di air yang sama dinginnya, tetapi tarikan dan gesekan yang dialami kain berbeda. Itu sebabnya mengubah suhu saja belum menyelesaikan persoalan sweter tadi. Buka panduan mesin dan cari tabel program. Biasanya di sana ada keterangan jenis bahan, kapasitas untuk setiap program, dan pilihan putaran yang bisa dipakai. Coba bandingkan kapasitas program katun dengan program wol pada mesin yang sama. Angka besar di stiker depan mesin belum tentu berlaku untuk keduanya. Kalau keranjang sudah penuh, godaan terbesarnya tentu memasukkan satu celana jins lagi. Celana itu mungkin muat di tabung, tetapi belum tentu sesuai dengan program yang diperlukan sweter. Sisihkan pakaian berat dan pilih program yang diizinkan kedua petunjuk. Kita belum tahu pasti penyebab sweter dalam cerita tadi menyusut. Kita baru menemukan satu perbedaan penting yang bisa diperiksa sebelum kejadian serupa terulang."
+        },
+        {
+          "id": "rosa-laundry-3",
+          "title": "Tangan dan tanda silang",
+          "queries": [
+            "hand wash garment symbol",
+            "hand washing sweater basin",
+            "delicate fabric hands",
+            "do not wash label"
+          ],
+          "script": "Sekarang cari label dengan gambar tangan masuk ke air. Di sini pilihanmu berubah lagi. Simbol itu mengarahkan kita untuk mencuci dengan tangan. Ada mesin yang punya tombol bergambar tangan juga. Nama program yang mirip mudah membuat kita mengira hasilnya pasti setara. Periksa dulu keterangan pembuat pakaian dan mesin sebelum mengandalkan program tersebut. Kalau mencuci manual, siapkan wadah yang memberi kain cukup ruang. Ikuti batas suhu yang berlaku pada label dan petunjuk produk pencuci. Larutkan bahan pencuci sesuai petunjuknya sebelum kain masuk. Gerakkan perlahan dan hindari menggosok kuat atau memelintir kain. Saat mengangkat rajutan yang sudah basah, coba perhatikan bobotnya. Air yang tertahan di sela benang ikut terangkat. Kalau seluruh beban itu menggantung dari dua ujung bahu, bagian itulah yang mendapat tarikan paling besar. Sangga bagian badan pakaian dengan kedua tangan saat memindahkannya. Lalu bagaimana kalau gambar bak justru dicoret silang? Di sinilah kebiasaan mencuci dengan tangan sebagai pilihan paling lembut perlu dihentikan. Bak yang dicoret menandakan pakaian tidak boleh dicuci dengan proses pencucian rumah tangga tersebut. Untuk barang seperti ini, lihat keterangan perawatan profesional di bagian lain label. Jangan buru-buru merendamnya hanya karena air yang tersedia terasa dingin. Sebuah jas mungkin memuat lapisan dalam dan perekat yang tidak terlihat dari luar."
+        },
+        {
+          "id": "rosa-laundry-4",
+          "title": "Segitiga pada kaos putih",
+          "queries": [
+            "triangle bleach symbol",
+            "white cotton shirt label",
+            "oxygen bleach symbol",
+            "crossed triangle label"
+          ],
+          "script": "Ada noda di kaos putih. Temanmu langsung menyarankan pemutih karena warna kaosnya sudah putih. Sebelum memutuskan, cari segitiga di label. Dalam sistem yang sedang kita baca, segitiga kosong mengizinkan proses pemutihan dengan bahan berbasis oksigen atau klorin. Segitiga dengan dua garis miring sejajar di dalamnya membatasi pilihan pada pemutih berbasis oksigen tanpa klorin. Segitiga yang disilang berarti jangan gunakan pemutih. Coba gambar tiga segitiga kecil di kertas dan salin isi masing-masing. Perhatikan bahwa garis miring yang sejajar tidak saling bertemu. Pada tanda larangan, kedua garis berpotongan membentuk silang. Perbedaan itu kadang nyaris hilang pada label yang tintanya sudah pudar. Sekarang periksa bagian depan kaos. Mungkin kain dasarnya putih, tetapi ada gambar tim sepak bola, bordir berwarna, atau pinggiran leher dengan bahan lain. Petunjuk perawatan berlaku untuk pakaian lengkap seperti yang dijual. Warna dasar saja tidak cukup untuk memilih perlakuan. Satu hal yang mudah terlewat ada pada kemasan produk pencuci. Beberapa produk sudah mengandung bahan pemutih. Jadi meskipun kamu tidak menambahkan cairan lain, tetap baca komposisi dan keterangan penggunaannya. Kalau tidak yakin jenis bahan yang terkandung di dalamnya, pilih produk yang jelas sesuai dengan label pakaian. Untuk noda yang membandel, beri tahu petugas penatu apa yang menodainya dan tindakan yang sudah pernah dicoba."
+        },
+        {
+          "id": "rosa-laundry-5",
+          "title": "Kotak yang menentukan cara kering",
+          "queries": [
+            "tumble dry care symbol",
+            "dryer temperature control",
+            "flat drying knitwear",
+            "clothesline shade"
+          ],
+          "script": "Cucian sudah selesai. Di luar mendung dan kamu ingin memasukkan semuanya ke mesin pengering. Cari bentuk persegi. Kalau di dalamnya ada lingkaran, petunjuk itu membahas pengeringan dengan tabung berputar. Satu titik di dalam lingkaran meminta suhu lebih rendah. Dua titik mengizinkan suhu normal untuk proses tersebut. Kalau seluruh gambar persegi berlingkaran dicoret, keluarkan pakaian itu dari tumpukan yang akan masuk mesin pengering. Kamu masih bisa mencari petunjuk pengeringan alami. Lihat apakah ada persegi berisi garis lurus. Satu garis mendatar mengarahkan kita untuk mengeringkan pakaian dalam posisi datar. Satu garis tegak menunjukkan pengeringan dengan menggantung pakaian. Garis tambahan yang miring di sudut kiri atas memberi petunjuk agar pakaian dikeringkan di tempat teduh. Coba bayangkan sweter basah tadi diletakkan di atas rak datar yang bersih. Kamu bisa merapikan bahunya dan menyusun lengan mengikuti bentuk semula tanpa menarik ujungnya. Kalau malah dipasang di gantungan kecil, dua ujung gantungan menahan sebagian besar berat rajutan. Sekarang perhatikan satu detail pada mesin gabungan yang bisa mencuci sekaligus mengeringkan. Program otomatisnya mungkin langsung berganti ke pengeringan ketika proses cuci selesai. Kalau ada pakaian yang hanya boleh dikeringkan secara alami, pilih pencucian saja sejak awal. Pasang pengingat untuk mengeluarkannya sebelum kamu memulai pengeringan barang yang lain. Ada lagi variasi yang mudah luput saat gambarnya kecil. Dua garis tegak sejajar menunjukkan pakaian digantung selagi air masih menetes. Dua garis mendatar menunjukkan pengeringan dalam posisi datar selagi air masih menetes. Untuk kedua cara itu, sediakan tempat yang bisa menampung tetesan air. Rak berlubang di atas area dengan saluran pembuangan akan lebih praktis daripada menggelar pakaian di atas meja kayu kesayangan."
+        },
+        {
+          "id": "rosa-laundry-6",
+          "title": "Titik di gambar setrika",
+          "queries": [
+            "iron dots garment tag",
+            "iron temperature selector",
+            "printed cotton shirt",
+            "ironing board clothing"
+          ],
+          "script": "Ambil dua baju yang sudah kering. Bayangkan yang pertama punya gambar setrika dengan satu titik, sedangkan yang kedua punya tiga titik. Titik itu menyatakan tingkat panas yang diizinkan pada alas setrika. Semakin banyak titik dalam sistem ini, semakin tinggi batas panasnya. Cari tanda yang sesuai pada pengatur suhu setrikamu. Kalau pengaturnya memakai nama bahan, buka tabel di buku petunjuk untuk mencocokkan tingkat panas. Menebak dari sentuhan kain saja bisa menyesatkan. Kaos yang terasa seperti katun mungkin memiliki campuran serat atau hiasan yang perlu perlakuan berbeda. Urutkan dulu pakaian menurut batas panas, mulai dari kelompok paling rendah. Ada alasan sederhana untuk urutan itu. Setelah dipakai pada suhu tinggi, pelat logam masih menyimpan panas meskipun tombol baru saja diputar turun. Kalau terlanjur memulai dari kelompok panas, beri waktu sampai alat mencapai pengaturan yang sesuai menurut petunjuknya. Lalu lihat apakah label memuat larangan tambahan tentang uap atau tulisan khusus tentang bagian bersablon. Setrika yang dicoret berarti proses menyetrika tidak diizinkan. Membalik pakaian tidak menghapus larangan tersebut. Kalau kamu punya seragam dengan lipatan yang perlu tetap rapi, periksa labelnya sebelum membeli. Kebutuhan perawatan bisa ikut menentukan apakah seragam itu praktis dipakai berkali-kali dalam seminggu, terutama kalau waktu bersiap setiap pagi hanya beberapa menit."
+        },
+        {
+          "id": "rosa-laundry-7",
+          "title": "Lingkaran di ujung label",
+          "queries": [
+            "professional garment care circle",
+            "dry cleaner garment inspection",
+            "laundry label phone photo",
+            "sweater care tag"
+          ],
+          "script": "Lingkaran yang berdiri sendiri sering tertukar dengan lingkaran di dalam kotak. Coba tutupi bingkai persegi pada gambar pengering tadi. Sekarang kelihatan kenapa kita harus melihat bentuk lengkapnya. Lingkaran tersendiri membahas perawatan tekstil profesional. Huruf di dalamnya memberi petunjuk kepada penatu mengenai jenis proses yang sesuai. Misalnya huruf W berkaitan dengan proses basah profesional. Proses itu mempunyai pengaturan khusus, jadi jangan langsung menerjemahkannya menjadi izin mencuci di rumah. Saat menyerahkan pakaian, tunjukkan label lengkap dan bagian yang membuatmu ragu. Sebelum menggunting label yang terasa menggelitik di leher, foto kedua sisinya dan ambil satu foto lagi yang menunjukkan baju pemilik label tersebut. Percayalah, enam foto label putih di galeri akan terlihat sangat mirip sebulan kemudian. Sekarang kembali ke dua baju di awal. Keduanya bertanda tiga puluh derajat. Kaos boleh menjalani proses normal dan masuk pengering sesuai batas titiknya. Sweter meminta proses sangat lembut dan dikeringkan mendatar. Dengan informasi itu kamu bisa menyiapkan dua kelompok cucian sekaligus menyediakan tempat datar sebelum sweter menjadi basah. Coba pilih satu pakaian yang selama ini paling merepotkan. Baca kelima bentuk secara berurutan lalu tulis satu kalimat pendek tentang cara merawatnya. Tempelkan catatan itu di dekat mesin supaya siapa pun yang kebagian tugas mencuci besok bisa langsung mengambil keputusan yang sama. Contoh catatan untuk sweter tadi cukup begini. Cuci sangat lembut pada suhu maksimal tiga puluh derajat, siapkan rak datar, dan cek simbol setrika sebelum merapikan. Tambahkan larangan pemutih bila memang ada segitiga yang dicoret pada label aslinya."
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Dua Baju Sama-Sama Bertanda 30, Kenapa Harus Dipisah?",
+          "thumb": "CEK GARIS DI BAWAHNYA",
+          "shape": "plain"
+        }
+      ]
+    },
+    {
+      "id": "rosa-otter",
+      "title": "Kenapa Berang-Berang Laut Memukul Kerang di Atas Dadanya?",
+      "music": "ocean",
+      "sources": [
+        "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sea-otter",
+        "https://www.marinemammalcenter.org/animal-care/learn-about-marine-mammals/sea-otters",
+        "https://www.usgs.gov/publications/sea-otter-foraging-behavior",
+        "https://pubs.usgs.gov/publication/70254909",
+        "https://www.fws.gov/sites/default/files/documents/SEA%20OTTER%20REINTRO%20REPORT%202022%20508%20compliant%20-%20FINAL%2007082022%20with%20cover.pdf?country=851"
+      ],
+      "intro": "Seekor berang-berang laut mengapung telentang. Ada batu di atas dadanya. Kedua kaki depannya mengangkat kerang, lalu terdengar beberapa ketukan pendek. Kalau kamu memperhatikan bagian yang bergerak, ternyata kerangnya yang dihantamkan ke batu. Kenapa hewan yang sudah punya gigi kuat masih repot membawa batu ke meja makan yang terus bergoyang? Jawabannya bisa terlihat pada kondisi gigi berang-berang yang diamati selama bertahun-tahun. Tapi sebelum melihat hasil penelitiannya, coba ikuti satu putaran kegiatan hewan ini di pesisir California. Sebagian pekerjaan paling berat justru terjadi ketika dari kejauhan dia terlihat sedang bersantai.",
+      "items": [
+        {
+          "id": "rosa-otter-1",
+          "title": "Kesibukan di balik wajah mengantuk",
+          "queries": [
+            "sea otter grooming",
+            "sea otter rubbing face",
+            "sea otter rolling water",
+            "sea otter dense fur"
+          ],
+          "script": "Pilih rekaman berang-berang laut yang cukup panjang. Cari saat kedua kaki depannya mengusap pipi, turun ke dada, lalu mengacak bulu di perut. Kalau potongannya cuma tiga detik, kita mungkin mengira dia baru bangun dan sedang mengucek mata. Tunggu beberapa saat. Dia bisa berguling, kembali telentang, lalu meneruskan pekerjaan di bagian tubuh lain. Di sela bulunya yang sangat rapat ada lapisan udara yang membantu menghambat hilangnya panas tubuh ke air dingin. Perawatan bulu yang teliti menjaga lapisan itu tetap berfungsi. Bayangkan dua orang keluar dari kolam. Yang pertama langsung membungkus diri dengan handuk kering dan tebal. Yang kedua mendapat handuk yang sudah terendam air. Jumlah kainnya bisa sama, tetapi keadaan ruang kecil di antara seratnya berbeda. Pada berang-berang laut, menjaga ruang berisi udara itu merupakan pekerjaan sehari-hari. Hewan ini sangat mengandalkan bulu untuk tetap hangat karena tidak memiliki lapisan lemak tebal seperti yang kita jumpai pada anjing laut. Minyak yang mengotori bulu dapat merusak kemampuan tersebut. Itu menjelaskan mengapa seekor hewan yang kelihatannya masih sanggup berenang bisa menghadapi masalah serius setelah terkena tumpahan minyak. Saat melihat video berikutnya, coba bedakan gerakan mengusap bulu berulang kali dengan gerakan membawa sesuatu ke mulut. Dari jauh keduanya tampak mirip. Perhatikan apakah ada benda yang tetap dipegang saat kedua kaki menjauh dari wajah."
+        },
+        {
+          "id": "rosa-otter-2",
+          "title": "Biaya makan seekor penyelam",
+          "queries": [
+            "sea otter eating shellfish",
+            "sea otter feeding surface",
+            "sea otter crab prey",
+            "California sea otter dive"
+          ],
+          "script": "Berapa banyak makanan yang diperlukan untuk tetap aktif di perairan dingin? Menurut pusat penyelamatan mamalia laut di California, berang-berang laut bisa memakan sekitar seperempat sampai tiga puluh persen bobot tubuhnya dalam sehari. Bayangkan seekor yang beratnya dua puluh kilogram. Seperempatnya sudah lima kilogram. Kalau mencapai tiga puluh persen, jumlahnya menjadi enam kilogram. Coba bayangkan menenteng belanjaan seberat itu dari pasar. Sekarang bayangkan setiap bagian belanjaan harus kamu cari sendiri di bawah permukaan air dan sebagian masih dibungkus cangkang keras. Tentu berat tubuh, kebutuhan energi, serta makanan yang tersedia pada setiap individu berbeda. Angka tadi memberi gambaran besarnya pekerjaan yang perlu dilakukan. Ada dua bagian waktu makan yang bisa kamu amati. Pertama, berapa lama hewan itu menghilang di bawah air. Kedua, berapa lama dia mengolah hasil tangkapannya setelah muncul. Ambil contoh dua penyelaman dalam video tanpa potongan. Pada penyelaman pertama dia muncul membawa mangsa kecil yang langsung habis. Pada penyelaman kedua dia lama sekali sibuk dengan seekor kepiting. Kalau hanya menghitung jumlah penyelaman, kedua peristiwa itu bernilai satu. Padahal waktu penanganan dan jumlah daging yang didapat bisa sangat berbeda. Kita juga belum tahu apa yang sempat dilakukan di dasar laut. Jadi jangan langsung memberi nilai gagal hanya karena tangan si penyelam terlihat kosong ketika muncul. Kalau ingin mencoba mencatatnya sendiri, buat tiga kolom kecil. Isi kolom pertama dengan waktu hilang dan muncul kembali. Isi kolom kedua dengan nama mangsa yang benar-benar terlihat. Pakai kolom terakhir untuk lama penanganan sampai hewan menyelam lagi. Misalnya ia berada di bawah air selama empat puluh detik lalu makan selama dua puluh detik. Dari satu menit pengamatan, sepertiganya dihabiskan di permukaan. Abaikan bagian yang dipercepat penyunting video karena hitungan waktunya sudah berubah."
+        },
+        {
+          "id": "rosa-otter-3",
+          "title": "Meja makan di tengah ombak",
+          "queries": [
+            "sea otter chest rock",
+            "sea otter pounding clam",
+            "sea otter paws shellfish",
+            "sea otter floating back"
+          ],
+          "script": "Sekarang kita kembali ke batu di atas dada. Perhatikan letak batu terhadap kepala berang-berang. Dalam salah satu cara membuka kerang, batu besar bertumpu di bagian dada sementara kedua kaki depan memegang mangsa. Kerang diangkat sedikit lalu dibenturkan ke permukaan keras itu berulang kali. Prinsipnya mirip orang yang memecahkan kulit kemiri dengan landasan batu. Bedanya, landasan kita tidak ikut naik turun setiap kali ada ombak lewat. Posisi telentang menyediakan permukaan kerja yang ikut bergerak bersama tubuh. Kedua kaki depan bisa mengatur letak mangsa, memutarnya, dan membawa bagian yang sudah terbuka ke mulut. Ada pula cara lain menggunakan batu sebagai pemukul. Untuk membedakan keduanya, putar rekaman dengan kecepatan setengah. Pilih satu titik pada cangkang dan satu titik pada batu. Lihat benda mana yang bergerak mendekat sebelum benturan terjadi. Kadang busa dan percikan air menutupi bagian penting sehingga jawabannya sulit terlihat. Dalam keadaan seperti itu, catat saja ada ketukan tanpa menyimpulkan alat mana yang diayunkan. Kita juga perlu membedakan batu dari dua keping cangkang yang saling beradu. Suara ketukan saja belum memberi tahu bahan pembuatnya. Kalau menemukan potongan video yang terlalu dekat, coba cari bagian beberapa detik sebelumnya ketika berang-berang baru muncul. Di sana bentuk dan jumlah benda yang dibawanya sering lebih mudah dikenali."
+        },
+        {
+          "id": "rosa-otter-4",
+          "title": "Mengapa tetangganya makan berbeda",
+          "queries": [
+            "sea otter eating urchin",
+            "sea otter abalone",
+            "sea otter crab claws",
+            "sea otter mussels"
+          ],
+          "script": "Di satu teluk ada dua berang-berang laut dewasa. Yang pertama berkali-kali terlihat bersama kerang. Yang kedua lebih sering muncul dengan bulu babi. Kalau besok kamu datang lagi, apakah keduanya akan bertukar menu? Penelitian perilaku mencari makan menunjukkan bahwa individu dalam satu populasi bisa memiliki kebiasaan makan yang berbeda dan cukup konsisten. Ketersediaan mangsa di lingkungan sekitar ikut menentukan pilihan. Ketika persaingan makanan meningkat, sebagian individu dapat makin mengandalkan jenis mangsa tertentu. Coba pikirkan keterampilan yang diperlukan untuk menangani masing-masing tangkapan. Membuka dua keping cangkang yang menutup rapat menghadirkan persoalan berbeda dari memegang kepiting yang masih punya capit. Pengalaman dengan satu jenis mangsa dapat membuat cara menanganinya makin terampil. Untuk melihat pola itu, kita perlu mengenali individu yang sama dalam beberapa kesempatan. Bayangkan ada sepuluh rekaman makan kerang di satu pantai. Kalau seluruh rekaman ternyata menampilkan satu hewan yang sama, kita punya banyak contoh kebiasaan satu individu. Kalau semuanya berasal dari sepuluh hewan berbeda, kita punya gambaran yang lebih luas tetapi belum tahu kebiasaan masing-masing. Bedanya penting ketika seseorang menunjukkan satu klip lalu menyatakan semua berang-berang laut selalu memakai batu untuk makan. Coba lihat juga bagian rekaman ketika mangsanya lunak. Kalau bisa langsung dimakan, untuk apa repot mencari alat dan menyeimbangkannya di atas perut?"
+        },
+        {
+          "id": "rosa-otter-5",
+          "title": "Jejak kebiasaan pada gigi",
+          "queries": [
+            "southern sea otter teeth",
+            "sea otter stone tool",
+            "sea otter hard shell prey",
+            "California sea otter research"
+          ],
+          "script": "Sekarang kita bisa menjawab pertanyaan tentang gigi. Sebuah penelitian yang terbit pada tahun dua ribu dua puluh empat memanfaatkan data jangka panjang dari seratus sembilan puluh enam berang-berang laut selatan yang diberi pemancar radio. Dengan mengikuti individu yang bisa dikenali kembali, para peneliti dapat menghubungkan kebiasaan penggunaan alat dengan jenis mangsa serta kondisi gigi. Hasilnya menarik. Individu pengguna alat, terutama betina, memperoleh akses ke mangsa yang lebih besar atau bercangkang lebih keras. Pada saat yang sama, penggunaan alat berkaitan dengan lebih sedikit kerusakan gigi saat mengolah makanan. Bayangkan dua cara membuka satu cangkang keras. Pada cara pertama, gigi menerima beban ketika hewan mencoba memecahkan bagian yang masih utuh. Pada cara kedua, benturan dengan batu sudah membuat retakan sebelum gigi ikut bekerja. Retakan itu mengubah pekerjaan yang tersisa. Keuntungan alat jadi lebih jelas kalau kita mengingat banyaknya makanan yang dibutuhkan setiap hari. Satu kerang mungkin cuma perlu beberapa ketukan. Kebiasaan yang diulang pada banyak kesempatan makan bisa membuat perbedaan bagi gigi yang dipakai sepanjang hidup. Apakah ini berarti setiap pengguna batu pasti punya gigi sempurna? Tentu saja tidak. Temuan tadi menggambarkan hubungan pada kelompok yang diteliti. Kondisi satu hewan tertentu tetap tidak bisa kita tentukan dari satu rekaman yang kebetulan memperlihatkan dia memegang batu. Ada satu pertanyaan lain yang bisa kita ajukan kepada data semacam ini. Apakah pengguna alat hanya terlihat memiliki gigi lebih baik karena mereka memilih makanan yang lebih mudah dikunyah? Di sinilah catatan tentang kekerasan mangsa punya nilai. Kalau peneliti hanya mengamati batu dan gigi, kita akan kehilangan informasi tentang tantangan yang dihadapi hewan setiap kali makan. Mengetahui bahwa alat juga membuka akses ke mangsa yang keras membuat hasil pengamatan gigi itu jauh lebih menarik."
+        },
+        {
+          "id": "rosa-otter-6",
+          "title": "Anak yang sulit menyelam",
+          "queries": [
+            "sea otter mother pup chest",
+            "sea otter pup fluffy fur",
+            "sea otter pup floating kelp",
+            "sea otter mother grooming pup"
+          ],
+          "script": "Ketika kamera beralih ke seekor induk, meja makan tadi berubah fungsi menjadi tempat berbaring seekor anak berbulu mengembang. Induk sering terlihat mengusap tubuh anak sambil menopangnya di dada. Pada anak yang masih sangat kecil, udara yang terperangkap di bulu membuatnya begitu ringan di air sehingga ia belum bisa menyelam mengikuti induknya. Sementara itu, kebutuhan makan induk tidak berhenti hanya karena ada penumpang kecil. Di perairan yang ditumbuhi kelp, induk kadang membelitkan helaian alga besar itu di sekitar anak sebelum menyelam mencari makan. Anak tetap mengapung dekat permukaan sementara induknya menghilang dari pandangan. Kalau hanya melihat satu foto, mudah sekali mengira anak itu ditinggalkan. Rekaman yang lebih panjang bisa memperlihatkan induk muncul lagi dan kembali merawatnya. Ini juga alasan untuk memberi ruang saat mengamati satwa dari pantai. Gunakan teropong atau pembesaran kamera dari jauh. Kalau melihat anak yang tampak cedera atau terdampar, hubungi petugas satwa setempat dan biarkan mereka menilai keadaannya. Bagi yang menonton dari rumah, coba perhatikan apa yang dilakukan induk sesudah kembali. Apakah langsung menyantap makanan, membagikan tangkapan, atau mulai merapikan bulu anak? Tiga kemungkinan itu memberi kita cara yang lebih teliti untuk menceritakan apa yang terjadi daripada sekadar menempelkan kata lucu pada setiap adegan."
+        },
+        {
+          "id": "rosa-otter-7",
+          "title": "Hubungan makan siang dengan hutan kelp",
+          "queries": [
+            "sea otter kelp canopy",
+            "sea urchin grazing kelp",
+            "California giant kelp forest",
+            "urchin barren seafloor"
+          ],
+          "script": "Bayangkan kamera mengikuti seekor berang-berang turun sampai ke dasar perairan berbatu. Di sana ada bulu babi yang memakan alga. Di atasnya, helaian kelp raksasa tumbuh menjulang dan membentuk tempat berlindung bagi banyak hewan laut. Di sejumlah kawasan pesisir Pasifik, berang-berang laut membantu membatasi jumlah bulu babi melalui kegiatan makan sehari-hari. Ketika tekanan dari pemangsa berkurang, bulu babi bisa berkembang begitu banyak hingga bagian hutan kelp yang luas berubah menjadi dasar berbatu dengan sedikit alga besar. Pengaruh yang menjalar melalui beberapa tingkat hubungan makan seperti ini dikenal sebagai kaskade trofik. Sekarang coba gambar tiga gambar kecil di kertas. Di kiri seekor berang-berang, di tengah bulu babi, dan di kanan kelp. Tutup gambar pertama dengan jari. Apa yang mungkin terjadi pada pemakan kelp ketika salah satu pemangsanya berkurang? Lalu bagaimana pengaruhnya pada kelp? Kata mungkin penting karena suhu air, kondisi setempat, dan pemangsa lain juga ikut menentukan hasilnya. Batu yang kita lihat di awal dipakai untuk membuka kerang. Hubungan dengan hutan kelp muncul ketika kita melihat bagian lain dari menu hewan yang sama. Jadi kalau lain kali ada klip berang-berang sedang makan, coba hentikan tepat saat dia muncul ke permukaan. Kenali dulu mangsanya. Seekor hewan yang tampak sedang makan siang sendirian ternyata bisa memberi petunjuk tentang kehidupan satu teluk."
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Kenapa Berang-Berang Laut Memukul Kerang di Atas Dadanya?",
+          "thumb": "BATU BUAT MAKAN?",
+          "shape": "plain"
+        }
+      ]
     }
   ]
 }
