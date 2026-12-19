@@ -3006,6 +3006,118 @@
       "sources": [
         "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html"
       ]
+    },
+    {
+      "id": "rosa-eink",
+      "hook": "Baterai pembaca buku habis, kok gambar sampulnya masih terlihat?",
+      "script": "Pada layar tinta elektronik, ada partikel kecil bermuatan listrik di dalam lapisan tipis. Ketika kamu membalik halaman, medan listrik mengubah posisi partikel sehingga terbentuk pola huruf yang baru. [[Partikel bisa bertahan di posisi terakhir tanpa terus diberi daya.]] Itu sebabnya gambar yang diam belum tentu menandakan perangkat masih menyala. Coba perhatikan perbedaan antara tulisan dan lampu baca pada perangkatmu. Saat lampu baca dimatikan, tulisan tetap bisa kamu lihat di dekat jendela karena layar memantulkan cahaya dari luar.",
+      "queries": [
+        "e ink reader cover",
+        "electronic paper particles",
+        "e reader page turn",
+        "ebook reader daylight"
+      ],
+      "segments": [
+        [
+          "e ink reader cover"
+        ],
+        [
+          "electronic paper particles"
+        ],
+        [
+          "e reader page turn"
+        ],
+        [
+          "ebook reader daylight"
+        ]
+      ],
+      "sources": [
+        "https://go.eink.com/hubfs/Emergency_Brochure-1.pdf"
+      ]
+    },
+    {
+      "id": "rosa-fridge-seal",
+      "hook": "Pintu kulkas kelihatan rapat, tapi kenapa selembar kertas gampang lolos di satu sudut?",
+      "script": "Ambil kertas biasa yang bersih. Tutup pintu kulkas dengan separuh kertas di dalam dan separuh lagi di luar. Tarik perlahan, lalu ulangi di beberapa sisi dengan kertas yang sama. [[Perhatikan bagian yang terasa jauh lebih longgar daripada sisi lainnya.]] Cek apakah ada kemasan makanan yang mengganjal pintu atau kotoran yang menempel pada karet. Setelah penghalangnya disingkirkan, coba lagi di titik tadi. Kalau kertas tetap mudah lepas, minta teknisi memeriksa karet dan posisi pintunya. Tes sederhana ini hanya membantu menemukan bagian yang perlu diperiksa.",
+      "queries": [
+        "refrigerator door paper test",
+        "fridge rubber gasket",
+        "fridge shelf container",
+        "refrigerator door seal closeup"
+      ],
+      "segments": [
+        [
+          "refrigerator door paper test"
+        ],
+        [
+          "fridge rubber gasket"
+        ],
+        [
+          "fridge shelf container"
+        ],
+        [
+          "refrigerator door seal closeup"
+        ]
+      ],
+      "sources": [
+        "https://www.energy.gov/sites/prod/files/2022-08/energy-saver-guide-2022.pdf"
+      ]
+    },
+    {
+      "id": "rosa-soapfilm",
+      "hook": "Sabunnya bening, tapi kenapa gelembungnya punya garis merah dan hijau yang terus bergeser?",
+      "script": "Perhatikan satu gelembung sabun di dekat jendela dengan latar gelap. Sebagian cahaya memantul dari permukaan depan selaput. Sebagian lagi masuk sedikit lebih jauh sebelum memantul dari sisi belakang. Kedua pantulan bertemu lagi. Untuk warna tertentu gelombangnya saling menguatkan, sementara warna lain melemah. [[Ketebalan selaput ikut menentukan warna yang terlihat.]] Saat cairannya bergerak dan selaput menipis, pola warnanya ikut berubah. Rekam dari posisi tetap, lalu putar lebih cepat supaya pergeseran garis warnanya mudah diikuti.",
+      "queries": [
+        "soap bubble window",
+        "soap film interference",
+        "soap bubble iridescent stripes",
+        "soap film timelapse"
+      ],
+      "segments": [
+        [
+          "soap bubble window"
+        ],
+        [
+          "soap film interference"
+        ],
+        [
+          "soap bubble iridescent stripes"
+        ],
+        [
+          "soap film timelapse"
+        ]
+      ],
+      "sources": [
+        "https://annex.exploratorium.edu/xref/exhibits/soap_bubbles.html"
+      ]
+    },
+    {
+      "id": "rosa-railtime",
+      "hook": "Pada tanggal delapan belas November seribu delapan ratus delapan puluh tiga, sebagian orang di Amerika Serikat mengalami tengah hari dua kali.",
+      "script": "Dulu perusahaan kereta api bisa memakai acuan waktu masing-masing. Bayangkan repotnya menentukan waktu pindah kereta kalau dua jadwal memakai jam yang berbeda. Hari itu banyak stasiun menyesuaikan jam mengikuti waktu standar wilayahnya. [[Di tempat yang jamnya dimundurkan setelah pukul dua belas, jarum jam bisa melewati tengah hari lagi.]] Peristiwa itu dijuluki hari dengan dua tengah hari. Kalau kamu menemukan jadwal kereta bersejarah, cari keterangan waktu yang dipakai sebelum menghitung lama perjalanan dari dua angka di tabel.",
+      "queries": [
+        "1883 railroad clock",
+        "antique railway timetable",
+        "railway station clock hands",
+        "historic American railroad station"
+      ],
+      "segments": [
+        [
+          "1883 railroad clock"
+        ],
+        [
+          "antique railway timetable"
+        ],
+        [
+          "railway station clock hands"
+        ],
+        [
+          "historic American railroad station"
+        ]
+      ],
+      "sources": [
+        "https://guides.loc.gov/this-month-in-business-history/november/day-of-two-noons"
+      ]
     }
   ]
 }
