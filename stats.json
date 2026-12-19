@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T00:49:17Z",
+ "generated": "2026-12-19T23:57:29Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,16 +8,46 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 57,
+   "subs": 61,
    "subs_hidden": false,
-   "views": 50643,
-   "videos": 73,
+   "views": 51120,
+   "videos": 76,
    "recent": [
+    {
+     "id": "RLC-6etTDxc",
+     "title": "Bagaimana bisa sebuah kota batu di puncak Andes sempat hilang dari peta dunia? #Shorts",
+     "published": "2026-12-19T16:16:10Z",
+     "views": 261,
+     "likes": 11,
+     "comments": 0,
+     "dur": 56,
+     "privacy": "public"
+    },
+    {
+     "id": "oWRmtk4Fcm0",
+     "title": "Ke Mana Air Pergi? 7 Pengamatan dari Gelas Es sampai Genangan",
+     "published": "2026-12-19T15:40:54Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "dur": 799,
+     "privacy": "public"
+    },
+    {
+     "id": "jIeHbjQ-D_U",
+     "title": "Kenapa posisi pelangi selalu ikut bergeser saat kita berjalan? #Shorts",
+     "published": "2026-12-19T01:48:52Z",
+     "views": 648,
+     "likes": 5,
+     "comments": 0,
+     "dur": 44,
+     "privacy": "public"
+    },
     {
      "id": "tZ5dXZK_L_E",
      "title": "Arkeolog menemukan Angkor Wat sebenarnya adalah bagian dari kota air raksasa. #Shorts",
      "published": "2026-12-18T17:08:51Z",
-     "views": 1,
+     "views": 5,
      "likes": 1,
      "comments": 0,
      "dur": 50,
@@ -37,7 +67,7 @@
      "id": "AYluKguPG-4",
      "title": "Es Lebih Cepat Cair di Logam atau Kayu? Coba Tebak! #Shorts",
      "published": "2026-12-17T06:13:59Z",
-     "views": 876,
+     "views": 875,
      "likes": 5,
      "comments": 0,
      "dur": 37,
@@ -77,7 +107,7 @@
      "id": "nmmLqrQA4dk",
      "title": "Dari Pantai ke Samudra: Perjalanan Penyu Hijau",
      "published": "2026-12-15T07:19:35Z",
-     "views": 2,
+     "views": 4,
      "likes": 0,
      "comments": 0,
      "dur": 794,
@@ -102,39 +132,9 @@
      "comments": 1,
      "dur": 54,
      "privacy": "public"
-    },
-    {
-     "id": "aPXmN_pCn9A",
-     "title": "Tahukah kamu ada jenis bambu yang bisa tumbuh hampir satu meter dalam sehari? #Shorts",
-     "published": "2026-12-14T02:51:03Z",
-     "views": 1265,
-     "likes": 17,
-     "comments": 0,
-     "dur": 53,
-     "privacy": "public"
-    },
-    {
-     "id": "NFzjxluU33M",
-     "title": "Misteri Badai Raksasa dan Sabuk Awan Jupiter",
-     "published": "2026-12-14T01:32:58Z",
-     "views": 28,
-     "likes": 1,
-     "comments": 0,
-     "dur": 812,
-     "privacy": "public"
-    },
-    {
-     "id": "iHV24uyfluI",
-     "title": "Gunung Everest masih tenggelam di dalam Palung Mariana yang mencapai sebelas kilometer. #Shorts",
-     "published": "2026-12-13T09:55:55Z",
-     "views": 1069,
-     "likes": 16,
-     "comments": 0,
-     "dur": 65,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 322.1,
+   "hours_365_est": 308.0,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -170,18 +170,28 @@
    "handle": "@pararelstory",
    "token_channel": "UCsYXONkxl1DxkmvkLUdhmnA",
    "match": true,
-   "subs": 49,
+   "subs": 50,
    "subs_hidden": false,
-   "views": 29577,
-   "videos": 46,
+   "views": 31783,
+   "videos": 47,
    "recent": [
+    {
+     "id": "idpE493T0GM",
+     "title": "Pocong Merah! Kiri Atau Kanan?! | Bayu Vlog Eps. 21 #Shorts",
+     "published": "2026-12-19T01:01:51Z",
+     "views": 894,
+     "likes": 4,
+     "comments": 0,
+     "dur": 58,
+     "privacy": "public"
+    },
     {
      "id": "1Bya3E-OByU",
      "title": "Telinga Suster Berdengung! | Bayu Vlog Eps. 19 #Shorts",
      "published": "2026-12-18T10:09:33Z",
-     "views": 1262,
-     "likes": 11,
-     "comments": 1,
+     "views": 1295,
+     "likes": 14,
+     "comments": 3,
      "dur": 23,
      "privacy": "public"
     },
@@ -189,7 +199,7 @@
      "id": "p6MFwT5FNs8",
      "title": "Order Malam Dialihkan | Kisah Nicol Eps. 5",
      "published": "2026-12-18T09:44:53Z",
-     "views": 4,
+     "views": 22,
      "likes": 1,
      "comments": 0,
      "dur": 328,
@@ -199,7 +209,7 @@
      "id": "BaFCrleuDVY",
      "title": "Bayu dan Suzuki Masuk Lagi Cari Udin | Bayu Vlog Eps. 20",
      "published": "2026-12-16T22:00:06Z",
-     "views": 37,
+     "views": 69,
      "likes": 2,
      "comments": 2,
      "dur": 379,
@@ -209,8 +219,8 @@
      "id": "fODpYOi1U78",
      "title": "Bang Nicol, Udin Belum Keluar! | Bayu Vlog Eps. 19 #Shorts",
      "published": "2026-12-16T08:35:12Z",
-     "views": 448,
-     "likes": 5,
+     "views": 449,
+     "likes": 6,
      "comments": 0,
      "dur": 61,
      "privacy": "public"
@@ -219,7 +229,7 @@
      "id": "9wsiTNAwse0",
      "title": "Udin Hilang di Rumah Sakit, Bayu Minta Nicol Kembali | Bayu Vlog Eps. 19",
      "published": "2026-12-16T04:37:17Z",
-     "views": 137,
+     "views": 187,
      "likes": 4,
      "comments": 3,
      "dur": 383,
@@ -239,7 +249,7 @@
      "id": "wzhHNObf5rM",
      "title": "Ojol Garang Tapi Baik: Nicol Diakui Warga, Lalu Telepon Misterius dari | Kisah Nicol Eps. 4",
      "published": "2026-12-15T11:00:53Z",
-     "views": 81,
+     "views": 87,
      "likes": 2,
      "comments": 1,
      "dur": 367,
@@ -249,7 +259,7 @@
      "id": "uqlEfHAQTiw",
      "title": "Dokter Jaga Datang, Udin Malah Hilang | Visite Tengah Malam | Bayu Vlog Eps. 18",
      "published": "2026-12-15T06:38:16Z",
-     "views": 96,
+     "views": 97,
      "likes": 4,
      "comments": 3,
      "dur": 382,
@@ -269,7 +279,7 @@
      "id": "wErFFokKoKw",
      "title": "Ada Suara Seretan di Lorong Rumah Sakit Lama... | Bayu Vlog Eps. 17",
      "published": "2026-12-14T09:16:02Z",
-     "views": 158,
+     "views": 159,
      "likes": 5,
      "comments": 2,
      "dur": 349,
@@ -284,19 +294,9 @@
      "comments": 0,
      "dur": 60,
      "privacy": "public"
-    },
-    {
-     "id": "7CNkoZw98-I",
-     "title": "Udin Membela, Malah Makin Parah | Kisah Nicol Eps. 3 #Shorts",
-     "published": "2026-12-13T13:30:48Z",
-     "views": 1194,
-     "likes": 17,
-     "comments": 0,
-     "dur": 61,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 279.2,
+   "hours_365_est": 291.5,
    "hours_source": "perkiraan"
   }
  }
