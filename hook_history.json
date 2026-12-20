@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-hiu-paus",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan dibuat penasaran bagaimana ikan terbesar di laut justru hidup hanya dengan menyaring plankton.",
-      "screen": "IKAN TERBESAR\nMAKAN PLANKTON?",
-      "source": "llm",
-      "at": "2026-12-17T07:20:14+00:00"
-    },
-    {
       "id": "ocean-coelacanth",
       "style": "number",
       "spoken": "Angkanya bikin merinding: Tahun 1938, seekor tertangkap di dekat Afrika Selatan, lalu populasi lain ditemukan di sekitar Indonesia.",
@@ -191,6 +183,14 @@
       "screen": "HEWAN KURIR BUNGA",
       "source": "llm",
       "at": "2026-12-20T01:26:13+00:00"
+    },
+    {
+      "id": "rosa-sound",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan menemukan cara telinga dan otak mengubah suara menjadi sinyal listrik dengan sangat cepat.",
+      "screen": "TELINGA DAN OTAK UBAH SUARA\nJADI SINYAL LISTRIK",
+      "source": "llm",
+      "at": "2026-12-20T16:19:13+00:00"
     }
   ]
 }

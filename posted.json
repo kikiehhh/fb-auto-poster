@@ -3205,5 +3205,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 6840,
+    "clip_ids": [
+      6840,
+      5058,
+      156605,
+      180514,
+      85063,
+      218744,
+      133686,
+      202858,
+      6840,
+      5058,
+      156605,
+      180514
+    ],
+    "n_clips": 12,
+    "theme": "sains",
+    "query": "sound waves in air animation,human ear anatomy close up,auditory nerve science graphic,brain receiving electrical signals,person listening to music happy,sound waves in air animation,sound waves in air animation,sound waves in air animation",
+    "fact_id": "rosa-sound",
+    "hook": "Ilmuwan menemukan cara telinga dan otak mengubah suara menjadi sinyal listrik dengan sangat cepat.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-02-kaca-pembesar.mp3",
+    "vo_duration": 42.2,
+    "timestamp": "2026-12-21T00:25:48+08:00",
+    "caption": "Ilmuwan menemukan cara telinga dan otak mengubah suara menjadi sinyal listrik dengan sangat cepat.\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A8gZ28CWZ5MySFUAD_1rHuW\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A8gZ28CWZ5MySFUAD_1rHuW\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "JpT8dBktXMo",
+      "url": "https://www.youtube.com/shorts/JpT8dBktXMo",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7721423326043834374",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
