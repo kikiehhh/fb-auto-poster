@@ -1537,6 +1537,35 @@
       "sources": [
         "https://scied.ucar.edu/learning-zone/atmosphere/rainbows"
       ]
+    },
+    {
+      "id": "rosa-flamingo",
+      "hook": "Di tengah kawanan flamingo merah muda, kok ada anak burung berbulu abu-abu?",
+      "script": "Coba perhatikan anak yang berdiri di dekat kaki induknya. Saat menetas, bulu halus flamingo berwarna putih keabu-abuan. Warna merah muda yang kita kenal baru muncul seiring pertumbuhannya. [[Salah satu kuncinya ada di menu makan flamingo.]] Saat menyaring air dengan paruhnya, burung ini bisa mendapatkan alga dan hewan kecil seperti udang yang mengandung pigmen bernama karotenoid. Pigmen itu ikut memberi warna pada bulunya. Jadi kalau melihat foto satu koloni, coba cari anak mudanya lewat warna bulu sebelum membandingkan tinggi mereka.",
+      "queries": [
+        "gray flamingo chick",
+        "flamingo chick with parent",
+        "flamingo filter feeding beak",
+        "pink flamingo flock"
+      ],
+      "segments": [
+        [
+          "gray flamingo chick"
+        ],
+        [
+          "flamingo chick with parent"
+        ],
+        [
+          "flamingo filter feeding beak"
+        ],
+        [
+          "pink flamingo flock"
+        ]
+      ],
+      "sources": [
+        "https://animals.sandiegozoo.org/animals/flamingo",
+        "https://adminzoonooz.sandiegozoo.org/story-hub/zoonooz/growing-up-flamingo"
+      ]
     }
   ],
   "ocean": [
@@ -3117,6 +3146,34 @@
       ],
       "sources": [
         "https://guides.loc.gov/this-month-in-business-history/november/day-of-two-noons"
+      ]
+    },
+    {
+      "id": "rosa-fan",
+      "hook": "Kipas plafon sudah menyala satu jam di kamar kosong. Kok pas masuk masih panas?",
+      "script": "Coba duduk tepat di bawah kipas, lalu pindah ke sudut yang tak kena angin. Kulitmu bisa langsung merasakan bedanya, padahal angka di termometer kamar hampir sama. Aliran udara membantu keringat menguap lebih cepat. Saat menguap, air mengambil panas dari kulit. [[Jadi yang terasa lebih sejuk itu tubuhmu.]] Kalau kipas cuma dipakai supaya kamu nyaman saat duduk, matikan ketika orang terakhir keluar. Nyalakan lagi saat kembali. Sofa di ruang tamu bisa menunggu tanpa perlu dikipasi.",
+      "queries": [
+        "ceiling fan spinning",
+        "person under ceiling fan",
+        "ceiling fan living room",
+        "ceiling fan switch"
+      ],
+      "segments": [
+        [
+          "ceiling fan spinning"
+        ],
+        [
+          "person under ceiling fan"
+        ],
+        [
+          "ceiling fan living room"
+        ],
+        [
+          "ceiling fan switch"
+        ]
+      ],
+      "sources": [
+        "https://www.energy.gov/sites/default/files/2016/11/f34/HomeCooling101.pdf"
       ]
     }
   ]
