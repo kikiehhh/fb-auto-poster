@@ -3146,5 +3146,64 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 308507,
+    "clip_ids": [
+      308507,
+      123764,
+      175529,
+      169772,
+      122438,
+      153780,
+      28190,
+      165489,
+      308507,
+      123764,
+      175529,
+      169772,
+      122438,
+      153780
+    ],
+    "n_clips": 14,
+    "theme": "nature",
+    "query": "close up flower blooming,bee collecting pollen on flower,butterfly drinking nectar,hummingbird visiting flower,wind blowing flower pollen,close up flower blooming,close up flower blooming,close up flower blooming",
+    "fact_id": "rosa-pollination",
+    "hook": "Kamu pasti nggak tahu kalau hewan-hewan ini jadi kurir rahasia bunga secara tidak sengaja.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu baru tahu fakta ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-04-jejak-hutan.mp3",
+    "vo_duration": 48.0,
+    "timestamp": "2026-12-20T09:33:13+08:00",
+    "caption": "Kamu pasti nggak tahu kalau hewan-hewan ini jadi kurir rahasia bunga secara tidak sengaja.\n\nFollow, like, dan komen. Kamu baru tahu fakta ini? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Avz80XE0wx51tyPlofP9mWt\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Avz80XE0wx51tyPlofP9mWt\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "mNjWUHKufcw",
+      "url": "https://www.youtube.com/shorts/mNjWUHKufcw",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7721193192565032967",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

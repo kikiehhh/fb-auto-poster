@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-coelacanth",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu ada ikan purba yang dikira punah, ternyata masih hidup.",
-      "screen": "IKAN PURBA KIRA PUNAH\nTERNYATA MASIH HIDUP",
-      "source": "llm",
-      "at": "2026-12-17T06:04:36+00:00"
-    },
-    {
       "id": "ocean-hiu-paus",
       "style": "ilmuwan",
       "spoken": "Ilmuwan dibuat penasaran bagaimana ikan terbesar di laut justru hidup hanya dengan menyaring plankton.",
@@ -191,6 +183,14 @@
       "screen": "KOTA BATU HILANG\nDI PUNCAK ANDES",
       "source": "llm",
       "at": "2026-12-19T16:03:49+00:00"
+    },
+    {
+      "id": "rosa-pollination",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau hewan-hewan ini jadi kurir rahasia bunga secara tidak sengaja.",
+      "screen": "HEWAN KURIR BUNGA",
+      "source": "llm",
+      "at": "2026-12-20T01:26:13+00:00"
     }
   ]
 }
