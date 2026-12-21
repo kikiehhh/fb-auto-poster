@@ -3319,5 +3319,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 220648,
+    "clip_ids": [
+      220648,
+      220647,
+      99551,
+      7141,
+      7558,
+      21145,
+      161162,
+      57857,
+      220648,
+      220647,
+      99551,
+      7141,
+      7558
+    ],
+    "n_clips": 13,
+    "theme": "sains",
+    "query": "soap bubble window,soap film interference,soap bubble iridescent stripes,soap film timelapse,soap bubble window,soap bubble window,soap bubble window,soap bubble window",
+    "fact_id": "rosa-soapfilm",
+    "hook": "Ilmuwan menemukan alasan mengapa gelembung sabun transparan bisa memunculkan garis warna yang terus bergeser.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu tahu kenapa warna itu bisa berubah? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-08-arus-digital.mp3",
+    "vo_duration": 45.34,
+    "timestamp": "2026-12-22T06:08:49+08:00",
+    "caption": "Ilmuwan menemukan alasan mengapa gelembung sabun transparan bisa memunculkan garis warna yang terus bergeser.\n\nFollow, like, dan komen. Kamu tahu kenapa warna itu bisa berubah? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AD0qISwuTrZNfm4MNSZDslA\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AD0qISwuTrZNfm4MNSZDslA\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "COoUfeedncY",
+      "url": "https://www.youtube.com/shorts/COoUfeedncY",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7721883159578560513",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

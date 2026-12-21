@@ -2,14 +2,6 @@
   "hooks": [
     {
       "id": "mystery-angkor",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog membuktikan Angkor bukan sekadar kuil tunggal, melainkan kota air raksasa.",
-      "screen": "ANGKOR BUKAN\nCANDI BIASA",
-      "source": "llm",
-      "at": "2026-12-17T19:00:06+00:00"
-    },
-    {
-      "id": "mystery-angkor",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian kecil dari kota air raksasa.",
       "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
@@ -191,6 +183,14 @@
       "screen": "PANEL SURYA ATAP\nTANPA CERMIN",
       "source": "llm",
       "at": "2026-12-21T20:28:03+00:00"
+    },
+    {
+      "id": "rosa-soapfilm",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan menemukan alasan mengapa gelembung sabun transparan bisa memunculkan garis warna yang terus bergeser.",
+      "screen": "GELEMBUNG SABUN\nPUNYA WARNA BERGESER",
+      "source": "llm",
+      "at": "2026-12-21T22:02:18+00:00"
     }
   ]
 }
