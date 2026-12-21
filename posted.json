@@ -3262,5 +3262,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 102377,
+    "clip_ids": [
+      102377,
+      231700,
+      16160,
+      9825,
+      38125,
+      1154,
+      102377,
+      231700,
+      16160,
+      9825,
+      38125,
+      1154
+    ],
+    "n_clips": 12,
+    "theme": "nature",
+    "query": "puffy cotton clouds sky,grey uniform clouds,mountain lenticular clouds,vertical growing clouds,high altitude clouds,puffy cotton clouds sky,puffy cotton clouds sky,puffy cotton clouds sky",
+    "fact_id": "rosa-cloud",
+    "hook": "Kamu pasti nggak tahu kalau awan di langit punya jenis yang bentuknya mirip kapas putih lembut.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Pernah lihat bentuk awan ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-10-ide-menyala.mp3",
+    "vo_duration": 42.27,
+    "timestamp": "2026-12-21T09:38:05+08:00",
+    "caption": "Kamu pasti nggak tahu kalau awan di langit punya jenis yang bentuknya mirip kapas putih lembut.\n\nFollow, like, dan komen. Pernah lihat bentuk awan ini? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AMsAigAKxn3qWBIji4GYyGR\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AMsAigAKxn3qWBIji4GYyGR\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "sEHo9waq77c",
+      "url": "https://www.youtube.com/shorts/sEHo9waq77c",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7721565245482944518",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
