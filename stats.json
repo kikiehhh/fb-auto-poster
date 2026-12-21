@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T23:57:29Z",
+ "generated": "2026-12-21T00:36:29Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,17 +8,37 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 61,
+   "subs": 63,
    "subs_hidden": false,
-   "views": 51120,
-   "videos": 76,
+   "views": 53076,
+   "videos": 78,
    "recent": [
+    {
+     "id": "JpT8dBktXMo",
+     "title": "Ilmuwan menemukan cara telinga dan otak mengubah suara menjadi sinyal listrik dengan sangat… #Shorts",
+     "published": "2026-12-20T16:28:04Z",
+     "views": 990,
+     "likes": 12,
+     "comments": 1,
+     "dur": 43,
+     "privacy": "public"
+    },
+    {
+     "id": "mNjWUHKufcw",
+     "title": "Kamu pasti nggak tahu kalau hewan-hewan ini jadi kurir rahasia bunga secara tidak sengaja. #Shorts",
+     "published": "2026-12-20T01:35:42Z",
+     "views": 1022,
+     "likes": 6,
+     "comments": 2,
+     "dur": 49,
+     "privacy": "public"
+    },
     {
      "id": "RLC-6etTDxc",
      "title": "Bagaimana bisa sebuah kota batu di puncak Andes sempat hilang dari peta dunia? #Shorts",
      "published": "2026-12-19T16:16:10Z",
-     "views": 261,
-     "likes": 11,
+     "views": 414,
+     "likes": 12,
      "comments": 0,
      "dur": 56,
      "privacy": "public"
@@ -27,7 +47,7 @@
      "id": "oWRmtk4Fcm0",
      "title": "Ke Mana Air Pergi? 7 Pengamatan dari Gelas Es sampai Genangan",
      "published": "2026-12-19T15:40:54Z",
-     "views": 0,
+     "views": 1,
      "likes": 0,
      "comments": 0,
      "dur": 799,
@@ -37,8 +57,8 @@
      "id": "jIeHbjQ-D_U",
      "title": "Kenapa posisi pelangi selalu ikut bergeser saat kita berjalan? #Shorts",
      "published": "2026-12-19T01:48:52Z",
-     "views": 648,
-     "likes": 5,
+     "views": 988,
+     "likes": 7,
      "comments": 0,
      "dur": 44,
      "privacy": "public"
@@ -47,7 +67,7 @@
      "id": "tZ5dXZK_L_E",
      "title": "Arkeolog menemukan Angkor Wat sebenarnya adalah bagian dari kota air raksasa. #Shorts",
      "published": "2026-12-18T17:08:51Z",
-     "views": 5,
+     "views": 12,
      "likes": 1,
      "comments": 0,
      "dur": 50,
@@ -67,7 +87,7 @@
      "id": "AYluKguPG-4",
      "title": "Es Lebih Cepat Cair di Logam atau Kayu? Coba Tebak! #Shorts",
      "published": "2026-12-17T06:13:59Z",
-     "views": 875,
+     "views": 876,
      "likes": 5,
      "comments": 0,
      "dur": 37,
@@ -107,34 +127,14 @@
      "id": "nmmLqrQA4dk",
      "title": "Dari Pantai ke Samudra: Perjalanan Penyu Hijau",
      "published": "2026-12-15T07:19:35Z",
-     "views": 4,
+     "views": 5,
      "likes": 0,
      "comments": 0,
      "dur": 794,
      "privacy": "public"
-    },
-    {
-     "id": "y2o6xsP759s",
-     "title": "Kamu pasti nggak tahu kalau mata kita bisa mendeteksi cahaya yang sangat lemah. #Shorts",
-     "published": "2026-12-15T03:24:11Z",
-     "views": 1080,
-     "likes": 11,
-     "comments": 0,
-     "dur": 56,
-     "privacy": "public"
-    },
-    {
-     "id": "EkgtgA-U-xI",
-     "title": "Kamu pasti nggak tahu kalau cahaya aurora di kutub itu sebenarnya adalah tabrakan partikel… #Shorts",
-     "published": "2026-12-14T12:05:55Z",
-     "views": 1028,
-     "likes": 14,
-     "comments": 1,
-     "dur": 54,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 308.0,
+   "hours_365_est": 300.8,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -146,14 +146,14 @@
    "match": true,
    "subs": 1,
    "subs_hidden": false,
-   "views": 8,
+   "views": 9,
    "videos": 1,
    "recent": [
     {
      "id": "0glbTdpXPGQ",
      "title": "Udin Ajak Mantan Preman Nge-Gojek Mobil! Malah Nawar Penumpang Nyasar",
      "published": "2026-12-05T01:40:51Z",
-     "views": 8,
+     "views": 9,
      "likes": 2,
      "comments": 3,
      "dur": 371,
@@ -172,15 +172,25 @@
    "match": true,
    "subs": 50,
    "subs_hidden": false,
-   "views": 31783,
-   "videos": 47,
+   "views": 31963,
+   "videos": 48,
    "recent": [
+    {
+     "id": "NX8SPX-6hZo",
+     "title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua | Bayu Vlog Eps. 21",
+     "published": "2026-12-20T11:14:31Z",
+     "views": 5,
+     "likes": 1,
+     "comments": 0,
+     "dur": 305,
+     "privacy": "public"
+    },
     {
      "id": "idpE493T0GM",
      "title": "Pocong Merah! Kiri Atau Kanan?! | Bayu Vlog Eps. 21 #Shorts",
      "published": "2026-12-19T01:01:51Z",
-     "views": 894,
-     "likes": 4,
+     "views": 974,
+     "likes": 5,
      "comments": 0,
      "dur": 58,
      "privacy": "public"
@@ -189,7 +199,7 @@
      "id": "1Bya3E-OByU",
      "title": "Telinga Suster Berdengung! | Bayu Vlog Eps. 19 #Shorts",
      "published": "2026-12-18T10:09:33Z",
-     "views": 1295,
+     "views": 1296,
      "likes": 14,
      "comments": 3,
      "dur": 23,
@@ -199,7 +209,7 @@
      "id": "p6MFwT5FNs8",
      "title": "Order Malam Dialihkan | Kisah Nicol Eps. 5",
      "published": "2026-12-18T09:44:53Z",
-     "views": 22,
+     "views": 45,
      "likes": 1,
      "comments": 0,
      "dur": 328,
@@ -209,7 +219,7 @@
      "id": "BaFCrleuDVY",
      "title": "Bayu dan Suzuki Masuk Lagi Cari Udin | Bayu Vlog Eps. 20",
      "published": "2026-12-16T22:00:06Z",
-     "views": 69,
+     "views": 91,
      "likes": 2,
      "comments": 2,
      "dur": 379,
@@ -229,7 +239,7 @@
      "id": "9wsiTNAwse0",
      "title": "Udin Hilang di Rumah Sakit, Bayu Minta Nicol Kembali | Bayu Vlog Eps. 19",
      "published": "2026-12-16T04:37:17Z",
-     "views": 187,
+     "views": 189,
      "likes": 4,
      "comments": 3,
      "dur": 383,
@@ -249,7 +259,7 @@
      "id": "wzhHNObf5rM",
      "title": "Ojol Garang Tapi Baik: Nicol Diakui Warga, Lalu Telepon Misterius dari | Kisah Nicol Eps. 4",
      "published": "2026-12-15T11:00:53Z",
-     "views": 87,
+     "views": 89,
      "likes": 2,
      "comments": 1,
      "dur": 367,
@@ -259,7 +269,7 @@
      "id": "uqlEfHAQTiw",
      "title": "Dokter Jaga Datang, Udin Malah Hilang | Visite Tengah Malam | Bayu Vlog Eps. 18",
      "published": "2026-12-15T06:38:16Z",
-     "views": 97,
+     "views": 101,
      "likes": 4,
      "comments": 3,
      "dur": 382,
@@ -284,19 +294,9 @@
      "comments": 2,
      "dur": 349,
      "privacy": "public"
-    },
-    {
-     "id": "NKHUuOeLAVs",
-     "title": "Katanya Nggak Mau Ngobrol? | Kisah Nicol Eps. 2 #Shorts",
-     "published": "2026-12-13T13:55:54Z",
-     "views": 746,
-     "likes": 3,
-     "comments": 0,
-     "dur": 60,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 291.5,
+   "hours_365_est": 294.9,
    "hours_source": "perkiraan"
   }
  }
