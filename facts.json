@@ -3175,6 +3175,34 @@
       "sources": [
         "https://www.energy.gov/sites/default/files/2016/11/f34/HomeCooling101.pdf"
       ]
+    },
+    {
+      "id": "rosa-lumens",
+      "hook": "Dua lampu di rak sama-sama bertuliskan delapan ratus lumen. Yang satu delapan watt, yang lain sepuluh. Mana yang lebih terang?",
+      "script": "Kalau melihat angka pada kemasan, keduanya menghasilkan jumlah cahaya yang sama. [[Lumen menunjukkan banyaknya cahaya yang keluar dari lampu, sedangkan watt menunjukkan daya listrik yang dipakai.]] Misalnya, kamu mau mengganti lampu pijar enam puluh watt di ruang tamu. Saat memilih lampu LED, cari dulu angka sekitar delapan ratus lumen di kotaknya. Baru bandingkan daya listriknya. Dari dua pilihan tadi, kalau keduanya menyala sama lama, lampu delapan watt memakai energi dua puluh persen lebih sedikit. Jadi, mulai dari lumen, lalu cek watt.",
+      "queries": [
+        "LED light bulb box lumens",
+        "incandescent bulb and LED bulb",
+        "LED light bulb energy label close up",
+        "LED bulb packages lighting store"
+      ],
+      "segments": [
+        [
+          "LED light bulb box lumens"
+        ],
+        [
+          "incandescent bulb and LED bulb"
+        ],
+        [
+          "LED light bulb energy label close up"
+        ],
+        [
+          "LED bulb packages lighting store"
+        ]
+      ],
+      "sources": [
+        "https://www.energy.gov/cmei/femp/purchasing-energy-efficient-light-bulbs"
+      ]
     }
   ]
 }
