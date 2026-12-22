@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-machu-picchu",
-      "style": "number",
-      "spoken": "Kota batu megah ini baru muncul di peta dunia pada tahun 1911!",
-      "screen": "KOTA BATU DI ATAS AWAN\nBARU MUNCUL TAHUN 1911",
-      "source": "llm",
-      "at": "2026-12-17T20:01:54+00:00"
-    },
-    {
       "id": "mystery-angkor",
       "style": "ilmuwan",
       "spoken": "Arkeolog baru saja mengungkap Angkor Wat sebenarnya pusat kota air raksasa di Kamboja.",
@@ -191,6 +183,14 @@
       "screen": "BEDA LUMBA-LUMBA\nDAN PORPOISE",
       "source": "llm",
       "at": "2026-12-22T18:17:12+00:00"
+    },
+    {
+      "id": "space-fase-bulan-bola",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau sabit Bulan terjadi karena sudut pandang kita berubah.",
+      "screen": "KENAPA BULAN BERUBAH?\nLIHAT FAKTANYA",
+      "source": "llm",
+      "at": "2026-12-22T20:24:33+00:00"
     }
   ]
 }

@@ -3377,5 +3377,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 227185,
+    "clip_ids": [
+      227185,
+      25613,
+      22555,
+      33408,
+      217245,
+      148532,
+      188510,
+      151590,
+      227185,
+      25613,
+      22555,
+      33408
+    ],
+    "n_clips": 12,
+    "theme": "space",
+    "query": "crescent moon,moon phases,half moon,moon night sky,crescent moon,crescent moon,crescent moon,crescent moon",
+    "fact_id": "space-fase-bulan-bola",
+    "hook": "Kamu pasti nggak tahu kalau sabit Bulan terjadi karena sudut pandang kita berubah.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu baru tahu atau sudah tahu? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-07-orbit-jauh.mp3",
+    "vo_duration": 48.72,
+    "timestamp": "2026-12-23T04:32:10+08:00",
+    "caption": "Kamu pasti nggak tahu kalau sabit Bulan terjadi karena sudut pandang kita berubah.\n\nFollow, like, dan komen. Kamu baru tahu atau sudah tahu? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AarMH8Yzy-2MLwsyzlz1ouC\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AarMH8Yzy-2MLwsyzlz1ouC\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "hsrkbo74yY4",
+      "url": "https://www.youtube.com/shorts/hsrkbo74yY4",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7722228508650522644",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
