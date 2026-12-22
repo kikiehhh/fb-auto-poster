@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T00:36:29Z",
+ "generated": "2026-12-22T02:49:31Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -10,14 +10,34 @@
    "match": true,
    "subs": 63,
    "subs_hidden": false,
-   "views": 53076,
-   "videos": 78,
+   "views": 55131,
+   "videos": 80,
    "recent": [
+    {
+     "id": "COoUfeedncY",
+     "title": "Ilmuwan menemukan alasan mengapa gelembung sabun transparan bisa memunculkan garis warna ya… #Shorts",
+     "published": "2026-12-21T22:11:30Z",
+     "views": 233,
+     "likes": 0,
+     "comments": 0,
+     "dur": 46,
+     "privacy": "public"
+    },
+    {
+     "id": "sEHo9waq77c",
+     "title": "Kamu pasti nggak tahu kalau awan di langit punya jenis yang bentuknya mirip kapas putih lem… #Shorts",
+     "published": "2026-12-21T01:38:53Z",
+     "views": 941,
+     "likes": 8,
+     "comments": 0,
+     "dur": 43,
+     "privacy": "public"
+    },
     {
      "id": "JpT8dBktXMo",
      "title": "Ilmuwan menemukan cara telinga dan otak mengubah suara menjadi sinyal listrik dengan sangat… #Shorts",
      "published": "2026-12-20T16:28:04Z",
-     "views": 990,
+     "views": 1071,
      "likes": 12,
      "comments": 1,
      "dur": 43,
@@ -37,7 +57,7 @@
      "id": "RLC-6etTDxc",
      "title": "Bagaimana bisa sebuah kota batu di puncak Andes sempat hilang dari peta dunia? #Shorts",
      "published": "2026-12-19T16:16:10Z",
-     "views": 414,
+     "views": 422,
      "likes": 12,
      "comments": 0,
      "dur": 56,
@@ -47,7 +67,7 @@
      "id": "oWRmtk4Fcm0",
      "title": "Ke Mana Air Pergi? 7 Pengamatan dari Gelas Es sampai Genangan",
      "published": "2026-12-19T15:40:54Z",
-     "views": 1,
+     "views": 2,
      "likes": 0,
      "comments": 0,
      "dur": 799,
@@ -77,7 +97,7 @@
      "id": "pp8lmt-of9c",
      "title": "Cuka + Soda Kue Kok Langsung Berbusa? #Shorts",
      "published": "2026-12-18T03:07:11Z",
-     "views": 1070,
+     "views": 1071,
      "likes": 10,
      "comments": 0,
      "dur": 35,
@@ -112,29 +132,9 @@
      "comments": 0,
      "dur": 56,
      "privacy": "public"
-    },
-    {
-     "id": "-GRa8v31waU",
-     "title": "Jutaan batu andesit disusun tanpa perekat modern untuk mendirikan Candi Borobudur. #Shorts",
-     "published": "2026-12-15T09:08:53Z",
-     "views": 1015,
-     "likes": 9,
-     "comments": 0,
-     "dur": 61,
-     "privacy": "public"
-    },
-    {
-     "id": "nmmLqrQA4dk",
-     "title": "Dari Pantai ke Samudra: Perjalanan Penyu Hijau",
-     "published": "2026-12-15T07:19:35Z",
-     "views": 5,
-     "likes": 0,
-     "comments": 0,
-     "dur": 794,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 300.8,
+   "hours_365_est": 302.2,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -170,17 +170,27 @@
    "handle": "@pararelstory",
    "token_channel": "UCsYXONkxl1DxkmvkLUdhmnA",
    "match": true,
-   "subs": 50,
+   "subs": 51,
    "subs_hidden": false,
-   "views": 31963,
-   "videos": 48,
+   "views": 32187,
+   "videos": 49,
    "recent": [
+    {
+     "id": "OXOQzNXJLvg",
+     "title": "Angkot Nggak Bisa Belok Di Sini | Bayu Vlog Eps. 22",
+     "published": "2026-12-22T02:29:16Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "dur": 306,
+     "privacy": "public"
+    },
     {
      "id": "NX8SPX-6hZo",
      "title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua | Bayu Vlog Eps. 21",
      "published": "2026-12-20T11:14:31Z",
-     "views": 5,
-     "likes": 1,
+     "views": 114,
+     "likes": 2,
      "comments": 0,
      "dur": 305,
      "privacy": "public"
@@ -189,7 +199,7 @@
      "id": "idpE493T0GM",
      "title": "Pocong Merah! Kiri Atau Kanan?! | Bayu Vlog Eps. 21 #Shorts",
      "published": "2026-12-19T01:01:51Z",
-     "views": 974,
+     "views": 973,
      "likes": 5,
      "comments": 0,
      "dur": 58,
@@ -199,7 +209,7 @@
      "id": "1Bya3E-OByU",
      "title": "Telinga Suster Berdengung! | Bayu Vlog Eps. 19 #Shorts",
      "published": "2026-12-18T10:09:33Z",
-     "views": 1296,
+     "views": 1299,
      "likes": 14,
      "comments": 3,
      "dur": 23,
@@ -209,7 +219,7 @@
      "id": "p6MFwT5FNs8",
      "title": "Order Malam Dialihkan | Kisah Nicol Eps. 5",
      "published": "2026-12-18T09:44:53Z",
-     "views": 45,
+     "views": 59,
      "likes": 1,
      "comments": 0,
      "dur": 328,
@@ -219,7 +229,7 @@
      "id": "BaFCrleuDVY",
      "title": "Bayu dan Suzuki Masuk Lagi Cari Udin | Bayu Vlog Eps. 20",
      "published": "2026-12-16T22:00:06Z",
-     "views": 91,
+     "views": 92,
      "likes": 2,
      "comments": 2,
      "dur": 379,
@@ -229,7 +239,7 @@
      "id": "fODpYOi1U78",
      "title": "Bang Nicol, Udin Belum Keluar! | Bayu Vlog Eps. 19 #Shorts",
      "published": "2026-12-16T08:35:12Z",
-     "views": 449,
+     "views": 452,
      "likes": 6,
      "comments": 0,
      "dur": 61,
@@ -249,7 +259,7 @@
      "id": "5gwCE1g0NVE",
      "title": "Kawan Lama Telepon Tengah Malam | Kisah Nicol Eps. 4 #Shorts",
      "published": "2026-12-15T12:28:01Z",
-     "views": 632,
+     "views": 633,
      "likes": 7,
      "comments": 0,
      "dur": 60,
@@ -259,7 +269,7 @@
      "id": "wzhHNObf5rM",
      "title": "Ojol Garang Tapi Baik: Nicol Diakui Warga, Lalu Telepon Misterius dari | Kisah Nicol Eps. 4",
      "published": "2026-12-15T11:00:53Z",
-     "views": 89,
+     "views": 92,
      "likes": 2,
      "comments": 1,
      "dur": 367,
@@ -284,19 +294,9 @@
      "comments": 1,
      "dur": 61,
      "privacy": "public"
-    },
-    {
-     "id": "wErFFokKoKw",
-     "title": "Ada Suara Seretan di Lorong Rumah Sakit Lama... | Bayu Vlog Eps. 17",
-     "published": "2026-12-14T09:16:02Z",
-     "views": 159,
-     "likes": 5,
-     "comments": 2,
-     "dur": 349,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 294.9,
+   "hours_365_est": 300.4,
    "hours_source": "perkiraan"
   }
  }
