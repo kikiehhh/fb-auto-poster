@@ -3203,6 +3203,35 @@
       "sources": [
         "https://www.energy.gov/cmei/femp/purchasing-energy-efficient-light-bulbs"
       ]
+    },
+    {
+      "id": "rosa-a4",
+      "hook": "Mau mencetak dua halaman ukuran A empat di satu lembar? Kalau kamu pilih lima puluh persen, hasilnya malah kekecilan.",
+      "script": "Coba lipat selembar kertas A empat sampai kedua sisi pendeknya bertemu. Buka lagi. Setiap bagian punya luas setengah lembar, tetapi panjang dan lebarnya masing-masing masih sekitar tujuh puluh satu persen dari ukuran semula setelah diputar. [[Kalau panjang dan lebar sama-sama dipangkas separuh, luasnya tinggal seperempat.]] Makanya, saat mencetak catatan kuliah, pilih dua halaman per lembar di menu cetak. Cek pratinjaunya dulu. Pastikan kedua halaman berdampingan dan nomor halaman masih terlihat. Kalau memakai mesin fotokopi dengan pengaturan manual, cari pilihan A empat ke A lima.",
+      "queries": [
+        "A4 paper photocopier",
+        "folding A4 sheet in half",
+        "copier reduce enlarge control panel",
+        "two pages per sheet print preview"
+      ],
+      "segments": [
+        [
+          "A4 paper photocopier"
+        ],
+        [
+          "folding A4 sheet in half"
+        ],
+        [
+          "copier reduce enlarge control panel"
+        ],
+        [
+          "two pages per sheet print preview"
+        ]
+      ],
+      "sources": [
+        "https://www.nhn.ou.edu/~huanggs/iso-paper.html",
+        "https://pumas.colorado.edu/sites/all/files/examples/10_06_03_1.pdf"
+      ]
     }
   ]
 }
