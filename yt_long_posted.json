@@ -545,6 +545,27 @@
       "video_id": "oWRmtk4Fcm0",
       "url": "https://www.youtube.com/watch?v=oWRmtk4Fcm0",
       "privacy": "public"
+    },
+    {
+      "theme": "ocean",
+      "topic_id": "rosa-otter",
+      "fact_ids": [
+        "rosa-otter-1",
+        "rosa-otter-2",
+        "rosa-otter-3",
+        "rosa-otter-4",
+        "rosa-otter-5",
+        "rosa-otter-6",
+        "rosa-otter-7"
+      ],
+      "title": "Kenapa Berang-Berang Laut Memukul Kerang di Atas Dadanya?",
+      "duration_sec": 787.855,
+      "music": "rosa-bed-03-embun-daun.mp3",
+      "timestamp": "2026-12-22T11:10:20+08:00",
+      "date_wita": "2026-12-22",
+      "video_id": "q6SODs1oY3Q",
+      "url": "https://www.youtube.com/watch?v=q6SODs1oY3Q",
+      "privacy": "public"
     }
   ]
 }
