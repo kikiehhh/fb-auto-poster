@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-angkor",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog baru saja mengungkap Angkor Wat sebenarnya pusat kota air raksasa di Kamboja.",
-      "screen": "ANGKOR WAT BUKAN HANYA SATU KUIL\nMELAINKAN KOTA AIR RAKSASA",
-      "source": "llm",
-      "at": "2026-12-17T23:09:04+00:00"
-    },
-    {
       "id": "mystery-machu-picchu",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau kota batu Inca ini sempat lama hilang dari peta dunia.",
@@ -191,6 +183,14 @@
       "screen": "KENAPA BULAN BERUBAH?\nLIHAT FAKTANYA",
       "source": "llm",
       "at": "2026-12-22T20:24:33+00:00"
+    },
+    {
+      "id": "rosa-scale",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan sampai bingung soal ini: sebuah peta dengan skala satu banding dua puluh lima ribu ternyata mampu menyembunyikan jarak nyata yang.",
+      "screen": "Ilmuwan sampai bingung\npeta dengan skala satu\nbanding dua puluh lima ribu mampu menyembunyikan jarak nyata",
+      "source": "fallback",
+      "at": "2026-12-23T02:54:39+00:00"
     }
   ]
 }
