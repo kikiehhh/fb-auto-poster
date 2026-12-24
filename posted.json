@@ -3607,5 +3607,64 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 209344,
+    "clip_ids": [
+      209344,
+      221,
+      19053,
+      139689,
+      204924,
+      53720,
+      14,
+      13,
+      209344,
+      221,
+      19053,
+      139689,
+      204924,
+      53720
+    ],
+    "n_clips": 14,
+    "theme": "sains",
+    "query": "distant galaxies space telescope,speed of light animation space,sun light shining earth space,andromeda galaxy hubble view,deep space galaxies background,distant galaxies space telescope,distant galaxies space telescope,distant galaxies space telescope",
+    "fact_id": "rosa-lightyear",
+    "hook": "Cahaya bintang butuh waktu berjalan, membuat kita melihat masa lalu alam semesta.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Fakta mana yang paling bikin kamu takjub? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-01-bengkel-kecil.mp3",
+    "vo_duration": 48.34,
+    "timestamp": "2026-12-25T02:04:45+08:00",
+    "caption": "Cahaya bintang butuh waktu berjalan, membuat kita melihat masa lalu alam semesta.\n\nFollow, like, dan komen. Fakta mana yang paling bikin kamu takjub? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AUlCYplw0bKGJZ4j3f8Jorz\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AUlCYplw0bKGJZ4j3f8Jorz\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "vgvl3JLwTu0",
+      "url": "https://www.youtube.com/shorts/vgvl3JLwTu0",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7722933623036364807",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

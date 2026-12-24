@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-machu-picchu",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog dibuat terpukau karena kota batu Inca ini sempat hilang dari peta dunia.",
-      "screen": "KOTA INCA\nHILANG DARI PETA",
-      "source": "llm",
-      "at": "2026-12-18T06:37:15+00:00"
-    },
-    {
       "id": "mystery-angkor",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau Angkor Wat sebenarnya cuma bagian dari satu kota air raksasa di Kamboja.",
@@ -191,6 +183,14 @@
       "screen": "LUMBA-LUMBA VS PORPOISE",
       "source": "llm",
       "at": "2026-12-24T02:56:11+00:00"
+    },
+    {
+      "id": "rosa-lightyear",
+      "style": "ilmuwan",
+      "spoken": "Cahaya bintang butuh waktu berjalan, membuat kita melihat masa lalu alam semesta.",
+      "screen": "MELIHAT\nMASALAH LALU",
+      "source": "llm",
+      "at": "2026-12-24T17:56:09+00:00"
     }
   ]
 }
