@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-angkor",
-      "style": "question",
-      "spoken": "Kenapa bangunan terkenal di Kamboja ini ternyata cuma bagian dari kota air raksasa?",
-      "screen": "ANGKOR WAT\nBUKAN CUMA SATU KUIL",
-      "source": "llm",
-      "at": "2026-12-18T01:45:40+00:00"
-    },
-    {
-      "id": "mystery-machu-picchu",
-      "style": "number",
-      "spoken": "Machu Picchu baru diperkenalkan ke dunia luar pada tahun 1911 setelah berabad-abad tersembunyi.",
-      "screen": "SEBERAPA LAMA MACHU PICCHU\nTERSEMBUNYI?",
-      "source": "llm",
-      "at": "2026-12-18T01:46:56+00:00"
-    },
-    {
       "id": "mystery-machu-picchu",
       "style": "ilmuwan",
       "spoken": "Arkeolog dibuat terpukau karena kota batu Inca ini sempat hilang dari peta dunia.",
@@ -191,6 +175,22 @@
       "screen": "CARA TAHU TAHUN\nDI FOTO LAMA",
       "source": "llm",
       "at": "2026-12-23T18:13:03+00:00"
+    },
+    {
+      "id": "ocean-coelacanth",
+      "style": "number",
+      "spoken": "Seekor ikan purba yang dikira punah jutaan tahun lalu tiba-tiba tertangkap nelayan pada tahun 1938.",
+      "screen": "IKAN PURBA KEMBALI HIDUP\nTERTANGKAP TAHUN 1938",
+      "source": "llm",
+      "at": "2026-12-24T02:55:34+00:00"
+    },
+    {
+      "id": "rosa-dolphin",
+      "style": "question",
+      "spoken": "Kenapa lumba-lumba yang punya senyuman ramah tubuhnya jauh lebih ramping dibanding porpoise?",
+      "screen": "LUMBA-LUMBA VS PORPOISE",
+      "source": "llm",
+      "at": "2026-12-24T02:56:11+00:00"
     }
   ]
 }

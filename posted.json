@@ -3550,5 +3550,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 74891,
+    "clip_ids": [
+      74891,
+      372240,
+      13833,
+      30966,
+      110315,
+      30968,
+      149766,
+      365219,
+      74891,
+      372240,
+      13833,
+      30966
+    ],
+    "n_clips": 12,
+    "theme": "ocean",
+    "query": "dolphin swimming underwater,dolphin body shape curve fin,dolphin smiling face beak,dolphin blowing water surface,ocean marine mammals school,dolphin swimming underwater,dolphin swimming underwater,dolphin swimming underwater",
+    "fact_id": "rosa-dolphin",
+    "hook": "Kenapa lumba-lumba yang punya senyuman ramah tubuhnya jauh lebih ramping dibanding porpoise?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu bisa bedain keduanya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-05-bawah-permukaan.mp3",
+    "vo_duration": 37.97,
+    "timestamp": "2026-12-24T11:03:17+08:00",
+    "caption": "Kenapa lumba-lumba yang punya senyuman ramah tubuhnya jauh lebih ramping dibanding porpoise?\n\nFollow, like, dan komen. Kamu bisa bedain keduanya nggak? Tulis di komentar!\n\n#RahasiaDunia #Laut #Ocean #Hewan\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AlvIEtmKCmCHIeX4v2-UrSz\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AlvIEtmKCmCHIeX4v2-UrSz\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "YPdD5hfMWo8",
+      "url": "https://www.youtube.com/shorts/YPdD5hfMWo8",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7722701322755016756",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
