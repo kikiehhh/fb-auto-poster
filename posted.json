@@ -3666,5 +3666,64 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 107255,
+    "clip_ids": [
+      107255,
+      106037,
+      99155,
+      28446,
+      12692,
+      104270,
+      239680,
+      43026,
+      107255,
+      106037,
+      99155,
+      28446,
+      12692,
+      104270
+    ],
+    "n_clips": 14,
+    "theme": "sains",
+    "query": "map compass,magnetic compass needle,map north arrow,magnetic declination diagram,map compass,map compass,map compass,map compass",
+    "fact_id": "rosa-compass",
+    "hook": "Peneliti menemukan jarum kompas tidak menunjuk ke Kutub Utara geografis.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu baru tahu fakta ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-08-arus-digital.mp3",
+    "vo_duration": 49.56,
+    "timestamp": "2026-12-25T15:47:52+08:00",
+    "caption": "Peneliti menemukan jarum kompas tidak menunjuk ke Kutub Utara geografis.\n\nFollow, like, dan komen. Kamu baru tahu fakta ini? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AJmbsuU71c9FB-Zypesk3J8\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AJmbsuU71c9FB-Zypesk3J8\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "RXF85ElBHIE",
+      "url": "https://www.youtube.com/shorts/RXF85ElBHIE",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7723145268274825223",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

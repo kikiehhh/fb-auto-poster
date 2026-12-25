@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "mystery-machu-picchu",
-      "style": "number",
-      "spoken": "Kota batu Machu Picchu baru diperkenalkan ke dunia luar pada tahun 1911.",
-      "screen": "KOTA BATU MACHU PICCHU\nBARU DIKENAL TAHUN 1911",
-      "source": "llm",
-      "at": "2026-12-18T10:46:11+00:00"
-    },
-    {
-      "id": "mystery-angkor",
-      "style": "ilmuwan",
-      "spoken": "Arkeolog menemukan Angkor Wat sebenarnya adalah bagian dari kota air raksasa.",
-      "screen": "KOTA AIR\nRAKSASA",
-      "source": "llm",
-      "at": "2026-12-18T16:55:58+00:00"
-    },
-    {
       "id": "rosa-rainbow",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau pelangi itu bisa ikut bergerak saat kamu berjalan.",
@@ -191,6 +175,22 @@
       "screen": "PANJANG LEBAR DIKURANGI\nLUAS TINGGAL SEPEREMPAT",
       "source": "llm",
       "at": "2026-12-25T02:46:04+00:00"
+    },
+    {
+      "id": "rosa-measure",
+      "style": "question",
+      "spoken": "Tahukah kamu kalau ukuran satu inci resmi diseragamkan tepat pada tahun 1959?",
+      "screen": "UKURAN INCI\nTAHUN 1959",
+      "source": "llm",
+      "at": "2026-12-25T07:41:32+00:00"
+    },
+    {
+      "id": "rosa-compass",
+      "style": "ilmuwan",
+      "spoken": "Peneliti menemukan jarum kompas tidak menunjuk ke Kutub Utara geografis.",
+      "screen": "KOMPAS TIDAK\nMENUNJUK UTARA",
+      "source": "llm",
+      "at": "2026-12-25T07:41:52+00:00"
     }
   ]
 }
