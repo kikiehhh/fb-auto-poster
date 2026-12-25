@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T01:42:33Z",
+ "generated": "2026-12-25T01:35:03Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,17 +8,47 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 63,
+   "subs": 65,
    "subs_hidden": false,
-   "views": 57925,
-   "videos": 86,
+   "views": 60921,
+   "videos": 89,
    "recent": [
+    {
+     "id": "vgvl3JLwTu0",
+     "title": "Cahaya bintang butuh waktu berjalan, membuat kita melihat masa lalu alam semesta. #Shorts",
+     "published": "2026-12-24T18:07:20Z",
+     "views": 217,
+     "likes": 7,
+     "comments": 0,
+     "dur": 49,
+     "privacy": "public"
+    },
+    {
+     "id": "YPdD5hfMWo8",
+     "title": "Kenapa lumba-lumba yang punya senyuman ramah tubuhnya jauh lebih ramping dibanding porpoise? #Shorts",
+     "published": "2026-12-24T03:05:54Z",
+     "views": 1196,
+     "likes": 10,
+     "comments": 0,
+     "dur": 39,
+     "privacy": "public"
+    },
+    {
+     "id": "XW7EtyyokpA",
+     "title": "Air di Gelas Bergerak Tanpa Disentuh? | Beneran Bisa? #Shorts",
+     "published": "2026-12-24T02:45:55Z",
+     "views": 1154,
+     "likes": 8,
+     "comments": 0,
+     "dur": 36,
+     "privacy": "public"
+    },
     {
      "id": "B5WqvB4trSA",
      "title": "Kamu pasti nggak tahu cara menebak tahun asli di dalam foto tua tanpa tanggal. #Shorts",
      "published": "2026-12-23T18:22:27Z",
-     "views": 36,
-     "likes": 0,
+     "views": 79,
+     "likes": 2,
      "comments": 0,
      "dur": 46,
      "privacy": "public"
@@ -27,8 +57,8 @@
      "id": "IH8ugVSXe18",
      "title": "Bagaimana Bahan Kertas dan Tinta Menyimpan Sejarah Manuskrip",
      "published": "2026-12-23T17:09:43Z",
-     "views": 0,
-     "likes": 0,
+     "views": 1,
+     "likes": 1,
      "comments": 0,
      "dur": 819,
      "privacy": "public"
@@ -37,8 +67,8 @@
      "id": "DePtFdlytbw",
      "title": "Kenapa Mericanya Langsung Menepi? | Beneran Bisa? #Shorts",
      "published": "2026-12-23T06:31:22Z",
-     "views": 490,
-     "likes": 4,
+     "views": 554,
+     "likes": 6,
      "comments": 0,
      "dur": 31,
      "privacy": "public"
@@ -47,8 +77,8 @@
      "id": "xhLK453EvD8",
      "title": "Ilmuwan sampai bingung soal ini: sebuah peta dengan skala satu banding dua puluh lima ribu… #Shorts",
      "published": "2026-12-23T03:02:49Z",
-     "views": 376,
-     "likes": 1,
+     "views": 660,
+     "likes": 6,
      "comments": 0,
      "dur": 52,
      "privacy": "public"
@@ -57,8 +87,8 @@
      "id": "hsrkbo74yY4",
      "title": "Kamu pasti nggak tahu kalau sabit Bulan terjadi karena sudut pandang kita berubah. #Shorts",
      "published": "2026-12-22T20:34:50Z",
-     "views": 1275,
-     "likes": 14,
+     "views": 1278,
+     "likes": 15,
      "comments": 0,
      "dur": 49,
      "privacy": "public"
@@ -77,8 +107,8 @@
      "id": "COoUfeedncY",
      "title": "Ilmuwan menemukan alasan mengapa gelembung sabun transparan bisa memunculkan garis warna ya… #Shorts",
      "published": "2026-12-21T22:11:30Z",
-     "views": 858,
-     "likes": 5,
+     "views": 859,
+     "likes": 6,
      "comments": 0,
      "dur": 46,
      "privacy": "public"
@@ -87,7 +117,7 @@
      "id": "sEHo9waq77c",
      "title": "Kamu pasti nggak tahu kalau awan di langit punya jenis yang bentuknya mirip kapas putih lem… #Shorts",
      "published": "2026-12-21T01:38:53Z",
-     "views": 1003,
+     "views": 1005,
      "likes": 11,
      "comments": 0,
      "dur": 43,
@@ -97,44 +127,14 @@
      "id": "JpT8dBktXMo",
      "title": "Ilmuwan menemukan cara telinga dan otak mengubah suara menjadi sinyal listrik dengan sangat… #Shorts",
      "published": "2026-12-20T16:28:04Z",
-     "views": 1076,
-     "likes": 13,
+     "views": 1078,
+     "likes": 14,
      "comments": 3,
      "dur": 43,
      "privacy": "public"
-    },
-    {
-     "id": "mNjWUHKufcw",
-     "title": "Kamu pasti nggak tahu kalau hewan-hewan ini jadi kurir rahasia bunga secara tidak sengaja. #Shorts",
-     "published": "2026-12-20T01:35:42Z",
-     "views": 1025,
-     "likes": 7,
-     "comments": 3,
-     "dur": 49,
-     "privacy": "public"
-    },
-    {
-     "id": "RLC-6etTDxc",
-     "title": "Bagaimana bisa sebuah kota batu di puncak Andes sempat hilang dari peta dunia? #Shorts",
-     "published": "2026-12-19T16:16:10Z",
-     "views": 425,
-     "likes": 13,
-     "comments": 0,
-     "dur": 56,
-     "privacy": "public"
-    },
-    {
-     "id": "oWRmtk4Fcm0",
-     "title": "Ke Mana Air Pergi? 7 Pengamatan dari Gelas Es sampai Genangan",
-     "published": "2026-12-19T15:40:54Z",
-     "views": 2,
-     "likes": 0,
-     "comments": 0,
-     "dur": 799,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 278.0,
+   "hours_365_est": 275.1,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -146,21 +146,21 @@
    "match": true,
    "subs": 1,
    "subs_hidden": false,
-   "views": 9,
+   "views": 10,
    "videos": 1,
    "recent": [
     {
      "id": "0glbTdpXPGQ",
      "title": "Udin Ajak Mantan Preman Nge-Gojek Mobil! Malah Nawar Penumpang Nyasar",
      "published": "2026-12-05T01:40:51Z",
-     "views": 9,
+     "views": 10,
      "likes": 2,
      "comments": 3,
      "dur": 371,
      "privacy": "public"
     }
    ],
-   "hours_365_est": 0.4,
+   "hours_365_est": 0.5,
    "hours_source": "perkiraan"
   },
   "pararel": {
@@ -170,16 +170,106 @@
    "handle": "@pararelstory",
    "token_channel": "UCsYXONkxl1DxkmvkLUdhmnA",
    "match": true,
-   "subs": 51,
+   "subs": 56,
    "subs_hidden": false,
-   "views": 32677,
-   "videos": 50,
+   "views": 39630,
+   "videos": 58,
    "recent": [
+    {
+     "id": "25MywWY2Aio",
+     "title": "Ara Mau Main | Kisah Nicol Eps. 7",
+     "published": "2026-12-24T22:18:57Z",
+     "views": 1,
+     "likes": 0,
+     "comments": 0,
+     "dur": 359,
+     "privacy": "public"
+    },
+    {
+     "id": "gGCIhEMTLMM",
+     "title": "Hantu Kos Ternyata Pak Karto! | Bayu Vlog Eps. 2 #Shorts",
+     "published": "2026-12-24T06:56:44Z",
+     "views": 1332,
+     "likes": 12,
+     "comments": 0,
+     "dur": 34,
+     "privacy": "public"
+    },
+    {
+     "id": "abHiV7l3p2M",
+     "title": "Paket COD 4,7 Juta?! Kardusnya Gerak! | Bayu Vlog Eps. 1 #Shorts",
+     "published": "2026-12-24T06:56:20Z",
+     "views": 1261,
+     "likes": 10,
+     "comments": 0,
+     "dur": 37,
+     "privacy": "public"
+    },
+    {
+     "id": "IsEa-vjm0lg",
+     "title": "Dua Bunyi Misterius dari Kamar Jenazah! | Bayu Vlog Eps. 20 #Shorts",
+     "published": "2026-12-24T06:55:28Z",
+     "views": 1,
+     "likes": 1,
+     "comments": 0,
+     "dur": 25,
+     "privacy": "public"
+    },
+    {
+     "id": "DI2iiKnX8ik",
+     "title": "Dokter Hantu, Udin Malah Tertinggal! | Bayu Vlog Eps. 18 #Shorts",
+     "published": "2026-12-24T06:54:41Z",
+     "views": 1116,
+     "likes": 3,
+     "comments": 0,
+     "dur": 33,
+     "privacy": "public"
+    },
+    {
+     "id": "FNxWpHxusx0",
+     "title": "Udin Hilang, Nicol Batalkan Order! | Kisah Nicol Eps. 5 #Shorts",
+     "published": "2026-12-24T06:54:11Z",
+     "views": 1055,
+     "likes": 12,
+     "comments": 0,
+     "dur": 35,
+     "privacy": "public"
+    },
+    {
+     "id": "JDaC33I1qE0",
+     "title": "Dikejar Pocong, Nicol Terpisah! | Kisah Nicol Eps. 6 #Shorts",
+     "published": "2026-12-24T06:12:54Z",
+     "views": 1107,
+     "likes": 9,
+     "comments": 0,
+     "dur": 38,
+     "privacy": "public"
+    },
+    {
+     "id": "WrRzhmtcuWk",
+     "title": "Simpang Lorong Servis | Kisah Nicol Eps. 6",
+     "published": "2026-12-24T06:08:37Z",
+     "views": 14,
+     "likes": 0,
+     "comments": 0,
+     "dur": 357,
+     "privacy": "public"
+    },
+    {
+     "id": "UvOZIEr8eZs",
+     "title": "Dokter Hantu Nagih Gaji?! | Kisah Nicol Eps. 7 #Shorts",
+     "published": "2026-12-24T02:37:56Z",
+     "views": 1426,
+     "likes": 16,
+     "comments": 0,
+     "dur": 42,
+     "privacy": "public"
+    },
     {
      "id": "jrTqJpbEFsI",
      "title": "Jejak Kecil di Lorong Laundry | Bayu Vlog Eps. 22",
      "published": "2026-12-23T06:26:39Z",
-     "views": 8,
+     "views": 32,
      "likes": 1,
      "comments": 0,
      "dur": 349,
@@ -189,8 +279,8 @@
      "id": "VBgY-8qtGa0",
      "title": "Tuyul Kaget Musik Honde Sampai Kejedot! | Bayu Vlog Eps. 22 #Shorts",
      "published": "2026-12-23T06:15:14Z",
-     "views": 837,
-     "likes": 6,
+     "views": 1057,
+     "likes": 7,
      "comments": 0,
      "dur": 22,
      "privacy": "public"
@@ -199,104 +289,14 @@
      "id": "l5kvLMo9owA",
      "title": "Dikejar Pocong Merah, Tim Bayu Terbelah Dua | Bayu Vlog Eps. 21",
      "published": "2026-12-22T09:44:49Z",
-     "views": 121,
-     "likes": 1,
+     "views": 197,
+     "likes": 3,
      "comments": 0,
      "dur": 263,
      "privacy": "public"
-    },
-    {
-     "id": "idpE493T0GM",
-     "title": "Pocong Merah! Kiri Atau Kanan?! | Bayu Vlog Eps. 21 #Shorts",
-     "published": "2026-12-19T01:01:51Z",
-     "views": 974,
-     "likes": 5,
-     "comments": 0,
-     "dur": 58,
-     "privacy": "public"
-    },
-    {
-     "id": "1Bya3E-OByU",
-     "title": "Telinga Suster Berdengung! | Bayu Vlog Eps. 19 #Shorts",
-     "published": "2026-12-18T10:09:33Z",
-     "views": 1303,
-     "likes": 14,
-     "comments": 3,
-     "dur": 23,
-     "privacy": "public"
-    },
-    {
-     "id": "p6MFwT5FNs8",
-     "title": "Order Malam Dialihkan | Kisah Nicol Eps. 5",
-     "published": "2026-12-18T09:44:53Z",
-     "views": 61,
-     "likes": 2,
-     "comments": 0,
-     "dur": 328,
-     "privacy": "public"
-    },
-    {
-     "id": "BaFCrleuDVY",
-     "title": "Bayu dan Suzuki Masuk Lagi Cari Udin | Bayu Vlog Eps. 20",
-     "published": "2026-12-16T22:00:06Z",
-     "views": 96,
-     "likes": 2,
-     "comments": 2,
-     "dur": 379,
-     "privacy": "public"
-    },
-    {
-     "id": "fODpYOi1U78",
-     "title": "Bang Nicol, Udin Belum Keluar! | Bayu Vlog Eps. 19 #Shorts",
-     "published": "2026-12-16T08:35:12Z",
-     "views": 454,
-     "likes": 6,
-     "comments": 0,
-     "dur": 61,
-     "privacy": "public"
-    },
-    {
-     "id": "9wsiTNAwse0",
-     "title": "Udin Hilang di Rumah Sakit, Bayu Minta Nicol Kembali | Bayu Vlog Eps. 19",
-     "published": "2026-12-16T04:37:17Z",
-     "views": 191,
-     "likes": 4,
-     "comments": 3,
-     "dur": 383,
-     "privacy": "public"
-    },
-    {
-     "id": "5gwCE1g0NVE",
-     "title": "Kawan Lama Telepon Tengah Malam | Kisah Nicol Eps. 4 #Shorts",
-     "published": "2026-12-15T12:28:01Z",
-     "views": 633,
-     "likes": 7,
-     "comments": 0,
-     "dur": 60,
-     "privacy": "public"
-    },
-    {
-     "id": "wzhHNObf5rM",
-     "title": "Ojol Garang Tapi Baik: Nicol Diakui Warga, Lalu Telepon Misterius dari | Kisah Nicol Eps. 4",
-     "published": "2026-12-15T11:00:53Z",
-     "views": 96,
-     "likes": 2,
-     "comments": 1,
-     "dur": 367,
-     "privacy": "public"
-    },
-    {
-     "id": "uqlEfHAQTiw",
-     "title": "Dokter Jaga Datang, Udin Malah Hilang | Visite Tengah Malam | Bayu Vlog Eps. 18",
-     "published": "2026-12-15T06:38:16Z",
-     "views": 107,
-     "likes": 4,
-     "comments": 3,
-     "dur": 382,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 304.7,
+   "hours_365_est": 278.3,
    "hours_source": "perkiraan"
   }
  }
