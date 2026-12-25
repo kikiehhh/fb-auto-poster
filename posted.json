@@ -3725,5 +3725,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 87910,
+    "clip_ids": [
+      87910,
+      237574,
+      141783,
+      127578,
+      44831,
+      140202,
+      101141,
+      202,
+      87910,
+      237574,
+      141783,
+      127578,
+      44831
+    ],
+    "n_clips": 13,
+    "theme": "space",
+    "query": "comet tail solar wind space,comet approaching sun astronomy,comet coma dust and gas,solar system icy comet nucleus,comet tail solar wind space,comet tail solar wind space,comet tail solar wind space,comet tail solar wind space",
+    "fact_id": "rosa-comet",
+    "hook": "Ilmuwan membuktikan ekor komet selalu menjauhi Matahari, bukan mengikutinya dari belakang.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Menurutmu kenapa bisa begitu? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-07-orbit-jauh.mp3",
+    "vo_duration": 46.27,
+    "timestamp": "2026-12-26T02:02:18+08:00",
+    "caption": "Ilmuwan membuktikan ekor komet selalu menjauhi Matahari, bukan mengikutinya dari belakang.\n\nFollow, like, dan komen. Menurutmu kenapa bisa begitu? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Aqm2bSwdnkpLA92AjsVSXaS\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"Aqm2bSwdnkpLA92AjsVSXaS\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "QwGH1oz9ZB0",
+      "url": "https://www.youtube.com/shorts/QwGH1oz9ZB0",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7723303728405694471",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

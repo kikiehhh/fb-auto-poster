@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-rainbow",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau pelangi itu bisa ikut bergerak saat kamu berjalan.",
-      "screen": "PELANGI BISA BERGERAK\nSAAT KAMU BERJALAN?",
-      "source": "llm",
-      "at": "2026-12-19T01:40:42+00:00"
-    },
-    {
-      "id": "rosa-rainbow",
-      "style": "question",
-      "spoken": "Kenapa posisi pelangi selalu ikut bergeser saat kita berjalan?",
-      "screen": "KENAPA PELANGI\nIKUT BERGESER?",
-      "source": "llm",
-      "at": "2026-12-19T01:41:01+00:00"
-    },
-    {
       "id": "rosa-dolphin",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau lumba-lumba ternyata punya tubuh yang lebih ramping daripada porpoise.",
@@ -191,6 +175,22 @@
       "screen": "KOMPAS TIDAK\nMENUNJUK UTARA",
       "source": "llm",
       "at": "2026-12-25T07:41:52+00:00"
+    },
+    {
+      "id": "rosa-comet",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau ekor komet itu ternyata selalu menjauhi Matahari.",
+      "screen": "EKOR KOMET\nMENJAUHI MATAHARI",
+      "source": "llm",
+      "at": "2026-12-25T17:56:33+00:00"
+    },
+    {
+      "id": "rosa-comet",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan membuktikan ekor komet selalu menjauhi Matahari, bukan mengikutinya dari belakang.",
+      "screen": "EKOR KOMET\nMENJAUHI MATAHARI",
+      "source": "llm",
+      "at": "2026-12-25T17:56:53+00:00"
     }
   ]
 }
