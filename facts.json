@@ -468,6 +468,34 @@
       "sources": [
         "https://science.nasa.gov/solar-system/comets/facts/"
       ]
+    },
+    {
+      "id": "rosa-issdawn",
+      "hook": "Berapa lama harus menunggu matahari terbit lagi kalau kamu tinggal di Stasiun Luar Angkasa Internasional?",
+      "script": "Di sana, astronaut bisa menyaksikan sekitar enam belas matahari terbit dan enam belas matahari terbenam dalam sehari. Coba ubah dua puluh empat jam menjadi seribu empat ratus empat puluh menit. Lalu bagi dengan enam belas. [[Rata-rata jarak dari satu matahari terbit ke matahari terbit berikutnya hanya sekitar sembilan puluh menit.]] Selama stasiun mengelilingi Bumi, pandangannya ke Matahari bergantian terhalang dan terbuka lagi. Jadi kalau satu film berdurasi dua jam diputar di sana, satu putaran orbit bisa selesai sebelum kredit penutup muncul.",
+      "queries": [
+        "ISS sunrise horizon",
+        "International Space Station orbit",
+        "ISS sunset atmosphere",
+        "Earth from space station"
+      ],
+      "segments": [
+        [
+          "ISS sunrise horizon"
+        ],
+        [
+          "International Space Station orbit"
+        ],
+        [
+          "ISS sunset atmosphere"
+        ],
+        [
+          "Earth from space station"
+        ]
+      ],
+      "sources": [
+        "https://science.nasa.gov/earth/earth-observatory/sunset-from-the-international-space-station-44267/"
+      ]
     }
   ],
   "mystery": [
@@ -583,7 +611,9 @@
           "archaeology ruins",
           "stone"
         ]
-      ]
+      ],
+      "excluded": true,
+      "exclude_reason": "Sudah digunakan dalam video panjang sesuai fact_ids di yt_long_posted.json."
     },
     {
       "id": "mystery-garis-nazca",
@@ -999,6 +1029,62 @@
         "https://guides.loc.gov/local-history-and-family-photos/photographic-evidence"
       ],
       "comment_prompt": "Detail apa yang paling membantu mengenali foto lama di rumahmu?"
+    },
+    {
+      "id": "rosa-liberty",
+      "hook": "Kalau Patung Liberty dibuat dari tembaga, kenapa warnanya hijau seperti daun mint?",
+      "script": "Coba perhatikan dua bagian yang terlihat jelas dari kapal. Ada jubah kehijauan dan ada nyala obor yang tampak keemasan. Tembaga pada bagian luar patung berubah warna perlahan karena bereaksi dengan lingkungan. [[Warna hijau itu terbentuk secara alami melalui proses oksidasi.]] Sementara itu, bagian nyala obor yang terlihat sekarang dilapisi lembaran emas dua puluh empat karat. Kalau kamu menggambar patung ini saat baru dibuat, siapkan juga pensil warna cokelat kemerahan. Warna tembaga segar jauh berbeda dari pemandangan yang kita kenal sekarang.",
+      "queries": [
+        "Statue of Liberty ferry",
+        "Statue of Liberty copper patina",
+        "Statue of Liberty gold torch",
+        "copper sheet texture"
+      ],
+      "segments": [
+        [
+          "Statue of Liberty ferry"
+        ],
+        [
+          "Statue of Liberty copper patina"
+        ],
+        [
+          "Statue of Liberty gold torch"
+        ],
+        [
+          "copper sheet texture"
+        ]
+      ],
+      "sources": [
+        "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+      ]
+    },
+    {
+      "id": "rosa-mrzip",
+      "hook": "Di amplop lama Amerika ada gambar tukang pos kecil berlari sambil membawa tas. Siapa dia?",
+      "script": "Namanya Mister Zip. Karakter ini ikut memperkenalkan kode pos lima angka di Amerika Serikat pada tahun seribu sembilan ratus enam puluh tiga. Saat itu orang perlu dibiasakan menambahkan deretan angka baru pada alamat surat. Mister Zip pun muncul di iklan dan pengumuman untuk mengingatkan mereka. [[Kalau menemukan gambarnya di koleksi keluarga, bedakan umur desain amplop dengan waktu surat dikirim.]] Coba cari cap tanggal di dekat prangko. Amplop bisa tersimpan lama di laci sebelum akhirnya dipakai.",
+      "queries": [
+        "Mr ZIP postal mascot",
+        "1963 US ZIP code mail",
+        "American vintage envelope",
+        "postmark stamp closeup"
+      ],
+      "segments": [
+        [
+          "Mr ZIP postal mascot"
+        ],
+        [
+          "1963 US ZIP code mail"
+        ],
+        [
+          "American vintage envelope"
+        ],
+        [
+          "postmark stamp closeup"
+        ]
+      ],
+      "sources": [
+        "https://about.usps.com/who/profile/history/pdf/mr-zip.pdf#page=1"
+      ]
     }
   ],
   "nature": [
@@ -1038,7 +1124,9 @@
           "microscope",
           "microscopic"
         ]
-      ]
+      ],
+      "excluded": true,
+      "exclude_reason": "Sudah digunakan dalam video panjang sesuai fact_ids di yt_long_posted.json."
     },
     {
       "id": "nature-tarian-lebah",
@@ -1304,7 +1392,9 @@
           "axolotl",
           "axolotl"
         ]
-      ]
+      ],
+      "excluded": true,
+      "exclude_reason": "Sudah digunakan dalam video panjang sesuai fact_ids di yt_long_posted.json."
     },
     {
       "id": "nature-platipus",
@@ -1412,7 +1502,9 @@
       "id": "rosa-coral",
       "sources": [
         "https://oceanservice.noaa.gov/facts/coral.html"
-      ]
+      ],
+      "excluded": true,
+      "exclude_reason": "Pemutihan dan simbiosis sudah dibahas dalam ocean-terumbu-karang."
     },
     {
       "script": "Pernahkah kamu melihat awan yang bentuknya mirip kapas putih lembut sementara yang lain abu-abu rata? Awan dinamai berdasarkan bentuk dan ketinggiannya dari permukaan bumi. Sebagian besar dibagi jadi kelompok tinggi, menengah, dan rendah. Uniknya, ada juga awan yang dikelompokkan bukan berdasarkan tinggi, melainkan karakteristik uniknya. Misalnya awan yang terbentuk di atas gunung atau awan yang tumbuh ke atas vertikal, bukan melebar. Kenali jenisnya supaya kamu tahu persis posisi awan tersebut di langit.",
@@ -1504,7 +1596,9 @@
       "id": "rosa-forest",
       "sources": [
         "https://www.ncei.noaa.gov/products/paleoclimatology/tree-ring"
-      ]
+      ],
+      "excluded": true,
+      "exclude_reason": "Topik lingkar tumbuh dan iklim sudah dibahas dalam rosa-treerings."
     },
     {
       "script": "Pelangi bergerak saat Anda berjalan karena sebenarnya pelangi tidak memiliki posisi tetap. Pelangi tercipta dari cahaya matahari yang masuk dan dibiaskan oleh tetesan air di atmosfer. Sinar matahari terpecah menjadi spektrum warna lengkap saat keluar dari tetesan air tersebut, dengan warna merah di bagian atas dan violet di bagian bawah. Anda hanya dapat melihat pelangi setelah hujan ketika ada air di udara dan matahari bersinar. Karena pelangi bergantung pada sudut pandang mata Anda terhadap tetesan air, posisinya ikut bergeser saat Anda bergerak.",
@@ -1565,6 +1659,119 @@
       "sources": [
         "https://animals.sandiegozoo.org/animals/flamingo",
         "https://adminzoonooz.sandiegozoo.org/story-hub/zoonooz/growing-up-flamingo"
+      ]
+    },
+    {
+      "id": "rosa-pear",
+      "hook": "Beli beberapa pir Eropa yang masih keras? Coba masukkan satu saja ke kantong kertas.",
+      "script": "Sisakan satu pir dari pembelian yang sama di luar kantong sebagai pembanding. Pilih dua yang tingkat kematangannya mirip. Lipat rapat bagian atas kantong, lalu letakkan keduanya di tempat sejuk dengan suhu ruang yang sama. [[Pir melepaskan gas etilen yang membantu pematangan, dan gas itu terkumpul di dalam kantong.]] Periksa keduanya setiap hari supaya yang lebih dulu matang tak terlewat. Kalau kamu suka makan satu buah setiap pagi, manfaatkan perbedaan waktunya. Tak perlu mematangkan seluruh belanjaan sekaligus.",
+      "queries": [
+        "European pears green",
+        "pear brown paper bag",
+        "folding paper bag pears",
+        "ripe pears kitchen"
+      ],
+      "segments": [
+        [
+          "European pears green"
+        ],
+        [
+          "pear brown paper bag"
+        ],
+        [
+          "folding paper bag pears"
+        ],
+        [
+          "ripe pears kitchen"
+        ]
+      ],
+      "sources": [
+        "https://yardandgarden.extension.iastate.edu/faq/how-do-i-ripen-pears"
+      ]
+    },
+    {
+      "id": "rosa-redpanda",
+      "hook": "Saat panda merah makan, coba perhatikan cara dia menjepit bambu dengan kaki depannya.",
+      "script": "Putar pelan rekaman ketika dia menarik ranting mendekati mulut. Ada bagian yang bekerja seperti ibu jari untuk menahan batang agar tak mudah tergelincir. [[Ibu jari semu itu berasal dari tulang pergelangan yang membesar.]] Bayangkan kamu menggenggam pensil panjang. Coba rasakan bagaimana ibu jarimu menekan dari sisi yang berlawanan dengan jari lain. Panda merah punya cara sendiri untuk mendapatkan pegangan serupa. Jadi kalau menonton video panda merah lagi, tunggu sampai dia memutar batang bambunya. Di situlah fungsi penjepit kecil tadi paling mudah terlihat.",
+      "queries": [
+        "red panda eating bamboo",
+        "red panda paw gripping bamboo",
+        "red panda bamboo closeup",
+        "red panda feeding"
+      ],
+      "segments": [
+        [
+          "red panda eating bamboo"
+        ],
+        [
+          "red panda paw gripping bamboo"
+        ],
+        [
+          "red panda bamboo closeup"
+        ],
+        [
+          "red panda feeding"
+        ]
+      ],
+      "sources": [
+        "https://www.wwf.org.uk/articles/wild-co-stars-flourish-conservation",
+        "https://redpandanetwork.org/files/galleries/Red_Panda_Ranger_Program_Offline_%281%29.pdf#page=3"
+      ]
+    },
+    {
+      "id": "rosa-woodpecker",
+      "hook": "Waktu burung pelatuk memanjat batang tegak, ada satu penopang yang sering luput karena kita sibuk melihat paruhnya.",
+      "script": "Coba lihat burung itu dari samping. Ikuti garis punggungnya sampai ke ujung ekor. Beberapa bulu di tengah ekornya kaku dan ujungnya menekan kulit pohon. [[Ekor ikut menopang tubuh sementara kedua kaki mencengkeram batang.]] Sekarang bandingkan dengan burung munguk yang sering terlihat menuruni pohon dengan kepala di bawah. Ekornya lebih pendek dan ia mengandalkan kaki yang kuat serta cakar belakang yang panjang. Kalau ada dua video burung memanjat, coba tutupi bagian kepala di layar. Masih bisa menebak pelatuk dari posisi ekornya?",
+      "queries": [
+        "woodpecker side view tree",
+        "woodpecker tail bracing bark",
+        "woodpecker feet bark",
+        "nuthatch climbing downward"
+      ],
+      "segments": [
+        [
+          "woodpecker side view tree"
+        ],
+        [
+          "woodpecker tail bracing bark"
+        ],
+        [
+          "woodpecker feet bark"
+        ],
+        [
+          "nuthatch climbing downward"
+        ]
+      ],
+      "sources": [
+        "https://www.audubon.org/magazine/which-birds-are-expert-climbers"
+      ]
+    },
+    {
+      "id": "rosa-oxbow",
+      "hook": "Di sebelah sungai ini ada danau berbentuk tapal kuda. Coba sambungkan kedua ujungnya ke aliran utama.",
+      "script": "Kalau garisnya membentuk kelokan yang mulus, kamu mungkin sedang melihat bekas jalur sungai. Pada kelokan yang makin tajam, dua bagian aliran bisa mendekat hingga hanya dipisahkan sebidang tanah sempit. Saat air membuka jalan pintas, aliran utama bisa beralih ke jalur yang lebih pendek. [[Kelokan lama yang terpisah kemudian menjadi danau tapal kuda.]] Untuk melihat contohnya, cari citra satelit Sungai Mamore di Amerika Selatan. Perhatikan sisi kiri dan kanan alirannya. Ada banyak lengkungan yang memberi petunjuk tentang perjalanan sungai itu dulu.",
+      "queries": [
+        "Mamore River aerial",
+        "river meander aerial",
+        "river meander cutoff",
+        "oxbow lake satellite"
+      ],
+      "segments": [
+        [
+          "Mamore River aerial"
+        ],
+        [
+          "river meander aerial"
+        ],
+        [
+          "river meander cutoff"
+        ],
+        [
+          "oxbow lake satellite"
+        ]
+      ],
+      "sources": [
+        "https://eros.usgs.gov/earthshots/oxbow-lakes"
       ]
     }
   ],
@@ -1757,7 +1964,9 @@
           "ancient fish",
           "underwater"
         ]
-      ]
+      ],
+      "excluded": true,
+      "exclude_reason": "Sudah digunakan dalam video panjang sesuai fact_ids di yt_long_posted.json."
     },
     {
       "id": "ocean-bioluminesensi",
@@ -2153,6 +2362,34 @@
       "id": "rosa-dolphin",
       "sources": [
         "https://oceanservice.noaa.gov/facts/dolphin_porpoise.html"
+      ]
+    },
+    {
+      "id": "rosa-sunflowerstar",
+      "hook": "Bintang laut ini bisa punya sekitar lima belas ribu kaki. Kok dari atas cuma terlihat lengan?",
+      "script": "Coba cari rekaman bintang laut bunga matahari dari balik kaca akuarium saat bagian bawah tubuhnya terlihat. Di sepanjang lengannya ada deretan tonjolan kecil yang bergerak. [[Itulah kaki tabung yang membantu hewan ini berpindah tempat.]] Supaya gerakannya lebih mudah diikuti, pilih satu ujung lengan lalu perhatikan satu titik di kaca sebagai patokan. Saat gambar diperbesar, deretan kaki mungilnya tampak sibuk sekali. Angka lima belas ribu tadi khusus untuk bintang laut bunga matahari. Jumlah kaki pada jenis lain bisa berbeda.",
+      "queries": [
+        "sunflower sea star underwater",
+        "sunflower sea star tube feet",
+        "sea star underside aquarium glass",
+        "Pycnopodia sea star moving"
+      ],
+      "segments": [
+        [
+          "sunflower sea star underwater"
+        ],
+        [
+          "sunflower sea star tube feet"
+        ],
+        [
+          "sea star underside aquarium glass"
+        ],
+        [
+          "Pycnopodia sea star moving"
+        ]
+      ],
+      "sources": [
+        "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sunflower-star"
       ]
     }
   ],
@@ -3231,6 +3468,230 @@
       "sources": [
         "https://www.nhn.ou.edu/~huanggs/iso-paper.html",
         "https://pumas.colorado.edu/sites/all/files/examples/10_06_03_1.pdf"
+      ]
+    },
+    {
+      "id": "rosa-watermeter",
+      "hook": "Semua keran sudah ditutup. Kenapa angka di meteran air masih berubah?",
+      "script": "Coba foto angka meteran sebelum kamu pergi selama dua jam. Pilih waktu ketika tak ada orang yang memakai air. Ingat juga mesin cuci, penyiram otomatis, dan penampung air yang bisa terisi sendiri. Begitu kembali, foto lagi dari sudut yang sama sebelum membuka keran. [[Kalau angkanya berubah tanpa ada pemakaian, ada kemungkinan air bocor.]] Bandingkan bagian angka yang paling kecil juga. Dua foto tadi bisa kamu tunjukkan kepada teknisi beserta selang waktunya. Meteran memberi petunjuk ada air yang lewat, lokasi kebocorannya masih perlu dicari.",
+      "queries": [
+        "water meter dial",
+        "closed faucet",
+        "water meter reading",
+        "plumber checking water meter"
+      ],
+      "segments": [
+        [
+          "water meter dial"
+        ],
+        [
+          "closed faucet"
+        ],
+        [
+          "water meter reading"
+        ],
+        [
+          "plumber checking water meter"
+        ]
+      ],
+      "sources": [
+        "https://www.epa.gov/watersense/fix-leak-week"
+      ]
+    },
+    {
+      "id": "rosa-flour",
+      "hook": "Resepnya sama, takarannya sama, kok adonan punyamu jauh lebih kering?",
+      "script": "Coba peragakan cara kamu mengambil tepung. Kalau gelas takar langsung disorongkan ke dalam kantong, tepung bisa ikut tertekan. Sekarang aduk ringan tepung agar gembur. Sendokkan sedikit demi sedikit ke gelas takar kering sampai menggunung. Ratakan bagian atas dengan sisi lurus spatula tanpa memadatkannya. [[Permukaan yang sama rata belum tentu berarti berat tepungnya sama.]] Kalau ada timbangan, coba timbang hasil kedua cara tadi secara terpisah. Lain kali saat resep mencantumkan berat dalam gram, kamu bisa langsung mengikuti angka itu.",
+      "queries": [
+        "measuring cup flour",
+        "spooning flour cup",
+        "level flour spatula",
+        "kitchen scale flour"
+      ],
+      "segments": [
+        [
+          "measuring cup flour"
+        ],
+        [
+          "spooning flour cup"
+        ],
+        [
+          "level flour spatula"
+        ],
+        [
+          "kitchen scale flour"
+        ]
+      ],
+      "sources": [
+        "https://www.kingarthurbaking.com/videos/baking-skills/how-to-measure-flour"
+      ]
+    },
+    {
+      "id": "rosa-tray",
+      "hook": "Kue kering putaran pertama bulat rapi. Putaran kedua malah melebar sampai saling menempel.",
+      "script": "Sebelum menyalahkan mentega, ingat lagi loyang yang kamu pakai. Apakah adonan berikutnya langsung ditaruh di loyang yang baru keluar dari oven? [[Panas yang masih tersimpan di loyang bisa membuat adonan mulai melebar sebelum masuk oven.]] Kalau cuma punya satu loyang, tunggu sampai dingin dulu. Kalau ada dua, pakai bergantian. Untuk melihat pengaruhnya, jaga ukuran setiap bulatan dan jarak antaradonan tetap sama. Foto hasil kedua putaran dari atas. Bandingkan lebarnya setelah kamu mengubah satu hal saja, yaitu suhu awal loyangnya.",
+      "queries": [
+        "cookies spreading baking tray",
+        "cookie sheet cooling",
+        "cookie dough balls tray",
+        "round cookies overhead"
+      ],
+      "segments": [
+        [
+          "cookies spreading baking tray"
+        ],
+        [
+          "cookie sheet cooling"
+        ],
+        [
+          "cookie dough balls tray"
+        ],
+        [
+          "round cookies overhead"
+        ]
+      ],
+      "sources": [
+        "https://www.kingarthurbaking.com/blog/2023/12/19/why-are-my-cookies-spreading"
+      ]
+    },
+    {
+      "id": "rosa-quartz",
+      "hook": "Di balik satu detik pada jam kuarsa, ada angka yang aneh. Tiga puluh dua ribu tujuh ratus enam puluh delapan.",
+      "script": "Itu jumlah getaran per detik yang biasa dipakai kristal kuarsa di dalam jam tangan. Kenapa angkanya seribet itu? Coba mulai dari satu, lalu kalikan dua terus sampai lima belas kali. Hasilnya persis angka tadi. [[Rangkaian elektronik bisa membagi frekuensi itu menjadi dua berulang kali sampai tersisa satu pulsa per detik.]] Kalau penasaran, coba urutan sebaliknya di kalkulator. Bagi dua terus. Di tiga langkah terakhir kamu akan melihat empat, dua, lalu satu. Angka yang terlihat merepotkan tadi ternyata enak sekali dibagi.",
+      "queries": [
+        "quartz wristwatch movement",
+        "watch quartz crystal oscillator",
+        "quartz watch circuit",
+        "watch second hand"
+      ],
+      "segments": [
+        [
+          "quartz wristwatch movement"
+        ],
+        [
+          "watch quartz crystal oscillator"
+        ],
+        [
+          "quartz watch circuit"
+        ],
+        [
+          "watch second hand"
+        ]
+      ],
+      "sources": [
+        "https://www.nist.gov/pml/time-and-frequency-division/timekeeping-and-clocks-faqs"
+      ]
+    },
+    {
+      "id": "rosa-pumice",
+      "hook": "Kalau sebongkah batu mengapung, coba lihat permukaannya dari dekat. Ada lubang kecil di mana-mana?",
+      "script": "Batu apung terbentuk saat magma yang penuh gelembung gas mendingin dan memadat. Bayangkan busa yang keburu mengeras sebelum semua gelembungnya pecah. Rongga yang tertinggal membuat batu itu bisa terasa sangat ringan untuk ukurannya. [[Sebagian batu apung punya massa jenis rata-rata lebih rendah daripada air sehingga bisa mengapung.]] Kalau melihat dua batu seukuran telapak tangan di museum, perhatikan teksturnya sebelum menebak mana yang lebih berat. Ukuran luar yang sama bisa menyembunyikan perbedaan besar pada jumlah rongga di dalamnya.",
+      "queries": [
+        "floating pumice stone",
+        "pumice rock pores macro",
+        "volcanic pumice texture",
+        "pumice rock collection"
+      ],
+      "segments": [
+        [
+          "floating pumice stone"
+        ],
+        [
+          "pumice rock pores macro"
+        ],
+        [
+          "volcanic pumice texture"
+        ],
+        [
+          "pumice rock collection"
+        ]
+      ],
+      "sources": [
+        "https://volcano.wr.usgs.gov/vsc/glossary/pumice.html"
+      ]
+    },
+    {
+      "id": "rosa-induction",
+      "hook": "Mau beralih ke kompor induksi? Sebelum belanja satu set panci baru, ambil magnet kulkas dulu.",
+      "script": "Pilih panci yang sudah dingin, balikkan, lalu dekatkan magnet ke bagian bawah yang biasa menyentuh kompor. Kalau magnet menempel kuat, itu petunjuk yang bagus bahwa alasnya cocok untuk induksi. [[Yang perlu kamu periksa adalah dasar pancinya.]] Magnet yang menempel pada gagang atau tutup belum menjawab pertanyaan tadi. Kompor induksi memakai medan magnet untuk menghasilkan panas pada peralatan masak yang sesuai. Setelah memilah panci lama, cek simbol induksi dan cocokkan ukuran alas dengan panduan kompor. Bisa jadi panci favoritmu masih bisa dipakai.",
+      "queries": [
+        "induction cookware bottom",
+        "magnet test pan bottom",
+        "induction compatible pot symbol",
+        "induction stove saucepan"
+      ],
+      "segments": [
+        [
+          "induction cookware bottom"
+        ],
+        [
+          "magnet test pan bottom"
+        ],
+        [
+          "induction compatible pot symbol"
+        ],
+        [
+          "induction stove saucepan"
+        ]
+      ],
+      "sources": [
+        "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17356"
+      ]
+    },
+    {
+      "id": "rosa-hookloop",
+      "hook": "Kenapa dua sisi perekat sepatu bisa menempel berkali-kali padahal tak terasa lengket di tangan?",
+      "script": "Coba raba kedua permukaannya. Yang satu kasar, satunya seperti kain berbulu. Kalau diperbesar, sisi kasar punya banyak kait kecil. Sisi lembut menyediakan banyak lengkungan benang. Tekan keduanya dan kait tadi tersangkut. [[Saat kamu menarik ujung talinya, kait-kait itu terlepas bergantian.]] George de Mestral mendapat ide untuk membuat perekat seperti ini setelah mengamati buah tumbuhan berduri kecil yang mudah tersangkut di kain dan bulu hewan. Kalau punya pengikat kabel model serupa, lihat bagian kasarnya dari samping dengan kaca pembesar. Bisa kelihatan bentuk kaitnya?",
+      "queries": [
+        "hook and loop shoe strap",
+        "hook fastener macro",
+        "burdock burr hooks",
+        "hook loop cable tie"
+      ],
+      "segments": [
+        [
+          "hook and loop shoe strap"
+        ],
+        [
+          "hook fastener macro"
+        ],
+        [
+          "burdock burr hooks"
+        ],
+        [
+          "hook loop cable tie"
+        ]
+      ],
+      "sources": [
+        "https://invention.si.edu/invention-stories/george-de-mestral-velcror-inventor?wpmobileexternal=true"
+      ]
+    },
+    {
+      "id": "rosa-trackpad",
+      "hook": "Salah satu huruf di tengah pesan panjang di iPhone, tapi jarimu selalu menutupi kata yang mau diperbaiki?",
+      "script": "Coba buka catatan dan ketik satu kalimat untuk latihan. Di papan ketik bawaan, sentuh dan tahan tombol spasi dengan satu jari sampai huruf pada tombol menghilang. Jangan angkat jarimu dulu. [[Sekarang geser jari di area papan ketik sambil memperhatikan kursor di dalam tulisan.]] Begitu garis kecil itu sampai di sebelah huruf yang salah, lepaskan. Kamu bisa menghapus atau menyisipkan huruf dari situ. Coba juga gerakkan jari ke atas untuk berpindah baris. Jari tetap di bawah, jadi kata yang kamu perbaiki terlihat jelas.",
+      "queries": [
+        "iPhone typing notes",
+        "iPhone space bar keyboard",
+        "iPhone keyboard trackpad mode",
+        "iPhone cursor text editing"
+      ],
+      "segments": [
+        [
+          "iPhone typing notes"
+        ],
+        [
+          "iPhone space bar keyboard"
+        ],
+        [
+          "iPhone keyboard trackpad mode"
+        ],
+        [
+          "iPhone cursor text editing"
+        ]
+      ],
+      "sources": [
+        "https://support.apple.com/guide/iphone/select-edit-and-move-text-iph1a9cae52c/ios"
       ]
     }
   ]
