@@ -3553,6 +3553,200 @@
         "https://www.ltrr.arizona.edu/skeletonplot/ringanomalies.htm",
         "https://prod-01-asg-www-climate.woc.noaa.gov/news-features/blogs/beyond-data/how-tree-rings-tell-time-and-climate-history"
       ]
+    },
+    {
+      "id": "rosa-radar",
+      "title": "Radar Menunjukkan Hujan, Kenapa Teras Masih Kering?",
+      "music": "sains",
+      "intro": "Kamu baru saja mengangkat dua ember jemuran karena ada bercak warna tepat di atas rumah pada peta radar. Dua puluh menit kemudian, lantai teras masih kering. Di grup keluarga, seseorang malah mengirim video hujan deras dari pasar yang cuma beberapa kilometer jauhnya. Sebelum menuduh aplikasi cuaca mengarang cerita, coba simpan gambar petanya. Ada beberapa petunjuk di pinggir layar yang sering ikut terpotong saat gambar itu diteruskan ke grup. Salah satunya bisa menjelaskan selisih dua puluh menit tadi bahkan sebelum kita melihat warna hujannya.",
+      "items": [
+        {
+          "id": "rosa-radar-1",
+          "title": "Jam yang ikut terpotong",
+          "queries": [
+            "weather radar timestamp",
+            "smartphone weather map",
+            "wall clock close up",
+            "weather radar animation"
+          ],
+          "script": "Pada tangkapan layar pertama, jam ponsel menunjukkan pukul tiga sore. Coba cari angka lain yang menempel langsung pada peta. Misalkan tertulis enam lewat empat puluh dalam waktu universal. Di wilayah Indonesia tengah, tambahkan delapan jam. Hasilnya pukul dua lewat empat puluh siang. Rupanya saat gambar disimpan, pengamatan itu sudah berumur dua puluh menit. Ketika sampai ke grup keluarga pukul tiga lewat sepuluh, selisihnya bertambah lagi. Ada tiga waktu berbeda untuk satu gambar yang sama. Waktu pengamatan, waktu mengambil gambar layar, dan waktu kamu menerima pesan. Yang kita perlukan untuk membandingkan kondisi pasar dengan rumah adalah waktu pertama. Beberapa layanan sudah menampilkan waktu setempat. Perhatikan tulisan kecil di samping jam supaya kamu tidak menambahkan delapan jam untuk kedua kalinya. Kalau ada tombol putar, hentikan animasi di gambar terakhir dan baca tanggalnya juga. Menjelang tengah malam, pergantian tanggal setempat bisa membuat dua gambar yang hanya berjarak beberapa menit tampak berasal dari hari yang berbeda. Lalu periksa apakah garis waktunya berlanjut ke bagian prakiraan. Kita akan memakai bagian pengamatan dulu. Ada cara cepat untuk memeriksa apakah animasi yang kamu terima masih mutakhir. Tunggu sampai putarannya kembali ke awal. Catat jam paling tua dan jam paling baru yang muncul. Sebuah rekaman layar sepanjang lima detik bisa saja menampilkan perubahan selama satu jam penuh kemarin sore. Gerakan yang tampak lancar tidak memberi tahu kapan data itu diambil. Sekarang misalkan jamnya sudah cocok. Titik rumah berada tepat di tengah bercak berwarna. Apa sesungguhnya yang diukur di sana? Untuk menjawabnya, kita perlu melihat apa yang bergerak di dalam kubah putih besar di stasiun radar."
+        },
+        {
+          "id": "rosa-radar-2",
+          "title": "Perjalanan singkat satu pulsa",
+          "queries": [
+            "weather radar dome",
+            "rotating radar dish",
+            "meteorological radar station",
+            "raindrops slow motion"
+          ],
+          "script": "Di balik pelindung berbentuk bola itu, antena mengarahkan pulsa gelombang radio ke udara. Sebagian kecil energi yang mengenai butiran di udara kembali ke antena. Selang waktu antara pengiriman dan penerimaan membantu menentukan jarak. Arah antena membantu menentukan di sebelah mana sumber pantulan berada. Bayangkan kamu berdiri di tengah lapangan sambil memegang pita ukur yang sangat panjang. Setiap kali kamu berputar sedikit, seorang teman menandai beberapa jarak di sepanjang pita. Setelah satu putaran, kumpulan tanda tadi mulai mengisi bidang melingkar. Radar mengumpulkan informasi jarak di banyak arah dengan cara yang bisa kita bayangkan lewat permainan itu. Ada satu detail hitungan yang menarik. Pulsa menempuh perjalanan pergi dan pulang. Kalau seluruh jarak yang ditempuh pulsa dipakai sebagai jarak ke hujan, kita akan meletakkan hujan dua kali terlalu jauh. Setelah letaknya diketahui, masih ada informasi lain yang dibawa pulang oleh pulsa tadi. Berapa banyak energi yang kembali? Dua kelompok butiran pada jarak serupa bisa menghasilkan pantulan yang sangat berbeda. Ukuran butirannya ikut berpengaruh, begitu juga jumlahnya dan apakah yang dihadapi berupa air cair atau es. Informasi tentang kekuatan pantulan itulah yang kemudian diterjemahkan menjadi warna pada salah satu peta radar yang sering kita lihat. Di sinilah kebiasaan menghafal satu warna untuk semua aplikasi bisa membuat kita salah membaca gambar."
+        },
+        {
+          "id": "rosa-radar-3",
+          "title": "Angka di samping warna",
+          "queries": [
+            "rain radar color scale",
+            "weather forecast monitor",
+            "rain gauge close up",
+            "rain hitting pavement"
+          ],
+          "script": "Buka contoh citra radar dari Badan Meteorologi, Klimatologi, dan Geofisika. Pada produk reflektivitas, kamu bisa menemukan satuan yang kalau dieja berbunyi de be zet. Angka yang lebih besar menunjukkan pantulan lebih kuat. Dalam kondisi hujan yang sebanding, itu biasanya menunjukkan hujan lebih deras. Sekarang ambil peta lain yang skalanya tertulis milimeter per jam. Keduanya mungkin sama-sama menggunakan warna hijau dan kuning. Namun angka di peta kedua sudah menyatakan perkiraan laju turunnya air. Kalau kamu menyalin angka dari skala pertama langsung ke skala kedua, hasilnya bisa jauh meleset. Ada lagi kekeliruan yang sering muncul saat membaca kata per jam. Misalnya laju hujan diperkirakan dua belas milimeter per jam. Hujan dengan laju tetap sebesar itu lewat di atas halaman selama sepuluh menit, kemudian berhenti. Sepuluh menit hanya seperenam jam. Air yang terkumpul secara ideal setara dengan kedalaman dua milimeter. Jadi ketika membaca laporan hujan harian, kita masih perlu tahu berapa lama setiap laju bertahan. Satu gambar dengan warna paling mencolok belum cukup untuk menghitungnya. Kalau ingin membayangkan sebanyak apa dua milimeter itu, gambarkan petak persegi dengan panjang sisi satu meter di lantai. Lapisan air sedalam satu milimeter yang merata di seluruh petak setara dengan satu liter. Dua milimeter berarti dua liter untuk luas yang sama, dengan anggapan seluruh air tertampung. Di halaman berumput, sebagian air bisa meresap sehingga kamu tidak akan menemukan lapisan rata seperti itu. Di teras kita tadi belum terkumpul setetes pun. Untuk mengetahui bagaimana itu mungkin terjadi, sekarang kita akan melihat peta yang sama dari samping. Pada tampilan biasa, satu dimensi penting nyaris tak kelihatan."
+        },
+        {
+          "id": "rosa-radar-4",
+          "title": "Ruang kosong di bawah sorotan",
+          "queries": [
+            "weather radar beam diagram",
+            "earth curvature horizon",
+            "low rain clouds hills",
+            "radar antenna landscape"
+          ],
+          "script": "Bayangkan kamu melihat panggung dari kursi paling samping. Sorot lampu berangkat dari dekat lantai lalu naik sedikit demi sedikit. Di dekat lampu, berkasnya mengenai kaki pemain. Di ujung panggung, berkas yang sama sudah melewati kepala pemain lain. Antena radar cuaca juga bisa mengarahkan berkas sedikit ke atas agar pantulan kuat dari bangunan dan pepohonan di sekitarnya tidak mendominasi hasil. Tambahkan satu hal yang tidak ada di panggung datar tadi. Permukaan Bumi melengkung menjauhi lintasan berkas saat jaraknya bertambah. Akibatnya, pada sudut pemindaian yang sama, bagian udara yang diperiksa jauh dari radar bisa berada cukup tinggi dari tanah. Misalkan ada dua daerah yang mengalami gerimis dari awan rendah. Di daerah dekat radar, berkas memotong lapisan yang berisi tetes air. Di daerah yang lebih jauh, berkas bisa lewat di atas lapisan serupa. Penduduk di kedua tempat sama-sama membuka payung, tetapi hanya satu lokasi yang jelas terlihat pada citra tersebut. Coba cari letak stasiun radar di peta. Ukur jarak dari stasiun itu ke rumah, bukan dari rumah ke pasar. Kedua jarak ini menjawab pertanyaan berbeda. Yang pertama membantu kita memahami bagian atmosfer yang mungkin teramati. Yang kedua membantu membandingkan dua laporan dari permukaan. Sekarang balik ke kasus ketika radar justru mendeteksi air di atas halaman yang kering."
+        },
+        {
+          "id": "rosa-radar-5",
+          "title": "Tetes air yang tak sampai",
+          "queries": [
+            "virga rain streaks",
+            "evaporating rain desert",
+            "distant rain shafts",
+            "cloud base sunset"
+          ],
+          "script": "Dari kejauhan kadang terlihat seperti ada tirai abu-abu menggantung dari dasar awan. Bagian atasnya cukup jelas, lalu ujung bawahnya menipis dan hilang sebelum menyentuh tanah. Salah satu kemungkinan yang menarik adalah virga. Tetes air jatuh melewati lapisan udara yang cukup kering sehingga menguap di perjalanan. Di atas sana, saat masih berbentuk butiran, air dapat memantulkan gelombang radar. Beberapa saat kemudian di bawahnya, orang yang berdiri di halaman tidak merasakan hujan sama sekali. Coba bandingkan dengan kejadian lain. Di pasar, air benar-benar memukul atap seng. Di rumah, kamera menghadap jalan yang kering. Apakah itu sudah membuktikan ada virga di atas rumah? Kita masih punya beberapa kemungkinan. Bercak hujan bisa sangat setempat. Angin juga bisa membawa butiran ke samping selama jatuh. Bahkan pada peta yang diperbesar sampai nama gang terbaca, detail pengukuran radarnya tetap terbatas. Memperbesar nama gang tidak membuat tiap atap punya alat pengukur sendiri. Untuk membedakan beberapa penjelasan tadi, cari laporan dari tempat di antara rumah dan pasar pada waktu yang berdekatan. Perhatikan juga apakah bercak di atas rumah bertahan atau cuma muncul sebentar. Kita bisa memperoleh petunjuk lain dengan memutar urutan gambar secara perlahan. Kali ini coba tahan keinginan untuk langsung mengikuti bagian yang paling merah."
+        },
+        {
+          "id": "rosa-radar-6",
+          "title": "Bercak yang tumbuh di tempat",
+          "queries": [
+            "animated weather radar",
+            "storm clouds timelapse",
+            "rain moving across city",
+            "weather map coastline"
+          ],
+          "script": "Ambil tiga gambar pengamatan dengan selang waktu yang sama. Cari patokan yang mudah dikenali, misalnya tikungan sungai dekat pasar. Pada gambar pertama, tepi bercak berada sedikit di sebelah barat sungai. Pada gambar berikutnya, tepi itu mencapai sungai. Sepuluh menit kemudian, warnanya sudah menutupi jembatan di sebelah timur. Kelihatannya seluruh daerah hujan bergerak ke timur. Sekarang periksa sisi belakangnya. Kalau sisi barat ikut bergeser dengan jarak serupa dan bentuk keseluruhan cukup stabil, dugaan perpindahan tadi masuk akal. Kalau sisi barat hampir diam sementara sisi timur terus melebar, ada kemungkinan daerah hujannya sedang berkembang. Di layar kecil, dua kejadian itu gampang tertukar. Coba tutup bagian tengah bercak dengan ujung jari dan perhatikan kedua tepinya bergantian. Ada pula keadaan ketika satu daerah hujan melemah sementara daerah baru muncul di dekatnya. Saat animasinya diputar cepat, mata kita bisa menyambung keduanya menjadi satu benda yang tampak melompat. Itulah alasan mengapa menghitung waktu tiba dari dua gambar saja sering mengecewakan. Kamu boleh mengukur seberapa jauh tepi hujan berpindah selama sepuluh menit terakhir. Untuk sepuluh menit berikutnya, pertumbuhan dan pelemahan masih bisa mengubah hasilnya. Periksa pula apakah semua gambar benar-benar tersedia. Anggap gambar pertama menunjukkan pukul empat, gambar kedua pukul empat lewat sepuluh, lalu gambar ketiga langsung pukul empat lewat tiga puluh. Jika tepi hujan berpindah dua kilometer pada masing-masing langkah, apakah kecepatannya tetap? Pada langkah kedua, jarak yang sama ditempuh dalam waktu dua kali lebih lama. Animasi yang memberi setiap gambar jatah tayang sama panjang bisa menyembunyikan perlambatan itu. Tulis waktunya di bawah setiap gambar supaya jarak di peta bisa dibaca bersama selang waktu yang benar. Sekarang kita punya cukup petunjuk untuk menyusun ulang kejadian di grup keluarga."
+        },
+        {
+          "id": "rosa-radar-7",
+          "title": "Menguji pesan dari pasar",
+          "queries": [
+            "rainy market awning",
+            "dry terrace laundry",
+            "weather app smartphone",
+            "notebook weather observations"
+          ],
+          "script": "Misalkan video pasar ternyata direkam pukul dua lewat tiga puluh lima. Pengamatan radar berasal dari lima menit sesudahnya. Foto teras kering diambil pukul tiga tepat. Susun ketiganya menurut waktu kejadian. Mendadak dua laporan yang tadinya terasa bertentangan berubah menjadi rangkaian pengamatan di lokasi dan menit yang berbeda. Kita masih belum tahu apakah teras sempat terkena gerimis sebelum fotonya diambil. Besok kalau ingin menguji ketepatan peta untuk lingkunganmu, coba lakukan percobaan sederhana dari dalam rumah. Pilih satu tempat yang terlihat jelas dari jendela, seperti permukaan kolam kecil. Catat kapan riak tetes pertama muncul dan kapan berhenti. Simpan beberapa gambar radar yang mencakup rentang waktu itu beserta skala warna dan waktu pengamatannya. Setelah hujan berlalu, pasangkan setiap gambar dengan catatan terdekat. Sisakan kolom kosong saat kamu sedang tidak mengamati. Kalau kamu pergi membuat kopi selama sepuluh menit, kolom itu artinya belum tahu. Menulis tidak hujan di situ bisa merusak hasil pengamatan yang lain. Ulangi pada beberapa hari berbeda. Kamu mungkin mendapati bercak tertentu sering muncul sebelum tetes pertama terlihat, sementara gerimis tipis kadang luput. Lain kali saat meneruskan gambar ke grup, sertakan jam pengamatan, lokasi, dan apa yang terlihat dari jendela. Dengan tiga keterangan itu, orang di pasar bisa memberi jawaban yang jauh lebih berguna daripada sekadar mengirim foto sandal basah."
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Radar Menunjukkan Hujan, Kenapa Teras Masih Kering?",
+          "thumb": "HUJANNYA KE MANA?",
+          "shape": "plain"
+        }
+      ],
+      "sources": [
+        "https://bbmkg2.bmkg.go.id/cuaca/citra-radar/",
+        "https://www.bom.gov.au/resources/learn-and-explore/radar-and-equipment-knowledge-centre/weather-radars",
+        "https://www.weather.gov/lmk/VirgaExplainedGraphically?tp=1",
+        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/library-and-archive/library/publications/factsheets/factsheet_15-weather-radar-2020_2023.pdf"
+      ]
+    },
+    {
+      "id": "rosa-perspektif",
+      "title": "Kenapa Wajah Berubah Saat Kamera Didekatkan?",
+      "music": "sains",
+      "intro": "Kamu ingin menjual sepasang sepatu. Di foto pertama, sepatu kiri tampak satu nomor lebih besar, padahal label keduanya sama. Kamu tukar posisi sepatu. Sekarang justru sepatu kanan yang terlihat kebesaran. Sebelum membongkar kotak mencari pasangan yang tertukar, coba perhatikan jarak ujung kedua sepatu ke kamera. Selisih satu jengkal bisa membuat perbedaan yang mengejutkan. Kita akan memakai dua cangkir, satu ponsel, dan meja makan untuk mencari tahu kapan harus mundur, kapan perlu memperbesar gambar, dan kapan cukup bergeser beberapa sentimeter.",
+      "items": [
+        {
+          "id": "rosa-perspektif-1",
+          "title": "Dua cangkir yang sama",
+          "queries": [
+            "two identical coffee mugs",
+            "coffee cups wooden table",
+            "smartphone product photography",
+            "measuring tape table"
+          ],
+          "script": "Cari dua cangkir yang bentuk dan ukurannya sama. Kalau hanya ada satu, pakai dua kotak tisu yang serupa. Letakkan keduanya berdampingan di meja dengan bagian depan sejajar. Hadapkan kamera ke tengah pasangan itu dari ketinggian sekitar separuh tinggi cangkir. Sisakan sedikit ruang di sekelilingnya. Kita ingin melihat dasar dan bibir kedua cangkir dengan jelas. Ambil foto pertama sebagai pembanding. Sekarang geser cangkir kanan menjauhi kamera sejauh satu jengkal. Biarkan cangkir kiri di tempatnya. Ambil foto kedua dari posisi ponsel yang sama dan lihat tinggi masing-masing cangkir di layar. Cangkir kanan tampak menyusut. Yang menarik, perbedaan itu terasa jauh lebih mencolok ketika kamera sangat dekat dengan cangkir kiri. Coba mundur sambil menjaga ketinggian ponsel, lalu ambil gambar ketiga. Keduanya sekarang kecil di layar. Perbesar hasil foto sampai cangkir kiri sama tinggi dengan yang terlihat di foto kedua. Bandingkan lagi cangkir kanannya. Kali ini selisih tinggi mereka sudah berkurang walaupun tidak ada yang menggeser cangkir. Sekarang buat satu foto kontrol. Kembalikan kedua cangkir ke garis awal, lalu geser keduanya bersama-sama menjauhi kamera sejauh satu jengkal. Kali ini keduanya mengecil bersama. Kalau satu tetap tampak jauh lebih tinggi, periksa apakah meja dan ponsel saling berhadapan lurus. Sedikit putaran ke kiri atau kanan bisa membuat salah satu ujung meja berada lebih jauh ke depan dalam pandangan kamera. Untuk mengulang percobaan dengan rapi, tandai letak kedua alas memakai potongan kertas kecil. Tandai pula posisi lensa yang sedang aktif. Pada beberapa ponsel, letaknya cukup jauh dari tengah badan perangkat. Di jarak dekat, memusatkan badan ponsel ke tengah meja bisa membuat lensanya sendiri lebih dekat ke salah satu cangkir."
+        },
+        {
+          "id": "rosa-perspektif-2",
+          "title": "Hitungan satu jengkal",
+          "queries": [
+            "coffee mug side view",
+            "ruler on desk",
+            "phone camera closeup",
+            "paper diagram pencil"
+          ],
+          "script": "Supaya lebih mudah dihitung, misalkan satu jengkal tadi panjangnya dua puluh sentimeter. Cangkir pertama berada tiga puluh sentimeter di depan kamera. Cangkir kedua lima puluh sentimeter. Kita gunakan model kamera sederhana dengan kedua cangkir tegak, bidang gambar tegak, dan arah pandang mendatar. Dalam model ini, tinggi gambar benda yang sama berbanding terbalik dengan jaraknya ke depan dari kamera. Bagi lima puluh dengan tiga puluh. Hasilnya sekitar satu koma enam tujuh. Artinya, gambar cangkir depan bisa terlihat sekitar dua pertiga lebih tinggi daripada gambar cangkir belakang. Sekarang mundurkan kamera tepat satu meter. Jaraknya menjadi seratus tiga puluh dan seratus lima puluh sentimeter. Bagi lagi angka yang lebih besar dengan yang kecil. Selisih tinggi yang terlihat sekarang tinggal sekitar lima belas persen. Perpindahan dua puluh sentimeter di meja tetap sama, tetapi pengaruhnya jauh berkurang ketika dibandingkan dengan jarak kamera yang baru. Kamu bisa menguji hitungan kasar ini tanpa aplikasi pengukur khusus. Buka foto di layar, tempelkan tepi kertas di samping gambar cangkir pertama, kemudian beri dua tanda pensil pada kertas sesuai posisi dasar dan bibirnya. Geser kertas ke gambar cangkir kedua. Selisih yang tersisa akan terlihat jelas. Pakai sisi badan cangkir sebagai patokan. Kalau pegangan cangkir mengarah ke kamera, bagian itu berada di jarak yang berbeda lagi."
+        },
+        {
+          "id": "rosa-perspektif-3",
+          "title": "Apa yang berubah saat memperbesar gambar",
+          "queries": [
+            "smartphone camera zoom",
+            "photo cropping screen",
+            "camera tripod tabletop",
+            "coffee mugs still life"
+          ],
+          "script": "Di meja yang sama, sangga ponsel agar posisinya tetap. Buat satu foto yang cukup lebar sampai kedua tepi meja ikut terlihat. Salin fotonya, lalu potong bagian pinggir salinan sampai hanya tersisa dua cangkir. Buka salinan itu memenuhi layar. Cangkir depan terlihat lebih besar dibandingkan saat kamu melihat foto lengkap. Bagaimana dengan perbandingan tingginya terhadap cangkir belakang? Ukur lagi memakai kertas tadi. Kedua gambar cangkir membesar dengan faktor yang sama. Kamu baru saja mengubah batas gambar tanpa mengubah posisi pengamat. Ini membantu menjelaskan mengapa dua orang bisa memberi saran yang terdengar saling bertentangan. Teman pertama menyuruhmu memakai kamera dengan sudut pandang lebih sempit. Teman kedua menyuruhmu mundur. Dalam praktiknya, orang yang memilih sudut pandang lebih sempit sering ikut mundur agar seluruh sepatu tetap masuk bingkai. Perpindahan itulah yang mengubah perbandingan ukuran benda dekat dan jauh. Bayangkan kamu menonton pertandingan dari satu kursi di tribun. Teropong membantumu melihat nomor punggung pemain dengan lebih besar. Namun kalau seorang pemain tepat menutupi rekannya dari kursimu, memperbesar gambar tetap memperlihatkan punggung pemain yang sama. Penonton di ujung lain tribun mungkin bisa melihat kedua pemain sekaligus. Dia punya sesuatu yang tidak diberikan oleh perbesaran, yaitu garis pandang dari tempat lain. Pada ponsel dengan beberapa kamera, menekan tombol perbesaran juga bisa membuat perangkat beralih ke lensa di sebelahnya. Itu sebabnya kita memakai salinan dari satu foto untuk percobaan tadi. Kalau kamu memotong terlalu banyak, tulisan kecil pada label mungkin ikut sulit dibaca karena hanya sedikit bagian gambar asli yang tersisa. Simpan foto utuhnya. Sesudah menentukan posisi yang memberi proporsi sesuai kebutuhan, baru pilih bingkai yang memanfaatkan bidang gambar sebaik mungkin."
+        },
+        {
+          "id": "rosa-perspektif-4",
+          "title": "Wajah di depan dan belakang",
+          "queries": [
+            "friends group selfie",
+            "smartphone portrait outdoors",
+            "group photo tripod",
+            "portrait face side profile"
+          ],
+          "script": "Sekarang coba ingat foto bersama saat makan malam. Teman yang memegang ponsel tampak memenuhi hampir separuh layar. Tiga orang di seberang meja terlihat seperti sedang mengintip dari kejauhan. Orang yang memegang kamera punya tugas paling berat. Dia harus memastikan semua orang masuk sambil berusaha memanjangkan lengan yang sudah mentok. Jarak tadi juga bekerja dalam satu wajah. Ujung hidung berada lebih dekat ke lensa dibandingkan telinga. Ketika ponsel sangat dekat, perbedaan jarak itu menjadi bagian yang cukup besar dari keseluruhan jarak pemotretan. Hasilnya bisa terasa asing meskipun ekspresi dan pencahayaan sama. Untuk mencoba sendiri, gunakan kamera yang sama dan ambil dua foto dengan arah wajah tetap. Letakkan ponsel setinggi mata pada penyangga yang stabil. Gunakan pengatur waktu. Pada percobaan kedua, duduk sedikit lebih jauh, lalu samakan ukuran wajah di kedua foto dengan memotong salinannya. Perhatikan bagian pipi yang terlihat di samping hidung serta letak telinga. Untuk foto kelompok, coba ajak semua orang berdiri di satu sisi meja dengan wajah kurang lebih sejajar. Letakkan ponsel di seberang dan sisakan ruang di tepi. Kalau tempatnya sempit, geser kursi terdepan sedikit ke belakang. Sering kali lebih mudah mengurangi jarak antarteman daripada mencari cara supaya dinding restoran ikut mundur."
+        },
+        {
+          "id": "rosa-perspektif-5",
+          "title": "Tiang yang bertemu di atas",
+          "queries": [
+            "tall building low angle",
+            "architecture vertical lines",
+            "smartphone camera grid",
+            "building facade front view"
+          ],
+          "script": "Di luar restoran ada gedung dengan dua tiang lurus. Kamu berdiri di dekat pintu masuk dan mengangkat bagian depan kamera supaya papan nama di lantai atas ikut terlihat. Dalam foto, kedua tiang tampak semakin berdekatan ke atas. Padahal saat dilihat dari seberang jalan, gedung itu tampak tegak seperti biasa. Coba lakukan percobaan kecil di meja dengan sebuah kotak sereal. Tempatkan bagian depan kotak sejajar dengan bidang belakang ponsel yang berdiri tegak. Aktifkan garis bantu kamera kalau tersedia. Cocokkan tepi kotak dengan dua garis tegak di layar. Lalu turunkan posisi kamera sambil tetap menjaganya tegak. Mungkin bagian atas kotak keluar dari bingkai, tetapi kedua sisi masih tampak sejajar. Sekarang arahkan kamera ke atas untuk mengambil kembali tulisan di puncak kotak. Perhatikan bagaimana jarak antarsisi berubah dari bawah ke atas. Efek ini juga bisa muncul dengan lensa yang sudut pandangnya sempit. Pada gambar lebar, kita bisa melihat bagian garis yang lebih panjang sehingga pertemuannya lebih mencolok. Kalau tujuanmu memotret tampak depan sebuah toko untuk menunjukkan letak papan namanya, cari tempat yang cukup jauh di area pejalan kaki. Jaga ponsel tegak dan naikkan posisi kamera sebisanya tanpa memiringkannya. Kalau ada terlalu banyak trotoar di bagian bawah gambar, potong bagian itu setelahnya. Sekarang garis pintu bisa menjadi pembanding untuk memeriksa hasilnya."
+        },
+        {
+          "id": "rosa-perspektif-6",
+          "title": "Menggeser benda tanpa menyentuhnya",
+          "queries": [
+            "pencil foreground coffee cup",
+            "parallax camera movement",
+            "portrait tree background",
+            "smartphone framing subject"
+          ],
+          "script": "Letakkan pensil tegak di dalam cangkir depan. Jauh di belakangnya, letakkan sebuah buku dengan tulisan besar pada sampul. Dari titik tertentu, pensil akan menutupi satu huruf. Geser ponsel sedikit ke kanan tanpa memindahkan benda di meja. Huruf yang tertutup tadi muncul lagi. Perhatikan ke arah mana pensil seolah bergerak dibandingkan tulisan. Benda dekat tampak bergeser lebih banyak daripada latar jauh ketika posisi pengamat berpindah. Coba ulangi dengan hanya memotong bagian kiri foto pertama. Kamu bisa membuat pensil berada di pinggir bingkai, tetapi huruf yang tersembunyi tetap tidak akan muncul. Informasi itu memang tidak pernah terlihat dari posisi pertama. Percobaan sederhana ini punya kegunaan saat kamu memotret teman di taman. Kadang ada batang pohon yang tampak tumbuh dari kepalanya atau tiang lampu yang tepat menyambung ke bahu. Sebelum minta temanmu pindah dari tempat teduh yang nyaman, coba melangkah ke samping sambil melihat jarak antara kepala dan pohon di layar. Untuk pagar mendatar yang tepat memotong leher, ubah ketinggian kamera sedikit. Pilih perubahan yang paling kecil agar ekspresi dan komposisi lainnya masih terjaga. Setelah mendapat posisi yang bersih, periksa lagi keempat sudut bingkai. Tiang yang berhasil kamu singkirkan dari belakang kepala mungkin sekarang tepat menempel pada tangan teman di sebelahnya."
+        },
+        {
+          "id": "rosa-perspektif-7",
+          "title": "Foto yang membantu pembeli",
+          "queries": [
+            "sneakers product photography",
+            "shoe pair overhead",
+            "shoe sole detail",
+            "shoe size label closeup"
+          ],
+          "script": "Kembali ke sepatu yang mau dijual. Pembeli ingin tahu apakah bentuk keduanya sama, bagian mana yang sudah aus, dan apa yang tertulis di label. Mencoba menjawab seluruh pertanyaan itu lewat satu foto miring dari ujung sepatu membuat bagian depan mendapat perhatian paling besar sementara tumit nyaris hilang. Kita bisa membagi tugasnya ke tiga foto. Untuk gambar pertama, rapatkan bagian belakang kedua sepatu ke tepi kotak yang lurus. Letakkan keduanya sejajar di lantai. Arahkan kamera dari atas dengan bidang ponsel sejajar lantai dan posisi lensa di tengah pasangan sepatu. Gunakan jahitan pada kedua ujung sebagai pembanding. Kalau satu sisi masih terlihat lebih besar, tukar letak sepatu seperti percobaan di awal. Apakah perbedaan itu mengikuti sepatunya atau selalu muncul di sisi gambar yang sama? Untuk foto kedua, hadapkan kedua telapak ke arah kamera pada bidang yang sama agar pola keausan bisa dibandingkan. Terakhir, ambil gambar label dari jarak yang masih memungkinkan kamera mengunci fokus. Buka hasilnya dan pastikan angkanya bisa dibaca sebelum barang dimasukkan lagi ke kotak. Ada satu tambahan kalau kamu perlu menunjukkan panjang sebuah goresan. Letakkan penggaris sedekat mungkin dengan goresan dan pada permukaan datar yang sama. Kalau penggaris dipegang lebih dekat ke lensa, jarak satu sentimeter di foto akan terlihat lebih panjang daripada semestinya dibandingkan dengan goresan itu. Untuk bagian lengkung seperti tumit, lebih baik tuliskan hasil pengukuran langsung dan gunakan foto untuk menunjukkan letaknya. Kamu tetap boleh mengambil satu foto dramatis dari dekat untuk memperlihatkan tekstur jahitan. Sekarang pembeli juga punya gambar pembanding yang menjelaskan ukuran dan kondisi dengan lebih jelas. Dan kalau cangkir di meja tadi akhirnya terlihat sama besar, pastikan kopinya masih hangat sebelum melanjutkan pemotretan."
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Kenapa Wajah Berubah Saat Kamera Didekatkan?",
+          "thumb": "COBA MUNDUR DULU",
+          "shape": "plain"
+        }
+      ],
+      "sources": [
+        "https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm",
+        "https://www.cambridgeincolour.com/tutorials/wide-angle-lenses.htm"
+      ]
     }
   ]
 }
