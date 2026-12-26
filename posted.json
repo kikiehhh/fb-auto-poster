@@ -3783,5 +3783,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 199788,
+    "clip_ids": [
+      199788,
+      264468,
+      237673,
+      20623,
+      129788,
+      134647,
+      16424,
+      335443,
+      199788,
+      264468,
+      237673,
+      20623
+    ],
+    "n_clips": 12,
+    "theme": "space",
+    "query": "orange sunset sky horizon,sunlight shining through prism,light waves ocean animation,atmosphere scattering sunlight earth,dust particles in air sunlight,orange sunset sky horizon,orange sunset sky horizon,orange sunset sky horizon",
+    "fact_id": "rosa-skylight",
+    "hook": "Kenapa langit jadi merah dan kuning saat matahari terbenam padahal aslinya putih?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu percaya nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-02-kaca-pembesar.mp3",
+    "vo_duration": 41.93,
+    "timestamp": "2026-12-26T10:44:51+08:00",
+    "caption": "Kenapa langit jadi merah dan kuning saat matahari terbenam padahal aslinya putih?\n\nFollow, like, dan komen. Kamu percaya nggak? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AnMiKK6Nq4bi2Xcdt0_Bx3x\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AnMiKK6Nq4bi2Xcdt0_Bx3x\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "4L8gvJpSsDs",
+      "url": "https://www.youtube.com/shorts/4L8gvJpSsDs",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7723437837382830098",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

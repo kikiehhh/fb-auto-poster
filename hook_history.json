@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-dolphin",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau lumba-lumba ternyata punya tubuh yang lebih ramping daripada porpoise.",
-      "screen": "LUMBA-LUMBA VS PORPOISE\nTUBUH LEBIH RAMPING",
-      "source": "llm",
-      "at": "2026-12-19T14:11:37+00:00"
-    },
-    {
       "id": "ocean-coelacanth",
       "style": "ilmuwan",
       "spoken": "Ilmuwan sampai bingung saat ikan purba yang dikira punah justru tertangkap nelayan.",
@@ -191,6 +183,14 @@
       "screen": "EKOR KOMET\nMENJAUHI MATAHARI",
       "source": "llm",
       "at": "2026-12-25T17:56:53+00:00"
+    },
+    {
+      "id": "rosa-skylight",
+      "style": "question",
+      "spoken": "Kenapa langit jadi merah dan kuning saat matahari terbenam padahal aslinya putih?",
+      "screen": "KENAPA LANGIT JADI MERAH\nSAAT SENJA?",
+      "source": "llm",
+      "at": "2026-12-26T02:38:16+00:00"
     }
   ]
 }
