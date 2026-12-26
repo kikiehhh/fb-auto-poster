@@ -587,6 +587,27 @@
       "video_id": "IH8ugVSXe18",
       "url": "https://www.youtube.com/watch?v=IH8ugVSXe18",
       "privacy": "public"
+    },
+    {
+      "theme": "space",
+      "topic_id": "rosa-mars",
+      "fact_ids": [
+        "rosa-mars-1",
+        "rosa-mars-2",
+        "rosa-mars-3",
+        "rosa-mars-4",
+        "rosa-mars-5",
+        "rosa-mars-6",
+        "rosa-mars-7"
+      ],
+      "title": "Sungainya Sudah Hilang, Mengapa Jezero Disebut Bekas Danau?",
+      "duration_sec": 828.534,
+      "music": "rosa-bed-05-bawah-permukaan.mp3",
+      "timestamp": "2026-12-27T00:22:35+08:00",
+      "date_wita": "2026-12-27",
+      "video_id": "SBkr8RMIvxU",
+      "url": "https://www.youtube.com/watch?v=SBkr8RMIvxU",
+      "privacy": "public"
     }
   ]
 }
