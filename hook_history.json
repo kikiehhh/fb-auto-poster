@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-pollination",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau hewan-hewan ini jadi kurir rahasia bunga secara tidak sengaja.",
-      "screen": "HEWAN KURIR BUNGA",
-      "source": "llm",
-      "at": "2026-12-20T01:26:13+00:00"
-    },
-    {
-      "id": "rosa-sound",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan menemukan cara telinga dan otak mengubah suara menjadi sinyal listrik dengan sangat cepat.",
-      "screen": "TELINGA DAN OTAK UBAH SUARA\nJADI SINYAL LISTRIK",
-      "source": "llm",
-      "at": "2026-12-20T16:19:13+00:00"
-    },
-    {
       "id": "rosa-cloud",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau awan di langit punya jenis yang bentuknya mirip kapas putih lembut.",
@@ -191,6 +175,22 @@
       "screen": "EKOR PELATUK\nPENOPANG TUBUH",
       "source": "llm",
       "at": "2026-12-27T01:54:29+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "question",
+      "spoken": "Tahukah kamu, hiu paus adalah ikan terbesar di laut… tetapi ia makan dengan menyaring plankton?",
+      "screen": "Tahukah kamu, hiu paus\nikan terbesar di laut",
+      "source": "fallback",
+      "at": "2026-12-27T17:30:16+00:00"
+    },
+    {
+      "id": "ocean-hiu-paus",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau ikan terbesar di dunia ini makanannya cuma plankton kecil.",
+      "screen": "IKAN TERBESAR\nCUMA MAKAN PLANKTON",
+      "source": "llm",
+      "at": "2026-12-27T17:30:49+00:00"
     }
   ]
 }
