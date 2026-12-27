@@ -3953,5 +3953,60 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 71127,
+    "clip_ids": [
+      71127,
+      318402,
+      117219,
+      3582,
+      52810,
+      133502,
+      42680,
+      209750,
+      71127,
+      318402
+    ],
+    "n_clips": 10,
+    "theme": "nature",
+    "query": "European pears green,pear brown paper bag,folding paper bag pears,ripe pears kitchen,European pears green,European pears green,European pears green,European pears green",
+    "fact_id": "rosa-pear",
+    "hook": "Ilmuwan menemukan gas tak kasat mata ini bisa mempercepat buah pir matang.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu mau coba trik ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-10-ide-menyala.mp3",
+    "vo_duration": 42.7,
+    "timestamp": "2026-12-28T02:59:22+08:00",
+    "caption": "Ilmuwan menemukan gas tak kasat mata ini bisa mempercepat buah pir matang.\n\nFollow, like, dan komen. Kamu mau coba trik ini? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AXONABRbZH2HfSJZbptVhQx\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AXONABRbZH2HfSJZbptVhQx\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "BkIIhbzKtzg",
+      "url": "https://www.youtube.com/shorts/BkIIhbzKtzg",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7724060812666669057",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-cloud",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau awan di langit punya jenis yang bentuknya mirip kapas putih lembut.",
-      "screen": "AWAN MIRIP KAPAS\nPUTIH LEMBUT",
-      "source": "llm",
-      "at": "2026-12-21T01:32:43+00:00"
-    },
-    {
       "id": "sains-peta-kontur",
       "style": "question",
       "spoken": "Bagaimana cara tahu jalur peta lebih menanjak padahal jaraknya sama panjang?",
@@ -191,6 +183,14 @@
       "screen": "IKAN TERBESAR\nCUMA MAKAN PLANKTON",
       "source": "llm",
       "at": "2026-12-27T17:30:49+00:00"
+    },
+    {
+      "id": "rosa-pear",
+      "style": "ilmuwan",
+      "spoken": "Ilmuwan menemukan gas tak kasat mata ini bisa mempercepat buah pir matang.",
+      "screen": "GAS PEMATANG BUAH\nBISA DIKURUNG?",
+      "source": "llm",
+      "at": "2026-12-27T18:51:13+00:00"
     }
   ]
 }
