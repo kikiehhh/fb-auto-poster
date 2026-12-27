@@ -3897,5 +3897,61 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 21962,
+    "clip_ids": [
+      21962,
+      21965,
+      246671,
+      3285,
+      4108,
+      341429,
+      150713,
+      31985,
+      21962,
+      21965,
+      246671
+    ],
+    "n_clips": 11,
+    "theme": "nature",
+    "query": "woodpecker side view tree,woodpecker tail bracing bark,woodpecker feet bark,nuthatch climbing downward,woodpecker side view tree,woodpecker side view tree,woodpecker side view tree,woodpecker side view tree",
+    "fact_id": "rosa-woodpecker",
+    "hook": "Ilmuwan meneliti bagaimana ekor burung pelatuk berfungsi sebagai penopang tubuh saat memanjat.",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kamu baru tahu hal ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-03-embun-daun.mp3",
+    "vo_duration": 45.37,
+    "timestamp": "2026-12-27T10:00:31+08:00",
+    "caption": "Ilmuwan meneliti bagaimana ekor burung pelatuk berfungsi sebagai penopang tubuh saat memanjat.\n\nFollow, like, dan komen. Kamu baru tahu hal ini? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AOeKqxQGHPphpW50YwRkFaA\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AOeKqxQGHPphpW50YwRkFaA\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "6Duyn2hAO1Y",
+      "url": "https://www.youtube.com/shorts/6Duyn2hAO1Y",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7723797884588148737",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
