@@ -45,7 +45,7 @@ KEEP_FP = 40              # fingerprints are kept for the last N uploads per cha
 # Rosa 1 long + 2 Shorts, Pararel 2 episodes + 1 Short, Kids 2 long (ID+EN) + 1 Short, so these never cut output;
 # they only stop a runaway loop / duplicate catch-ups from flooding a channel.
 CAPS = {
-    "rosa":    {"long": 2, "short": 2, "total": 3},
+    "rosa":    {"long": 2, "short": 2, "experiment": 1, "total": 3},
     "pararel": {"long": 2, "short": 2, "total": 3},
     "kids":    {"long": 2, "short": 2, "total": 3},
 }
@@ -417,12 +417,16 @@ def vary_tags(tags: list[str], recent_tag_sets: list[list[str]], seed: str, keep
 
 def preflight(channel: str, kind: str, video: Path | None, title: str, description: str, tags: list[str] | None = None,
               *, token: str | None = None, summary: str = "", variants: list[str] | None = None,
-              seed: str = "", check_video: bool = True, bypass_cap: bool = False) -> Preflight:
+              seed: str = "", check_video: bool = True, bypass_cap: bool = False, strict: bool = False) -> Preflight:
     tags = list(tags or [])
     pre = Preflight(True, channel, kind, title, description, tags)
     try:
         state, _sha = load_state()
+        if strict and not _sha:
+            raise RuntimeError("Persistent guard state unavailable")
     except Exception as exc:
+        if strict:
+            raise
         log(f"state unavailable ({type(exc).__name__}); continuing without history")
         state = _empty()
     ups = state.get("uploads", [])
@@ -432,9 +436,15 @@ def preflight(channel: str, kind: str, video: Path | None, title: str, descripti
     cap = CAPS.get(channel, {"long": 2, "short": 2, "total": 3})
     if not bypass_cap:
         n_kind, n_tot = _count_today(ups, channel, kind), _count_today(ups, channel)
-        if n_kind >= cap.get(kind, 2) or n_tot >= cap["total"]:
+        # One separately authorized Rosa experiment; do not consume either
+        # regular Short slot or expand the regular daily ceiling.
+        experiments = _count_today(ups, channel, "experiment") if channel == "rosa" else 0
+        regular_total = n_tot - experiments
+        limit = cap.get(kind, 2)
+        full = (n_tot >= cap["total"] + 1) if channel == "rosa" and kind == "experiment" else (regular_total >= cap["total"])
+        if n_kind >= limit or full:
             pre.ok = False
-            pre.reasons.append(f"batas harian {channel}: {n_kind} {kind} / {n_tot} total hari ini (maks {cap.get(kind, 2)}/{cap['total']})")
+            pre.reasons.append(f"batas harian {channel}: {n_kind} {kind} / {n_tot} total hari ini (maks {limit}, reguler {cap['total']})")
             return pre
 
     # --- 1. titles / descriptions / tags vs last N (state + live channel history)
@@ -445,6 +455,8 @@ def preflight(channel: str, kind: str, video: Path | None, title: str, descripti
                 if not any(r["id"] == u.get("id") for u in recent):
                     recent.append(r)
         except Exception as exc:
+            if strict:
+                raise
             log(f"live history skipped ({type(exc).__name__})")
     recent = recent[-HISTORY_N * 2:]
     titles = [u.get("title", "") for u in recent]
@@ -546,3 +558,4 @@ def recent_from_youtube(token: str, n: int = HISTORY_N) -> list[dict]:
         out.append({"id": sn["resourceId"]["videoId"], "title": t, "desc": d, "tags": [],
                     "kind": "short" if ("#shorts" in t.lower() or "#shorts" in d.lower()) else "long"})
     return out
+
