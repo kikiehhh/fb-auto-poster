@@ -990,6 +990,27 @@ def assemble_episode(
         d = duration_of(hit) or episode.ffprobe_duration(raw)
         paths.append(raw)
         durs.append(float(d))
+    # Identical source + exact duration + visual options generate the same
+    # muted segment. Reuse it across separately captioned platform mixes.
+    segment_cache: dict[tuple, Path] = {}
+
+    def _segment(src: Path | None, take: float, logo: bool, zoom: bool) -> Path:
+        cache_key = (str(src) if src is not None else None, take, logo, zoom)
+        if cache_key in segment_cache:
+            previous = segment_cache[cache_key]
+            if not previous.is_file() or previous.stat().st_size <= 1000:
+                raise PostError("Cached visual segment missing or incomplete")
+            return previous
+        seg = workdir / f"seg_cached_{len(segment_cache)}.mp4"
+        if src is None:
+            episode.make_black_segment(seg, take)
+        else:
+            episode.vertical_segment(src, seg, take, logo=logo, zoom=zoom)
+        if not seg.is_file() or seg.stat().st_size <= 1000:
+            raise PostError("Rendered visual segment missing or incomplete")
+        segment_cache[cache_key] = seg
+        return seg
+
     def _stitch_from_voice(srt_path: Path, vo_path: Path, label: str) -> tuple[Path, list]:
         vo_len = episode.ffprobe_duration(vo_path)
         timeline = episode.load_timeline(srt_path)
@@ -1006,30 +1027,22 @@ def assemble_episode(
             if len(kept) < episode.MIN_CLIPS:
                 raise PostError("Not enough usable clip duration to stitch")
             for i, (hit, raw, take) in enumerate(kept):
-                seg = workdir / f"seg_{label}_{i}.mp4"
-                episode.vertical_segment(raw, seg, take, zoom=(i == 0))
-                segs.append(seg)
+                segs.append(_segment(raw, take, False, i == 0))
                 used.append(hit)
         else:
             if len(paths) < episode.MIN_CLIPS:
                 raise PostError("Not enough usable clip duration to stitch")
             clip_i = 0
             for i, shot in enumerate(shots):
-                seg = workdir / f"seg_{label}_{i}.mp4"
                 kind = shot.get("kind")
                 take = float(shot.get("duration") or episode.MIN_PIECE)
                 if kind == "black":
-                    episode.make_black_segment(seg, take)
-                    segs.append(seg)
+                    segs.append(_segment(None, take, False, False))
                 else:
                     raw = paths[clip_i % len(paths)]
                     hit = picks[clip_i % len(picks)]
-                    episode.vertical_segment(
-                        raw, seg, take, logo=(kind == "logo"),
-                        zoom=(i == 0 and kind == "clip"),
-                    )
+                    segs.append(_segment(raw, take, kind == "logo", i == 0 and kind == "clip"))
                     used.append(hit)
-                    segs.append(seg)
                     clip_i += 1
             if not used:
                 raise PostError("Not enough usable clip duration to stitch")
@@ -1038,7 +1051,9 @@ def assemble_episode(
         return stitched_path, used
 
     stitched, used_hits = _stitch_from_voice(srt, vo, "social")
-    stitched_yt, _used_yt = _stitch_from_voice(srt_yt, vo_yt, "yt")
+    stitched_yt, used_yt = _stitch_from_voice(srt_yt, vo_yt, "yt")
+    # A clip is used in either published variant, not just the social cut.
+    all_used_ids = list(dict.fromkeys(int(h["id"]) for h in [*used_hits, *used_yt]))
     music = pick_music(theme, context=str(fact.get("id") or ""))
     if not music or not music.is_file():
         raise PostError("Musik latar gagal dipilih; video tanpa musik tidak akan dirender.")
@@ -1082,8 +1097,8 @@ def assemble_episode(
         "comment_prompt": comment_prompt,
         "script": script,
         "music": music.name if music else None,
-        "clip_ids": [int(h["id"]) for h in used_hits],
-        "n_clips": len(used_hits),
+        "clip_ids": all_used_ids,
+        "n_clips": len(all_used_ids),
         "vo_duration": round(vo_dur, 2),
         "audio": report,
         "video_social": str(dest),
