@@ -4008,5 +4008,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 74888,
+    "clip_ids": [
+      74888,
+      204006,
+      154424,
+      5194,
+      2611,
+      216981,
+      1844,
+      240,
+      74888,
+      204006,
+      154424,
+      5194,
+      2611
+    ],
+    "n_clips": 13,
+    "theme": "space",
+    "query": "ISS sunrise horizon,International Space Station orbit,ISS sunset atmosphere,Earth from space station,ISS sunrise horizon,ISS sunrise horizon,ISS sunrise horizon,ISS sunrise horizon",
+    "fact_id": "rosa-issdawn",
+    "hook": "Angkanya bikin merinding: Coba ubah dua puluh empat jam menjadi seribu empat ratus empat puluh menit.",
+    "hook_style": "number",
+    "comment_prompt": "Angka ini bikin kaget nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-02-kaca-pembesar.mp3",
+    "vo_duration": 46.22,
+    "timestamp": "2026-12-28T10:29:34+08:00",
+    "caption": "Angkanya bikin merinding: Coba ubah dua puluh empat jam menjadi seribu empat ratus empat puluh menit.\n\nFollow, like, dan komen. Angka ini bikin kaget nggak? Tulis di komentar!\n\n#RahasiaDunia #LuarAngkasa #Galaksi #Universe\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AZYtp5H6u66g6WEcAqKYGC_\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AZYtp5H6u66g6WEcAqKYGC_\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "YOo6Jxsj_SQ",
+      "url": "https://www.youtube.com/shorts/YOo6Jxsj_SQ",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7724176583015303189",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
