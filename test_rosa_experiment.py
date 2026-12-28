@@ -51,6 +51,24 @@ class Test(unittest.TestCase):
             with patch.object(yt.yt_guard,"load_state",return_value=({"uploads":[]},None)):
                 res=yt.upload_short(f,"Title","Description",access_token="dummy",guard_kind="experiment",strict_guard=True)
                 self.assertFalse(res["ok"]);self.assertEqual(res["kind"],"guard")
+    def test_source_catalog_and_old_duplicate(self):
+        import json
+        import rosa_experiment_render as renderer
+        entries=json.loads(Path("rosa_experiment_sources.json").read_text())
+        entry=entries[0]
+        renderer.validate(entry)
+        self.assertEqual(renderer.choose([],entries),entry)
+        with self.assertRaises(e.Hold):
+            renderer.choose([],entries,[entry["source_sha1"]])
+        with self.assertRaises(e.Hold):
+            renderer.choose([{"snippet":{"description":"Sumber SHA-1: "+entry["source_sha1"]}}],entries)
+    def test_direct_music_must_be_approved(self):
+        import rosa_experiment_render as renderer
+        with patch.dict("os.environ",{"ROSA_EXPERIMENT_MUSIC":""}):
+            with self.assertRaises(e.Hold): renderer.render([],Path("."),"2026-12-28")
+    def test_source_reservation_old_content(self):
+        with patch.object(e,"reservation_state",return_value=({"state":"verified","day":"2026-12-27","used_sources":["c"*40]}, "sha")):
+            with self.assertRaises(e.Hold):e.reserve("2026-12-28","a"*64,"c"*40)
     def test_wrong_kind_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             f=Path(tmp)/"test.mp4";f.write_bytes(b"x"*2000)
