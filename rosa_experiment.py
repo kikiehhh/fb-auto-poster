@@ -140,13 +140,17 @@ def save_reservation(value,sha):
     st,_=guard._gh("PUT",f"contents/{SLOT_FILE}",body)
     require(st in (200,201),"Could not persist experiment attempt; no retry or upload")
 
-def reserve(today, checksum):
+def reserve(today, checksum, source_sha1=None):
     prev,sha=reservation_state()
     if prev:
         require(prev.get("state")=="verified","Previous upload outcome unresolved; reconcile before retry")
         require(prev.get("day")!=today,"Experiment already attempted today")
-        require(prev.get("sha256")!=checksum,"Experiment content already used")
-    val={"state":"reserved","day":today,"sha256":checksum}
+        require(prev.get("sha256")!=checksum and checksum not in prev.get("used_hashes",[]),"Experiment content already used")
+        require(not source_sha1 or source_sha1 not in prev.get("used_sources",[]),"Experiment source already used")
+    used_hashes=list((prev or {}).get("used_hashes",[]))
+    used_sources=list((prev or {}).get("used_sources",[]))
+    val={"state":"reserved","day":today,"sha256":checksum,"source_sha1":source_sha1,
+         "used_hashes":used_hashes,"used_sources":used_sources}
     save_reservation(val,sha)
     reread,newsha=reservation_state()
     require(reread==val and bool(newsha),"Reservation readback failed")
@@ -155,16 +159,25 @@ def reserve(today, checksum):
 def main(argv=None):
     p=argparse.ArgumentParser()
     p.add_argument("--publish",action="store_true")
+    p.add_argument("--source-mode", choices=("private","direct"),default="private")
     args=p.parse_args(argv)
     today=guard.today_wita()
     with tempfile.TemporaryDirectory(prefix="rosa-experiment-") as tmp:
-        m,video=private_queue(os.getenv("ROSA_EXPERIMENT_FOLDER_ID",""),drive_token(),today,Path(tmp))
         creds=yt.load_yt_credentials(Path(__file__).resolve().parent)
         require(bool(creds),"Rosa YouTube OAuth unavailable")
         access,_=yt.refresh_access_token(creds)
         require(bool(access),"Rosa YouTube OAuth refresh failed")
         recent=youtube_history(access)
         require(not any(is_exp(r) and published_day(r)==today for r in recent),"Experiment already exists today")
+        prev,_=reservation_state()
+        if prev:
+            require(prev.get("state")=="verified","Previous upload outcome unresolved")
+            require(prev.get("day")!=today,"Experiment already attempted today")
+        if args.source_mode=="direct":
+            import rosa_experiment_render as renderer
+            m,video=renderer.render(recent,Path(tmp),today,used_sources=(prev or {}).get("used_sources",[]))
+        else:
+            m,video=private_queue(os.getenv("ROSA_EXPERIMENT_FOLDER_ID",""),drive_token(),today,Path(tmp))
         require(not any(is_exp(r) and r.get("snippet",{}).get("title")==m["title"] for r in recent),"Experiment already exists")
         state,sha=guard.load_state()
         require(bool(sha),"Persistent guard state unavailable")
@@ -172,17 +185,23 @@ def main(argv=None):
         require(pre.ok,"Content guard held experiment")
         print("Ready: exact private media, attribution, target, live history and QA passed")
         if not args.publish: return 0
-        val,rsha=reserve(today,m["sha256"])
+        val,rsha=reserve(today,m["sha256"],m.get("source_sha1"))
         result=yt.upload_short(video,m["title"],m["description"],access_token=access,
             guard_kind="experiment",strict_guard=True,tags=["Rahasia Dunia","Beneran Bisa","Eksperimen","Shorts"])
         # Do not retry any ambiguous result. No public claim until live readback.
         require(result.get("ok") and result.get("video_id"),"Upload unverified; reservation remains held")
         vid=result["video_id"]
+        pending={**val,"state":"uploaded_pending","video_id":vid}
+        save_reservation(pending,rsha)
+        observed,rsha=reservation_state()
+        require(observed==pending and bool(rsha),"Uploaded ID ledger readback failed")
         check=get_json("https://www.googleapis.com/youtube/v3/videos",access,part="snippet,status",id=vid).get("items",[])
         require(len(check)==1 and check[0]["snippet"].get("channelId")==CHANNEL and check[0]["status"].get("privacyStatus")=="public","Public status unverified; reservation remains held")
         state,sha=guard.load_state()
         require(sha and any(x.get("id")==vid and x.get("kind")=="experiment" for x in state.get("uploads",[])),"Guard record unverified; reservation remains held")
-        save_reservation({**val,"state":"verified","video_id":vid},rsha)
+        save_reservation({**val,"state":"verified","video_id":vid,
+            "used_hashes":[*val["used_hashes"],m["sha256"]],
+            "used_sources":[*val["used_sources"],*([m["source_sha1"]] if m.get("source_sha1") else [])]},rsha)
         print("PUBLIC: https://www.youtube.com/shorts/"+vid)
         return 0
 
