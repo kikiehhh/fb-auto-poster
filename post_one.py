@@ -925,6 +925,22 @@ def _short_overlays(hook: dict, platform: str, srt: Path) -> dict:
     }
 
 
+def _verify_final_mix(target: Path, narration: Path, music: Path, label: str) -> str:
+    """Verify the actual platform file against its actual source narration and music."""
+    episode.assert_narration_audible(target, label=f"final {label} video", min_dur=12.0)
+    corr = episode.assert_mix_contains_voice(target, narration)
+    music_stats = episode.assert_mix_contains_music(target, narration, music)
+    ok, report = audio_stream_ok(target)
+    if not ok:
+        raise PostError(f"Assembled {label} video has no audible audio: {report}")
+    log(
+        "INFO",
+        f"Narration verified in {label} final video correlation={corr:.3f} "
+        f"music_low={music_stats['mix_low']:.1f}dB delta={music_stats['delta']:.1f}dB",
+    )
+    return report
+
+
 def assemble_episode(
     theme: str,
     hits: list[dict],
@@ -1061,14 +1077,10 @@ def assemble_episode(
         except Exception as exc:
             raise PostError(f"Audio mix/narasi gagal (video tanpa suara bicara tidak akan diunggah): {exc}") from exc
         try:
-            episode.assert_narration_audible(dest, label="final video", min_dur=12.0)
-            corr = episode.assert_mix_contains_voice(dest, vo)
-            music_stats = episode.assert_mix_contains_music(dest, vo, music)
-            log(
-                "INFO",
-                f"Narration verified in final video correlation={corr:.3f} "
-                f"music_low={music_stats['mix_low']:.1f}dB delta={music_stats['delta']:.1f}dB",
-            )
+            # The two variants are separate FFmpeg outputs. Check the exact
+            # file sent to each destination; a valid social mix cannot certify YT.
+            report = _verify_final_mix(dest, vo, music, "social")
+            yt_report = _verify_final_mix(dest_yt, vo_yt, music, "youtube")
         except Exception as exc:
             raise PostError(f"Narasi tidak terdengar di video akhir; unggahan dibatalkan: {exc}") from exc
 
@@ -1078,10 +1090,7 @@ def assemble_episode(
         raise PostError("Assembled video missing")
     if not dest_yt.is_file() or dest_yt.stat().st_size < 1000:
         raise PostError("YouTube Short mix missing")
-    ok, report = audio_stream_ok(dest)
-    if not ok:
-        raise PostError(f"Assembled video has no audible audio: {report}")
-    log("INFO", f"Episode ready size={dest.stat().st_size} {report}")
+    log("INFO", f"Episode ready size={dest.stat().st_size} {report}; YouTube {yt_report}")
     return {
         "voice": voice,
         "fact_id": fact.get("id"),
@@ -1832,8 +1841,30 @@ def _instagram_caption(meta: dict) -> str:
     return f"{hook}\n\n{tags}\n\nVideo: Pixabay\nMusik: FreePD (CC0)"
 
 
-def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict]:
-    """YouTube + optional TikTok + optional Instagram. Never raise; never break a Facebook success."""
+def _try_platform(name: str, send) -> dict:
+    try:
+        result = send()
+        if not isinstance(result, dict):
+            raise TypeError("invalid provider result")
+        return result
+    except Exception as exc:  # noqa: BLE001
+        # An upload exception is ambiguous. Record instead of dropping any
+        # earlier successes or attempting an immediate blind re-upload.
+        error = scrub(f"{type(exc).__name__}: {exc}")
+        log("WARN", f"{name} provider exception: {error}")
+        return {"ok": False, "kind": "upload_unknown", "error": error}
+
+
+def _share_to_other_platforms(video: Path, meta: dict, *, youtube_only: bool = False,
+                              checkpoint=None) -> tuple[dict, dict, dict]:
+    """YouTube + optional TikTok + optional Instagram; checkpoint each result.
+
+    Provider exceptions become result dictionaries. A checkpoint failure stops
+    further uploads, because losing the slot ledger would risk a duplicate.
+    """
+    def persist(name, result):
+        if checkpoint is not None:
+            checkpoint(name, result)
     import youtube_upload
     import tiktok_upload
     import ig_upload
@@ -1854,8 +1885,6 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
     tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
     comment_prompt = str(meta.get("comment_prompt") or "")
     yt_video = Path(meta.get("video_yt") or video)
-    if not yt_video.is_file():
-        yt_video = video
     already_yt = None if BACKFILL else current_slot_youtube(load_posted())
     if already_yt:
         prev = already_yt.get("youtube") or {}
@@ -1873,17 +1902,27 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
             "url": prev.get("url"),
             "privacy_status": prev.get("privacy_status"),
         }
-        youtube_upload.write_job_summary(yt)
+    elif not yt_video.is_file() or yt_video.stat().st_size < 1000:
+        # A missing explicit YouTube mix must never substitute an unchecked
+        # social format, even when the social file is available.
+        yt = {"ok": False, "kind": "media", "error": "YouTube Short mix is missing or incomplete"}
     else:
-        yt = youtube_upload.publish_youtube_short(
+        yt = _try_platform("YouTube", lambda: youtube_upload.publish_youtube_short(
             BASE, yt_video, hook, script, tags, comment_prompt=comment_prompt,
-        )
+        ))
+    persist("youtube", yt)
+    try:
         youtube_upload.write_job_summary(yt)
-    if yt.get("kind") == "invalid_grant" or (not yt.get("ok") and not yt.get("skipped") and yt.get("kind") == "auth"):
-        mailer.send_alert(
-            "Token YouTube bermasalah",
-            yt.get("error") or "Refresh token Google gagal. Periksa OAuth (youtube.upload, youtube.readonly, gmail.send).",
-        )
+        if yt.get("kind") == "invalid_grant" or (not yt.get("ok") and not yt.get("skipped") and yt.get("kind") == "auth"):
+            mailer.send_alert(
+                "Token YouTube bermasalah",
+                yt.get("error") or "Refresh token Google gagal. Periksa OAuth (youtube.upload, youtube.readonly, gmail.send).",
+            )
+    except Exception as exc:  # noqa: BLE001
+        log("WARN", f"YouTube reporting failed: {scrub(str(exc))}")
+    if youtube_only:
+        skipped = {"ok": False, "skipped": True, "kind": "youtube-only", "error": "Not part of YouTube-only mode"}
+        return yt, dict(skipped), dict(skipped)
     title = youtube_upload.yt_title(hook)
     already_tt = None if BACKFILL else current_slot_tiktok(load_posted())
     if already_tt:
@@ -1901,8 +1940,9 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
             "publish_id": ttk.get("publish_id"),
         }
     else:
-        tt = tiktok_upload.publish_tiktok(video, title)
+        tt = _try_platform("TikTok", lambda: tiktok_upload.publish_tiktok(video, title))
 
+    persist("tiktok", tt)
     already_ig = current_slot_instagram(load_posted())
     if BACKFILL:
         ig = {"ok": False, "skipped": True, "kind": "backfill", "error": "Instagram not used for backfill"}
@@ -1922,11 +1962,8 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
             "url": prev.get("url"),
         }
     else:
-        try:
-            ig = ig_upload.publish_instagram_reel(video, _instagram_caption(meta))
-        except Exception as exc:  # noqa: BLE001
-            log("WARN", f"Instagram share failed (other platforms already attempted): {exc}")
-            ig = {"ok": False, "kind": "upload", "error": f"{type(exc).__name__}: {exc}"}
+        ig = _try_platform("Instagram", lambda: ig_upload.publish_instagram_reel(video, _instagram_caption(meta)))
+    persist("instagram", ig)
     return yt, tt, ig
 
 
@@ -1963,7 +2000,7 @@ def _youtube_only(video: Path, fact_id: str | None) -> int:
                 break
     tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
     meta = {"hook": hook, "script": script, "theme": theme, "fact_id": fact_id}
-    yt, tt, ig = _share_to_other_platforms(video, meta)
+    yt, tt, ig = _share_to_other_platforms(video, meta, youtube_only=True)
     print(f"YT_OK={int(bool(yt.get('ok')))}", flush=True)
     print(f"YT_URL={yt.get('url') or ''}", flush=True)
     print(f"YT_ID={yt.get('video_id') or ''}", flush=True)
@@ -2190,12 +2227,25 @@ def main(argv: list[str] | None = None) -> int:
                 record["backfill"] = True
             if fb_error and not successful_facebook_post(record):
                 record["facebook_error"] = fb_error
-            try:
-                yt, tt, ig = _share_to_other_platforms(dest, meta)
-                _attach_shares(record, yt, tt, ig)
-            except Exception as exc:  # noqa: BLE001
-                log("WARN", f"YouTube/TikTok/Instagram share failed (continuing): {exc}")
+            # Record Facebook's attempt before contacting more platforms. Each
+            # returned platform ID is immediately committed to the local slot
+            # ledger so a later provider/reporting failure cannot erase it.
             append_record(records, record)
+
+            def checkpoint_share(platform, result):
+                if platform == "youtube" or result.get("ok") or not result.get("skipped"):
+                    record[platform] = _clean_platform(result)
+                save_posted(records)
+
+            try:
+                yt, tt, ig = _share_to_other_platforms(dest, meta, checkpoint=checkpoint_share)
+                _attach_shares(record, yt, tt, ig)
+                save_posted(records)
+            except Exception as exc:  # noqa: BLE001
+                log("ERROR", f"Platform checkpoint/share failed: {scrub(str(exc))}")
+                # The earlier attempt record remains on disk. Do not blindly
+                # retry this slot or start more external uploads.
+                return 1
 
             if BACKFILL:
                 yt_ok = bool((record.get("youtube") or {}).get("ok"))
