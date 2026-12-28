@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import hook_gen
@@ -28,6 +29,46 @@ FACT_NO_NUMBER = {
         "menyimpan petunjuk lokasi."
     ),
 }
+
+
+class RosaSourceFallbackTests(unittest.TestCase):
+    def test_iss_provider_failure_retains_source_opening(self):
+        fact = {
+            "id": "rosa-issdawn",
+            "hook": "Berapa lama harus menunggu matahari terbit lagi kalau kamu tinggal di Stasiun Luar Angkasa Internasional?",
+            "script": "Di sana, astronaut bisa menyaksikan sekitar enam belas matahari terbit. Coba ubah dua puluh empat jam menjadi seribu empat ratus empat puluh menit.",
+            "sources": ["https://science.nasa.gov/earth/earth-observatory/sunset-from-the-international-space-station-44267/"],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "history.json"
+            with patch.object(hook_gen, "pick_style", return_value="number"), patch.object(
+                hook_gen, "llm_hook_text", side_effect=RuntimeError("provider unavailable")
+            ):
+                actual = hook_gen.generate_hook(fact, history_path=path)
+            self.assertEqual(actual["spoken"], fact["hook"])
+            self.assertEqual(actual["style"], "question")
+            self.assertEqual(actual["source"], "source_fallback")
+            self.assertEqual(actual["screen"], "KAPAN MATAHARI\nTERBIT LAGI DI ISS?")
+            self.assertNotIn("menit", actual["spoken"])
+            self.assertTrue(hook_gen.hook_is_faithful(actual, fact))
+            row = hook_gen.load_history(path)[0]
+            self.assertEqual(row["spoken"], actual["spoken"])
+            self.assertEqual(row["source"], "source_fallback")
+
+    def test_visual_source_fallback_is_not_mislabeled_question(self):
+        fact = {
+            "id": "rosa-redpanda",
+            "hook": "Saat panda merah makan, coba perhatikan cara dia menjepit bambu dengan kaki depannya.",
+            "script": "Panda merah menggunakan kaki depannya saat makan bambu.",
+            "sources": ["https://example.org/reference"],
+        }
+        actual = hook_gen.fallback_hook(fact, "question")
+        self.assertEqual(actual["spoken"], fact["hook"])
+        self.assertEqual(actual["style"], "visual")
+        self.assertEqual(actual["source"], "source_fallback")
+        self.assertTrue(hook_gen.hook_is_faithful(actual, fact))
+        self.assertTrue(all(len(line) <= 24 for line in actual["screen"].splitlines()))
+        self.assertIsNone(hook_gen._rosa_source_fallback({**fact, "sources": []}))
 
 
 class HookFaithfulnessTests(unittest.TestCase):

@@ -343,8 +343,50 @@ def fallback_comment_prompt(fact: dict) -> str:
     return "Kamu sudah tahu ini? Tulis di komentar!"
 
 
+# Compact, topic-specific captions for the sourced Rosa stock added on Dec 26.
+# Do not turn a reviewed question into a random number from the body script.
+_ROSA_SOURCE_SCREENS = {
+    "rosa-issdawn": ("question", "KAPAN MATAHARI\nTERBIT LAGI DI ISS?"),
+    "rosa-liberty": ("question", "KENAPA PATUNG LIBERTY\nBERWARNA HIJAU?"),
+    "rosa-mrzip": ("question", "SIAPA TUKANG POS\nKECIL INI?"),
+    "rosa-pear": ("question", "PIR MASIH KERAS?\nCOBA KANTONG KERTAS"),
+    "rosa-redpanda": ("visual", "LIHAT KAKI DEPAN\nPANDA MERAH"),
+    "rosa-woodpecker": ("visual", "PENOPANG PELATUK\nSAAT MEMANJAT"),
+    "rosa-oxbow": ("visual", "DANAU TAPAL KUDA\nDI TEPI SUNGAI"),
+    "rosa-sunflowerstar": ("question", "DI MANA KAKI\nBINTANG LAUT?"),
+    "rosa-watermeter": ("question", "KERAN SUDAH DITUTUP\nKENAPA METERAN BERGERAK?"),
+    "rosa-flour": ("question", "RESEP SAMA\nKENAPA ADONAN KERING?"),
+    "rosa-tray": ("visual", "KUE BULAT RAPI\nKENAPA JADI MELEBAR?"),
+    "rosa-quartz": ("number", "ANGKA DI BALIK\nSATU DETIK JAM KUARSA"),
+    "rosa-pumice": ("question", "BATU BISA MENGAPUNG?\nLIHAT PERMUKAANNYA"),
+    "rosa-induction": ("question", "PANCI UNTUK INDUKSI?\nTES DENGAN MAGNET"),
+    "rosa-hookloop": ("question", "KENAPA PEREKAT SEPATU\nBISA MENEMPEL LAGI?"),
+    "rosa-trackpad": ("question", "SUSAH MEMILIH HURUF\nDI IPHONE?"),
+}
+
+
+def _rosa_source_fallback(fact: dict) -> dict | None:
+    """Preserve the authored spoken hook for the sourced Rosa stock."""
+    item = _ROSA_SOURCE_SCREENS.get(str(fact.get("id") or ""))
+    spoken = normalize(str(fact.get("hook") or ""))
+    if not item or not spoken or not fact.get("sources"):
+        return None
+    style, screen = item
+    hook = {
+        "style": style,
+        "spoken": spoken,
+        "screen": screen,
+        "comment_prompt": fallback_comment_prompt(fact),
+        "source": "source_fallback",
+    }
+    return hook if hook_is_faithful(hook, fact) else None
+
+
 def fallback_hook(fact: dict, style: str | None = None) -> dict:
     """Build a curiosity hook strictly from the fact text."""
+    source_hook = _rosa_source_fallback(fact)
+    if source_hook is not None:
+        return source_hook
     style = style or pick_style(fact)
     core = _core_claim(fact)
     core_l = core[0].lower() + core[1:] if core and core[0].isupper() and (len(core) < 2 or not core[1].isupper()) else core
