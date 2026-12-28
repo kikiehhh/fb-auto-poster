@@ -1085,6 +1085,34 @@
       "sources": [
         "https://about.usps.com/who/profile/history/pdf/mr-zip.pdf#page=1"
       ]
+    },
+    {
+      "id": "rosa-ritsleting",
+      "hook": "Sebelum jadi penutup celana, ritsleting modern pernah jadi andalan sepatu bot.",
+      "script": "Lihat dua deret gigi logam di jaketmu. Saat kepala ritsleting ditarik, gigi dari sisi kiri dan kanan bergantian saling mengunci. Model paten buatan Gideon Sundback dari tahun seribu sembilan ratus lima belas sudah memperlihatkan susunan seperti ini. Waktu itu, Sundback menyebutnya pengikat tanpa kait nomor dua. Agak panjang untuk ditulis di kotak sepatu, ya? [[Nama zipper justru dipopulerkan oleh produsen sepatu bot, Goodrich.]] Baru pada dekade tiga puluhan ritsleting mulai dipakai luas pada pakaian, termasuk menggantikan deretan kancing di bagian depan celana pria.",
+      "queries": [
+        "vintage zip up rubber boots",
+        "metal zipper teeth macro closing",
+        "Gideon Sundback 1915 zipper patent model",
+        "1930s trousers button fly zipper"
+      ],
+      "segments": [
+        [
+          "vintage zip up rubber boots"
+        ],
+        [
+          "metal zipper teeth macro closing"
+        ],
+        [
+          "Gideon Sundback 1915 zipper patent model"
+        ],
+        [
+          "1930s trousers button fly zipper"
+        ]
+      ],
+      "sources": [
+        "https://postalmuseum.si.edu/object/nmah_860486"
+      ]
     }
   ],
   "nature": [
@@ -1772,6 +1800,63 @@
       ],
       "sources": [
         "https://eros.usgs.gov/earthshots/oxbow-lakes"
+      ]
+    },
+    {
+      "id": "rosa-wombat",
+      "hook": "Kotoran wombat mirip dadu. Apa lubang keluarnya kotak juga?",
+      "script": "Coba bayangkan pasta gigi keluar dari tabung. Bentuknya mengikuti ujung tabung, kan? Nah, pada wombat berhidung telanjang, ceritanya beda. [[Sudut kubus sudah terbentuk di dalam usus besar.]] Peneliti menemukan dua bagian yang lebih kaku dan dua bagian yang lebih lentur di sekeliling dinding ususnya. Saat otot berkontraksi dan kotoran makin kering, perbedaan itu membantu membentuk sisi rata dan sudut. Wombat sering meninggalkan kubus kecil ini di tempat mencolok, seperti batu atau batang kayu. Buat sesama wombat, itu semacam papan pengumuman lewat bau.",
+      "queries": [
+        "bare nosed wombat grazing",
+        "wombat cube shaped droppings close up",
+        "wombat intestine cube formation animation",
+        "wombat scat on log"
+      ],
+      "segments": [
+        [
+          "bare nosed wombat grazing"
+        ],
+        [
+          "wombat cube shaped droppings close up"
+        ],
+        [
+          "wombat intestine cube formation animation"
+        ],
+        [
+          "wombat scat on log"
+        ]
+      ],
+      "sources": [
+        "https://www.utas.edu.au/about/news-and-stories/articles/2021/scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery2"
+      ]
+    },
+    {
+      "id": "rosa-belalai",
+      "hook": "Kalau fotonya cuma memperlihatkan ujung belalai, bisakah kamu membedakan gajah Asia dan gajah Afrika?",
+      "script": "Perhatikan saat gajah mengambil sehelai rumput. Tepat di ujung belalainya ada tonjolan kecil yang bisa bergerak seperti jari. Coba hentikan videonya sebelum rumput menutupi ujung belalai. [[Gajah Asia punya satu tonjolan mirip jari, sedangkan gajah Afrika punya dua.]] Pada gajah Afrika, keduanya bisa menjepit benda kecil dari dua sisi. Tapi hati-hati kalau menebak dari satu foto. Dari samping, salah satu tonjolan bisa tersembunyi di balik yang lain. Tunggu sampai ujung belalai menghadap kamera, baru hitung lagi. Yang dihitung jarinya, ya, jangan lubang hidungnya.",
+      "queries": [
+        "elephant trunk tip picking grass",
+        "Asian elephant trunk single finger close up",
+        "African elephant trunk two fingers pinching",
+        "elephant trunk tip front view"
+      ],
+      "segments": [
+        [
+          "elephant trunk tip picking grass"
+        ],
+        [
+          "Asian elephant trunk single finger close up"
+        ],
+        [
+          "African elephant trunk two fingers pinching"
+        ],
+        [
+          "elephant trunk tip front view"
+        ]
+      ],
+      "sources": [
+        "https://nationalzoo.si.edu/animals/news/how-care-asian-elephants",
+        "https://www.mandai.com/content/dam/wrs/singapore-zoo/schools-and-groups/publications/animal_series_elephant.pdf#page=6"
       ]
     }
   ],
@@ -3692,6 +3777,34 @@
       ],
       "sources": [
         "https://support.apple.com/guide/iphone/select-edit-and-move-text-iph1a9cae52c/ios"
+      ]
+    },
+    {
+      "id": "rosa-freeze",
+      "hook": "Di Excel, mau nama barang dan judul kolom tetap terlihat saat tabel digeser ke mana pun?",
+      "script": "Misalnya nama barang ada di kolom A, sementara nama bulan berjajar di baris pertama. Buka tabelnya di komputer. [[Klik sel B dua, tepat di bawah judul dan di sebelah kanan nama barang.]] Di menu Tampilan, pilih Bekukan Panel, lalu pilih Bekukan Panel sekali lagi. Excel mempertahankan baris di atas sel pilihan dan kolom di sebelah kirinya. Sekarang geser sampai Desember, lalu turun sampai barang terakhir. Masih kelihatan dua petunjuknya, kan? Kalau judul tabelmu menghabiskan dua baris, cairkan panel dulu, lalu ulangi dari sel B tiga.",
+      "queries": [
+        "Microsoft Excel monthly inventory spreadsheet",
+        "Excel cell B2 selected",
+        "Excel View Freeze Panes menu",
+        "Excel frozen header row scrolling"
+      ],
+      "segments": [
+        [
+          "Microsoft Excel monthly inventory spreadsheet"
+        ],
+        [
+          "Excel cell B2 selected"
+        ],
+        [
+          "Excel View Freeze Panes menu"
+        ],
+        [
+          "Excel frozen header row scrolling"
+        ]
+      ],
+      "sources": [
+        "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns"
       ]
     }
   ]
