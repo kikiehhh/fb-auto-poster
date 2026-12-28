@@ -4066,5 +4066,57 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 209251,
+    "clip_ids": [
+      209251,
+      212635,
+      1366,
+      190039,
+      30979,
+      149070,
+      131712,
+      1536,
+      209251,
+      212635,
+      1366
+    ],
+    "n_clips": 11,
+    "theme": "mystery",
+    "query": "Statue of Liberty ferry,Statue of Liberty copper patina,Statue of Liberty gold torch,copper sheet texture,Statue of Liberty ferry,Statue of Liberty ferry,Statue of Liberty ferry,Statue of Liberty ferry",
+    "fact_id": "rosa-liberty",
+    "hook": "Kenapa Patung Liberty yang terbuat dari tembaga sekarang berwarna hijau?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu baru tahu fakta ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-06-bayang-di-arsip.mp3",
+    "vo_duration": 44.53,
+    "timestamp": "2026-12-28T16:15:55+08:00",
+    "caption": "Kenapa Patung Liberty yang terbuat dari tembaga sekarang berwarna hijau?\n\nFollow, like, dan komen. Kamu baru tahu fakta ini? Tulis di komentar!\n\n#RahasiaDunia #Misteri #Sejarah #Tersembunyi\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AqYk3dp0-Hj9Z84Di3zj059\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AqYk3dp0-Hj9Z84Di3zj059\"}}",
+    "youtube": {
+      "ok": false,
+      "kind": "guard",
+      "error": "Guard: batas harian rosa: 2 short / 2 total hari ini (maks 2/3)"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7724265472341903412",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
