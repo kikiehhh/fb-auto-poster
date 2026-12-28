@@ -193,10 +193,15 @@ def records_in_slot(records: list[dict], slot: str) -> list[dict]:
     for rec in records:
         if rec.get('backfill'):
             continue
-        ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
+        # Anchor new records to their original run slot even if render/upload
+        # crosses the WITA slot boundary. Older records retain timestamp logic.
+        recorded_slot = rec.get("slot")
+        if recorded_slot:
+            if recorded_slot == slot:
+                found.append(rec)
             continue
-        if post_slot(ts) == slot:
+        ts = parse_posted_time(rec.get("timestamp"))
+        if ts is not None and post_slot(ts) == slot:
             found.append(rec)
     return found
 
@@ -227,15 +232,7 @@ def successful_youtube_post(record: dict) -> bool:
 def current_slot_youtube(records: list[dict], now: datetime | None = None) -> dict | None:
     """Last successful YouTube Short in this WITA slot, if any."""
     slot = post_slot(now or now_wita())
-    found: list[dict] = []
-    for rec in records:
-        if rec.get('backfill') or not successful_youtube_post(rec):
-            continue
-        ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
-            continue
-        if post_slot(ts) == slot:
-            found.append(rec)
+    found = [rec for rec in records_in_slot(records, slot) if successful_youtube_post(rec)]
     return found[-1] if found else None
 
 
@@ -249,15 +246,7 @@ def successful_tiktok_post(record: dict) -> bool:
 def current_slot_tiktok(records: list[dict], now: datetime | None = None) -> dict | None:
     """Last successful TikTok in this WITA slot, if any."""
     slot = post_slot(now or now_wita())
-    found: list[dict] = []
-    for rec in records:
-        if rec.get('backfill') or not successful_tiktok_post(rec):
-            continue
-        ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
-            continue
-        if post_slot(ts) == slot:
-            found.append(rec)
+    found = [rec for rec in records_in_slot(records, slot) if successful_tiktok_post(rec)]
     return found[-1] if found else None
 
 
@@ -271,15 +260,7 @@ def successful_instagram_post(record: dict) -> bool:
 def current_slot_instagram(records: list[dict], now: datetime | None = None) -> dict | None:
     """Last successful Instagram Reel in this WITA slot, if any."""
     slot = post_slot(now or now_wita())
-    found: list[dict] = []
-    for rec in records:
-        if rec.get('backfill') or not successful_instagram_post(rec):
-            continue
-        ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
-            continue
-        if post_slot(ts) == slot:
-            found.append(rec)
+    found = [rec for rec in records_in_slot(records, slot) if successful_instagram_post(rec)]
     return found[-1] if found else None
 
 
@@ -1856,7 +1837,7 @@ def _try_platform(name: str, send) -> dict:
 
 
 def _share_to_other_platforms(video: Path, meta: dict, *, youtube_only: bool = False,
-                              checkpoint=None) -> tuple[dict, dict, dict]:
+                              checkpoint=None, now: datetime | None = None) -> tuple[dict, dict, dict]:
     """YouTube + optional TikTok + optional Instagram; checkpoint each result.
 
     Provider exceptions become result dictionaries. A checkpoint failure stops
@@ -1884,11 +1865,12 @@ def _share_to_other_platforms(video: Path, meta: dict, *, youtube_only: bool = F
     theme = str(meta.get("theme") or "")
     tags = HASHTAGS.get(theme) or "#RahasiaDunia #FaktaDunia"
     comment_prompt = str(meta.get("comment_prompt") or "")
+    slot_now = now or now_wita()
+    slot = post_slot(slot_now)
     yt_video = Path(meta.get("video_yt") or video)
-    already_yt = None if BACKFILL else current_slot_youtube(load_posted())
+    already_yt = None if BACKFILL else current_slot_youtube(load_posted(), slot_now)
     if already_yt:
         prev = already_yt.get("youtube") or {}
-        slot = post_slot(now_wita())
         log(
             "INFO",
             f"Skipping YouTube Short; slot {slot} already has id={prev.get('video_id') or prev.get('url')}",
@@ -1924,10 +1906,9 @@ def _share_to_other_platforms(video: Path, meta: dict, *, youtube_only: bool = F
         skipped = {"ok": False, "skipped": True, "kind": "youtube-only", "error": "Not part of YouTube-only mode"}
         return yt, dict(skipped), dict(skipped)
     title = youtube_upload.yt_title(hook)
-    already_tt = None if BACKFILL else current_slot_tiktok(load_posted())
+    already_tt = None if BACKFILL else current_slot_tiktok(load_posted(), slot_now)
     if already_tt:
         ttk = already_tt.get("tiktok") or {}
-        slot = post_slot(now_wita())
         log(
             "INFO",
             f"Skipping TikTok; slot {slot} already has publish_id={ttk.get('publish_id') or ttk.get('url')}",
@@ -1943,12 +1924,11 @@ def _share_to_other_platforms(video: Path, meta: dict, *, youtube_only: bool = F
         tt = _try_platform("TikTok", lambda: tiktok_upload.publish_tiktok(video, title))
 
     persist("tiktok", tt)
-    already_ig = current_slot_instagram(load_posted())
+    already_ig = current_slot_instagram(load_posted(), slot_now)
     if BACKFILL:
         ig = {"ok": False, "skipped": True, "kind": "backfill", "error": "Instagram not used for backfill"}
     elif already_ig:
         prev = already_ig.get("instagram") or {}
-        slot = post_slot(now_wita())
         log(
             "INFO",
             f"Skipping Instagram; slot {slot} already has media_id={prev.get('media_id') or prev.get('url')}",
@@ -2073,10 +2053,11 @@ def fill_short_queue():
     return 0
 
 
-def publish_short_reserve(records):
+def publish_short_reserve(records, *, now: datetime | None = None):
     import rosa_queue
     import youtube_upload
 
+    slot = post_slot(now or now_wita())
     reserves = rosa_queue.queued("short", records)
     if not reserves:
         return None
@@ -2093,7 +2074,7 @@ def publish_short_reserve(records):
             log("ERROR", f"Rosa Short upload failed: {result.get('error')}")
             return 1
         record = {k: v for k, v in meta.items() if k != "script"}
-        record.update(timestamp=iso_now(), queue_id=reserves[0]["name"],
+        record.update(timestamp=iso_now(), slot=slot, queue_id=reserves[0]["name"],
                       youtube={k: v for k, v in result.items() if k != "raw"})
         append_record(records, record)
         _print_platform_results(record)
@@ -2141,14 +2122,15 @@ def main(argv: list[str] | None = None) -> int:
                 pass
         api_key = load_pixabay_key()
         records = load_posted()
-        slot = post_slot(now_wita())
-        existing_fb = None if BACKFILL else current_slot_post(records)
-        existing_any = None if BACKFILL else current_slot_attempt(records)
+        slot_now = now_wita()
+        slot = post_slot(slot_now)
+        existing_fb = None if BACKFILL else current_slot_post(records, slot_now)
+        existing_any = None if BACKFILL else current_slot_attempt(records, slot_now)
         if not BACKFILL:
-            if current_slot_youtube(records):
+            if current_slot_youtube(records, slot_now):
                 print("SLOT_SKIP=1", flush=True)
                 return 0
-            result = publish_short_reserve(records)
+            result = publish_short_reserve(records, now=slot_now)
             if result is not None:
                 return result
             if (os.environ.get("GITHUB_EVENT_NAME") == "repository_dispatch"
@@ -2222,6 +2204,7 @@ def main(argv: list[str] | None = None) -> int:
                 log("ERROR", "Skipping Facebook Reel/Story; token unavailable")
 
             record = record_from_meta(meta, reel or None, story_result)
+            record["slot"] = slot
             record["facebook_attempted"] = not BACKFILL
             if BACKFILL:
                 record["backfill"] = True
@@ -2238,7 +2221,7 @@ def main(argv: list[str] | None = None) -> int:
                 save_posted(records)
 
             try:
-                yt, tt, ig = _share_to_other_platforms(dest, meta, checkpoint=checkpoint_share)
+                yt, tt, ig = _share_to_other_platforms(dest, meta, checkpoint=checkpoint_share, now=slot_now)
                 _attach_shares(record, yt, tt, ig)
                 save_posted(records)
             except Exception as exc:  # noqa: BLE001
