@@ -4,7 +4,8 @@ import copy
 import sys
 import unittest
 from contextlib import nullcontext
-from datetime import datetime
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import Mock, patch
@@ -23,8 +24,8 @@ class PostError(Exception):
 def fresh():
     ns = dict(Path=Path, PostError=PostError, log=Mock(), scrub=lambda s: s, register_secret=Mock(), now_wita=lambda:None, post_slot=lambda t:"test-pagi", BASE=Path("."),
               BACKFILL=False, HASHTAGS={}, load_posted=lambda: [],
-              current_slot_youtube=lambda records: None, current_slot_tiktok=lambda records: None,
-              current_slot_instagram=lambda records: None, _instagram_caption=lambda meta: "caption")
+              current_slot_youtube=lambda records, now=None: None, current_slot_tiktok=lambda records, now=None: None,
+              current_slot_instagram=lambda records, now=None: None, _instagram_caption=lambda meta: "caption")
     exec(compile(actual, "actual-post_one.py", "exec"), ns)
     return ns
 
@@ -117,18 +118,52 @@ class Tests(unittest.TestCase):
         ns,e,run=self.assembly(fail=True)
         with self.assertRaises(PostError): run()
         self.assertEqual(e.assert_narration_audible.call_count,2)
+    def test_slot_history_anchors_completion_after_boundary(self):
+        defs = {"post_slot","parse_posted_time","records_in_slot","successful_facebook_post","posts_in_slot",
+                "current_slot_post","current_slot_attempt","successful_youtube_post","current_slot_youtube",
+                "successful_tiktok_post","current_slot_tiktok","successful_instagram_post","current_slot_instagram"}
+        slot_tree=ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0)]
+              + [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in defs],type_ignores=[])
+        zone=ZoneInfo("Asia/Makassar"); day="2026-12-28"
+        ns=dict(datetime=datetime, timedelta=timedelta, ZONE=zone, SLOT_MORNING_START=5,SLOT_EVENING_START=16)
+        exec(compile(ast.fix_missing_locations(slot_tree),"slots","exec"),ns)
+        before=datetime(2026,12,28,15,59,tzinfo=zone)
+        after=datetime(2026,12,28,16,10,tzinfo=zone)
+        yesterday=datetime(2026,12,27,23,59,tzinfo=zone)
+        midnight=datetime(2026,12,28,0,10,tzinfo=zone)
+        record={"timestamp":after.isoformat(),"slot":day+"-pagi","reel_id":"fb",
+                "youtube":{"ok":True,"video_id":"y"},"tiktok":{"ok":True,"publish_id":"t"},
+                "instagram":{"ok":True,"media_id":"i"}}
+        for selector in ("current_slot_post","current_slot_attempt","current_slot_youtube","current_slot_tiktok","current_slot_instagram"):
+            self.assertIs(ns[selector]([record],before),record)
+            self.assertIsNone(ns[selector]([record],after))
+        legacy={"timestamp":after.isoformat(),"youtube":{"ok":True,"video_id":"z"}}
+        self.assertIs(ns["current_slot_youtube"]([legacy],after),legacy)
+        self.assertIsNone(ns["current_slot_youtube"]([legacy],before))
+        self.assertEqual(ns["post_slot"](yesterday),ns["post_slot"](midnight))
+        backfill=dict(record,backfill=True)
+        self.assertIsNone(ns["current_slot_youtube"]([backfill],before))
+    def test_share_uses_original_slot_for_all_platforms(self):
+        ns=fresh(); yt,tt,ig,mail,ctx=self.providers()
+        start=datetime(2026,12,28,15,59,tzinfo=ZoneInfo("Asia/Makassar"))
+        ns["now_wita"]=lambda:datetime(2026,12,28,16,30,tzinfo=start.tzinfo)
+        check=Mock(return_value=None)
+        for k in ("youtube","tiktok","instagram"): ns[f"current_slot_{k}"]=check
+        with ctx:
+            self.share(ns,"social",{"video_yt":"youtube"},now=start)
+        self.assertEqual([c.args[1] for c in check.call_args_list],[start,start,start])
     def test_main_persists_earlier_ids_before_later_failure(self):
         ns=fresh(); records=[]; snapshots=[]
         args=NS(dry_run=False,fill_queue=False,test_local=False,youtube_only=False,backfill=False,theme=None)
         def append(rows,record):
             rows.append(record); snapshots.append(copy.deepcopy(rows))
-        def share(dest,meta,checkpoint):
+        def share(dest,meta,checkpoint,now=None):
             checkpoint("youtube",{"ok":True,"video_id":"actual-youtube-id"})
             raise RuntimeError("later provider unavailable")
         ns.update(parse_args=lambda argv:args,Path=FakePath,tempfile=NS(mkdtemp=lambda **k:"/fake/work"),
                   shutil=NS(rmtree=Mock()),load_token=lambda:"mock", load_pixabay_key=lambda:"mock",
                   load_posted=lambda:records,now_wita=lambda:None,post_slot=lambda now:"today-pagi",
-                  current_slot_post=lambda r:None,current_slot_attempt=lambda r:None,publish_short_reserve=lambda r:None,
+                  current_slot_post=lambda r,now=None:None,current_slot_attempt=lambda r,now=None:None,publish_short_reserve=lambda r,now=None:None,
                   os=NS(environ={}),pick_theme=lambda t:"nature",posted_ids=lambda r:set(),
                   make_episode=lambda *a,**k:{"caption":"caption"}, publish_pair=lambda *a:({"video_id":"facebook1"},{"ok":True}),
                   record_from_meta=lambda *a:{"reel_id":"facebook1"}, append_record=append,
@@ -138,6 +173,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(ns["main"]([]),1)
         self.assertEqual(len(records),1)
         self.assertEqual(snapshots[0][0]["facebook_attempted"],True)
+        self.assertEqual(snapshots[0][0]["slot"],"today-pagi")
         self.assertEqual(snapshots[-1][0]["youtube"]["video_id"],"actual-youtube-id")
 
 if __name__ == "__main__":
