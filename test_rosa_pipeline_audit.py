@@ -114,6 +114,33 @@ class Tests(unittest.TestCase):
         self.assertEqual([(c.args[0].name,c.args[1].name) for c in e.assert_mix_contains_voice.call_args_list],
                          [("episode.mp4","voice_social.mp3"),("episode_yt.mp4","voice_yt.mp3")])
         self.assertEqual([c.args[0].name for c in ns["audio_stream_ok"].call_args_list],["episode.mp4","episode_yt.mp4"])
+    def test_identical_visual_parameters_compile_only_once(self):
+        ns,e,run=self.assembly(); meta=run()
+        self.assertEqual(e.vertical_segment.call_count,2)
+        self.assertEqual(e.concat_segments.call_count,2)
+        social, youtube = e.concat_segments.call_args_list
+        self.assertEqual([str(p) for p in social.args[0]],[str(p) for p in youtube.args[0]])
+        self.assertEqual(e.mux_voice_music_captions.call_count,2)
+        self.assertEqual(meta["clip_ids"],[1,2])
+    def test_different_exact_duration_does_not_reuse_segment(self):
+        ns,e,run=self.assembly()
+        e.allocate_pieces=Mock(side_effect=[[10.0,10.0],[10.00001,9.99999]])
+        run()
+        self.assertEqual(e.vertical_segment.call_count,4)
+    def test_logo_zoom_and_black_are_separate_cache_keys(self):
+        ns,e,run=self.assembly()
+        e.load_timeline=lambda p:[p.name]
+        e.plan_visual_shots=lambda timeline:(
+            [{"kind":"clip","duration":2.0},{"kind":"black","duration":1.2},{"kind":"clip","duration":2.0}]
+            if timeline[0]=="voice_social.srt" else
+            [{"kind":"logo","duration":2.0},{"kind":"black","duration":1.2},{"kind":"clip","duration":2.0}]
+        )
+        e.make_black_segment=Mock()
+        run()
+        self.assertEqual(e.vertical_segment.call_count,3)  # only second clip identical
+        self.assertEqual(e.make_black_segment.call_count,1)
+        self.assertEqual([c.kwargs for c in e.vertical_segment.call_args_list],
+                         [{"logo":False,"zoom":True},{"logo":False,"zoom":False},{"logo":True,"zoom":False}])
     def test_bad_youtube_mix_blocks_episode(self):
         ns,e,run=self.assembly(fail=True)
         with self.assertRaises(PostError): run()
