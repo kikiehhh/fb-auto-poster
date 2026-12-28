@@ -608,6 +608,27 @@
       "video_id": "SBkr8RMIvxU",
       "url": "https://www.youtube.com/watch?v=SBkr8RMIvxU",
       "privacy": "public"
+    },
+    {
+      "theme": "sains",
+      "topic_id": "rosa-laundry",
+      "fact_ids": [
+        "rosa-laundry-1",
+        "rosa-laundry-2",
+        "rosa-laundry-3",
+        "rosa-laundry-4",
+        "rosa-laundry-5",
+        "rosa-laundry-6",
+        "rosa-laundry-7"
+      ],
+      "title": "Dua Baju Sama-Sama Bertanda 30, Kenapa Harus Dipisah?",
+      "duration_sec": 768.61,
+      "music": "rosa-bed-08-arus-digital.mp3",
+      "timestamp": "2026-12-29T04:40:52+08:00",
+      "date_wita": "2026-12-29",
+      "video_id": "xxlniq4pl1E",
+      "url": "https://www.youtube.com/watch?v=xxlniq4pl1E",
+      "privacy": "public"
     }
   ]
 }
