@@ -28,7 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt
       - name: Verify and publish only the existing Rosa channel
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -38,12 +39,22 @@ jobs:
           LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
           LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
           LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          ROSA_ALLOW_EDGE_TTS: '0'
+          ROSA_TTS_CACHE: .tts_cache_experiment
+          ROSA_TTS_QUOTA_WAIT: '30'
+          ROSA_EXPERIMENT_MUSIC: ${{ vars.ROSA_EXPERIMENT_MUSIC }}
+          ROSA_EXPERIMENT_SOURCE_MODE: ${{ vars.ROSA_EXPERIMENT_SOURCE_MODE }}
           ROSA_EXPERIMENT_FOLDER_ID: ${{ vars.ROSA_EXPERIMENT_FOLDER_ID }}
           PUBLISH_REQUEST: ${{ github.event_name == 'schedule' || inputs.publish == true }}
           ENABLED: ${{ vars.ROSA_EXPERIMENT_ENABLED }}
         run: |
+          mode="${ROSA_EXPERIMENT_SOURCE_MODE:-private}"
           if [ "$PUBLISH_REQUEST" = "true" ] && [ "$ENABLED" = "1" ]; then
-            python rosa_experiment.py --publish
+            python rosa_experiment.py --source-mode "$mode" --publish
           else
-            python rosa_experiment.py
+            python rosa_experiment.py --source-mode "$mode"
           fi
