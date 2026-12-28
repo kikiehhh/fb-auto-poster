@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
     import yt_guard
-except Exception:  # noqa: BLE001  guard must never break uploads
+except Exception:  # noqa: BLE001  a missing guard blocks Rosa upload
     yt_guard = None
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -289,24 +289,23 @@ def upload_short(
         if cleaned:
             meta["snippet"]["tags"] = cleaned[:25]
     # Safeguards (anti mass-produced/reused content): unique metadata, daily cap, duplicate video guard.
-    pre = None
-    if yt_guard is not None:
-        try:
-            pre = yt_guard.preflight("rosa", "short" if as_short else "long", video, title, description,
-                                     list(meta["snippet"].get("tags") or []), token=access_token,
-                                     summary="", seed=title)
-            for note in pre.changed + pre.reasons:
-                _log("INFO", f"guard: {note}")
-            if not pre.ok:
-                return {"ok": False, "kind": "guard", "error": "Guard: " + "; ".join(pre.reasons)}
-            meta["snippet"]["title"] = pre.title[:MAX_TITLE]
-            meta["snippet"]["description"] = pre.description
-            if pre.tags:
-                meta["snippet"]["tags"] = pre.tags[:25]
-            yt_guard.jitter_sleep()
-        except Exception as exc:  # noqa: BLE001  fail open
-            _log("WARN", f"guard error ignored: {type(exc).__name__}")
-            pre = None
+    if yt_guard is None:
+        return {"ok": False, "kind": "guard", "error": "Guard unavailable; upload held"}
+    try:
+        pre = yt_guard.preflight("rosa", "short" if as_short else "long", video, title, description,
+                                 list(meta["snippet"].get("tags") or []), token=access_token,
+                                 summary="", seed=title, strict=True)
+        for note in pre.changed + pre.reasons:
+            _log("INFO", f"guard: {note}")
+        if not pre.ok:
+            return {"ok": False, "kind": "guard", "error": "Guard: " + "; ".join(pre.reasons)}
+        meta["snippet"]["title"] = pre.title[:MAX_TITLE]
+        meta["snippet"]["description"] = pre.description
+        if pre.tags:
+            meta["snippet"]["tags"] = pre.tags[:25]
+        yt_guard.jitter_sleep()
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "kind": "guard", "error": "Guard unavailable; upload held: " + _scrub(str(exc))}
     meta["status"]["containsSyntheticMedia"] = True  # AI/synthetic disclosure (AI narration)
     work = Path(tempfile.mkdtemp(prefix="yt_up_"))
     try:
@@ -326,34 +325,28 @@ def upload_short(
         )
         auth_path.chmod(0o600)
         _log("INFO", f"Starting YouTube resumable upload size={size} title_len={len(title)}")
-        for _synth_try in (True, False):
-            init = subprocess.run(
-                [
-                    "curl", "-sS", "-A", UA, "-D", str(hdr_path),
-                    "-X", "POST", UPLOAD_INIT,
-                    "-H", f"@{auth_path}",
-                    "--data-binary", f"@{meta_path}",
-                ],
-                capture_output=True, text=True, timeout=60,
-            )
-            headers: dict[str, str] = {}
-            http = 0
-            if hdr_path.is_file():
-                for line in hdr_path.read_text(encoding="utf-8", errors="replace").splitlines():
-                    if line.startswith("HTTP/"):
-                        try:
-                            http = int(line.split()[1])
-                        except (IndexError, ValueError):
-                            pass
-                    elif ":" in line:
-                        k, v = line.split(":", 1)
-                        headers[k.strip().lower()] = v.strip()
-            if http == 400 and _synth_try and "containsSyntheticMedia" in meta["status"]:
-                _log("WARN", "init 400 with containsSyntheticMedia; retrying without it")
-                meta["status"].pop("containsSyntheticMedia", None)
-                meta_path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
-                continue
-            break
+        # Do not retry a 400 without synthetic-media disclosure.
+        init = subprocess.run(
+            [
+                "curl", "-sS", "-A", UA, "-D", str(hdr_path),
+                "-X", "POST", UPLOAD_INIT,
+                "-H", f"@{auth_path}",
+                "--data-binary", f"@{meta_path}",
+            ],
+            capture_output=True, text=True, timeout=60,
+        )
+        headers: dict[str, str] = {}
+        http = 0
+        if hdr_path.is_file():
+            for line in hdr_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                if line.startswith("HTTP/"):
+                    try:
+                        http = int(line.split()[1])
+                    except (IndexError, ValueError):
+                        pass
+                elif ":" in line:
+                    k, v = line.split(":", 1)
+                    headers[k.strip().lower()] = v.strip()
         location = headers.get("location") or ""
         if init.returncode != 0 or not location or http not in (0, 200, 201):
             err_body = _scrub((init.stdout or init.stderr or "")[:300])
@@ -389,35 +382,44 @@ def upload_short(
             err_body = _scrub((put.stdout or put.stderr or "")[:300])
             return {"ok": False, "kind": "upload", "error": f"Gagal mengunggah file ke YouTube: {err_body}"}
 
-        # Confirm privacy (unverified API projects are often forced private).
-        status = ((data.get("status") or {}) if isinstance(data.get("status"), dict) else {})
-        privacy_now = str(status.get("privacyStatus") or "")
-        extra = _fetch_status(access_token, video_id)
-        if extra:
-            status = extra.get("status") or status
-            privacy_now = str(status.get("privacyStatus") or privacy_now)
-        locked = (privacy == "public" and privacy_now and privacy_now != "public")
+        # A known successful upload ID must survive any later readback failure.
         url = (
             f"https://www.youtube.com/shorts/{video_id}"
             if as_short
             else f"https://www.youtube.com/watch?v={video_id}"
         )
+        guard_recorded = False
+        try:
+            guard_recorded = yt_guard.record(pre, video_id, url, strict=True)
+            if not guard_recorded:
+                _log("WARN", "Guard record pending; reconcile existing upload before another attempt")
+        except Exception as exc:  # noqa: BLE001
+            _log("WARN", f"Guard record pending: {type(exc).__name__}")
+
+        # Confirm actual privacy; never claim requested public status when
+        # neither the upload response nor the readback supplied it.
+        status = ((data.get("status") or {}) if isinstance(data.get("status"), dict) else {})
+        privacy_now = str(status.get("privacyStatus") or "")
+        try:
+            extra = _fetch_status(access_token, video_id)
+            if extra:
+                status = extra.get("status") or status
+                privacy_now = str(status.get("privacyStatus") or privacy_now)
+        except Exception as exc:  # noqa: BLE001
+            _log("WARN", f"YouTube status readback failed for known id: {type(exc).__name__}")
+        locked = bool(privacy == "public" and privacy_now and privacy_now != "public")
         _log(
             "INFO",
             f"YouTube uploaded id={video_id} privacy={privacy_now or '?'} "
             f"requested={privacy} locked_private={locked}",
         )
-        if pre is not None:
-            try:
-                yt_guard.record(pre, video_id, url)
-            except Exception as exc:  # noqa: BLE001
-                _log("WARN", f"guard record failed: {type(exc).__name__}")
         return {
             "ok": True,
             "video_id": video_id,
             "url": url,
-            "privacy_status": privacy_now or privacy,
+            "privacy_status": privacy_now or "unknown",
             "requested_privacy": privacy,
+            "guard_recorded": bool(guard_recorded),
             "locked_private": locked,
             "upload_status": status.get("uploadStatus"),
         }
@@ -642,8 +644,14 @@ def publish_youtube_long(
             privacy=privacy,
         )
         if result.get("ok") and thumbnail and result.get("video_id"):
-            result["thumbnail"] = set_long_thumbnail(access, str(result.get("video_id")), Path(thumbnail))
-        write_job_summary(result)
+            try:
+                result["thumbnail"] = set_long_thumbnail(access, str(result["video_id"]), Path(thumbnail))
+            except Exception as exc:  # noqa: BLE001
+                result["thumbnail"] = f"pending: {type(exc).__name__}"
+        try:
+            write_job_summary(result)
+        except Exception as exc:  # noqa: BLE001
+            _log("WARN", f"Long-form upload reporting failed: {type(exc).__name__}")
         return result
     except Exception as exc:  # noqa: BLE001
         _log("WARN", f"YouTube long upload failed: {type(exc).__name__}: {_scrub(str(exc))}")
