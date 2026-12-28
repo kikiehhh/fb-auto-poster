@@ -2,8 +2,9 @@
 """yt_guard: anti "mass-produced / inauthentic / reused content" safeguards for every YouTube upload.
 
 One shared module (stdlib only), imported by the uploaders of Rosa, Kids Family and Pararel Story.
-It NEVER prints secrets and fails OPEN on infrastructure problems (no network, no ffmpeg, no token)
-so autonomy is kept; it fails CLOSED only on a firm finding (exact/near duplicate video, daily cap hit).
+It NEVER prints secrets. Legacy callers fail open on unavailable infrastructure;
+Rosa's strict caller fails closed if persistent state, channel history or the
+full media fingerprint cannot be checked.
 
     pre = yt_guard.preflight("rosa", "short", video, title, description, tags, token=access, summary="...")
     if not pre.ok: ... skip upload, log pre.reasons
@@ -37,6 +38,7 @@ WITA = timezone(timedelta(hours=8))
 STATE_BRANCH = os.environ.get("YT_GUARD_BRANCH", "guard-state")
 STATE_FILE = "guard_state.json"
 LOCAL_FILE = Path(os.environ.get("YT_GUARD_LOCAL", "guard_state.local.json"))
+ROSA_CHANNEL_ID = "UCKw7gffrMga3jMh8Z4GVZvg"
 HISTORY_N = 30            # titles/descriptions compared against the last N uploads per channel
 KEEP_PER_CHANNEL = 80
 KEEP_FP = 40              # fingerprints are kept for the last N uploads per channel
@@ -124,11 +126,13 @@ def _prune(state: dict) -> dict:
     return state
 
 
-def append_entry(entry: dict) -> bool:
+def append_entry(entry: dict, *, strict: bool = False) -> bool:
     """Append one upload entry (remote w/ optimistic retry, plus local mirror). True if persisted."""
     ok = False
     for _ in range(5):
         state, sha = load_state()
+        if strict and not sha:
+            raise RuntimeError("Persistent guard state unavailable for recording")
         if any(u.get("id") and u.get("id") == entry.get("id") for u in state["uploads"]):
             ok = True
             break
@@ -144,6 +148,8 @@ def append_entry(entry: dict) -> bool:
         st, _ = _gh("PUT", f"contents/{STATE_FILE}", body)
         if st in (200, 201):
             ok = True
+            break
+        if strict and st not in (409, 422, 429, 500, 502, 503, 504, None):
             break
         time.sleep(1 + random.random() * 2)  # 409/422 = someone else wrote: reload and retry
     try:
@@ -417,12 +423,22 @@ def vary_tags(tags: list[str], recent_tag_sets: list[list[str]], seed: str, keep
 
 def preflight(channel: str, kind: str, video: Path | None, title: str, description: str, tags: list[str] | None = None,
               *, token: str | None = None, summary: str = "", variants: list[str] | None = None,
-              seed: str = "", check_video: bool = True, bypass_cap: bool = False) -> Preflight:
+              seed: str = "", check_video: bool = True, bypass_cap: bool = False,
+              strict: bool = False) -> Preflight:
     tags = list(tags or [])
     pre = Preflight(True, channel, kind, title, description, tags)
     try:
         state, _sha = load_state()
+        if strict and (
+            not _sha or not isinstance(state, dict) or state.get("version") != 1
+            or not isinstance(state.get("uploads"), list)
+            or any(not isinstance(u, dict) or not u.get("ch") or not u.get("id") or not u.get("day")
+                   for u in state["uploads"])
+        ):
+            raise RuntimeError("Persistent guard state unavailable or invalid")
     except Exception as exc:
+        if strict:
+            raise
         log(f"state unavailable ({type(exc).__name__}); continuing without history")
         state = _empty()
     ups = state.get("uploads", [])
@@ -430,6 +446,8 @@ def preflight(channel: str, kind: str, video: Path | None, title: str, descripti
 
     # --- 3. daily cap
     cap = CAPS.get(channel, {"long": 2, "short": 2, "total": 3})
+    if strict and bypass_cap:
+        raise RuntimeError("Strict guard cannot bypass daily cap")
     if not bypass_cap:
         n_kind, n_tot = _count_today(ups, channel, kind), _count_today(ups, channel)
         if n_kind >= cap.get(kind, 2) or n_tot >= cap["total"]:
@@ -439,12 +457,26 @@ def preflight(channel: str, kind: str, video: Path | None, title: str, descripti
 
     # --- 1. titles / descriptions / tags vs last N (state + live channel history)
     recent = list(mine)
+    if strict and not token:
+        raise RuntimeError("YouTube channel history requires authorized token")
     if token:
         try:
-            for r in recent_from_youtube(token):
+            live = recent_from_youtube(token, strict=True, expected_channel_id=ROSA_CHANNEL_ID if channel == "rosa" else None) if strict else recent_from_youtube(token)
+            if strict:
+                known_ids = {u["id"] for u in ups if u.get("ch") == channel}
+                # An upload today that is absent from the persisted registry may
+                # be an upload whose response/checkpoint was lost. Stop rather
+                # than undercount it or classify Shorts by tags as a guess.
+                if any(r.get("day") == today_wita() and r["id"] not in known_ids for r in live):
+                    pre.ok = False
+                    pre.reasons.append("Live uploads outside today's persistent guard ledger; reconcile before continuing")
+                    return pre
+            for r in live:
                 if not any(r["id"] == u.get("id") for u in recent):
                     recent.append(r)
         except Exception as exc:
+            if strict:
+                raise
             log(f"live history skipped ({type(exc).__name__})")
     recent = recent[-HISTORY_N * 2:]
     titles = [u.get("title", "") for u in recent]
@@ -474,8 +506,13 @@ def preflight(channel: str, kind: str, video: Path | None, title: str, descripti
         pre.changed.append("tag diputar")
 
     # --- 4. content fingerprint (same video / audio, also across channels)
+    if strict and (not check_video or video is None or not Path(video).is_file()):
+        raise RuntimeError("Strict guard requires actual video fingerprint")
     if check_video and video is not None and Path(video).is_file():
         fp = fingerprint(Path(video))
+        if strict and (not fp.get("sha") or fp.get("dur", 0) <= 2 or len(fp.get("vh") or []) != 16
+                       or not fp.get("env") or not fp.get("asha")):
+            raise RuntimeError("Strict guard media fingerprint incomplete")
         pre.fp = fp
         for u in ups:
             old = u.get("vfp") or {}
@@ -492,13 +529,13 @@ def preflight(channel: str, kind: str, video: Path | None, title: str, descripti
     return pre
 
 
-def record(pre: Preflight, video_id: str, url: str = "") -> bool:
+def record(pre: Preflight, video_id: str, url: str = "", *, strict: bool = False) -> bool:
     fp = pre.fp or {}
     entry = {"ch": pre.channel, "kind": pre.kind, "id": video_id, "url": url, "day": today_wita(),
              "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
              "title": pre.title, "desc": pre.description[:1500], "tags": pre.tags[:25],
              "vfp": {k: fp.get(k) for k in ("sha", "dur", "vh", "env", "asha") if fp.get(k)}}
-    ok = append_entry(entry)
+    ok = append_entry(entry, strict=True) if strict else append_entry(entry)
     log(f"recorded {pre.channel}/{pre.kind} {video_id} ({'remote' if ok else 'local only'})")
     return ok
 
@@ -530,19 +567,31 @@ def jitter_minutes(base_hhmm: str, spread_min: int = 25) -> str:
     return f"{t // 60:02d}:{t % 60:02d}"
 
 
-def recent_from_youtube(token: str, n: int = HISTORY_N) -> list[dict]:
+def recent_from_youtube(token: str, n: int = HISTORY_N, *, strict: bool = False,
+                        expected_channel_id: str | None = None) -> list[dict]:
     """Last n uploads of the channel behind `token` (title/description/tags). One-two API calls."""
     def get(url):
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read())
     ch = get("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true")
-    up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    channels = ch["items"]
+    if strict and (len(channels) != 1 or (expected_channel_id and channels[0].get("id") != expected_channel_id)):
+        raise RuntimeError("Unexpected YouTube channel identity")
+    up = channels[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     pl = get(f"https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults={n}&playlistId={up}")
     out = []
+    if strict and not isinstance(pl.get("items"), list):
+        raise RuntimeError("YouTube uploads history response is invalid")
     for it in reversed(pl.get("items", [])):
         sn = it["snippet"]
         t, d = sn.get("title", ""), sn.get("description", "")
-        out.append({"id": sn["resourceId"]["videoId"], "title": t, "desc": d, "tags": [],
-                    "kind": "short" if ("#shorts" in t.lower() or "#shorts" in d.lower()) else "long"})
+        item = {"id": sn["resourceId"]["videoId"], "title": t, "desc": d, "tags": [],
+                "kind": "short" if ("#shorts" in t.lower() or "#shorts" in d.lower()) else "long"}
+        if strict:
+            date = datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))
+            if date.tzinfo is None:
+                raise RuntimeError("YouTube upload date has no timezone")
+            item["day"] = date.astimezone(WITA).strftime("%Y-%m-%d")
+        out.append(item)
     return out
