@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-coelacanth",
-      "style": "number",
-      "spoken": "Seekor ikan purba yang dikira punah jutaan tahun lalu tiba-tiba tertangkap nelayan pada tahun 1938.",
-      "screen": "IKAN PURBA KEMBALI HIDUP\nTERTANGKAP TAHUN 1938",
-      "source": "llm",
-      "at": "2026-12-24T02:55:34+00:00"
-    },
-    {
-      "id": "rosa-dolphin",
-      "style": "question",
-      "spoken": "Kenapa lumba-lumba yang punya senyuman ramah tubuhnya jauh lebih ramping dibanding porpoise?",
-      "screen": "LUMBA-LUMBA VS PORPOISE",
-      "source": "llm",
-      "at": "2026-12-24T02:56:11+00:00"
-    },
-    {
       "id": "rosa-lightyear",
       "style": "ilmuwan",
       "spoken": "Cahaya bintang butuh waktu berjalan, membuat kita melihat masa lalu alam semesta.",
@@ -191,6 +175,22 @@
       "screen": "MISTER ZIP\nTUKANG POS BERLARI",
       "source": "llm",
       "at": "2026-12-29T04:25:17+00:00"
+    },
+    {
+      "id": "rosa-waves",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu, gelombang laut yang menyeramkan itu ternyata tidak memindahkan air sama sekali.",
+      "screen": "GELOMBANG LAUT\nTIDAK MEMINDAHKAN AIR?",
+      "source": "llm",
+      "at": "2026-12-29T08:21:29+00:00"
+    },
+    {
+      "id": "rosa-salt",
+      "style": "number",
+      "spoken": "Angkanya bikin merinding: Ion klorida dan natrium mendominasi hingga delapan puluh lima persen kandungan terlarut di dalam air laut.",
+      "screen": "Ion klorida dan natrium\nmendominasi hingga\ndelapan puluh lima persen kandungan terlarut di dalam air laut",
+      "source": "fallback",
+      "at": "2026-12-29T08:21:55+00:00"
     }
   ]
 }
