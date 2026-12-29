@@ -93,7 +93,27 @@ def transcribe(path, keys):
     raise VoiceQAError("Rosa ASR unavailable: no complete transcript")
 
 
+def mismatch_summary(expected, heard):
+    """Describe a failed exact-word gate without publishing unreleased words/audio."""
+    a, b = tokens(expected), tokens(heard)
+    first = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    if not a:
+        kind = "empty_expected"
+    elif not b:
+        kind = "empty_transcript"
+    elif re.search(r"\[.*?\]", heard or ""):
+        kind = "unclear_marker"
+    elif len(a) != len(b):
+        kind = "word_count_mismatch"
+    else:
+        kind = "word_substitution"
+    return {"kind": kind, "expected_words": len(a), "heard_words": len(b),
+            "matching_prefix_words": first}
+
+
 def verify(path, expected, keys):
-    if not same_words(expected, transcribe(path, keys)):
+    heard = transcribe(path, keys)
+    if not same_words(expected, heard):
+        print("ROSA_ASR_DIAGNOSTIC " + json.dumps(mismatch_summary(expected, heard), sort_keys=True), flush=True)
         return False
     return True
