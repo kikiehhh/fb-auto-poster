@@ -1690,34 +1690,6 @@
       ]
     },
     {
-      "id": "rosa-pear",
-      "hook": "Beli beberapa pir Eropa yang masih keras? Coba masukkan satu saja ke kantong kertas.",
-      "script": "Sisakan satu pir dari pembelian yang sama di luar kantong sebagai pembanding. Pilih dua yang tingkat kematangannya mirip. Lipat rapat bagian atas kantong, lalu letakkan keduanya di tempat sejuk dengan suhu ruang yang sama. [[Pir melepaskan gas etilen yang membantu pematangan, dan gas itu terkumpul di dalam kantong.]] Periksa keduanya setiap hari supaya yang lebih dulu matang tak terlewat. Kalau kamu suka makan satu buah setiap pagi, manfaatkan perbedaan waktunya. Tak perlu mematangkan seluruh belanjaan sekaligus.",
-      "queries": [
-        "European pears green",
-        "pear brown paper bag",
-        "folding paper bag pears",
-        "ripe pears kitchen"
-      ],
-      "segments": [
-        [
-          "European pears green"
-        ],
-        [
-          "pear brown paper bag"
-        ],
-        [
-          "folding paper bag pears"
-        ],
-        [
-          "ripe pears kitchen"
-        ]
-      ],
-      "sources": [
-        "https://yardandgarden.extension.iastate.edu/faq/how-do-i-ripen-pears"
-      ]
-    },
-    {
       "id": "rosa-redpanda",
       "hook": "Saat panda merah makan, coba perhatikan cara dia menjepit bambu dengan kaki depannya.",
       "script": "Putar pelan rekaman ketika dia menarik ranting mendekati mulut. Ada bagian yang bekerja seperti ibu jari untuk menahan batang agar tak mudah tergelincir. [[Ibu jari semu itu berasal dari tulang pergelangan yang membesar.]] Bayangkan kamu menggenggam pensil panjang. Coba rasakan bagaimana ibu jarimu menekan dari sisi yang berlawanan dengan jari lain. Panda merah punya cara sendiri untuk mendapatkan pegangan serupa. Jadi kalau menonton video panda merah lagi, tunggu sampai dia memutar batang bambunya. Di situlah fungsi penjepit kecil tadi paling mudah terlihat.",
