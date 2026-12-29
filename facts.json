@@ -3,7 +3,7 @@
     {
       "id": "space-cahaya-masa-lalu",
       "hook": "Cahaya bintang yang kamu lihat malam ini... mungkin sudah berusia ribuan tahun.",
-      "script": "Pernahkah kamu menyadari, bahwa melihat bintang... artinya melihat masa lalu? Cahaya butuh waktu untuk menempuh ruang. Bahkan dari bintang terdekat pun, sinarnya butuh lebih dari empat tahun untuk tiba di mata kita. Jadi yang kamu lihat bukan bintang itu saat ini, melainkan wajahnya di masa lalu. Untuk bintang yang lebih jauh, jedanya bisa ribuan tahun. [[Langit malam adalah arsip cahaya, bukan siaran langsung.]] Lain kali kamu menengadah, maukah kamu bertanya... cahaya siapa yang baru saja sampai ke matamu?",
+      "script": "Pernahkah kamu menyadari, bahwa melihat bintang... artinya melihat masa lalu? Cahaya butuh waktu untuk menempuh ruang. Bahkan dari bintang terdekat pun, sinarnya butuh lebih dari empat tahun untuk tiba di mata kita. Jadi yang kamu lihat bukan bintang itu saat ini, melainkan wajahnya di masa lalu. Untuk bintang yang lebih jauh, jedanya bisa ribuan tahun. [[Melihat bintang berarti melihat cahaya yang berangkat dari masa lalu.]] Semakin jauh bintangnya, semakin lama pula waktu yang kita lihat ke belakang.",
       "queries": [
         "starry sky",
         "night sky stars",
@@ -41,7 +41,7 @@
     {
       "id": "space-andromeda",
       "hook": "Galaksi Andromeda... perlahan sedang mendekat ke Bima Sakti.",
-      "script": "Tahukah kamu, galaksi tetangga kita sedang bergerak mendekat? Andromeda dan Bima Sakti tertarik satu sama lain oleh gravitasi, dengan kecepatan sekitar seratus sepuluh kilometer per detik. Ini bukan tabrakan yang akan terjadi besok. Para astronom memperkirakan keduanya akan mulai bertemu... dalam waktu sekitar empat miliar tahun. Bintang-bintang di dalamnya jarang saling bertumbukan, karena jarak antarbintang sangat luas. Yang berubah kelak adalah bentuk galaksi kita. [[Dua galaksi bisa saling mendekat, meski malam ini langit terasa tenang.]] Kalau Andromeda terlihat sebagai kabut redup di langit, maukah kamu mengingat... itu rumah bintang yang sedang dalam perjalanan?",
+      "script": "Tahukah kamu, galaksi tetangga kita sedang bergerak mendekat? Andromeda dan Bima Sakti tertarik satu sama lain oleh gravitasi, dengan kecepatan sekitar seratus sepuluh kilometer per detik. Ini bukan tabrakan yang akan terjadi besok. Perhitungan lama memperkirakan keduanya akan bertemu dalam beberapa miliar tahun. Namun simulasi terbaru menunjukkan tabrakan langsung belum tentu terjadi. Jika keduanya bertemu, bintang-bintang jarang saling bertumbukan karena jarak di antaranya sangat luas. [[Gravitasi menarik Andromeda dan Bima Sakti satu sama lain.]] Gerakan galaksi itu berlangsung dalam skala waktu yang jauh lebih panjang daripada umur manusia.",
       "queries": [
         "andromeda",
         "spiral galaxy",
@@ -74,12 +74,15 @@
           "galaxies",
           "stars galaxy"
         ]
+      ],
+      "sources": [
+        "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/"
       ]
     },
     {
       "id": "space-voyager",
       "hook": "Voyager 1 sudah meninggalkan heliosfer... membawa pesan dari Bumi.",
-      "script": "Tahukah kamu, ada pesawat buatan manusia yang sudah keluar dari gelembung Matahari? Voyager 1 diluncurkan tahun 1977, lalu melewati batas heliosfer... wilayah di mana angin Matahari masih mendominasi. Di dalamnya tersimpan Golden Record, piringan berisi suara, musik, dan gambar dari Bumi, jika suatu saat ditemukan makhluk lain. Pesawat itu masih mengirim data, meski sinyalnya butuh lebih dari hari untuk pulang. [[Pesan paling jauh dari manusia, sedang mengambang di ruang antarbintang.]] Jika suatu saat bunyi itu terdengar di tempat yang tak kita kenal, kira-kira bagian Bumi mana yang paling layak kita kirim?",
+      "script": "Tahukah kamu, ada pesawat buatan manusia yang sudah keluar dari gelembung Matahari? Voyager 1 diluncurkan tahun 1977, lalu melewati batas heliosfer... wilayah di mana angin Matahari masih mendominasi. Di dalamnya tersimpan Golden Record, piringan berisi suara, musik, dan gambar dari Bumi, jika suatu saat ditemukan makhluk lain. Pesawat itu masih mengirim data, meski sinyalnya butuh lebih dari hari untuk pulang. [[Golden Record adalah pesan yang dibawa Voyager dari Bumi.]] Data yang dikirim wahana itu juga membantu kita mempelajari ruang di luar pengaruh angin Matahari.",
       "queries": [
         "spacecraft",
         "space probe",
@@ -117,7 +120,7 @@
     {
       "id": "space-lubang-hitam",
       "hook": "Di lubang hitam... bahkan cahaya pun tidak bisa lepas.",
-      "script": "Bagaimana sebuah tempat bisa menahan cahaya, yang biasanya paling cepat di alam semesta? Lubang hitam lahir ketika materi yang sangat padat membuat gravitasi begitu kuat. Ada batas yang disebut horison peristiwa. Begitu sesuatu melewatinya, jalan pulang tidak lagi tersedia, termasuk bagi cahaya. Itulah sebabnya ia tampak hitam. Yang bisa kita pelajari justru ada di sekelilingnya, dari gas panas dan lengkungan ruang di luar batas itu. [[Bukan kegelapan yang menelan cahaya, melainkan gravitasi yang menutup jalan pulangnya.]] Kalau cahaya saja bisa kehilangan jalan keluar, apa lagi yang kita kira tak tertahankan... ternyata punya batas?",
+      "script": "Bagaimana sebuah tempat bisa menahan cahaya, yang biasanya paling cepat di alam semesta? Lubang hitam lahir ketika materi yang sangat padat membuat gravitasi begitu kuat. Ada batas yang disebut horison peristiwa. Begitu sesuatu melewatinya, jalan pulang tidak lagi tersedia, termasuk bagi cahaya. Itulah sebabnya ia tampak hitam. Yang bisa kita pelajari justru ada di sekelilingnya, dari gas panas dan lengkungan ruang di luar batas itu. [[Horison peristiwa adalah batas yang tidak bisa dilewati kembali oleh cahaya.]] Karena itu, ilmuwan mempelajari lubang hitam melalui pengaruh gravitasi dan materi di sekitarnya.",
       "queries": [
         "black hole",
         "event horizon",
@@ -155,7 +158,7 @@
     {
       "id": "space-cincin-saturnus",
       "hook": "Cincin Saturnus yang tampak padat... justru sangat tipis.",
-      "script": "Pernahkah kamu melihat foto Saturnus, lalu mengira cincinnya seperti piringan tebal? Dari jauh ia tampak padat dan lebar. Padahal cincin itu tersusun dari es dan batu, dengan celah kosong di antaranya. Ketebalannya, di banyak bagian, hanya puluhan meter... sangat tipis dibanding diameternya yang ratusan ribu kilometer. Karena itu, jika dipandang dari sisi tertentu, cincin itu hampir menghilang. [[Yang tampak kokoh dari jauh, bisa jadi lembaran yang rapuh dari dekat.]] Lain kali kamu melihat Saturnus, maukah kamu membayangkan... betapa tipisnya mahkota itu sebenarnya?",
+      "script": "Pernahkah kamu melihat foto Saturnus, lalu mengira cincinnya seperti piringan tebal? Dari jauh ia tampak padat dan lebar. Padahal cincin itu tersusun dari es dan batu, dengan celah kosong di antaranya. Ketebalannya, di banyak bagian, hanya puluhan meter... sangat tipis dibanding diameternya yang ratusan ribu kilometer. Karena itu, jika dipandang dari sisi tertentu, cincin itu hampir menghilang. [[Cincin Saturnus bukan piringan padat, melainkan kumpulan es dan batu.]] Bentuknya yang sangat tipis membuat cincin hampir tak terlihat jika dipandang tepat dari samping.",
       "queries": [
         "saturn",
         "saturn rings",
@@ -193,7 +196,7 @@
     {
       "id": "space-olympus-mons",
       "hook": "Gunung berapi tertinggi di tata surya... ada di Mars, bukan di Bumi.",
-      "script": "Tahukah kamu, puncak tertinggi di tata surya bukan Everest? Di Mars berdiri Olympus Mons, gunung berapi perisai yang tingginya sekitar dua puluh dua kilometer, hampir tiga kali Everest. Lerengnya landai, tetapi alasnya begitu luas hingga bisa menyaingi ukuran sebuah negara. Mars tidak punya lempeng tektonik seperti Bumi, jadi magma bisa menumpuk di satu tempat dalam waktu yang sangat lama. [[Gunung tertinggi yang kita kenal, justru tumbuh di dunia yang sekarang sunyi.]] Jika Olympus Mons ada di Bumi, kira-kira berapa lama pendakian yang akan kamu bayangkan?",
+      "script": "Tahukah kamu, puncak tertinggi di tata surya bukan Everest? Di Mars berdiri Olympus Mons, gunung berapi perisai yang tingginya sekitar dua puluh dua kilometer, hampir tiga kali Everest. Lerengnya landai, tetapi alasnya begitu luas hingga bisa menyaingi ukuran sebuah negara. Mars tidak punya lempeng tektonik seperti Bumi, jadi magma bisa menumpuk di satu tempat dalam waktu yang sangat lama. [[Olympus Mons tumbuh karena magma bisa menumpuk lama di satu wilayah Mars.]] Itulah kenapa gunung berapi ini bisa mencapai ukuran yang jauh melampaui gunung di Bumi.",
       "queries": [
         "mars planet",
         "mars surface",
@@ -231,7 +234,7 @@
     {
       "id": "space-bulan-wajah-sama",
       "hook": "Kita selalu melihat wajah Bulan yang sama... dan itu bukan kebetulan.",
-      "script": "Pernahkah kamu bertanya, mengapa sisi jauh Bulan tidak pernah menghadap kita? Bulan berputar pada porosnya, tetapi waktunya hampir sama dengan waktu ia mengelilingi Bumi. Akibat gaya pasang gravitasi, rotasi dan orbitnya terkunci. Inilah yang disebut tidal locking. Jadi kita selalu melihat wajah yang hampir sama, bukan karena Bulan diam, melainkan karena dua gerakannya berjalan seirama. Sisi jauh itu ada, dan sudah dipotret pesawat ruang angkasa. [[Bulan tidak menyembunyikan wajahnya. Ia hanya berputar seirama dengan orbitnya.]] Malam ini, ketika kamu melihat bulan purnama, maukah kamu ingat bahwa ada sisi lain yang sedang menghadap ke ruang sunyi?",
+      "script": "Pernahkah kamu bertanya, mengapa sisi jauh Bulan tidak pernah menghadap kita? Bulan berputar pada porosnya, tetapi waktunya hampir sama dengan waktu ia mengelilingi Bumi. Akibat gaya pasang gravitasi, rotasi dan orbitnya terkunci. Inilah yang disebut tidal locking. Jadi kita selalu melihat wajah yang hampir sama, bukan karena Bulan diam, melainkan karena dua gerakannya berjalan seirama. Sisi jauh itu ada, dan sudah dipotret pesawat ruang angkasa. [[Rotasi Bulan seirama dengan orbitnya mengelilingi Bumi.]] Jadi, meski dari Bumi kita melihat wajah yang hampir sama, Bulan sebenarnya tetap berputar.",
       "queries": [
         "full moon",
         "moon night",
@@ -268,8 +271,8 @@
     },
     {
       "id": "space-venus-hari",
-      "hook": "Satu hari di Venus... lebih lama daripada satu tahunnya.",
-      "script": "Bagaimana jika satu hari di sebuah planet, lebih panjang dari satu tahunnya? Venus mengelilingi Matahari dalam waktu sekitar dua ratus dua puluh lima hari Bumi. Tetapi ia berputar pada porosnya sangat lambat, bahkan berlawanan arah dibanding Bumi. Satu putaran penuh, dari siang ke siang, memakan waktu lebih lama daripada satu tahun Venus. Akibatnya, kalender di sana akan terasa terbalik dari yang kita kenal. Atmosfernya yang tebal juga membuat permukaan itu sangat panas. [[Di Venus, tahun sudah selesai, sebelum satu hari sempat berakhir.]] Kalau waktu bisa berjalan seaneh itu, apa lagi yang kita anggap pasti... ternyata hanya kebiasaan Bumi?",
+      "hook": "Satu putaran Venus pada porosnya lebih lama daripada satu tahun di Venus.",
+      "script": "Bagaimana jika satu hari di sebuah planet, lebih panjang dari satu tahunnya? Venus mengelilingi Matahari dalam waktu sekitar dua ratus dua puluh lima hari Bumi. Tetapi ia berputar pada porosnya sangat lambat, bahkan berlawanan arah dibanding Bumi. Satu putaran terhadap bintang jauh memakan sekitar dua ratus empat puluh tiga hari Bumi, lebih lama daripada tahunnya. Namun, dari satu siang ke siang berikutnya hanya sekitar seratus tujuh belas hari Bumi, karena Venus juga bergerak mengelilingi Matahari. Atmosfernya yang tebal juga membuat permukaan itu sangat panas. [[Venus berputar sangat lambat dibandingkan waktu yang dibutuhkan untuk mengorbit Matahari.]] Saat membandingkan hari dan tahun antarplanet, bedakan dulu waktu rotasi dengan waktu dari satu siang ke siang berikutnya.",
       "queries": [
         "venus",
         "venus planet",
@@ -302,12 +305,16 @@
           "solar system",
           "venus"
         ]
+      ],
+      "sources": [
+        "https://science.nasa.gov/venus/venus-facts/",
+        "https://science.nasa.gov/earth/climate-change/nasa-climate-modeling-suggests-venus-may-have-been-habitable/"
       ]
     },
     {
       "id": "space-hubble-deep-field",
       "hook": "Di sepetak langit yang tampak kosong... tersembunyi ribuan galaksi.",
-      "script": "Pernahkah kamu menatap langit yang gelap, lalu mengira di situ tidak ada apa-apa? Tahun 1995, Teleskop Hubble diarahkan ke sepetak kecil langit yang tampak kosong, lalu memotretnya dalam waktu yang sangat lama. Hasilnya bukan kekosongan, melainkan ribuan galaksi, masing-masing berisi miliaran bintang. Cahaya beberapa di antaranya sudah berjalan sejak alam semesta masih muda. Survei serupa kemudian mengulang keajaiban itu di wilayah lain. [[Kekosongan di langit, sering hanya batas penglihatan kita.]] Jika sepetak kecil saja menyimpan ribuan galaksi, kira-kira berapa banyak dunia yang belum sempat kita lihat?",
+      "script": "Pernahkah kamu menatap langit yang gelap, lalu mengira di situ tidak ada apa-apa? Tahun 1995, Teleskop Hubble diarahkan ke sepetak kecil langit yang tampak kosong, lalu memotretnya dalam waktu yang sangat lama. Hasilnya bukan kekosongan, melainkan ribuan galaksi, masing-masing berisi miliaran bintang. Cahaya beberapa di antaranya sudah berjalan sejak alam semesta masih muda. Survei serupa kemudian mengulang keajaiban itu di wilayah lain. [[Foto Hubble menunjukkan ribuan galaksi di wilayah langit yang tampak gelap.]] Paparan lebih lama memungkinkan teleskop menangkap cahaya yang terlalu redup untuk mata kita.",
       "queries": [
         "deep space",
         "hubble",
@@ -345,7 +352,7 @@
     {
       "id": "space-bintang-neutron",
       "hook": "Satu sendok materi bintang neutron... bisa seberat sebuah gunung.",
-      "script": "Bagaimana jika satu sendok materi, lebih berat dari sebuah gunung? Bintang neutron adalah sisa inti bintang masif yang sudah meledak. Gravitasinya memadatkan materi hingga proton dan elektron bergabung menjadi neutron. Kepadatannya begitu ekstrem, sehingga satu sendok teh materinya, menurut perkiraan para astronom, bisa setara dengan massa sebuah gunung di Bumi. Ia juga bisa berputar puluhan kali dalam sedetik, dan memancarkan pulsa radio yang teratur. [[Ada benda di alam semesta yang kecil, tetapi hampir tak tertanggung bobotnya.]] Kalau materi bisa dipadatkan sejauh itu, apa lagi yang kita kira 'padat'... ternyata masih penuh ruang kosong?",
+      "script": "Bagaimana jika satu sendok materi, lebih berat dari sebuah gunung? Bintang neutron adalah sisa inti bintang masif yang sudah meledak. Gravitasinya memadatkan materi hingga proton dan elektron bergabung menjadi neutron. Kepadatannya begitu ekstrem, sehingga satu sendok teh materinya, menurut perkiraan para astronom, bisa setara dengan massa sebuah gunung di Bumi. Ia juga bisa berputar puluhan kali dalam sedetik, dan memancarkan pulsa radio yang teratur. [[Bintang neutron adalah contoh bagaimana gravitasi dapat memadatkan materi luar biasa kuat.]] Kepadatan itu menjelaskan mengapa benda yang begitu kecil dapat memiliki massa sangat besar.",
       "queries": [
         "neutron star",
         "pulsar",
@@ -502,7 +509,7 @@
     {
       "id": "mystery-moai-tubuh",
       "hook": "Patung moai di Pulau Paskah... ternyata punya tubuh di bawah tanah.",
-      "script": "Pernahkah kamu melihat foto moai, lalu mengira itu hanya kepala raksasa? Banyak patung di Pulau Paskah memang tampak seperti kepala di atas tanah. Tetapi penggalian menunjukkan, sebagian memiliki tubuh dan tangan yang terpendam. Mereka diukir dari tuf vulkanik, lalu dipindahkan dan didirikan oleh masyarakat Rapa Nui. Bagian bawahnya tertutup tanah dan longsoran seiring waktu, bukan karena sengaja disembunyikan sebagai teka-teki modern. [[Yang kita kira hanya wajah, ternyata punya badan yang lama tertutup tanah.]] Kalau moai saja bisa disalahpahami dari foto, artefak apa lagi yang kita nilai... hanya dari bagian yang terlihat?",
+      "script": "Pernahkah kamu melihat foto moai, lalu mengira itu hanya kepala raksasa? Banyak patung di Pulau Paskah memang tampak seperti kepala di atas tanah. Tetapi penggalian menunjukkan, sebagian memiliki tubuh dan tangan yang terpendam. Mereka diukir dari tuf vulkanik, lalu dipindahkan dan didirikan oleh masyarakat Rapa Nui. Bagian bawahnya tertutup tanah dan longsoran seiring waktu, bukan karena sengaja disembunyikan sebagai teka-teki modern. [[Beberapa moai punya tubuh yang tertutup tanah, bukan hanya kepala.]] Penggalian membantu arkeolog melihat bagian patung yang tidak tampak dalam foto biasa.",
       "queries": [
         "easter island moai",
         "moai statue",
@@ -540,7 +547,7 @@
     {
       "id": "mystery-antikythera",
       "hook": "Sebuah mesin kuno dari kapal karam... ternyata bisa menghitung langit.",
-      "script": "Tahukah kamu, lebih dari dua ribu tahun lalu sudah ada mesin penghitung gerak langit? Perangkat Antikythera ditemukan di kapal karam dekat Yunani, berupa roda gigi perunggu yang berkarat. Setelah diteliti, para ahli melihat itu bukan perhiasan, melainkan kalkulator astronomi. Ia bisa mengikuti gerak Matahari, Bulan, dan prediksi gerhana, dengan rangkaian gigi yang sangat rapi untuk zamannya. Banyak mesin serupa mungkin sudah hilang, jadi ia tampak seperti muncul terlalu cepat dalam sejarah. [[Teknologi canggih bukan hanya milik zaman kita. Kadang ia tertinggal di dasar laut.]] Jika orang dahulu sudah merakit langit ke dalam roda gigi, pengetahuan apa lagi yang mungkin hilang sebelum sempat kita baca?",
+      "script": "Tahukah kamu, lebih dari dua ribu tahun lalu sudah ada mesin penghitung gerak langit? Perangkat Antikythera ditemukan di kapal karam dekat Yunani, berupa roda gigi perunggu yang berkarat. Setelah diteliti, para ahli melihat itu bukan perhiasan, melainkan kalkulator astronomi. Ia bisa mengikuti gerak Matahari, Bulan, dan prediksi gerhana, dengan rangkaian gigi yang sangat rapi untuk zamannya. Banyak mesin serupa mungkin sudah hilang, jadi ia tampak seperti muncul terlalu cepat dalam sejarah. [[Roda gigi Antikythera membantu menghitung gerakan benda langit.]] Temuan itu memberi bukti nyata tentang keterampilan teknik dan astronomi masyarakat kuno.",
       "queries": [
         "antikythera",
         "ancient gear",
@@ -618,7 +625,7 @@
     {
       "id": "mystery-garis-nazca",
       "hook": "Garis Nazca hanya jelas terlihat... jika kamu memandangnya dari atas.",
-      "script": "Pernahkah kamu mendengar gambar raksasa di gurun, yang baru jelas dari udara? Di gurun Nazca, Peru, masyarakat kuno membuat garis dan bentuk hewan dengan memindahkan batu permukaan, sehingga tanah yang lebih pucat tampak. Beberapa figur memanjang ratusan meter. Dari tanah, banyak yang hanya terlihat sebagai jalur. Dari atas, burung, monyet, dan pola geometris baru merakit jadi gambar. Fungsinya masih diperdebatkan, dari rute ritual sampai penanda astronomis, tanpa satu jawaban tunggal yang sudah final. [[Ada pesan yang baru terbaca, jika kamu berani mengubah ketinggian pandang.]] Kalau sebuah karya butuh jarak untuk dipahami, hal apa dalam hidupmu yang juga hanya jelas... setelah dilihat dari lebih jauh?",
+      "script": "Pernahkah kamu mendengar gambar raksasa di gurun, yang baru jelas dari udara? Di gurun Nazca, Peru, masyarakat kuno membuat garis dan bentuk hewan dengan memindahkan batu permukaan, sehingga tanah yang lebih pucat tampak. Beberapa figur memanjang ratusan meter. Dari tanah, banyak yang hanya terlihat sebagai jalur. Dari atas, burung, monyet, dan pola geometris baru merakit jadi gambar. Fungsinya masih diperdebatkan, dari rute ritual sampai penanda astronomis, tanpa satu jawaban tunggal yang sudah final. [[Gambar Nazca terbentuk dari batu permukaan yang dipindahkan, bukan cat.]] Bentuk dari udara membantu para peneliti mengenali polanya, tetapi kegunaannya masih diteliti.",
       "queries": [
         "nazca lines",
         "nazca desert",
@@ -656,7 +663,7 @@
     {
       "id": "mystery-stonehenge",
       "hook": "Batu-batu Stonehenge datang dari jauh... dan sejajar dengan titik balik matahari.",
-      "script": "Tahukah kamu, Stonehenge bukan tumpukan batu lokal yang kebetulan indah? Sebagian batu besar, yang disebut sarsen, berasal dari wilayah yang masih dalam jangkauan puluhan kilometer. Sedangkan batu biru yang lebih kecil, datang dari perbukitan di Wales, jauh lebih jauh lagi. Susunannya bersejajar dengan matahari terbit di titik balik musim panas, dan matahari terbenam di titik balik musim dingin. Itu bukan bukti sihir, melainkan perencanaan yang cermat, diulang selama berabad-abad. [[Lingkaran itu adalah kalender batu, yang masih bekerja setiap tahun.]] Jika orang zaman batu sudah merakit langit ke dalam arsitektur, apa lagi yang kita remehkan... hanya karena usianya tua?",
+      "script": "Tahukah kamu, Stonehenge bukan tumpukan batu lokal yang kebetulan indah? Sebagian batu besar, yang disebut sarsen, berasal dari wilayah yang masih dalam jangkauan puluhan kilometer. Sedangkan batu biru yang lebih kecil, datang dari perbukitan di Wales, jauh lebih jauh lagi. Susunannya bersejajar dengan matahari terbit di titik balik musim panas, dan matahari terbenam di titik balik musim dingin. Itu bukan bukti sihir, melainkan perencanaan yang cermat, diulang selama berabad-abad. [[Susunan Stonehenge menunjukkan perencanaan yang memperhatikan posisi Matahari.]] Letak batu dan arah sinar saat titik balik musim memberi petunjuk bagi para arkeolog.",
       "queries": [
         "stonehenge",
         "stonehenge sunrise",
@@ -694,7 +701,7 @@
     {
       "id": "mystery-batu-rosetta",
       "hook": "Batu Rosetta memuat satu teks... dalam tiga tulisan sekaligus.",
-      "script": "Bagaimana sebuah batu bisa membuka bahasa yang sudah bisu berabad-abad? Batu Rosetta memuat dekrit yang sama dalam hieroglif Mesir, tulisan demotik, dan bahasa Yunani. Karena Yunani masih bisa dibaca, para ahli punya kunci untuk membandingkan tanda demi tanda. Kerja Jean-François Champollion, bersama temuan para peneliti lain, membuka jalan agar hieroglif bisa dibaca kembali. Tanpa teks yang berlapis itu, banyak prasasti Mesir mungkin tetap tertutup. [[Kadang satu terjemahan, bisa menghidupkan peradaban yang suaranya sudah lama hilang.]] Jika sebuah bahasa bisa tidur selama berabad-abad lalu bangun lagi, cerita apa lagi yang mungkin masih menunggu kuncinya?",
+      "script": "Bagaimana sebuah batu bisa membuka bahasa yang sudah bisu berabad-abad? Batu Rosetta memuat dekrit yang sama dalam hieroglif Mesir, tulisan demotik, dan bahasa Yunani. Karena Yunani masih bisa dibaca, para ahli punya kunci untuk membandingkan tanda demi tanda. Kerja Jean-François Champollion, bersama temuan para peneliti lain, membuka jalan agar hieroglif bisa dibaca kembali. Tanpa teks yang berlapis itu, banyak prasasti Mesir mungkin tetap tertutup. [[Teks yang sama dalam tiga tulisan menjadi kunci membaca hieroglif.]] Setelah tanda-tandanya dipahami, para peneliti bisa mempelajari lebih banyak catatan sejarah Mesir.",
       "queries": [
         "rosetta stone",
         "egyptian hieroglyphs",
@@ -732,7 +739,7 @@
     {
       "id": "mystery-pompeii",
       "hook": "Pompeii tidak hilang... ia terawetkan oleh letusan yang menenggelamkannya.",
-      "script": "Tahukah kamu, kota yang terkubur bisa justru menjadi arsip paling jujur? Tahun 79 M, Gunung Vesuvius meletus dan menimbun Pompeii dengan abu serta batu apung. Banyak orang tidak sempat pergi. Ironisnya, lapisan itu menutup rumah, jalan, tulisan dinding, bahkan cetakan tubuh, sehingga kehidupan sehari-hari terawetkan. Yang kita lihat bukan hanya bencana, melainkan kota Romawi yang terhenti di tengah hari. [[Kadang kehancuran yang cepat, menyimpan detail yang waktu biasa menghapusnya.]] Jika sebuah kota bisa berbicara setelah dua ribu tahun, kira-kira jejak apa dari harimu yang pantas bertahan?",
+      "script": "Tahukah kamu, kota yang terkubur bisa justru menjadi arsip paling jujur? Tahun 79 M, Gunung Vesuvius meletus dan menimbun Pompeii dengan abu serta batu apung. Banyak orang tidak sempat pergi. Ironisnya, lapisan itu menutup rumah, jalan, tulisan dinding, bahkan cetakan tubuh, sehingga kehidupan sehari-hari terawetkan. Yang kita lihat bukan hanya bencana, melainkan kota Romawi yang terhenti di tengah hari. [[Abu letusan menutupi dan mengawetkan sebagian isi kota Pompeii.]] Rumah, jalan dan tulisan dinding itu memberi gambaran kehidupan sehari-hari masyarakat Romawi.",
       "queries": [
         "pompeii",
         "vesuvius",
@@ -770,7 +777,7 @@
     {
       "id": "mystery-machu-picchu",
       "hook": "Machu Picchu tersembunyi di puncak Andes... hingga awal abad kedua puluh.",
-      "script": "Pernahkah kamu membayangkan sebuah kota batu, yang hampir terlupakan di atas awan? Machu Picchu dibangun pada abad kelima belas oleh masyarakat Inka, di punggung gunung Peru yang curam. Teras-terasnya menahan tanah dan air, dan batunya disesuaikan tanpa semen modern. Setelah kekuasaan Inka runtuh, tempat itu tidak masuk peta dunia luar untuk waktu yang lama, sampai Hiram Bingham memperkenalkannya secara luas pada tahun 1911. Penduduk setempat tentu sudah mengenalnya. [[Ada keajaiban yang tidak hilang, melainkan hanya keluar dari pandangan orang jauh.]] Jika sebuah kota bisa tersembunyi di puncak, tempat apa lagi yang kita kira kosong... hanya karena kita belum menaikinya?",
+      "script": "Pernahkah kamu membayangkan sebuah kota batu, yang hampir terlupakan di atas awan? Machu Picchu dibangun pada abad kelima belas oleh masyarakat Inka, di punggung gunung Peru yang curam. Teras-terasnya menahan tanah dan air, dan batunya disesuaikan tanpa semen modern. Setelah kekuasaan Inka runtuh, tempat itu tidak masuk peta dunia luar untuk waktu yang lama, sampai Hiram Bingham memperkenalkannya secara luas pada tahun 1911. Penduduk setempat tentu sudah mengenalnya. [[Teras dan susunan batu membantu Machu Picchu bertahan di pegunungan curam.]] Bangunan itu menunjukkan bagaimana masyarakat Inka menyesuaikan arsitektur dengan kondisi alamnya.",
       "queries": [
         "machu picchu",
         "machu picchu ruins",
@@ -808,7 +815,7 @@
     {
       "id": "mystery-angkor",
       "hook": "Angkor bukan hanya satu kuil... melainkan sebuah kota air yang raksasa.",
-      "script": "Tahukah kamu, Angkor Wat hanyalah bagian dari kota yang jauh lebih luas? Di Kamboja, peradaban Khmer membangun jaringan kuil, kanal, dan waduk yang menopang penduduk dalam jumlah besar. Citra satelit dan penelitian arkeologi menunjukkan bekas kota yang membentang jauh di luar satu candi yang terkenal. Air diatur dengan teliti, agar sawah dan kuil bisa hidup bersama di iklim yang berubah-ubah. [[Yang kita kira satu bangunan indah, sering adalah ibukota yang sudah kehilangan suaranya.]] Jika Angkor bisa menata air untuk merawat sebuah peradaban, pelajaran apa yang bisa kita ambil... tentang cara merawat kota kita sendiri?",
+      "script": "Tahukah kamu, Angkor Wat hanyalah bagian dari kota yang jauh lebih luas? Di Kamboja, peradaban Khmer membangun jaringan kuil, kanal, dan waduk yang menopang penduduk dalam jumlah besar. Citra satelit dan penelitian arkeologi menunjukkan bekas kota yang membentang jauh di luar satu candi yang terkenal. Air diatur dengan teliti, agar sawah dan kuil bisa hidup bersama di iklim yang berubah-ubah. [[Jaringan kanal dan waduk menopang kehidupan di kota Angkor.]] Karena itu, memahami sistem airnya sama penting dengan mempelajari kuil-kuil yang masih berdiri.",
       "queries": [
         "angkor wat",
         "angkor",
@@ -846,7 +853,7 @@
     {
       "id": "mystery-borobudur",
       "hook": "Candi Borobudur disusun dari jutaan batu... tanpa perekat modern.",
-      "script": "Pernahkah kamu berjalan di Borobudur, lalu bertanya bagaimana batu-batu itu saling mengunci? Candi ini dibangun sekitar abad kedelapan dan kesembilan, dari jutaan blok andesit yang dipasang rapat, dengan relief yang memuat ajaran dan kehidupan masa itu. Bentuknya berundak menuju stupa di puncak, seperti perjalanan dari dunia biasa menuju ketenangan. Ia sempat tertutup abu dan tanah, lalu dipugar dalam kerja panjang yang melibatkan banyak generasi. [[Batu yang disusun dengan sabar, bisa berbicara lebih lama daripada kerajaannya.]] Jika nenek moyang bisa merakit gunung buatan tanpa mesin modern, karya sabar apa yang sedang kamu tunda... hanya karena hasilnya tidak instan?",
+      "script": "Pernahkah kamu berjalan di Borobudur, lalu bertanya bagaimana batu-batu itu saling mengunci? Candi ini dibangun sekitar abad kedelapan dan kesembilan, dari jutaan blok andesit yang dipasang rapat, dengan relief yang memuat ajaran dan kehidupan masa itu. Bentuknya berundak menuju stupa di puncak, seperti perjalanan dari dunia biasa menuju ketenangan. Ia sempat tertutup abu dan tanah, lalu dipugar dalam kerja panjang yang melibatkan banyak generasi. [[Susunan batu dan relief Borobudur merupakan bukti keterampilan pembangunan masa lalu.]] Melestarikannya juga menjaga catatan tentang kehidupan dan ajaran yang diwariskan para pembuatnya.",
       "queries": [
         "borobudur",
         "borobudur sunrise",
@@ -884,7 +891,7 @@
     {
       "id": "mystery-tunguska",
       "hook": "Ledakan Tunguska merobohkan hutan... tanpa meninggalkan kawah yang jelas.",
-      "script": "Bagaimana sebuah ledakan meratakan hutan, tetapi hampir tidak meninggalkan kawah? Pada tahun 1908, di Siberia, suatu ledakan merobohkan pohon dalam radius puluhan kilometer. Saksi melihat bola api dan merasakan gelombang udara yang jauh. Penjelasan yang paling diterima adalah benda langit, komet atau asteroid, yang meledak di udara sebelum menyentuh tanah. Karena itu kawah besar tidak terbentuk, tetapi hutan tetap roboh dari atas. Penelitian masih menyempurnakan detailnya, tanpa perlu menambah mitos. [[Kadang kehancuran terbesar datang dari langit, lalu menghilang sebelum menyentuh tanah.]] Jika suatu peristiwa bisa begitu dahsyat dan tetap sempat disalahpahami, fakta apa lagi yang butuh bukti... bukan cerita yang meriah?",
+      "script": "Bagaimana sebuah ledakan meratakan hutan, tetapi hampir tidak meninggalkan kawah? Pada tahun 1908, di Siberia, suatu ledakan merobohkan pohon dalam radius puluhan kilometer. Saksi melihat bola api dan merasakan gelombang udara yang jauh. Penjelasan yang paling diterima adalah benda langit, komet atau asteroid, yang meledak di udara sebelum menyentuh tanah. Karena itu kawah besar tidak terbentuk, tetapi hutan tetap roboh dari atas. Penelitian masih menyempurnakan detailnya, tanpa perlu menambah mitos. [[Ledakan di udara dapat merobohkan hutan tanpa membuat kawah besar.]] Bukti dari Tunguska membantu peneliti memahami dampak benda langit yang memasuki atmosfer.",
       "queries": [
         "fallen trees",
         "forest destruction",
@@ -1159,7 +1166,7 @@
     {
       "id": "nature-tarian-lebah",
       "hook": "Lebah bisa memberi tahu lokasi bunga... dengan menari.",
-      "script": "Tahukah kamu, lebah madu punya bahasa yang bisa dibaca dari gerak tubuh? Ketika seekor lebah penjelajah menemukan sumber nektar, ia kembali ke sarang dan menari. Tarian guncang, atau waggle dance, menunjukkan arah terhadap matahari, dan jarak dari lama dan intensitas gerakannya. Lebah lain membaca tarian itu, lalu terbang ke tempat yang sama. Ini salah satu contoh komunikasi simbolik yang paling jelas di dunia hewan, dan sudah diuji berulang kali. [[Peta yang akurat, bisa disampaikan tanpa peta, cukup dengan tubuh yang menari.]] Jika serangga kecil saja bisa berbagi arah dengan presisi, informasi penting apa yang sebenarnya ingin kamu sampaikan... dengan lebih jernih?",
+      "script": "Tahukah kamu, lebah madu punya bahasa yang bisa dibaca dari gerak tubuh? Ketika seekor lebah penjelajah menemukan sumber nektar, ia kembali ke sarang dan menari. Tarian guncang, atau waggle dance, menunjukkan arah terhadap matahari, dan jarak dari lama dan intensitas gerakannya. Lebah lain membaca tarian itu, lalu terbang ke tempat yang sama. Ini salah satu contoh komunikasi simbolik yang paling jelas di dunia hewan, dan sudah diuji berulang kali. [[Tarian lebah memberi petunjuk arah dan jarak sumber makanan.]] Itulah bagaimana lebah di satu sarang dapat berbagi informasi tanpa harus mengikuti penjelajah secara langsung.",
       "queries": [
         "honey bee",
         "bee flower",
@@ -1197,7 +1204,7 @@
     {
       "id": "nature-kupu-kupu-monark",
       "hook": "Kupu-kupu monark merantau ribuan kilometer... lintas generasi.",
-      "script": "Bagaimana sebuah perjalanan jauh diselesaikan, oleh yang tidak pernah melihat tujuan awalnya? Setiap tahun, kupu-kupu monark di Amerika Utara bermigrasi ribuan kilometer menuju hutan di Meksiko, atau ke pantai barat. Yang luar biasa, perjalanan pulang pergi itu melibatkan beberapa generasi. Kupu yang tiba di tempat musim dingin, bukan selalu individu yang sama dengan yang berangkat dari utara. Mereka memakai arah matahari, medan magnet, dan petunjuk alam lain. [[Ada peta yang diwariskan, meski sang pengembara belum pernah tiba di ujungnya.]] Jika seekor kupu-kupu bisa menempuh benua tanpa peta kertas, apa yang membuatmu ragu menempuh langkah yang jauh lebih dekat?",
+      "script": "Bagaimana sebuah perjalanan jauh diselesaikan, oleh yang tidak pernah melihat tujuan awalnya? Setiap tahun, kupu-kupu monark di Amerika Utara bermigrasi ribuan kilometer menuju hutan di Meksiko, atau ke pantai barat. Yang luar biasa, perjalanan pulang pergi itu melibatkan beberapa generasi. Kupu yang tiba di tempat musim dingin, bukan selalu individu yang sama dengan yang berangkat dari utara. Mereka memakai arah matahari, medan magnet, dan petunjuk alam lain. [[Migrasi monark tidak selalu diselesaikan oleh satu generasi yang sama.]] Petunjuk alam memungkinkan generasi berikutnya meneruskan perjalanan yang belum pernah mereka tempuh.",
       "queries": [
         "monarch butterfly",
         "butterfly migration",
@@ -1235,7 +1242,7 @@
     {
       "id": "nature-pando",
       "hook": "Hutan aspen yang tampak seperti banyak pohon... bisa jadi satu makhluk yang sama.",
-      "script": "Pernahkah kamu berjalan di hutan, lalu mengira setiap batang adalah individu yang terpisah? Di Utah, ada koloni aspen gemetar yang disebut Pando. Ribuan batang di permukaan, sebenarnya tersambung pada satu sistem akar. Secara massa, ia termasuk organisme hidup terbesar yang kita kenal. Daunnya bisa menguning bersamaan, karena mereka bagian dari tubuh yang sama. Usianya diperkirakan ribuan tahun, meski batang-batang barunya terus tumbuh dan mati. [[Kadang yang tampak seperti kerumunan, adalah satu kehidupan yang sangat tua.]] Jika sebuah makhluk bisa hidup dengan banyak tubuh sekaligus, bagaimana cara kita mengukur... apa arti menjadi 'satu'?",
+      "script": "Pernahkah kamu berjalan di hutan, lalu mengira setiap batang adalah individu yang terpisah? Di Utah, ada koloni aspen gemetar yang disebut Pando. Ribuan batang di permukaan, sebenarnya tersambung pada satu sistem akar. Secara massa, ia termasuk organisme hidup terbesar yang kita kenal. Daunnya bisa menguning bersamaan, karena mereka bagian dari tubuh yang sama. Usianya diperkirakan ribuan tahun, meski batang-batang barunya terus tumbuh dan mati. [[Batang-batang Pando terhubung dalam satu sistem akar.]] Karena itu, menghitung pohon yang tampak di permukaan tidak selalu sama dengan menghitung individu yang hidup.",
       "queries": [
         "aspen forest",
         "aspen trees",
@@ -1273,7 +1280,7 @@
     {
       "id": "nature-aurora",
       "hook": "Aurora bukan sihir langit... melainkan partikel Matahari yang menabrak atmosfer.",
-      "script": "Tahukah kamu, cahaya hijau dan merah di kutub, lahir dari cuaca antariksa? Matahari terus melepaskan partikel bermuatan dalam angin surya. Ketika partikel itu terbawa menuju kutub magnet Bumi, mereka menabrak gas di atmosfer atas. Oksigen dan nitrogen lalu memancarkan cahaya, dengan warna yang bergantung pada jenis gas dan ketinggiannya. Itulah aurora. Bukan api, bukan roh, melainkan fisika yang bisa dijelaskan, dan tetap indah. [[Langit bisa menyala, karena Bumi punya perisai magnet yang sedang bekerja.]] Lain kali kamu melihat foto aurora, maukah kamu ingat... itu jejak Matahari yang sedang menyentuh atmosfer kita?",
+      "script": "Tahukah kamu, cahaya hijau dan merah di kutub, lahir dari cuaca antariksa? Matahari terus melepaskan partikel bermuatan dalam angin surya. Ketika partikel itu terbawa menuju kutub magnet Bumi, mereka menabrak gas di atmosfer atas. Oksigen dan nitrogen lalu memancarkan cahaya, dengan warna yang bergantung pada jenis gas dan ketinggiannya. Itulah aurora. Bukan api, bukan roh, melainkan fisika yang bisa dijelaskan, dan tetap indah. [[Aurora muncul ketika partikel dari Matahari berinteraksi dengan gas di atmosfer.]] Perbedaan gas dan ketinggian membantu menjelaskan warna aurora yang kita lihat.",
       "queries": [
         "aurora",
         "northern lights",
@@ -1311,7 +1318,7 @@
     {
       "id": "nature-gagak-alat",
       "hook": "Beberapa gagak bisa membuat alat... lalu memakainya untuk mengambil makanan.",
-      "script": "Pernahkah kamu mengira, membuat alat hanya milik manusia? Gagak Kaledonia Baru diamati memotong ranting atau daun, lalu membentuknya menjadi kait untuk mengeluarkan makanan dari celah. Mereka juga bisa merencanakan langkah, dan dalam percobaan, memakai benda yang tepat untuk masalah yang ada di depan mereka. Itu bukan sulap sirkus. Itu kecerdasan yang tumbuh dari pengamatan, latihan, dan otak yang terorganisasi dengan cara lain. [[Kecerdasan tidak selalu berbicara. Kadang ia meruncingkan sebatang ranting.]] Jika seekor burung bisa memecahkan masalah dengan alat, apa lagi yang kita sebut 'hanya hewan'... padahal ia sedang berpikir?",
+      "script": "Pernahkah kamu mengira, membuat alat hanya milik manusia? Gagak Kaledonia Baru diamati memotong ranting atau daun, lalu membentuknya menjadi kait untuk mengeluarkan makanan dari celah. Mereka juga bisa merencanakan langkah, dan dalam percobaan, memakai benda yang tepat untuk masalah yang ada di depan mereka. Itu bukan sulap sirkus. Itu kecerdasan yang tumbuh dari pengamatan, latihan, dan otak yang terorganisasi dengan cara lain. [[Gagak Kaledonia Baru mampu membentuk ranting menjadi alat untuk memperoleh makanan.]] Perilaku ini membantu ilmuwan memahami cara hewan menyelesaikan masalah.",
       "queries": [
         "crow",
         "crow bird",
@@ -1349,7 +1356,7 @@
     {
       "id": "nature-bunglon",
       "hook": "Bunglon mengubah warna... bukan hanya untuk bersembunyi.",
-      "script": "Tahukah kamu, perubahan warna bunglon bukan cuma kamuflase? Kulitnya punya lapisan sel dan kristal kecil yang bisa mengatur bagaimana cahaya dipantulkan. Warna bisa berubah karena suhu, kondisi tubuh, dan sinyal sosial, misalnya saat menantang saingan atau menarik pasangan. Bersembunyi memang salah satu manfaatnya, tetapi bukan satu-satunya bahasa. Matanya pun bisa bergerak mandiri, sehingga ia memantau dunia dari dua arah. [[Kulitnya bukan hanya baju. Ia papan sinyal yang hidup.]] Jika seekor hewan bisa bicara lewat warna, tanda apa yang sebenarnya kamu kirim... tanpa sempat kamu sadari?",
+      "script": "Tahukah kamu, perubahan warna bunglon bukan cuma kamuflase? Kulitnya punya lapisan sel dan kristal kecil yang bisa mengatur bagaimana cahaya dipantulkan. Warna bisa berubah karena suhu, kondisi tubuh, dan sinyal sosial, misalnya saat menantang saingan atau menarik pasangan. Bersembunyi memang salah satu manfaatnya, tetapi bukan satu-satunya bahasa. Matanya pun bisa bergerak mandiri, sehingga ia memantau dunia dari dua arah. [[Warna bunglon juga berfungsi sebagai sinyal kondisi tubuh dan komunikasi.]] Jadi perubahan warnanya tidak otomatis berarti ia sedang berusaha menyamar.",
       "queries": [
         "chameleon",
         "chameleon close up",
@@ -1427,7 +1434,7 @@
     {
       "id": "nature-platipus",
       "hook": "Platipus bertelur, punya paruh seperti bebek... dan merasakan medan listrik.",
-      "script": "Pernahkah kamu mendengar hewan yang seolah dirakit dari beberapa makhluk sekaligus? Platipus adalah mamalia yang bertelur, menyusui anaknya, dan hidup banyak di air. Paruhnya yang empuk bisa mendeteksi medan listrik lemah dari otot mangsa, sehingga ia berburu bahkan dengan mata, telinga, dan hidung tertutup di bawah air. Jantan juga punya taji berbisa di kaki belakangnya, sesuatu yang jarang pada mamalia. [[Alam tidak wajib mematuhi kategori yang kita buat di buku.]] Jika platipus bisa menyatukan ciri yang kita kira tidak mungkin bertemu, apa lagi yang terlalu cepat kita anggap tidak masuk akal?",
+      "script": "Pernahkah kamu mendengar hewan yang seolah dirakit dari beberapa makhluk sekaligus? Platipus adalah mamalia yang bertelur, menyusui anaknya, dan hidup banyak di air. Paruhnya yang empuk bisa mendeteksi medan listrik lemah dari otot mangsa, sehingga ia berburu bahkan dengan mata, telinga, dan hidung tertutup di bawah air. Jantan juga punya taji berbisa di kaki belakangnya, sesuatu yang jarang pada mamalia. [[Paruh platipus dapat mendeteksi medan listrik lemah dari mangsa.]] Indra itu membantu hewan tersebut berburu di dalam air ketika penglihatan tidak banyak membantu.",
       "queries": [
         "platypus",
         "platypus swimming",
@@ -1465,7 +1472,7 @@
     {
       "id": "nature-bambu",
       "hook": "Beberapa jenis bambu bisa tumbuh hampir satu meter... dalam sehari.",
-      "script": "Tahukah kamu, ada tanaman yang pertumbuhannya bisa terlihat dalam hitungan jam? Beberapa spesies bambu, pada puncak pertumbuhannya, mampu memanjang hampir satu meter dalam sehari. Itu bukan sihir, melainkan sel-sel ruas yang sudah siap memanjang cepat ketika air dan musim mendukung. Akarnya merambat, dan batangnya yang berongga tetap kuat. Karena tumbuh cepat, bambu sering dipakai sebagai bahan bangunan dan serat. [[Yang tampak seperti keajaiban, sering adalah persiapan yang sudah lama menunggu musimnya.]] Jika sebatang bambu bisa meraih satu meter dalam sehari, pertumbuhan pelan apa dalam hidupmu yang sebenarnya sedang menunggu kondisi yang tepat?",
+      "script": "Tahukah kamu, ada tanaman yang pertumbuhannya bisa terlihat dalam hitungan jam? Beberapa spesies bambu, pada puncak pertumbuhannya, mampu memanjang hampir satu meter dalam sehari. Itu bukan sihir, melainkan sel-sel ruas yang sudah siap memanjang cepat ketika air dan musim mendukung. Akarnya merambat, dan batangnya yang berongga tetap kuat. Karena tumbuh cepat, bambu sering dipakai sebagai bahan bangunan dan serat. [[Ruas bambu dapat memanjang sangat cepat ketika kondisi tumbuh mendukung.]] Kecepatan pertumbuhannya menjadi salah satu alasan bambu dimanfaatkan sebagai sumber bahan bangunan dan serat.",
       "queries": [
         "bamboo",
         "bamboo forest",
@@ -1535,7 +1542,7 @@
       "exclude_reason": "Pemutihan dan simbiosis sudah dibahas dalam ocean-terumbu-karang."
     },
     {
-      "script": "Pernahkah kamu melihat awan yang bentuknya mirip kapas putih lembut sementara yang lain abu-abu rata? Awan dinamai berdasarkan bentuk dan ketinggiannya dari permukaan bumi. Sebagian besar dibagi jadi kelompok tinggi, menengah, dan rendah. Uniknya, ada juga awan yang dikelompokkan bukan berdasarkan tinggi, melainkan karakteristik uniknya. Misalnya awan yang terbentuk di atas gunung atau awan yang tumbuh ke atas vertikal, bukan melebar. Kenali jenisnya supaya kamu tahu persis posisi awan tersebut di langit.",
+      "script": "Pernahkah kamu melihat awan yang bentuknya mirip kapas putih lembut sementara yang lain abu-abu rata? Awan dinamai berdasarkan bentuk dan ketinggiannya dari permukaan bumi. Sebagian besar dibagi jadi kelompok tinggi, menengah, dan rendah. Uniknya, ada juga awan yang dikelompokkan bukan berdasarkan tinggi, melainkan karakteristik uniknya. Misalnya awan yang terbentuk di atas gunung atau awan yang tumbuh ke atas vertikal, bukan melebar. Bentuk dan ketinggian membantu kita membedakan jenis awan, meskipun tidak selalu cukup untuk mengetahui jaraknya secara persis.",
       "queries": [
         "puffy cotton clouds sky",
         "grey uniform clouds",
@@ -1543,7 +1550,7 @@
         "vertical growing clouds",
         "high altitude clouds"
       ],
-      "hook": "Awak kabur jet ternyata terbang di bawah awan khusus!",
+      "hook": "Kenapa bentuk awan bisa berbeda, ada yang seperti kapas dan ada yang rata?",
       "segments": [
         [
           "puffy cotton clouds sky"
@@ -1836,7 +1843,7 @@
     {
       "id": "ocean-paus-biru",
       "hook": "Paus biru adalah hewan terbesar yang pernah hidup di Bumi... lebih besar dari dinosaurus terbesar.",
-      "script": "Pernahkah kamu membayangkan hewan yang jantungnya sebesar motor kecil? Paus biru adalah hewan terbesar yang pernah kita ketahui, lebih panjang dan lebih berat dari dinosaurus terbesar yang sudah diukur. Ia memakan kril, hewan kecil yang disaring dalam jumlah sangat banyak, lalu mengubahnya menjadi tubuh raksasa. Suaranya yang rendah bisa merambat jauh di laut, sebagai panggilan di lautan yang gelap. Meski raksasa, ia tetap rentan terhadap kapal dan perubahan laut. [[Yang terbesar di Bumi, hidup dari yang hampir tak terlihat.]] Jika seekor paus bisa tumbuh dari makanan sebesar jari, apa arti sesungguhnya dari kata 'kecil'?",
+      "script": "Pernahkah kamu membayangkan hewan yang jantungnya sebesar motor kecil? Paus biru adalah hewan terbesar yang pernah kita ketahui, lebih panjang dan lebih berat dari dinosaurus terbesar yang sudah diukur. Ia memakan kril, hewan kecil yang disaring dalam jumlah sangat banyak, lalu mengubahnya menjadi tubuh raksasa. Suaranya yang rendah bisa merambat jauh di laut, sebagai panggilan di lautan yang gelap. Meski raksasa, ia tetap rentan terhadap kapal dan perubahan laut. [[Paus biru membangun tubuh raksasanya dengan menyaring kril dalam jumlah besar.]] Ketersediaan makanan kecil itu sangat penting bagi kehidupan hewan terbesar tersebut.",
       "queries": [
         "blue whale",
         "whale underwater",
@@ -1874,7 +1881,7 @@
     {
       "id": "ocean-kuda-laut-ayah",
       "hook": "Pada kuda laut... justru pejantan yang mengandung dan merawat telur.",
-      "script": "Tahukah kamu, pada kuda laut, justru pejantan yang mengandung? Betina meletakkan telur ke dalam kantung pengeraman di perut jantan. Lalu pejantan yang merawatnya, mengatur kantung itu sampai anak-anak menetas. Ia berpegangan pada lamun dengan ekornya, dan tubuhnya meniru daun atau karang agar tidak mudah terlihat. Pola ini jarang di dunia hewan, tetapi sudah diamati dengan jelas. [[Kadang yang merawat kehidupan, bukan yang kita kira harus merawat.]] Jika alam sudah membalik peran yang kita anggap biasa, anggapan apa lagi yang perlu kamu periksa ulang?",
+      "script": "Tahukah kamu, pada kuda laut, justru pejantan yang mengandung? Betina meletakkan telur ke dalam kantung pengeraman di perut jantan. Lalu pejantan yang merawatnya, mengatur kantung itu sampai anak-anak menetas. Ia berpegangan pada lamun dengan ekornya, dan tubuhnya meniru daun atau karang agar tidak mudah terlihat. Pola ini jarang di dunia hewan, tetapi sudah diamati dengan jelas. [[Telur kuda laut berkembang di kantung pengeraman pejantan.]] Peran ini menunjukkan bahwa cara hewan merawat calon anak berbeda-beda menurut spesiesnya.",
       "queries": [
         "seahorse",
         "seahorse underwater",
@@ -1912,7 +1919,7 @@
     {
       "id": "ocean-palung-mariana",
       "hook": "Palung Mariana lebih dalam... daripada ketinggian Everest.",
-      "script": "Bagaimana jika ada lembah di laut, yang lebih dalam dari gunung tertinggi di darat? Palung Mariana di Samudra Pasifik mencapai kedalaman sekitar sebelas kilometer. Jika Everest diletakkan di dasarnya, puncaknya masih di bawah permukaan. Di sana tekanan air sangat ekstrem, cahaya matahari tidak sampai, dan yang hidup adalah makhluk yang beradaptasi pada gelap dan dingin. Manusia sudah mengunjunginya dengan kendaraan khusus, tetapi sebagian besarnya masih jarang dijelajahi. [[Titik terendah di Bumi, justru tersembunyi di bawah air yang tampak biasa.]] Jika kita sudah memotret bulan lebih sering daripada dasar palung, apa lagi yang ternyata lebih asing... daripada yang jauh di langit?",
+      "script": "Bagaimana jika ada lembah di laut, yang lebih dalam dari gunung tertinggi di darat? Palung Mariana di Samudra Pasifik mencapai kedalaman sekitar sebelas kilometer. Jika Everest diletakkan di dasarnya, puncaknya masih di bawah permukaan. Di sana tekanan air sangat ekstrem, cahaya matahari tidak sampai, dan yang hidup adalah makhluk yang beradaptasi pada gelap dan dingin. Manusia sudah mengunjunginya dengan kendaraan khusus, tetapi sebagian besarnya masih jarang dijelajahi. [[Palung Mariana sangat dalam sehingga puncak Everest pun masih tenggelam bila diletakkan di dasarnya.]] Tekanan dan kegelapan itulah yang membuat penjelajahan palung memerlukan kendaraan khusus.",
       "queries": [
         "mariana trench",
         "deep ocean",
@@ -1949,8 +1956,8 @@
     },
     {
       "id": "ocean-fitoplankton",
-      "hook": "Sekitar separuh oksigen di atmosfer Bumi... dihasilkan makhluk laut yang hampir tak terlihat.",
-      "script": "Pernahkah kamu mengira, oksigen yang kamu hirup hanya datang dari hutan? Hutan penting, tetapi fitoplankton di laut juga berfotosintesis dalam skala yang sangat besar. Makhluk mikroskopis ini menghasilkan sekitar separuh oksigen di atmosfer, sekaligus menjadi dasar rantai makanan laut. Ketika meledak populasinya, kadang laut berubah warna. Ketika terncam oleh suhu dan nutrisi yang berubah, dampaknya merambat ke ikan, paus, dan iklim. [[Napas kita, sebagian lahir dari lautan yang tidak kita lihat.]] Lain kali kamu menarik napas di tepi pantai, maukah kamu ingat... bahwa yang menjaga udara itu bisa lebih kecil dari titik air?",
+      "hook": "Sekitar separuh produksi oksigen di Bumi berasal dari laut, terutama organisme mikroskopis.",
+      "script": "Pernahkah kamu mengira, oksigen yang kamu hirup hanya datang dari hutan? Hutan penting, tetapi fitoplankton di laut juga berfotosintesis dalam skala yang sangat besar. Makhluk mikroskopis ini menyumbang sekitar separuh produksi oksigen di Bumi. Banyak oksigen itu juga digunakan kembali oleh kehidupan di laut. Fitoplankton menjadi dasar rantai makanan, sehingga perubahan jumlahnya dapat berdampak pada ikan dan paus. [[Fitoplankton menghasilkan oksigen melalui fotosintesis dan menjadi dasar rantai makanan laut.]] Perubahan jumlahnya dapat berdampak pada banyak hewan laut, bukan hanya organisme kecil itu sendiri.",
       "queries": [
         "phytoplankton",
         "plankton underwater",
@@ -1983,6 +1990,9 @@
           "aerial green ocean",
           "algal bloom"
         ]
+      ],
+      "sources": [
+        "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
       ]
     },
     {
@@ -2028,7 +2038,7 @@
     {
       "id": "ocean-bioluminesensi",
       "hook": "Di laut dalam yang gelap... banyak hewan membuat cahayanya sendiri.",
-      "script": "Bagaimana kehidupan bisa berjalan, di tempat yang tidak pernah tersentuh matahari? Di laut dalam, banyak hewan memakai bioluminesensi, reaksi kimia di dalam tubuh yang menghasilkan cahaya. Ada yang memakainya untuk memikat mangsa, ada yang untuk komunikasi, ada yang untuk mengelabui pemangsa. Cahaya itu biasanya kebiruan kehijauan, karena panjang gelombang itu merambat lebih baik di air. Kita melihatnya sebagai keajaiban, tetapi bagi mereka, itu alat hidup sehari-hari. [[Di tempat tanpa matahari, kehidupan belajar menjadi lampunya sendiri.]] Jika alam bisa menyalakan cahaya dalam gelap total, kemampuan apa yang sebenarnya sedang kamu simpan... untuk saat yang paling sunyi?",
+      "script": "Bagaimana kehidupan bisa berjalan, di tempat yang tidak pernah tersentuh matahari? Di laut dalam, banyak hewan memakai bioluminesensi, reaksi kimia di dalam tubuh yang menghasilkan cahaya. Ada yang memakainya untuk memikat mangsa, ada yang untuk komunikasi, ada yang untuk mengelabui pemangsa. Cahaya itu biasanya kebiruan kehijauan, karena panjang gelombang itu merambat lebih baik di air. Kita melihatnya sebagai keajaiban, tetapi bagi mereka, itu alat hidup sehari-hari. [[Bioluminesensi adalah cahaya yang dihasilkan reaksi kimia di dalam tubuh.]] Di laut dalam, cahaya ini berguna untuk mencari mangsa, berkomunikasi atau menghindari pemangsa.",
       "queries": [
         "bioluminescence",
         "bioluminescent sea",
@@ -2066,7 +2076,7 @@
     {
       "id": "ocean-hiu-paus",
       "hook": "Hiu paus adalah ikan terbesar di laut... tetapi ia makan dengan menyaring plankton.",
-      "script": "Pernahkah kamu mengira, ikan terbesar pasti pamangsa yang ganas? Hiu paus bisa tumbuh lebih panjang dari sebuah bus, dan merupakan ikan terbesar yang hidup saat ini. Tetapi ia bukan pemburu yang merobek mangsa besar. Ia berenang dengan mulut terbuka, lalu menyaring plankton dan ikan kecil dari air. Bintik-bintik di kulitnya unik, seperti sidik jari, sehingga para peneliti bisa mengenali individu. Meski ramah bagi penyelam, ia tetap rentan terhadap kapal dan perburuan di sebagian perairan. [[Yang terbesar di lautan, hidup dari yang paling halus di air.]] Jika seekor raksasa bisa kenyang tanpa kekerasan, kekuatan apa lagi yang ternyata tidak butuh taring?",
+      "script": "Pernahkah kamu mengira, ikan terbesar pasti pamangsa yang ganas? Hiu paus bisa tumbuh lebih panjang dari sebuah bus, dan merupakan ikan terbesar yang hidup saat ini. Tetapi ia bukan pemburu yang merobek mangsa besar. Ia berenang dengan mulut terbuka, lalu menyaring plankton dan ikan kecil dari air. Bintik-bintik di kulitnya unik, seperti sidik jari, sehingga para peneliti bisa mengenali individu. Meski ramah bagi penyelam, ia tetap rentan terhadap kapal dan perburuan di sebagian perairan. [[Hiu paus memperoleh makanan dengan menyaring plankton dan ikan kecil.]] Ukurannya yang besar tidak berarti cara berburu atau makan hewan ini sama dengan hiu pemangsa lain.",
       "queries": [
         "whale shark",
         "whale shark underwater",
@@ -2104,7 +2114,7 @@
     {
       "id": "ocean-ventilasi-hidrotermal",
       "hook": "Di dasar laut yang gelap, ada cerobong panas... yang menghidupi ekosistem tanpa matahari.",
-      "script": "Tahukah kamu, ada kehidupan yang tidak bergantung pada fotosintesis? Di beberapa dasar laut, air laut meresap ke kerak bumi, dipanaskan, lalu menyembur kembali lewat cerobong hidrotermal. Air itu kaya mineral, dan mikroba memakai zat kimia, bukan cahaya matahari, sebagai sumber energi. Cacing tabung, kerang, dan udang hidup di sekitarnya, membentuk oase di gelap yang ekstrem. Temuan ini mengubah pemahaman kita tentang di mana kehidupan bisa muncul, termasuk di dunia lain. [[Hidup tidak selalu membutuhkan matahari. Kadang ia tumbuh di cerobong yang mendidih.]] Jika kehidupan bisa lahir di gelap dan panas dasar laut, di dunia mana lagi kita seharusnya mulai mencari?",
+      "script": "Tahukah kamu, ada kehidupan yang tidak bergantung pada fotosintesis? Di beberapa dasar laut, air laut meresap ke kerak bumi, dipanaskan, lalu menyembur kembali lewat cerobong hidrotermal. Air itu kaya mineral, dan mikroba memakai zat kimia, bukan cahaya matahari, sebagai sumber energi. Cacing tabung, kerang, dan udang hidup di sekitarnya, membentuk oase di gelap yang ekstrem. Temuan ini mengubah pemahaman kita tentang di mana kehidupan bisa muncul, termasuk di dunia lain. [[Mikroba di sekitar cerobong hidrotermal memakai zat kimia sebagai sumber energi.]] Proses ini menjelaskan bagaimana suatu ekosistem dapat bertahan tanpa sinar Matahari.",
       "queries": [
         "hydrothermal vent",
         "black smoker",
@@ -2142,7 +2152,7 @@
     {
       "id": "ocean-udang-mantis",
       "hook": "Pukulan udang mantis begitu cepat... sampai bisa membuat gelembung yang menyala sesaat.",
-      "script": "Pernahkah kamu mendengar hewan kecil, yang pukulannya termasuk yang tercepat di laut? Udang mantis memiliki lengan runcing atau menggada, yang dilontarkan dengan kecepatan sangat tinggi. Gerakannya begitu cepat hingga menghasilkan gelembung kavitasi, dan dalam kondisi tertentu, gelembung itu bisa menyala sesaat ketika pecah. Matanya juga luar biasa, dengan lebih banyak jenis reseptor warna daripada manusia, sehingga ia melihat dunia dalam lapisan yang tidak kita miliki. [[Ada petarung di terumbu, yang senjatanya lebih cepat dari kedipan mata.]] Jika seekor udang bisa melihat warna yang tidak ada dalam kamus kita, berapa banyak dunia yang sebenarnya sedang terjadi... di luar jangkauan indera manusia?",
+      "script": "Pernahkah kamu mendengar hewan kecil, yang pukulannya termasuk yang tercepat di laut? Udang mantis memiliki lengan runcing atau menggada, yang dilontarkan dengan kecepatan sangat tinggi. Gerakannya begitu cepat hingga menghasilkan gelembung kavitasi, dan dalam kondisi tertentu, gelembung itu bisa menyala sesaat ketika pecah. Matanya juga luar biasa, dengan lebih banyak jenis reseptor warna daripada manusia, sehingga ia melihat dunia dalam lapisan yang tidak kita miliki. [[Pukulan udang mantis dapat menghasilkan gelembung kavitasi yang pecah sangat cepat.]] Kecepatan geraknya menjelaskan efek yang jauh melebihi ukuran tubuh hewan tersebut.",
       "queries": [
         "mantis shrimp",
         "mantis shrimp underwater",
@@ -2180,7 +2190,7 @@
     {
       "id": "ocean-terumbu-karang",
       "hook": "Terumbu karang adalah kota batu yang hidup... dibangun oleh hewan sebesar ujung jari.",
-      "script": "Bagaimana sebuah benteng di laut bisa dibangun oleh makhluk yang hampir tak terasa di tangan? Karang adalah hewan, bukan batu mati. Banyak spesies hidup bersimbiosis dengan alga di dalam jaringannya, yang memberi makanan lewat fotosintesis. Kerangka kapur yang mereka bangun, menumpuk selama ratusan hingga ribuan tahun, menjadi rumah bagi ikan, udang, dan kura-kura. Ketika air terlalu hangat, alga bisa dilepaskan, dan terumbu memutih. [[Kota terbesar di laut, dibangun pelan-pelan oleh yang paling kecil.]] Jika sebuah terumbu butuh waktu berabad-abad untuk tumbuh, dan bisa rusak dalam satu musim panas, apa yang seharusnya kita perlakukan dengan lebih hati-hati?",
+      "script": "Bagaimana sebuah benteng di laut bisa dibangun oleh makhluk yang hampir tak terasa di tangan? Karang adalah hewan, bukan batu mati. Banyak spesies hidup bersimbiosis dengan alga di dalam jaringannya, yang memberi makanan lewat fotosintesis. Kerangka kapur yang mereka bangun, menumpuk selama ratusan hingga ribuan tahun, menjadi rumah bagi ikan, udang, dan kura-kura. Ketika air terlalu hangat, alga bisa dilepaskan, dan terumbu memutih. [[Terumbu karang dibangun oleh hewan kecil dan menjadi tempat hidup banyak spesies.]] Ketika karang terganggu oleh suhu yang terlalu hangat, makhluk lain yang bergantung padanya juga terdampak.",
       "queries": [
         "coral reef",
         "coral",
@@ -2294,7 +2304,7 @@
       "comment_prompt": "Di klip yang kamu lihat, petunjuk mana yang tampak lebih jelas, telinga atau sirip?"
     },
     {
-      "script": "Pasang surut air laut sangat penting untuk aktivitas maritim agar kapal tidak kandas di beting pasir. Operasi pelayaran di seluruh dunia sangat bergantung pada data akurat tentang pasang surut dan arus air. NOAA menyediakan akses data pengamatan historis serta prediksi tinggi air dan arus pesisir secara real-time. Melalui tutorial khusus, Anda dapat memahami sistem kompleks yang mengatur pergerakan air laut ini. Manfaatkan panduan sumber daya terpercaya untuk keselamatan pelayaran dan pelindung aktivitas pantai Anda setiap hari.",
+      "script": "Pasang surut air laut sangat penting untuk aktivitas maritim agar kapal tidak kandas di beting pasir. Operasi pelayaran di seluruh dunia sangat bergantung pada data akurat tentang pasang surut dan arus air. NOAA menyediakan akses data pengamatan historis serta prediksi tinggi air dan arus pesisir secara real-time. Jika air sedang surut, bagian perairan yang biasanya bisa dilewati dapat menjadi terlalu dangkal. Karena itu, informasi pasang surut membantu pelaut memilih waktu dan jalur yang lebih aman.",
       "queries": [
         "ship stranded on sandbar low tide",
         "crew inspecting ship hull beach",
@@ -2302,7 +2312,7 @@
         "scientific water level monitoring station",
         "cargo ship navigating calm ocean"
       ],
-      "hook": "Kapal besar ini terdampar tiba-tiba karena air laut surut sangat cepat!",
+      "hook": "Kenapa jadwal pasang surut penting untuk kapal yang mendekati pantai?",
       "segments": [
         [
           "ship stranded on sandbar low tide"
@@ -2454,7 +2464,7 @@
     {
       "id": "tubuh-otak-energi",
       "hook": "Otak hanya sekitar dua persen dari berat tubuh... tetapi memakai sekitar seperlima energimu.",
-      "script": "Tahukah kamu, organ yang merancang harimu, adalah salah satu yang paling boros energi? Otak orang dewasa kira-kira hanya dua persen dari berat tubuh, tetapi pada saat istirahat ia memakai sekitar dua puluh persen energi tubuh. Jaringan saraf membutuhkan bahan bakar terus-menerus untuk mengirim sinyal dan menjaga keseimbangan kimia. Itu sebabnya konsentrasi terasa melelahkan, meski tubuhmu tampak diam. Ia juga tidak punya cadangan energi yang besar, jadi pasokan darah harus stabil. [[Pikiran yang terasa ringan, sebenarnya sedang membakar bahan bakar yang mahal.]] Jika otakmu sudah bekerja sekeras itu meski kamu hanya duduk, istirahat dan makan yang layak... sebenarnya bentuk hormat pada mesin itu.",
+      "script": "Tahukah kamu, organ yang merancang harimu, adalah salah satu yang paling boros energi? Otak orang dewasa kira-kira hanya dua persen dari berat tubuh, tetapi pada saat istirahat ia memakai sekitar dua puluh persen energi tubuh. Jaringan saraf membutuhkan bahan bakar terus-menerus untuk mengirim sinyal dan menjaga keseimbangan kimia. Itu sebabnya konsentrasi terasa melelahkan, meski tubuhmu tampak diam. Ia juga tidak punya cadangan energi yang besar, jadi pasokan darah harus stabil. [[Otak tetap membutuhkan energi bahkan saat tubuh sedang beristirahat.]] Ini menjelaskan pentingnya aliran darah yang stabil untuk menjaga kerja jaringan saraf.",
       "queries": [
         "human brain",
         "brain scan",
@@ -2492,7 +2502,7 @@
     {
       "id": "tubuh-sel-mikroba",
       "hook": "Jumlah sel mikroba di tubuhmu... kira-kira sebanding dengan sel manusia itu sendiri.",
-      "script": "Pernahkah kamu merasa sendirian di dalam tubuhmu sendiri? Penelitian yang lebih baru menaksir, jumlah sel mikroba di tubuh manusia kira-kira sebanding dengan jumlah sel manusia, bukan sepuluh kali lipat seperti angka lama yang sering diulang. Mereka tinggal di usus, kulit, mulut, dan membantu pencernaan, latihan kekebalan, bahkan memengaruhi zat kimia yang berhubungan dengan suasana hati. Kamu bukan hanya 'satu makhluk', melainkan sebuah ekosistem yang berjalan. [[Kamu tidak pernah benar-benar sendirian. Ada dunia kecil yang berjalan bersamamu.]] Jika tubuhmu adalah kota bagi triliunan penghuni, kira-kira perawatan apa yang patut kamu berikan pada kotamu sendiri?",
+      "script": "Pernahkah kamu merasa sendirian di dalam tubuhmu sendiri? Penelitian yang lebih baru menaksir, jumlah sel mikroba di tubuh manusia kira-kira sebanding dengan jumlah sel manusia, bukan sepuluh kali lipat seperti angka lama yang sering diulang. Mereka tinggal di usus, kulit, mulut, dan membantu pencernaan, latihan kekebalan, bahkan memengaruhi zat kimia yang berhubungan dengan suasana hati. Kamu bukan hanya 'satu makhluk', melainkan sebuah ekosistem yang berjalan. [[Tubuh manusia hidup bersama banyak mikroba, termasuk yang membantu pencernaan.]] Karena itu, mikroba di tubuh tidak semuanya musuh yang harus dihilangkan.",
       "queries": [
         "bacteria microscope",
         "cells microscope",
@@ -2530,7 +2540,7 @@
     {
       "id": "tubuh-tulang-bayi",
       "hook": "Bayi lahir dengan lebih banyak tulang... lalu sebagian menyatu saat ia tumbuh.",
-      "script": "Tahukah kamu, kerangka bayi dan kerangka orang dewasa, tidak terhitung sama? Bayi lahir dengan sekitar dua ratus tujuh puluh tulang, lebih banyak daripada sekitar dua ratus enam tulang pada orang dewasa. Banyak di antaranya masih lunak di bagian tepi, lalu menyatu seiring pertumbuhan, misalnya pada tengkorak dan tulang panggul. Itu membuat lahir dan tumbuh lebih mungkin, dan kerangka lebih kuat di kemudian hari. Tulang juga terus diperbarui sepanjang hidup, bukan benda mati yang sekali jadi. [[Kerangka yang kamu pakai hari ini, adalah hasil penggabungan yang berlangsung bertahun-tahun.]] Jika tubuhmu saja butuh waktu lama untuk merakit kekuatannya, mengapa kita sering menagih hasil... seolah segala sesuatu harus selesai dalam semalam?",
+      "script": "Tahukah kamu, kerangka bayi dan kerangka orang dewasa, tidak terhitung sama? Bayi lahir dengan sekitar dua ratus tujuh puluh tulang, lebih banyak daripada sekitar dua ratus enam tulang pada orang dewasa. Banyak di antaranya masih lunak di bagian tepi, lalu menyatu seiring pertumbuhan, misalnya pada tengkorak dan tulang panggul. Itu membuat lahir dan tumbuh lebih mungkin, dan kerangka lebih kuat di kemudian hari. Tulang juga terus diperbarui sepanjang hidup, bukan benda mati yang sekali jadi. [[Sebagian tulang bayi menyatu ketika tubuh tumbuh.]] Itulah alasan jumlah tulang orang dewasa lebih sedikit dibandingkan jumlah saat lahir.",
       "queries": [
         "baby hands",
         "skeleton",
@@ -2568,7 +2578,7 @@
     {
       "id": "tubuh-hati-regenerasi",
       "hook": "Hati manusia bisa tumbuh kembali... setelah sebagiannya diangkat.",
-      "script": "Bagaimana jika ada organ di tubuhmu yang bisa membangun ulang dirinya? Hati, atau liver, memiliki kemampuan regenerasi yang luar biasa dibandingkan organ padat lain. Setelah sebagian diangkat pada operasi yang terencana, jaringan yang tersisa bisa tumbuh dan memulihkan fungsi dalam hitungan minggu sampai bulan, pada banyak pasien. Itu bukan berarti hati kebal terhadap kerusakan. Alkohol, virus, dan lemak berlebih tetap bisa merusaknya lebih cepat daripada ia memperbaiki diri. [[Di dalam tubuhmu ada organ yang tahu cara kembali utuh, jika kamu memberinya kesempatan.]] Jika hatimu saja bisa menumbuhkan yang hilang, kebiasaan merusak apa yang sebenarnya sedang kamu tunda untuk berhenti?",
+      "script": "Bagaimana jika ada organ di tubuhmu yang bisa membangun ulang dirinya? Hati, atau liver, memiliki kemampuan regenerasi yang luar biasa dibandingkan organ padat lain. Setelah sebagian diangkat pada operasi yang terencana, jaringan yang tersisa bisa tumbuh dan memulihkan fungsi dalam hitungan minggu sampai bulan, pada banyak pasien. Itu bukan berarti hati kebal terhadap kerusakan. Alkohol, virus, dan lemak berlebih tetap bisa merusaknya lebih cepat daripada ia memperbaiki diri. [[Hati dapat memulihkan jaringan dalam kondisi tertentu, tetapi kemampuannya terbatas.]] Regenerasi bukan alasan untuk mengabaikan hal-hal yang dapat merusak organ tersebut.",
       "queries": [
         "human liver",
         "anatomy torso",
@@ -2606,7 +2616,7 @@
     {
       "id": "tubuh-mata-cahaya",
       "hook": "Mata manusia begitu peka... sampai bisa mendeteksi setitik cahaya yang amat lemah.",
-      "script": "Pernahkah kamu masuk ke kamar gelap, lalu perlahan mulai melihat bentuk samar? Mata manusia, setelah beradaptasi, sangat peka. Percobaan klasik menunjukkan, dalam kondisi tepat, kita bisa mendeteksi kilatan yang sangat lemah, bahkan mendekati beberapa foton. Sel batang di retina dirancang untuk malam, sedangkan sel kerucut membaca warna di cahaya yang lebih terang. Itulah sebabnya bintang redup baru tampak, setelah kamu tidak menatap layar. [[Matamu bukan kamera biasa. Ia bisa menangkap cahaya yang hampir tidak ada.]] Jika indra penglihatanmu sehalus itu, apa yang hilang setiap kali kamu menyerahkannya pada cahaya layar yang terlalu terang?",
+      "script": "Pernahkah kamu masuk ke kamar gelap, lalu perlahan mulai melihat bentuk samar? Mata manusia, setelah beradaptasi, sangat peka. Percobaan klasik menunjukkan, dalam kondisi tepat, kita bisa mendeteksi kilatan yang sangat lemah, bahkan mendekati beberapa foton. Sel batang di retina dirancang untuk malam, sedangkan sel kerucut membaca warna di cahaya yang lebih terang. Itulah sebabnya bintang redup baru tampak, setelah kamu tidak menatap layar. [[Kepekaan mata berubah ketika kita beradaptasi pada kegelapan.]] Itulah kenapa bentuk samar dan bintang redup lebih mudah terlihat setelah mata terbiasa dengan cahaya rendah.",
       "queries": [
         "human eye",
         "eye close up",
@@ -2644,7 +2654,7 @@
     {
       "id": "tubuh-peta-lidah-mitos",
       "hook": "Peta lidah yang membagi rasa manis, asam, asin, dan pahit... adalah mitos.",
-      "script": "Tahukah kamu, pelajaran lama tentang peta lidah, ternyata tidak akurat? Lama diajarkan bahwa ujung lidah hanya merasakan manis, sisi untuk asam atau asin, dan pangkal untuk pahit. Penelitian modern menunjukkan, kuncup rasa di berbagai bagian lidah bisa merespons berbagai rasa dasar, meski kepekaannya tidak selalu sama. Rasa umami juga sudah diakui sebagai rasa dasar. Yang kamu rasakan saat makan, adalah kerja lidah, hidung, tekstur, dan otak bersama-sama. [[Lidahmu tidak terbagi seperti peta sekolah. Ia jauh lebih kaya daripada itu.]] Jika sebuah gambar di buku pelajaran bisa salah selama puluhan tahun, hal biasa apa lagi yang patut kamu periksa ulang dengan rasa ingin tahu?",
+      "script": "Tahukah kamu, pelajaran lama tentang peta lidah, ternyata tidak akurat? Lama diajarkan bahwa ujung lidah hanya merasakan manis, sisi untuk asam atau asin, dan pangkal untuk pahit. Penelitian modern menunjukkan, kuncup rasa di berbagai bagian lidah bisa merespons berbagai rasa dasar, meski kepekaannya tidak selalu sama. Rasa umami juga sudah diakui sebagai rasa dasar. Yang kamu rasakan saat makan, adalah kerja lidah, hidung, tekstur, dan otak bersama-sama. [[Berbagai bagian lidah dapat merespons beberapa rasa dasar.]] Saat menikmati makanan, indra penciuman dan tekstur juga ikut membentuk pengalaman rasa.",
       "queries": [
         "tongue",
         "tasting food",
@@ -2682,7 +2692,7 @@
     {
       "id": "tubuh-sidik-jari",
       "hook": "Sidik jari terbentuk di rahim... dan bahkan pada kembar identik pun tidak sama persis.",
-      "script": "Pernahkah kamu memperhatikan, bahwa tidak ada orang dengan sidik jari yang benar-benar identik? Pola di ujung jarimu terbentuk pada janin, dari interaksi gen, posisi, dan tekanan di dalam rahim. Karena itu, bahkan kembar identik yang berbagi gen yang sangat mirip, tetap punya sidik jari yang berbeda. Pola itu bertahan seumur hidup, meski luka kecil bisa meninggalkan jejak. Itulah sebabnya sidik jari dipakai sebagai tanda identitas. [[Tubuhmu menulis tanda yang tidak bisa ditiru persis oleh siapa pun, termasuk saudara yang paling mirip.]] Jika bahkan ujung jarimu pun unik, mengapa kita masih mengukur diri... seolah harus menjadi salinan orang lain?",
+      "script": "Pernahkah kamu memperhatikan, bahwa tidak ada orang dengan sidik jari yang benar-benar identik? Pola di ujung jarimu terbentuk pada janin, dari interaksi gen, posisi, dan tekanan di dalam rahim. Karena itu, bahkan kembar identik yang berbagi gen yang sangat mirip, tetap punya sidik jari yang berbeda. Pola itu bertahan seumur hidup, meski luka kecil bisa meninggalkan jejak. Itulah sebabnya sidik jari dipakai sebagai tanda identitas. [[Sidik jari terbentuk dari pengaruh gen dan kondisi perkembangan di rahim.]] Perbedaan pola tersebut menjelaskan mengapa sidik jari dapat digunakan sebagai salah satu petunjuk identitas.",
       "queries": [
         "fingerprint",
         "human fingers close up",
@@ -2720,7 +2730,7 @@
     {
       "id": "tubuh-asam-lambung",
       "hook": "Asam lambungmu cukup kuat... untuk merusak jaringan, jika tidak dilindungi dindingnya sendiri.",
-      "script": "Tahukah kamu, di dalam perutmu ada cairan yang sangat korosif, dan tetap aman karena ada sistem pelindung? Lambung menghasilkan asam klorida untuk membantu mencerna protein dan membunuh banyak mikroba pada makanan. Dindingnya dilindungi lapisan lendir dan pergantian sel yang cepat, sehingga tidak mencerna dirinya sendiri. Jika perlindungan itu terganggu, barulah muncul luka atau rasa perih. Ini bukan ajakan menakuti, melainkan bukti betapa telitinya desain tubuh. [[Di dalam dirimu ada laboratorium kimia, yang bekerja setiap kali kamu makan.]] Jika tubuh sudah merancang perisai untuk zat sekuat itu, perawatan sederhana apa yang patut kamu jaga agar perisainya tidak aus?",
+      "script": "Tahukah kamu, di dalam perutmu ada cairan yang sangat korosif, dan tetap aman karena ada sistem pelindung? Lambung menghasilkan asam klorida untuk membantu mencerna protein dan membunuh banyak mikroba pada makanan. Dindingnya dilindungi lapisan lendir dan pergantian sel yang cepat, sehingga tidak mencerna dirinya sendiri. Jika perlindungan itu terganggu, barulah muncul luka atau rasa perih. Ini bukan ajakan menakuti, melainkan bukti betapa telitinya desain tubuh. [[Lapisan pelindung lambung membantu mencegah asam merusak jaringan.]] Ketika pelindung itu terganggu, dinding lambung menjadi lebih rentan mengalami kerusakan.",
       "queries": [
         "stomach anatomy",
         "digestive system",
@@ -2760,7 +2770,7 @@
     {
       "id": "sains-gps-waktu",
       "hook": "Jam di satelit GPS harus dikoreksi... karena waktu berjalan sedikit lebih cepat di orbit.",
-      "script": "Pernahkah kamu bertanya, bagaimana ponselmu bisa tahu posisi dengan setepat itu? Satelit GPS membawa jam yang sangat teliti. Menurut relativitas Einstein, waktu tidak berjalan sama di semua tempat. Di orbit, gravitasi Bumi lebih lemah, sehingga jam satelit berjalan sedikit lebih cepat daripada jam di tanah. Ada juga efek gerak yang harus dihitung. Tanpa koreksi itu, kesalahan posisi akan menumpuk setiap hari, dan peta di layarmu akan meleset jauh. [[Waktu bisa meregang. Dan peta di tanganmu bekerja, karena sains itu diperhitungkan.]] Jika fisika yang terdengar abstrak ternyata menuntun langkahmu setiap hari, ide 'rumit' apa lagi yang sebenarnya sudah menyentuh hidupmu?",
+      "script": "Pernahkah kamu bertanya, bagaimana ponselmu bisa tahu posisi dengan setepat itu? Satelit GPS membawa jam yang sangat teliti. Menurut relativitas Einstein, waktu tidak berjalan sama di semua tempat. Di orbit, gravitasi Bumi lebih lemah, sehingga jam satelit berjalan sedikit lebih cepat daripada jam di tanah. Ada juga efek gerak yang harus dihitung. Tanpa koreksi itu, kesalahan posisi akan menumpuk setiap hari, dan peta di layarmu akan meleset jauh. [[Jam satelit GPS perlu dikoreksi karena efek gravitasi dan geraknya.]] Koreksi itu penting supaya posisi yang ditampilkan di peta ponsel kita tetap akurat.",
       "queries": [
         "gps satellite",
         "earth from space",
@@ -2798,7 +2808,7 @@
     {
       "id": "sains-petir-matahari",
       "hook": "Suhu petir bisa lebih panas... daripada permukaan Matahari.",
-      "script": "Tahukah kamu, kilatan yang kamu lihat dalam badai, bisa lebih panas dari permukaan Matahari? Fotosfer Matahari, yaitu permukaan yang kita lihat, suhunya sekitar lima ribu delapan ratus derajat Celsius. Saluran petir, dalam waktu yang sangat singkat, bisa mencapai puluhan ribu derajat. Udara memuai begitu cepat hingga kita mendengar guruh. Panas itu tidak bertahan lama, dan tidak membuat langit 'terbakar', tetapi angkanya memang ekstrem. [[Yang berlangsung sekejap, kadang lebih dahsyat daripada yang menyala selama miliaran tahun di jauh sana.]] Lain kali guruh terdengar, maukah kamu ingat bahwa kamu baru saja menyaksikan fisika yang mengalahkan suhu permukaan sebuah bintang?",
+      "script": "Tahukah kamu, kilatan yang kamu lihat dalam badai, bisa lebih panas dari permukaan Matahari? Fotosfer Matahari, yaitu permukaan yang kita lihat, suhunya sekitar lima ribu delapan ratus derajat Celsius. Saluran petir, dalam waktu yang sangat singkat, bisa mencapai puluhan ribu derajat. Udara memuai begitu cepat hingga kita mendengar guruh. Panas itu tidak bertahan lama, dan tidak membuat langit 'terbakar', tetapi angkanya memang ekstrem. [[Panas petir membuat udara di sekelilingnya memuai sangat cepat.]] Pemuaian udara itulah yang menimbulkan bunyi guruh, meskipun kilat hanya berlangsung sekejap.",
       "queries": [
         "lightning",
         "lightning night",
@@ -2836,7 +2846,7 @@
     {
       "id": "sains-atom-kosong",
       "hook": "Atom yang menyusun tubuhmu... sebagian besar adalah ruang kosong.",
-      "script": "Bagaimana benda yang terasa padat, bisa disusun dari yang hampir kosong? Atom memiliki inti yang sangat kecil di pusat, dan elektron yang menempati wilayah jauh lebih luas di sekelilingnya. Jarak di antaranya, secara perbandingan, sangat besar. Yang membuat meja terasa keras bukan tumpukan bola pejal, melainkan gaya elektromagnetik yang menolak ketika atom-atom saling mendekat. Jadi kepadatan yang kamu rasakan, adalah perlawanan gaya, bukan ketiadaan ruang. [[Yang kamu sentuh sebagai padat, sebagian besar adalah kekosongan yang menolak untuk ditembus.]] Jika materi saja penuh ruang kosong, apa lagi yang kita kira 'penuh'... ternyata masih punya celah untuk dipahami?",
+      "script": "Bagaimana benda yang terasa padat, bisa disusun dari yang hampir kosong? Atom memiliki inti yang sangat kecil di pusat, dan elektron yang menempati wilayah jauh lebih luas di sekelilingnya. Jarak di antaranya, secara perbandingan, sangat besar. Yang membuat meja terasa keras bukan tumpukan bola pejal, melainkan gaya elektromagnetik yang menolak ketika atom-atom saling mendekat. Jadi kepadatan yang kamu rasakan, adalah perlawanan gaya, bukan ketiadaan ruang. [[Benda terasa padat karena interaksi gaya antaratomnya.]] Jadi ruang di dalam atom tidak berarti tangan bisa menembus meja begitu saja.",
       "queries": [
         "atoms",
         "atomic structure",
@@ -2874,7 +2884,7 @@
     {
       "id": "sains-emas-bintang",
       "hook": "Emas di perhiasanmu... lahir dari peristiwa bintang yang dahsyat, bukan dari tanah biasa semata.",
-      "script": "Pernahkah kamu menatap cincin emas, lalu bertanya dari mana logam itu benar-benar berasal? Unsur ringan seperti hidrogen dan helium lahir bersama alam semesta awal. Unsur yang lebih berat dibentuk di dalam bintang. Untuk emas, penjelasan yang semakin kuat menunjuk pada peristiwa ekstrem, seperti gabungan bintang neutron, yang menyebarkan unsur berat ke ruang angkasa. Debu itu kemudian menjadi bagian dari planet, termasuk Bumi, dan akhirnya ditambang. [[Yang kamu kenakan di jari, pernah menjadi debu dari ledakan di langit.]] Jika sepotong emas butuh kematian sebuah bintang untuk lahir, benda 'biasa' apa lagi yang sebenarnya menyimpan sejarah alam semesta?",
+      "script": "Pernahkah kamu menatap cincin emas, lalu bertanya dari mana logam itu benar-benar berasal? Unsur ringan seperti hidrogen dan helium lahir bersama alam semesta awal. Unsur yang lebih berat dibentuk di dalam bintang. Untuk emas, penjelasan yang semakin kuat menunjuk pada peristiwa ekstrem, seperti gabungan bintang neutron, yang menyebarkan unsur berat ke ruang angkasa. Debu itu kemudian menjadi bagian dari planet, termasuk Bumi, dan akhirnya ditambang. [[Emas terbentuk dalam peristiwa kosmik ekstrem sebelum menjadi bagian dari Bumi.]] Proses itu menghubungkan logam yang kita temui sehari-hari dengan sejarah bintang.",
       "queries": [
         "gold jewelry",
         "gold nugget",
@@ -2912,7 +2922,7 @@
     {
       "id": "sains-latar-gelombang-mikro",
       "hook": "Langit masih menyimpan cahaya redup... dari alam semesta yang baru lahir.",
-      "script": "Tahukah kamu, ada cahaya purba yang masih mengisi seluruh langit, meski tidak terlihat mata? Latar gelombang mikro kosmik adalah sisa radiasi dari alam semesta dini, sekitar 380 ribu tahun setelah dentuman awal, ketika cahaya pertama kali bisa merambat bebas. Kini ia merentang sebagai gelombang mikro yang hampir merata ke segala arah, dengan jejak perbedaan suhu yang amat kecil. Dari peta itulah para astronom membaca usia dan komposisi alam semesta. [[Kamu dikelilingi gema cahaya tertua yang bisa kita ukur.]] Jika langit masih menyimpan suara kelahiran semesta, pertanyaan besar apa yang sebenarnya sedang kamu jalani... di dalam ruang yang sudah tua itu?",
+      "script": "Tahukah kamu, ada cahaya purba yang masih mengisi seluruh langit, meski tidak terlihat mata? Latar gelombang mikro kosmik adalah sisa radiasi dari alam semesta dini, sekitar 380 ribu tahun setelah dentuman awal, ketika cahaya pertama kali bisa merambat bebas. Kini ia merentang sebagai gelombang mikro yang hampir merata ke segala arah, dengan jejak perbedaan suhu yang amat kecil. Dari peta itulah para astronom membaca usia dan komposisi alam semesta. [[Radiasi gelombang mikro kosmik membawa jejak kondisi awal alam semesta.]] Perbedaan kecil pada radiasi itu memberi data bagi astronom untuk mempelajari usia dan komposisi alam semesta.",
       "queries": [
         "cosmic microwave",
         "universe",
@@ -2950,7 +2960,7 @@
     {
       "id": "sains-fotosintesis",
       "hook": "Daun yang tampak diam... sedang memecah air dan merakit gula dari cahaya.",
-      "script": "Pernahkah kamu mengira daun hanya 'makan sinar matahari'? Fotosintesis lebih teliti dari itu. Tumbuhan dan alga menangkap cahaya, memecah molekul air, melepaskan oksigen, lalu memakai karbon dioksida untuk merakit gula. Gula itulah yang menjadi bahan bakar dan bahan bangunan bagi hampir seluruh rantai makanan di darat, dan sebagian di laut. Tanpa proses ini, udara dan makanan kita akan sangat berbeda. [[Setiap napas dan hampir setiap suap, berutang pada daun yang tampak tidak melakukan apa-apa.]] Jika kerja yang paling penting bisa terlihat seperti diam, pekerjaan sunyi apa dalam hidupmu yang sebenarnya sedang menopang banyak hal?",
+      "script": "Pernahkah kamu mengira daun hanya 'makan sinar matahari'? Fotosintesis lebih teliti dari itu. Tumbuhan dan alga menangkap cahaya, memecah molekul air, melepaskan oksigen, lalu memakai karbon dioksida untuk merakit gula. Gula itulah yang menjadi bahan bakar dan bahan bangunan bagi hampir seluruh rantai makanan di darat, dan sebagian di laut. Tanpa proses ini, udara dan makanan kita akan sangat berbeda. [[Fotosintesis mengubah energi cahaya menjadi gula dan melepaskan oksigen.]] Gula hasil proses itu menopang banyak rantai makanan, termasuk makanan yang kita konsumsi.",
       "queries": [
         "green leaves sun",
         "photosynthesis",
@@ -2988,7 +2998,7 @@
     {
       "id": "sains-lempeng-benua",
       "hook": "Benua di bawah kakimu sedang bergeser... perlahan, setahun beberapa sentimeter.",
-      "script": "Tahukah kamu, peta dunia yang kamu hafal, tidak diam? Kerak Bumi terpecah menjadi lempeng yang bergerak, biasanya beberapa sentimeter per tahun, kira-kira secepat kuku tumbuh. Di tempat lempeng bertumbukan, muncul gunung dan gempa. Di tempat mereka menjauh, lahir dasar laut baru. Himalaya, termasuk Everest, masih terangkat karena India mendesak Eurasia. Geraknya tidak terasa di kaki, tetapi terukur oleh satelit dan jejak geologi. [[Daratan yang terasa paling kokoh, sebenarnya sedang dalam perjalanan yang sangat pelan.]] Jika bahkan benua pun bergerak, apa arti sesungguhnya dari kata 'tetap' dalam hidup yang singkat ini?",
+      "script": "Tahukah kamu, peta dunia yang kamu hafal, tidak diam? Kerak Bumi terpecah menjadi lempeng yang bergerak, biasanya beberapa sentimeter per tahun, kira-kira secepat kuku tumbuh. Di tempat lempeng bertumbukan, muncul gunung dan gempa. Di tempat mereka menjauh, lahir dasar laut baru. Himalaya, termasuk Everest, masih terangkat karena India mendesak Eurasia. Geraknya tidak terasa di kaki, tetapi terukur oleh satelit dan jejak geologi. [[Pergerakan lempeng mengubah bentuk permukaan Bumi secara perlahan.]] Di pertemuan lempeng, proses itu membantu menjelaskan terbentuknya pegunungan dan terjadinya gempa.",
       "queries": [
         "earth from space",
         "himalaya mountains",
@@ -3026,7 +3036,7 @@
     {
       "id": "sains-kaca-bukan-cair",
       "hook": "Kaca jendela yang lebih tebal di bagian bawah... bukan bukti bahwa kaca adalah cairan yang mengalir.",
-      "script": "Pernahkah kamu mendengar mitos, bahwa kaca jendela kuno mengalir seperti cairan yang sangat lambat? Kaca biasa adalah padatan amorf, bukan cairan yang merayap di kusen. Di bangunan lama, bagian bawah kaca memang kadang lebih tebal, tetapi itu terjadi karena cara pembuatannya dahulu tidak merata, lalu sisi yang lebih tebal sering dipasang di bawah. Percobaan dan perhitungan menunjukkan, aliran kaca pada suhu kamar, jika ada, terlalu lambat untuk menjelaskan perbedaan itu. [[Penjelasan yang terdengar puitis, tetap harus tunduk pada pengukuran.]] Jika sebuah kisah populer bisa salah selama puluhan tahun, kebiasaan apa lagi yang patut kamu uji... sebelum kamu kira itu fakta?",
+      "script": "Pernahkah kamu mendengar mitos, bahwa kaca jendela kuno mengalir seperti cairan yang sangat lambat? Kaca biasa adalah padatan amorf, bukan cairan yang merayap di kusen. Di bangunan lama, bagian bawah kaca memang kadang lebih tebal, tetapi itu terjadi karena cara pembuatannya dahulu tidak merata, lalu sisi yang lebih tebal sering dipasang di bawah. Percobaan dan perhitungan menunjukkan, aliran kaca pada suhu kamar, jika ada, terlalu lambat untuk menjelaskan perbedaan itu. [[Kaca jendela kuno yang tidak merata bukan bukti kaca mengalir di suhu ruang.]] Cara pembuatannya memberi penjelasan yang lebih tepat tentang ketebalannya.",
       "queries": [
         "old window glass",
         "glass window",
@@ -3155,7 +3165,7 @@
       ]
     },
     {
-      "script": "Pernahkah Anda melihat peta dan bertanya-tanya apa arti angka satu banding dua puluh lima ribu? Angka ini adalah proporsi yang dipilih untuk peta tertentu. Pemilihan skala yang tepat sangat bergantung pada ukuran selembar kertas dan penempatan fitur yang akurat agar semua elemen penting pas. Area tanah, sungai, danau, jalan, serta jarak antar fitur di permukaan bumi harus digambarkan secara proporsional jauh lebih kecil daripada aslinya, sehingga seluruh wilayah yang sangat luas dapat diringkas dengan sempurna dan mudah dipahami dalam satu genggaman tangan.",
+      "script": "Pernahkah Anda melihat peta dan bertanya-tanya apa arti angka satu banding dua puluh lima ribu? Angka ini adalah proporsi yang dipilih untuk peta tertentu. Pemilihan skala yang tepat sangat bergantung pada ukuran selembar kertas dan penempatan fitur yang akurat agar semua elemen penting pas. Dengan skala ini, satu sentimeter pada peta mewakili dua ratus lima puluh meter di dunia nyata. Jadi kalau jarak dua titik di peta empat sentimeter, jarak lurus sebenarnya sekitar satu kilometer.",
       "queries": [
         "detailed world map paper",
         "measuring distance on map",
@@ -3163,7 +3173,7 @@
         "winding roads landscape drone",
         "cartography tools on desk"
       ],
-      "hook": "Sebuah peta dengan skala satu banding dua puluh lima ribu ternyata mampu menyembunyikan jarak nyata yang sangat jauh!",
+      "hook": "Apa arti skala satu banding dua puluh lima ribu pada peta?",
       "segments": [
         [
           "detailed world map paper"
@@ -3445,7 +3455,7 @@
     {
       "id": "rosa-fan",
       "hook": "Kipas plafon sudah menyala satu jam di kamar kosong. Kok pas masuk masih panas?",
-      "script": "Coba duduk tepat di bawah kipas, lalu pindah ke sudut yang tak kena angin. Kulitmu bisa langsung merasakan bedanya, padahal angka di termometer kamar hampir sama. Aliran udara membantu keringat menguap lebih cepat. Saat menguap, air mengambil panas dari kulit. [[Jadi yang terasa lebih sejuk itu tubuhmu.]] Kalau kipas cuma dipakai supaya kamu nyaman saat duduk, matikan ketika orang terakhir keluar. Nyalakan lagi saat kembali. Sofa di ruang tamu bisa menunggu tanpa perlu dikipasi.",
+      "script": "Coba duduk tepat di bawah kipas, lalu pindah ke sudut yang tak kena angin. Kulitmu bisa langsung merasakan bedanya, padahal angka di termometer kamar hampir sama. Aliran udara membantu keringat menguap lebih cepat. Saat menguap, air mengambil panas dari kulit. [[Jadi yang terasa lebih sejuk itu tubuhmu.]] Kalau kipas cuma dipakai supaya kamu nyaman saat duduk, matikan ketika orang terakhir keluar. Nyalakan lagi saat kembali. Dengan begitu, kamu menghemat listrik saat tidak ada orang yang perlu disejukkan.",
       "queries": [
         "ceiling fan spinning",
         "person under ceiling fan",
@@ -3614,7 +3624,7 @@
     {
       "id": "rosa-quartz",
       "hook": "Di balik satu detik pada jam kuarsa, ada angka yang aneh. Tiga puluh dua ribu tujuh ratus enam puluh delapan.",
-      "script": "Itu jumlah getaran per detik yang biasa dipakai kristal kuarsa di dalam jam tangan. Kenapa angkanya seribet itu? Coba mulai dari satu, lalu kalikan dua terus sampai lima belas kali. Hasilnya persis angka tadi. [[Rangkaian elektronik bisa membagi frekuensi itu menjadi dua berulang kali sampai tersisa satu pulsa per detik.]] Kalau penasaran, coba urutan sebaliknya di kalkulator. Bagi dua terus. Di tiga langkah terakhir kamu akan melihat empat, dua, lalu satu. Angka yang terlihat merepotkan tadi ternyata enak sekali dibagi.",
+      "script": "Itu jumlah getaran per detik yang biasa dipakai kristal kuarsa di dalam jam tangan. Kenapa angkanya seribet itu? Coba mulai dari satu, lalu kalikan dua terus sampai lima belas kali. Hasilnya persis angka tadi. [[Rangkaian elektronik bisa membagi frekuensi itu menjadi dua berulang kali sampai tersisa satu pulsa per detik.]] Kalau penasaran, coba urutan sebaliknya di kalkulator. Bagi dua terus. Di tiga langkah terakhir kamu akan melihat empat, dua, lalu satu. Hasil pembagian itu memberi rangkaian jam satu pulsa tiap detik, yang dipakai untuk menghitung waktu.",
       "queries": [
         "quartz wristwatch movement",
         "watch quartz crystal oscillator",

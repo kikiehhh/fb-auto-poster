@@ -40,6 +40,7 @@ _bootstrap_venv()
 
 import episode
 import hook_gen
+import rosa_visual_bank
 
 BASE = Path(__file__).resolve().parent
 SECRETS = BASE / "secrets"
@@ -117,6 +118,7 @@ HASHTAGS: dict[str, str] = {
 MIN_PREF_SEC = 8
 MAX_PREF_SEC = 60
 MAX_OUT_SEC = 90
+SHORT_MAX_CLIPS = episode.MAX_CLIPS + rosa_visual_bank.SHORT_EXTRA_CLIPS
 CURL_UA = "fbreels-poster/1.0"
 
 
@@ -492,6 +494,32 @@ def pixabay_search(api_key: str, query: str) -> list[dict]:
     return hits
 
 
+def curated_stock_hits(api_key: str, keywords: list[str], used: set[int]) -> list[dict]:
+    """Lookup verified stock IDs only for relevant subjects; fail soft to existing search."""
+    result = []
+    for ident, _author, source, _subjects in rosa_visual_bank.curated_candidates(keywords, used):
+        cache_key = f"curated-id:{ident}"
+        if cache_key not in _PIXABAY_CACHE:
+            url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+                {"key": api_key, "id": ident, "safesearch": "true"}
+            )
+            try:
+                data = curl_json([url], timeout=60)
+                hits = data.get("hits")
+                _PIXABAY_CACHE[cache_key] = hits if isinstance(hits, list) else []
+            except PostError:
+                log("WARN", f"Curated stock unavailable id={ident}; normal search remains available")
+                _PIXABAY_CACHE[cache_key] = []
+        candidates = filter_hits(_PIXABAY_CACHE[cache_key], used, MIN_PREF_SEC, MAX_PREF_SEC,
+                                 keywords=keywords, min_score=2.0)
+        for hit in candidates:
+            if str(hit.get("id")) == str(ident):
+                result.append(hit)
+                log("INFO", f"Curated stock {ident} source={source}")
+                break
+    return result
+
+
 def duration_of(hit: dict) -> float:
     try:
         return float(hit.get("duration") or 0)
@@ -582,12 +610,13 @@ def filter_hits(
     min_score: float = 0.0,
 ) -> list[dict]:
     out: list[tuple[float, dict]] = []
+    seen: set[int] = set()
     for hit in hits:
         try:
             hid = int(hit["id"])
         except (KeyError, TypeError, ValueError):
             continue
-        if hid in used:
+        if hid in used or hid in seen:
             continue
         dur = duration_of(hit)
         if dur < lo or dur > hi:
@@ -598,6 +627,7 @@ def filter_hits(
         score = clip_relevance(hit, keywords or []) if keywords else 1.0
         if score < min_score:
             continue
+        seen.add(hid)
         out.append((score, hit))
     out.sort(key=lambda x: -x[0])
     return [h for _, h in out]
@@ -724,21 +754,40 @@ def collect_clips_for_fact(
         if hit:
             add_clip(hit, q)
 
-    # 2) Fill remaining slots from the fact's own queries, specific first.
-    if len(found) < want:
-        for query in queries:
+    # 2) Include a curated, topic-matching unused source before topping up.
+    core = queries[:2] if len(queries) >= 2 else list(queries)
+    for hit in curated_stock_hits(api_key, core, used | seen):
+        if len(found) >= want:
+            break
+        add_clip(hit, f"curated:{hit['id']}")
+
+    # 3) Interleave different specific searches instead of filling all slots
+    # from the first keyword's similar sources.
+    pools = []
+    for query in queries:
+        if len(found) >= want:
+            break
+        try:
+            hits = pixabay_search(api_key, query)
+        except PostError:
+            continue
+        pool = filter_hits(hits, used | seen, MIN_PREF_SEC, MAX_PREF_SEC,
+                           keywords=core or queries, min_score=2.0)
+        if pool:
+            pools.append((query, iter(pool)))
+    while pools and len(found) < want:
+        active = []
+        for query, pool in pools:
             if len(found) >= want:
                 break
-            try:
-                hits = pixabay_search(api_key, query)
-            except PostError:
-                continue
-            for hit in filter_hits(hits, used | seen, MIN_PREF_SEC, MAX_PREF_SEC, keywords=queries, min_score=2.0):
-                add_clip(hit, query)
-                if len(found) >= want:
+            for hit in pool:
+                if int(hit["id"]) not in seen and int(hit["id"]) not in used:
+                    add_clip(hit, query)
+                    active.append((query, pool))
                     break
+        pools = active
 
-    # 3) Loosen duration on the same specific keywords before giving up.
+    # 4) Loosen duration on the same specific keywords before giving up.
     min_needed = episode.MIN_CLIPS
     if len(found) < min_needed:
         for query in queries:
@@ -982,17 +1031,43 @@ def assemble_episode(
     n = len(hits)
     if n < episode.MIN_CLIPS:
         raise PostError(f"Need at least {episode.MIN_CLIPS} matching clips, got {n}")
-    picks = sort_hits_striking_first(hits)[:episode.MAX_CLIPS]
+    yt_timeline = episode.load_timeline(srt_yt)
+    social_timeline = episode.load_timeline(srt)
+    needs = max(
+        (sum(shot.get("kind") != "black" for shot in episode.plan_visual_shots(timeline))
+         for timeline in (yt_timeline, social_timeline)), default=0,
+    )
+    # Download just the number of unique sources needed, subject to the
+    # expanded pool's cap. Keep the existing striking opening preference.
+    picks = []
     paths: list[Path] = []
     durs: list[float] = []
-    for hit in picks:
+    target = max(episode.MIN_CLIPS, min(SHORT_MAX_CLIPS, needs or SHORT_MAX_CLIPS))
+    ordered = sort_hits_striking_first(hits)
+    downloaded_ids: set[int] = set()
+    for hit in ordered:
+        if int(hit["id"]) in downloaded_ids:
+            continue
+        if len(paths) >= target and sum(durs) >= max(vo_dur, vo_dur_social) + target:
+            break
+        if len(paths) >= SHORT_MAX_CLIPS:
+            break
         pix_id = int(hit["id"])
         raw = workdir / f"src_{pix_id}.mp4"
-        download(pick_video_url(hit), raw)
-        # prefer reported duration, else probe
-        d = duration_of(hit) or episode.ffprobe_duration(raw)
+        try:
+            download_visual_only(pick_video_url(hit), raw)
+            d = episode.ffprobe_duration(raw)
+            if d < 0.9:
+                raise PostError("Stock video is too short")
+        except (PostError, RuntimeError, OSError) as exc:
+            log("WARN", f"Skip unusable stock clip id={pix_id}: {type(exc).__name__}")
+            continue
+        picks.append(hit)
+        downloaded_ids.add(pix_id)
         paths.append(raw)
         durs.append(float(d))
+    if len(paths) < episode.MIN_CLIPS:
+        raise PostError("Not enough downloadable stock clips for this episode")
     def _stitch_from_voice(srt_path: Path, vo_path: Path, label: str) -> tuple[Path, list]:
         vo_len = episode.ffprobe_duration(vo_path)
         timeline = episode.load_timeline(srt_path)
@@ -1016,8 +1091,11 @@ def assemble_episode(
         else:
             if len(paths) < episode.MIN_CLIPS:
                 raise PostError("Not enough usable clip duration to stitch")
-            clip_i = 0
-            for i, shot in enumerate(shots):
+            try:
+                slices = rosa_visual_bank.plan_slices(shots, durs)
+            except ValueError as exc:
+                raise PostError(f"Visual variety preflight failed: {exc}") from exc
+            for i, shot in enumerate(slices):
                 seg = workdir / f"seg_{label}_{i}.mp4"
                 kind = shot.get("kind")
                 take = float(shot.get("duration") or episode.MIN_PIECE)
@@ -1025,15 +1103,15 @@ def assemble_episode(
                     episode.make_black_segment(seg, take)
                     segs.append(seg)
                 else:
-                    raw = paths[clip_i % len(paths)]
-                    hit = picks[clip_i % len(picks)]
+                    raw = paths[shot["source"]]
+                    hit = picks[shot["source"]]
                     episode.vertical_segment(
                         raw, seg, take, logo=(kind == "logo"),
                         zoom=(i == 0 and kind == "clip"),
+                        source_start=float(shot["offset"]),
                     )
                     used.append(hit)
                     segs.append(seg)
-                    clip_i += 1
             if not used:
                 raise PostError("Not enough usable clip duration to stitch")
         stitched_path = workdir / f"stitched_{label}.mp4"
@@ -1092,8 +1170,8 @@ def assemble_episode(
         "comment_prompt": comment_prompt,
         "script": script,
         "music": music.name if music else None,
-        "clip_ids": [int(h["id"]) for h in used_hits],
-        "n_clips": len(used_hits),
+        "clip_ids": rosa_visual_bank.unique_clip_ids(used_hits, _used_yt),
+        "n_clips": len(rosa_visual_bank.unique_clip_ids(used_hits, _used_yt)),
         "vo_duration": round(vo_dur, 2),
         "audio": report,
         "video_social": str(dest),
@@ -1107,6 +1185,25 @@ def assemble_episode(
             platform="youtube", comment_prompt=comment_prompt,
         ),
     }
+
+
+def download_visual_only(url: str, dest: Path) -> None:
+    """Ingest only the video stream; no stock audio or embedded music is retained."""
+    if urllib.parse.urlsplit(url).scheme != "https":
+        raise PostError("Stock video URL must be HTTPS")
+    try:
+        proc = subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-rw_timeout", "30000000", "-i", url,
+             "-map", "0:v:0", "-an", "-sn", "-dn", "-c:v", "copy",
+             "-movflags", "+faststart", str(dest)],
+            capture_output=True, text=True, timeout=180,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise PostError("Stock video download timed out") from exc
+    if proc.returncode != 0 or not dest.is_file() or dest.stat().st_size < 1000:
+        raise PostError("Stock video-only download failed")
+    if has_audio_stream(dest):
+        raise PostError("Stock file unexpectedly contains audio")
 
 
 def download(url: str, dest: Path) -> None:
@@ -1452,7 +1549,7 @@ def make_episode(
         facts, theme, used_facts, forced_fact=forced_fact, theme_locked=theme_locked,
     ):
         hits, query, generic = collect_clips_for_fact(
-            api_key, fact, cand_theme, used_clips, want=episode.MAX_CLIPS, allow_generic=False,
+            api_key, fact, cand_theme, used_clips, want=SHORT_MAX_CLIPS, allow_generic=False,
         )
         if len(hits) >= episode.MIN_CLIPS and not generic:
             chosen = (cand_theme, fact, hits, query)
@@ -1460,15 +1557,10 @@ def make_episode(
             break
         log("INFO", f"Skip fact={fact.get('id')}: only {len(hits)} relevant clip(s), need {episode.MIN_CLIPS}")
     if chosen is None:
-        # Last resort: original fact pick + theme-generic clips.
-        fact = episode.pick_fact(facts, theme, used_facts)
-        hits, query, _ = collect_clips_for_fact(
-            api_key, fact, theme, used_clips, want=episode.MAX_CLIPS, allow_generic=True,
-        )
-        if len(hits) < episode.MIN_CLIPS:
-            hits, query = collect_clips_for_theme(api_key, theme, used_clips, want=episode.MAX_CLIPS)
-        chosen = (theme, fact, hits, query)
-        log("WARN", f"No fact-specific footage; using fallback fact={fact.get('id')} query={query}")
+        # An unsupported visual is not a successful episode. For a forced fact,
+        # especially, never silently substitute a random unrelated topic.
+        label = forced_fact or theme
+        raise PostError(f"No sufficiently relevant unused footage for fact/theme={label}")
     theme, fact, hits, query = chosen
     log("INFO", f"Episode theme={theme} query={query} clips={len(hits)} fact={fact.get('id')}")
     meta = assemble_episode(theme, hits, fact, workdir, dest)

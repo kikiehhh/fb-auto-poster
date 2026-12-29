@@ -399,7 +399,7 @@ def fallback_hook(fact: dict, style: str | None = None) -> dict:
     if style == "nggak_tahu":
         spoken = f"Kamu pasti nggak tahu, {core_l}."
     elif style == "ilmuwan":
-        spoken = f"Ilmuwan sampai bingung soal ini: {core_l}."
+        spoken = f"Yang menarik, {core_l}."
     elif style == "question":
         base = core.rstrip(" .?!")
         if base.endswith("?"):
@@ -438,8 +438,8 @@ def _screen_from_spoken(spoken: str, style: str, fact: dict) -> str:
         prefix = "Kamu pasti nggak tahu"
         body = compact_phrase(re.sub(r"(?i)^kamu pasti nggak tahu,?\s*", "", spoken_n)) or core
     elif style == "ilmuwan":
-        prefix = "Ilmuwan sampai bingung"
-        body = compact_phrase(re.sub(r"(?i)^ilmuwan sampai bingung( soal ini)?:?\s*", "", spoken_n)) or core
+        prefix = ""
+        body = compact_phrase(re.sub(r"(?i)^yang menarik,?\s*", "", spoken_n)) or core
     elif style == "question":
         body = compact_phrase(spoken_n)
     elif style == "number":
@@ -483,6 +483,13 @@ def hook_is_faithful(hook: dict, fact: dict) -> bool:
     low = (spoken + " " + screen).lower()
     if any(b in low for b in banned):
         return False
+    # Jangan menyisipkan reaksi ilmuwan atau penemuan yang tidak ada dalam naskah.
+    if re.search(r"\b(?:ilmuwan|peneliti)\s+(?:sampai\s+)?(?:bingung|terkejut|tercengang|panik)\b", low):
+        return False
+    if re.search(r"\b(?:ilmuwan|peneliti)\s+(?:baru saja\s+)?(?:menemukan|membuktikan)\b", low):
+        src = source.lower()
+        if not re.search(r"\b(?:ilmuwan|peneliti|penelitian|riset|studi|pengamatan)\b", src):
+            return False
     return True
 
 
@@ -522,7 +529,9 @@ def _llm_prompt(fact: dict, style: str, recent: list[str]) -> str:
         f"{style}.\n"
         "Aturan:\n"
         "- 1 kalimat lisan (8-16 kata) yang bikin penasaran, tanpa berbohong.\n"
-        "- Hook HARUS sesuai fakta di bawah. Jangan menambah angka, nama, atau klaim baru.\n"
+        "- Hook HARUS sesuai fakta di bawah dan pertanyaannya harus dijawab di naskah. Jangan menambah angka, nama, atau klaim baru.\n"
+        "- Utamakan bahasa manusia sehari-hari, sebab-akibat, kegunaan atau pemahaman nyata dari fakta. Jangan membuat klaim 'ilmuwan menemukan', 'ilmuwan bingung', atau reaksi dramatis jika sumber tidak mendukungnya.\n"
+        "- Pertanyaan komentar harus nyambung langsung dengan objek dan isi fakta, bukan renungan umum yang ditempelkan.\n"
         "- JANGAN pernah memakai frasa 'jangan skip', 'don't skip', 'jangan dilewati', "
         "atau ajakan supaya penonton tidak melewati videonya.\n"
         "- Teks layar maksimal 2 baris, pendek, huruf bisa kapital, tanpa emoji.\n"
@@ -533,7 +542,7 @@ def _llm_prompt(fact: dict, style: str, recent: list[str]) -> str:
         "- Jawaban HANYA JSON: "
         '{"style":"","spoken":"","screen":"","comment_prompt":""}\n\n'
         f"Gaya referensi: nggak_tahu = 'Kamu pasti nggak tahu...'; "
-        "ilmuwan = 'Ilmuwan sampai bingung...'; "
+        "ilmuwan = temuan atau penjelasan nyata (tanpa klaim reaksi ilmuwan yang tidak didukung); "
         "question = pertanyaan; number = menonjolkan angka yang memang ada di fakta. "
         "Tidak ada gaya jangan-skip.\n\n"
         f"FAKTA:\n{source[:1200]}"

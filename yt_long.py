@@ -25,6 +25,7 @@ import episode
 import hook_gen
 import human_outro
 import post_one
+import rosa_visual_bank
 import rosa_queue
 import title_pool
 import youtube_upload
@@ -52,7 +53,7 @@ WIDTH, HEIGHT = 1280, 720
 LONG_MAX_PIECE = 10.0
 LONG_MIN_PIECE = 3.0
 MIN_CLIPS = 8
-WANT_CLIPS = 22
+WANT_CLIPS = 22 + rosa_visual_bank.SHORT_EXTRA_CLIPS
 
 THEME_TITLES = {
     "mystery": "Misteri Dunia yang Belum Selesai Dijelaskan",
@@ -814,53 +815,76 @@ def _pixabay_search_retry(api_key: str, query: str, attempts: int = 4) -> list[d
 def gather_clips(api_key: str, facts: list[dict], want: int = WANT_CLIPS) -> list[dict]:
     used: set[int] = set()
     picked: list[dict] = []
-    queries: list[tuple[list[str], str]] = []
+    groups: list[list[tuple[list[str], str]]] = []
+
+    def add(hit: dict) -> bool:
+        try:
+            hid = int(hit["id"])
+            post_one.pick_video_url(hit)
+        except (KeyError, TypeError, ValueError, post_one.PostError):
+            return False
+        if hid in used:
+            return False
+        used.add(hid)
+        picked.append(hit)
+        return True
+
     for fact in facts:
-        for q in fact.get("queries") or []:
-            q = str(q).strip()
-            if q:
-                queries.append(([q], q))
-        for seg in fact.get("segments") or []:
-            if isinstance(seg, str) and seg.strip():
-                queries.append(([seg.strip()], seg.strip()))
-            elif isinstance(seg, list):
-                kws = [str(x).strip() for x in seg if str(x).strip()]
-                if kws:
-                    queries.append((kws, kws[0]))
-    random.shuffle(queries)
-    # Prefer distinctive queries first.
-    for keywords, q in queries:
+        queries, segments = post_one._fact_query_lists(fact)
+        group = [([q],q) for q in queries]
+        for kws in segments:
+            if kws:
+                group.append((kws,kws[0]))
+        if group:
+            groups.append(group)
+        for hit in post_one.curated_stock_hits(api_key, queries[:2], used):
+            if len(picked) < want:
+                add(hit)
+
+    # Interleave the different facts, not 30 shots from the first search.
+    # Limit the first-pass pick count per query and reuse cached result pools
+    # only when the initial diverse picks cannot fill the requested count.
+    pools = []
+    seen_queries = set()
+    per_query = max(2, (want + max(len(groups), 8) - 1) // max(len(groups), 8))
+    depth = max((len(group) for group in groups), default=0)
+    for offset in range(depth):
         if len(picked) >= want:
             break
-        hits = _pixabay_search_retry(api_key, q)
-        if not hits:
-            continue
-        filtered = post_one.filter_hits(
-            hits, used, post_one.MIN_PREF_SEC, post_one.MAX_PREF_SEC, keywords=keywords, min_score=2.0,
-        )
-        if not filtered:
-            filtered = post_one.filter_hits(hits, used, 5, 120, keywords=keywords, min_score=2.0)
-        for hit in filtered:
-            try:
-                hid = int(hit["id"])
-            except (KeyError, TypeError, ValueError):
+        for group in groups:
+            if offset >= len(group) or len(picked) >= want:
                 continue
-            if hid in used:
+            keywords, q = group[offset]
+            if q in seen_queries:
                 continue
-            try:
-                post_one.pick_video_url(hit)
-            except Exception:
-                continue
-            used.add(hid)
-            picked.append(hit)
+            seen_queries.add(q)
+            hits = _pixabay_search_retry(api_key, q)
+            filtered = post_one.filter_hits(hits, used, post_one.MIN_PREF_SEC, post_one.MAX_PREF_SEC,
+                                           keywords=keywords, min_score=2.0)
+            if not filtered:
+                filtered = post_one.filter_hits(hits, used, 5, 120, keywords=keywords, min_score=2.0)
+            remaining = iter(filtered)
+            selected = 0
+            for hit in remaining:
+                if add(hit):
+                    selected += 1
+                if selected >= per_query or len(picked) >= want:
+                    break
+            pools.append(remaining)
+    while len(picked) < want and pools:
+        active = []
+        for pool in pools:
             if len(picked) >= want:
                 break
-        log("INFO", f"Clips after query={q!r}: {len(picked)}")
+            for hit in pool:
+                if add(hit):
+                    active.append(pool)
+                    break
+        pools = active
     if len(picked) < MIN_CLIPS:
         raise post_one.PostError(f"Hanya dapat {len(picked)} klip Pixabay; butuh minimal {MIN_CLIPS}.")
-    log("INFO", f"Gathered {len(picked)} Pixabay clips")
+    log("INFO", f"Gathered {len(picked)} distinct Pixabay clips")
     return picked
-
 
 def download_clips(hits: list[dict], work: Path) -> list[Path]:
     paths: list[Path] = []
@@ -871,7 +895,7 @@ def download_clips(hits: list[dict], work: Path) -> list[Path]:
         last: Exception | None = None
         for attempt in range(3):
             try:
-                post_one.download(url, dest)
+                post_one.download_visual_only(url, dest)
                 if dest.is_file() and dest.stat().st_size > 1000:
                     paths.append(dest)
                     last = None
@@ -897,11 +921,16 @@ def plan_shots(timeline: list[dict]) -> list[dict]:
         episode.MIN_PIECE = old_min
 
 
-def landscape_segment(src: Path, dest: Path, duration: float, logo: bool = False, zoom: bool = False) -> None:
+def landscape_segment(src: Path, dest: Path, duration: float, logo: bool = False,
+                      zoom: bool = False, source_start: float | None = None) -> None:
     src_dur = episode.ffprobe_duration(src)
-    duration = max(0.8, duration)
+    duration = max(0.05 if source_start is not None else 0.8, duration)
     start = 0.0
-    if src_dur > duration + 1.5:
+    if source_start is not None:
+        start = float(source_start)
+        if start < 0.0 or start + duration > src_dur + 0.05:
+            raise RuntimeError("Planned stock interval exceeds source duration")
+    elif src_dur > duration + 1.5:
         start = min(src_dur - duration, max(0.0, (src_dur - duration) * 0.2))
     grade = episode.GRADE_VF
     if logo:
@@ -948,21 +977,28 @@ def stitch_video(paths: list[Path], timeline: list[dict], work: Path) -> Path:
     if not shots:
         raise post_one.PostError("Gagal merencana potongan visual.")
     segs: list[Path] = []
-    clip_i = 0
-    for i, shot in enumerate(shots):
+    try:
+        slices = rosa_visual_bank.plan_slices(
+            shots, [episode.ffprobe_duration(path) for path in paths],
+            allow_reuse_after_exhaustion=True,
+        )
+        if any(shot.get("pass_index", 0) for shot in slices):
+            log("INFO", "Long-form reused stock only after fresh source ranges were exhausted")
+    except ValueError as exc:
+        raise post_one.PostError(f"Visual variety preflight failed: {exc}") from exc
+    for i, shot in enumerate(slices):
         seg = work / f"seg_{i:04d}.mp4"
         kind = shot.get("kind")
         take = float(shot.get("duration") or LONG_MIN_PIECE)
         if kind == "black":
             make_black(seg, take)
         else:
-            raw = paths[clip_i % len(paths)]
-            landscape_segment(raw, seg, take, logo=(kind == "logo"), zoom=(i == 0 and kind != "logo"))
-            if kind != "logo":
-                clip_i += 1
+            raw = paths[shot["source"]]
+            landscape_segment(raw, seg, take, logo=(kind == "logo"),
+                              zoom=(i == 0 and kind != "logo"), source_start=float(shot["offset"]))
         segs.append(seg)
         if i and i % 20 == 0:
-            log("INFO", f"Rendered visual segments {i}/{len(shots)}")
+            log("INFO", f"Rendered visual segments {i}/{len(slices)}")
     dest = work / "picture.mp4"
     episode.concat_segments(segs, dest)
     # Free segment disk after concat

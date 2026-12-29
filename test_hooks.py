@@ -256,5 +256,33 @@ class LlmParserTests(unittest.TestCase):
         self.assertTrue(hook_gen.hook_is_faithful(cand, FACT_NO_NUMBER), cand)
 
 
+
+
+class RosaMeaningfulScriptTests(unittest.TestCase):
+    def test_unsupported_scientist_reaction_is_rejected(self):
+        bad = {"style":"ilmuwan", "spoken":"Ilmuwan sampai bingung karena lebah bisa menari.", "screen":"ILMUWAN SAMPAI BINGUNG\nLEBAH MENARI"}
+        self.assertFalse(hook_gen.hook_is_faithful(bad, FACT_NO_NUMBER))
+        actual = hook_gen.fallback_hook(FACT_NO_NUMBER, "ilmuwan")
+        self.assertNotIn("bingung", actual["spoken"].lower())
+        self.assertNotIn("bingung", actual["screen"].lower())
+        self.assertTrue(hook_gen.hook_is_faithful(actual, FACT_NO_NUMBER))
+
+    def test_unknown_discovery_is_rejected(self):
+        bad = {"style":"ilmuwan", "spoken":"Ilmuwan menemukan lebah bisa menari untuk mencari bunga.", "screen":"LEBAH MENARI"}
+        self.assertFalse(hook_gen.hook_is_faithful(bad, FACT_NO_NUMBER))
+
+    def test_fact_stock_has_balanced_markers_and_no_rejected_pear(self):
+        facts=json.loads((Path(__file__).parent/"facts.json").read_text(encoding="utf-8"))
+        for fact in [f for items in facts.values() for f in items]:
+            self.assertNotEqual(fact["id"],"rosa-pear")
+            script=fact["script"]
+            self.assertTrue(script.strip())
+            self.assertEqual(script.count("[["),script.count("]]"),fact["id"])
+        gps=next(x for x in facts["sains"] if x["id"]=="sains-gps-waktu")
+        self.assertTrue(gps["script"].endswith("ponsel kita tetap akurat."))
+        venus=next(x for x in facts["space"] if x["id"]=="space-venus-hari")
+        self.assertIn("seratus tujuh belas",venus["script"])
+        self.assertIn("dua ratus empat puluh tiga",venus["script"])
+
 if __name__ == "__main__":
     unittest.main()
