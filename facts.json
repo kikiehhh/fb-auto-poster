@@ -2354,7 +2354,7 @@
       ]
     },
     {
-      "script": "Samudera tidak pernah diam karena energi terus melewatinya secara melingkar. Bayangkan angin meniup permukaan air, menciptakan gesekan dan puncak gelombang yang bergerak jauh melintasi cekungan samudra tanpa membawa massa airnya ke daratan. Selain angin harian, badai berat seperti hurikan, letusan gunung berapi bawah laut, hingga gaya gravitasi matahari dan bulan turut menciptakan ragam gelombang kita. Dari embusan angin hingga pasang surut, gerakan energi ini adalah kekuatan hidup samudera dunia yang sangat luar biasa.",
+      "script": "Gelombang membawa energi melintasi laut. Ketika gelombang lewat, air bergerak melingkar di sekitar posisinya. Bayangkan angin meniup permukaan air, menciptakan gesekan dan puncak gelombang yang bergerak jauh melintasi samudra. Di laut terbuka, energinya bergerak jauh meski sebagian besar air tetap di sekitar posisinya. Selain angin harian, badai berat seperti hurikan, letusan gunung berapi bawah laut, hingga gaya gravitasi matahari dan bulan turut menciptakan ragam gelombang kita. Dari embusan angin hingga pasang surut, gerakan energi ini adalah kekuatan hidup samudera dunia yang sangat luar biasa.",
       "queries": [
         "ocean waves aerial view",
         "wind blowing over ocean water",
@@ -2362,7 +2362,7 @@
         "underwater volcanic eruption",
         "moon pulling ocean tides"
       ],
-      "hook": "Tahukah kamu, gelombang laut yang menyeramkan sebenarnya tidak memindahkan air sama sekali?",
+      "hook": "Tahukah kamu, gelombang laut membawa energi jauh meski sebagian besar air tetap di sekitar posisinya?",
       "segments": [
         [
           "ocean waves aerial view"
@@ -2386,7 +2386,7 @@
       ]
     },
     {
-      "script": "Air laut itu asin karena garamnya berasal dari dua sumber utama yaitu dar dasar laut dan limpasan daratan. Hujan yang sedikit asam mengikis batuan daratan dan melepaskan ion mineral yang terbawa aliran sungai menuju samudra. Sementara itu di dasar laut cairan hidrotermal keluar dari celah kerak bumi akibat pemanasan magma. Letusan gunung berapi bawah laut dan kubah garam turut menyumbang mineral. Ion klorida dan natrium mendominasi hingga delapan puluh lima persen kandungan terlarut di dalam air laut kita sekarang.",
+      "script": "Kenapa air laut asin? Garamnya terutama berasal dari batuan di daratan dan celah di dasar laut. Hujan yang sedikit asam mengikis batuan daratan dan melepaskan ion mineral yang terbawa aliran sungai menuju samudra. Sementara itu di dasar laut cairan hidrotermal keluar dari celah kerak bumi akibat pemanasan magma. Letusan gunung berapi bawah laut dan kubah garam turut menyumbang mineral. Ion klorida dan natrium mendominasi hingga delapan puluh lima persen kandungan terlarut di dalam air laut kita sekarang.",
       "queries": [
         "ocean waves crashing coastline",
         "river flowing through green forest",
