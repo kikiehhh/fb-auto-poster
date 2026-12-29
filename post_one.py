@@ -1557,15 +1557,10 @@ def make_episode(
             break
         log("INFO", f"Skip fact={fact.get('id')}: only {len(hits)} relevant clip(s), need {episode.MIN_CLIPS}")
     if chosen is None:
-        # Last resort: original fact pick + theme-generic clips.
-        fact = episode.pick_fact(facts, theme, used_facts)
-        hits, query, _ = collect_clips_for_fact(
-            api_key, fact, theme, used_clips, want=SHORT_MAX_CLIPS, allow_generic=True,
-        )
-        if len(hits) < episode.MIN_CLIPS:
-            hits, query = collect_clips_for_theme(api_key, theme, used_clips, want=SHORT_MAX_CLIPS)
-        chosen = (theme, fact, hits, query)
-        log("WARN", f"No fact-specific footage; using fallback fact={fact.get('id')} query={query}")
+        # An unsupported visual is not a successful episode. For a forced fact,
+        # especially, never silently substitute a random unrelated topic.
+        label = forced_fact or theme
+        raise PostError(f"No sufficiently relevant unused footage for fact/theme={label}")
     theme, fact, hits, query = chosen
     log("INFO", f"Episode theme={theme} query={query} clips={len(hits)} fact={fact.get('id')}")
     meta = assemble_episode(theme, hits, fact, workdir, dest)

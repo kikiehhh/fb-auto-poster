@@ -8,6 +8,11 @@ modulo jumlah sumber dan selalu memilih offset 20% yang sama.
 Perbaikan:
 - Tampung maksimum 16 sumber yang relevan untuk satu Short; hanya unduh jumlah
   yang dibutuhkan durasi dan shot VO, termasuk varian sosial dan YouTube.
+  Untuk video panjang jumlah sumber maksimum menjadi 30, dipilih bergantian
+  dari berbagai topik fakta. Jika durasi program 14 menit lebih panjang
+  daripada seluruh materi sumber, pengulangan diperbolehkan hanya setelah
+  semua rentang segar habis, dimulai dari offset berbeda. Short tetap tidak
+  boleh mengulang rentang yang sama.
 - Jadikan hasil pencarian beragam, pilih satu sumber baru sebelum mengulangi,
   dan gunakan rentang waktu berbeda tanpa overlap jika perlu. Bila footage
   kurang, tahan render; jangan pakai footage loop atau topik asal.
@@ -40,7 +45,9 @@ hanya untuk ilustrasi, bukan bukti eksperimen nyata.
 Sumber dipanggil melalui ID pada API resmi Pixabay yang sudah menjadi
 bagian dari pipeline Rosa; tidak ada media stok mentah dalam repo publik.
 Prioritas bank hanya ketika kata kunci inti fakta cocok, ID belum dipakai,
-dan metadata API lulus pemeriksaan relevansi/durasi. Bila ID ditarik,
+dan metadata API lulus pemeriksaan relevansi/durasi. Jika semua
+pencarian faktanya tidak cukup, jangan ganti secara diam-diam ke fakta lain
+atau stok latar generik yang tidak relevan. Bila ID ditarik,
 API menolak atau pembatasan akses muncul, pencarian normal tetap berjalan.
 Tidak mengubah jadwal, ledger historis, atau video yang telah tayang.
 

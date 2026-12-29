@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 import episode
 import post_one
 import rosa_visual_bank as bank
+import yt_long
 
 class VisualBankTests(unittest.TestCase):
     def setUp(self):
@@ -87,6 +88,34 @@ class VisualBankTests(unittest.TestCase):
             self.assertNotIn("0:a:0",cmd)
         with self.assertRaises(post_one.PostError):
             post_one.download_visual_only("file:///etc/passwd",Path("test.mp4"))
+
+    def test_long_reuse_only_after_all_sources_exhausted(self):
+        shots = [{"kind":"clip","start":i*4,"duration":4} for i in range(12)]
+        plan = bank.plan_slices(shots,[10]*3,allow_reuse_after_exhaustion=True)
+        self.assertAlmostEqual(sum(row["duration"] for row in plan),48)
+        self.assertEqual([row["source"] for row in plan[:3]],[0,1,2])
+        initial_pass = [row for row in plan if row.get("pass_index",0)==0]
+        self.assertGreater(sum(row["duration"] for row in initial_pass),26)
+        self.assertTrue(any(row.get("pass_index",0)>0 for row in plan))
+
+    def test_long_interleaves_facts_and_stays_unique(self):
+        def search(_key, q):
+            base = {"telescope": 100, "volcano": 200, "butterfly": 300}[q]
+            return [{"id":base+i,"duration":20,"tags":q,"videos":{"medium":{"url":"https://cdn.pixabay.com/video/test.mp4"}}} for i in range(20)]
+        facts = [{"id":q,"queries":[q]} for q in ("telescope","volcano","butterfly")]
+        with patch.object(yt_long,"_pixabay_search_retry",side_effect=search), patch.object(yt_long,"log"), patch.object(post_one,"curated_stock_hits",return_value=[]):
+            hits=yt_long.gather_clips("test",facts,want=12)
+        ids=[h["id"] for h in hits]
+        self.assertEqual(len(ids),12)
+        self.assertEqual(len(set(ids)),12)
+        self.assertEqual(set(i//100 for i in ids[:6]), {1,2,3})
+
+    def test_forced_fact_with_insufficient_visuals_never_substitutes(self):
+        from pathlib import Path
+        with patch.object(episode,"load_facts",return_value={"nature":[{"id":"tree","queries":["tree"]}]}), patch.object(post_one,"collect_clips_for_fact",return_value=([],"tree",False)), patch.object(episode,"pick_fact") as fallback:
+            with self.assertRaisesRegex(post_one.PostError, "No sufficiently relevant"):
+                post_one.make_episode("nature","test",Path("."),[],Path("unused.mp4"),forced_fact="tree")
+            fallback.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
