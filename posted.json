@@ -4118,5 +4118,64 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 71122,
+    "clip_ids": [
+      71122,
+      12716,
+      232641,
+      128127,
+      132778,
+      183279,
+      4968,
+      3906,
+      71122,
+      12716,
+      232641,
+      128127,
+      132778,
+      183279
+    ],
+    "n_clips": 14,
+    "theme": "sains",
+    "query": "hook and loop shoe strap,hook fastener macro,burdock burr hooks,hook loop cable tie,hook and loop shoe strap,hook and loop shoe strap,hook and loop shoe strap,hook and loop shoe strap",
+    "fact_id": "rosa-hookloop",
+    "hook": "Bagaimana buah berduri kecil bisa menginspirasi terciptanya perekat sepatu yang sangat kuat?",
+    "hook_style": "question",
+    "comment_prompt": "Kamu tahu nama penemunya? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-01-bengkel-kecil.mp3",
+    "vo_duration": 49.86,
+    "timestamp": "2026-12-29T21:08:11+08:00",
+    "caption": "Bagaimana buah berduri kecil bisa menginspirasi terciptanya perekat sepatu yang sangat kuat?\n\nFollow, like, dan komen. Kamu tahu nama penemunya? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A0pQF8sxJgsNeorQEJcgE-r\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A0pQF8sxJgsNeorQEJcgE-r\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "FyhotwJ4v70",
+      "url": "https://www.youtube.com/shorts/FyhotwJ4v70",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7724711933479471111",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-lightyear",
-      "style": "ilmuwan",
-      "spoken": "Cahaya bintang butuh waktu berjalan, membuat kita melihat masa lalu alam semesta.",
-      "screen": "MELIHAT\nMASALAH LALU",
-      "source": "llm",
-      "at": "2026-12-24T17:56:09+00:00"
-    },
-    {
       "id": "rosa-compass",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau panah kompas tidak selalu menunjuk ke utara yang sama di peta.",
@@ -191,6 +183,14 @@
       "screen": "Ion klorida dan natrium\nmendominasi hingga\ndelapan puluh lima persen kandungan terlarut di dalam air laut",
       "source": "fallback",
       "at": "2026-12-29T08:21:55+00:00"
+    },
+    {
+      "id": "rosa-hookloop",
+      "style": "question",
+      "spoken": "Bagaimana buah berduri kecil bisa menginspirasi terciptanya perekat sepatu yang sangat kuat?",
+      "screen": "BAGAIMANA BUAH BERDURI\nMENGINSPIRASI PEREKAT SEPATU?",
+      "source": "llm",
+      "at": "2026-12-29T12:58:13+00:00"
     }
   ]
 }
