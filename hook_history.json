@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-compass",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau panah kompas tidak selalu menunjuk ke utara yang sama di peta.",
-      "screen": "UTARA PETA\nBEDA DARI KOMPAS",
-      "source": "llm",
-      "at": "2026-12-25T02:45:45+00:00"
-    },
-    {
       "id": "rosa-a4",
       "style": "number",
       "spoken": "Tiga dari empat bagian kertas A empat akan hilang kalau panjang lebarnya dipangkas separuh.",
@@ -191,6 +183,14 @@
       "screen": "BAGAIMANA BUAH BERDURI\nMENGINSPIRASI PEREKAT SEPATU?",
       "source": "llm",
       "at": "2026-12-29T12:58:13+00:00"
+    },
+    {
+      "id": "rosa-freeze",
+      "style": "ilmuwan",
+      "spoken": "Supaya judul tabel Excel tidak hilang saat digeser, kita cukup mengunci sel kuncinya.",
+      "screen": "AGAR JUDUL EXCEL\nTETAP TERLIHAT",
+      "source": "llm",
+      "at": "2026-12-29T21:11:02+00:00"
     }
   ]
 }
