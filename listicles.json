@@ -3747,6 +3747,106 @@
         "https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm",
         "https://www.cambridgeincolour.com/tutorials/wide-angle-lenses.htm"
       ]
+    },
+    {
+      "id": "rosa-poster",
+      "title": "Kenapa Jam Acara di Poster Ini Hilang Saat Dilihat di HP?",
+      "music": "sains",
+      "intro": "Ada dua puluh orang di grup, dan sebelas orang baru saja bertanya, mulainya jam berapa? Padahal jam acara sudah kamu tulis dua kali di poster. Kamu buka lagi gambarnya. Di layar laptop, angka delapan itu jelas sekali. Di ponsel, lingkaran atasnya menyatu dengan lampu gantung di foto. Sekarang malah kelihatan seperti angka enam. Mari kita bongkar satu poster bazar sampai orang bisa menemukan jam buka, lokasi, dan cara masuk sambil memegang ponsel dengan satu tangan. Kita mulai dari percobaan yang bisa kamu lakukan sebelum membuka aplikasi desain.",
+      "items": [
+        {
+          "id": "rosa-poster-1",
+          "title": "Cari jam buka",
+          "queries": [
+            "community food market poster",
+            "phone group chat event flyer",
+            "hand sketch poster layout",
+            "market entrance opening hours sign"
+          ],
+          "script": "Ambil secarik kertas. Bayangkan kamu sedang menjawab pesan teman yang mau mampir sebelum berangkat kerja. Dia cuma punya waktu setengah jam. Apa kalimat pertama yang kamu kirim? Mungkin begini. Sabtu ini, bazar buka pukul delapan pagi di halaman balai warga. Masuk lewat gerbang timur. Coba bandingkan dengan tulisan paling besar di poster lama. Semarak kebersamaan dalam keberagaman. Bagus untuk tema acara, tapi temanmu masih belum tahu apakah dia sempat beli sarapan.\n\nGunting kertas tadi menjadi beberapa potongan. Pisahkan nama acara, tanggal, jam buka, lokasi, dan petunjuk masuk. Susun di atas meja sesuai urutan orang mengambil keputusan. Kalau bazarnya berlangsung dua hari dengan jam yang berbeda, taruh setiap hari berdampingan dengan jamnya sendiri. Jangan kumpulkan semua tanggal di kiri atas lalu letakkan daftar jam di pojok kanan bawah. Pembaca harus memasangkan keduanya dari jauh, dan satu baris yang bergeser bisa membuat orang datang terlalu pagi.\n\nSekarang tutup separuh bawah susunan itu dengan tangan. Informasi apa yang masih tersisa? Untuk bazar kita, nama acara, hari beserta tanggal lengkap, dan jam buka sebaiknya sudah terlihat bersama. Logo panitia dan daftar pengisi acara tetap dapat tempat di bawah. Kalau yang kamu buat poster konser, nama penampil mungkin justru perlu berada di atas. Pertanyaan teman tadi memberi kita alasan untuk memilih mana yang layak mengambil ruang paling luas. Untuk acara dua hari tadi, coba bacakan setiap baris tanpa melihat baris lain. Sabtu pukul delapan sampai lima sore. Minggu pukul sembilan sampai tiga sore. Begitu jadwal dibaca terpisah, kamu bisa mendengar apakah ada hari yang kehilangan jam tutupnya."
+        },
+        {
+          "id": "rosa-poster-2",
+          "title": "Ukur gelap terangnya",
+          "queries": [
+            "yellow text white background typography",
+            "web color contrast checker screen",
+            "designer selecting dark blue swatch",
+            "yellow poster black lettering"
+          ],
+          "script": "Sekarang kita punya jam buka berwarna kuning cerah di atas bidang putih. Hurufnya tebal, ukurannya besar, tapi kok masih samar? Ambil dua pensil warna, kuning dan biru tua. Buat dua garis di kertas putih dengan tekanan yang kurang lebih sama. Warna kuning mudah dikenali saat kamu melihat batang pensilnya. Begitu tinggal garis tipis di kertas, perbedaan terang antara garis dan kertas jadi jauh lebih penting.\n\nUntuk desain digital, kita bisa mengukurnya. Buka pemilih warna tulisan di aplikasi desain. Salin kode warna yang diawali tanda pagar. Di alat pemeriksa kontras milik WebAIM, masukkan kode itu ke kotak warna depan. Masukkan kode bidang di belakang tulisan ke kotak warna latar. Perhatikan angka perbandingan yang muncul. Dua warna yang persis sama menghasilkan satu banding satu. Hitam murni di atas putih murni mencapai dua puluh satu banding satu.\n\nPedoman aksesibilitas web memakai ambang empat setengah banding satu untuk teks biasa dan tiga banding satu untuk teks yang memenuhi kategori besar. Untuk poster yang sering mengecil di layar, kita pakai angka pertama sebagai sasaran praktis untuk semua informasi penting. Coba pertahankan kuning kesukaan panitia sebagai warna bidang, lalu ganti tulisannya menjadi biru tua. Ukur lagi pasangan yang baru. Dengan membalik peran warna, ciri khas bazar tetap terasa dan kita punya angka untuk menilai apakah perubahan tadi cukup. Kalau hasil pengukuran sedikit di bawah ambang, jangan bulatkan ke atas. Geser warna tulisan sedikit lebih gelap, lalu lihat hasilnya lagi. Setelah menemukan pasangan yang cocok, simpan kedua kode warna itu bersama dalam catatan desain. Saat membuat pengumuman susulan, kamu tinggal mengambil pasangan yang sudah diperiksa."
+        },
+        {
+          "id": "rosa-poster-3",
+          "title": "Periksa setiap angka",
+          "queries": [
+            "white event lettering over string lights",
+            "food bazaar evening stalls",
+            "solid rectangle behind text graphic design",
+            "mobile flyer photo crop"
+          ],
+          "script": "Latar poster kita sekarang berupa foto deretan kios saat senja. Sebelah kiri ada tenda gelap. Di sebelah kanan ada lampu bulat terang. Kalau tulisan putih dipasang melintang, kata Sabtu terlihat jelas di atas tenda, sementara dua angka terakhir pada tahun acara lenyap di atas lampu. Di sinilah hasil pengukuran tadi bisa menipu kalau kamu hanya mengambil satu contoh warna dari foto.\n\nPerbesar gambar sampai kamu bisa melihat bagian belakang tiap angka. Matikan sementara lapisan tulisan di aplikasi desain. Cari bagian paling terang yang tadi bersentuhan dengan huruf putih. Ambil sampel warna di situ menggunakan alat berbentuk pipet. Bandingkan dengan warna tulisan. Untuk tulisan gelap, lakukan kebalikannya. Cari bagian gelap yang membuat batas huruf sulit dibedakan.\n\nAda cara yang lebih cepat kalau fotonya ramai sekali. Buat bidang polos di belakang seluruh baris tanggal dan jam. Sisakan ruang di sekelilingnya supaya angka terakhir tidak menggantung di luar bidang. Kalau bidangnya tembus pandang, lampu tadi masih bisa memengaruhi hasil akhir. Periksa warna gabungan pada gambar yang sudah diekspor.\n\nCoba geser foto sedikit ke kiri seperti saat membuat versi persegi. Lampunya sekarang pindah ke belakang nama tempat. Dengan bidang yang sepenuhnya menutup foto di bawah tulisan, kita bebas mengubah potongan gambar tanpa harus mengejar letak lampu satu per satu setiap kali ukuran poster berubah."
+        },
+        {
+          "id": "rosa-poster-4",
+          "title": "Beri nama pada warna",
+          "queries": [
+            "food market vendor booth layout",
+            "red green stall floor plan",
+            "market booth number signs",
+            "grayscale venue map printout"
+          ],
+          "script": "Seorang pedagang mengirim pesan tengah malam. Katanya dia mau pesan kios nomor dua belas. Kamu bingung karena kios itu sudah disewa. Coba buka denah pendaftaran yang kemarin dikirim. Kios kosong berwarna hijau, kios terisi berwarna merah, dan keterangannya ada di bawah. Sekarang bayangkan denah itu dicetak dengan tinta hitam saja untuk ditempel di meja panitia. Kamu sendiri masih bisa memilih kios yang kosong?\n\nSebagian orang juga sulit membedakan pasangan warna tertentu meskipun layarnya berwarna. Ada perbaikan sederhana yang sekaligus mengurangi bolak-balik melihat legenda. Tulis kata tersedia atau terisi langsung di bawah nomor kios. Pertahankan warna untuk membantu orang yang bisa membedakannya dengan cepat. Sekarang coba tutup keterangan di bawah denah. Pilihan kios masih bisa dipahami dari masing-masing kotak.\n\nKalau kotaknya terlalu kecil, pisahkan tugasnya. Denah menunjukkan letak dan nomor kios. Di sampingnya ada daftar singkat nomor yang masih tersedia, dikelompokkan menurut deretan. Pembaca bisa memilih baris dekat panggung atau baris dekat pintu tanpa menebak arti warna. Cantumkan kapan daftar itu terakhir diperbarui supaya tangkapan layar kemarin tidak disangka laporan hari ini.\n\nSebelum mengirim, buat salinan hitam putih untuk memeriksa apakah ada informasi yang hilang bersama warnanya. Ini hanya cara cepat menemukan masalah. Penglihatan orang yang kesulitan membedakan warna bisa sangat berbeda dari tampilan hitam putih. Tes yang paling berguna tetap sederhana. Bisakah orang menyebutkan kios mana yang masih bisa dipesan dan menunjukkan letaknya tanpa menyebut satu nama warna pun?"
+        },
+        {
+          "id": "rosa-poster-5",
+          "title": "Ikuti ujung panah",
+          "queries": [
+            "venue entrance directional arrow sign",
+            "community hall two gates",
+            "bold arrow on dark background",
+            "pedestrian reading entrance sign"
+          ],
+          "script": "Sekarang kita jadi pengunjung. Sampai di depan balai warga, ada dua gerbang yang sama persis. Di poster tertulis masuk lewat gerbang timur. Masalahnya, baru turun dari kendaraan, kita belum tahu timur itu sebelah mana. Untung ada foto bagian depan gedung dengan tanda panah kecil. Sayangnya ujung panah tepat menimpa pagar putih dan yang tersisa cuma garis mendatar. Kiri atau kanan?\n\nUntuk bentuk yang penting agar orang memahami gambar, pedoman aksesibilitas web memberi patokan kontras tiga banding satu terhadap warna yang bersebelahan. Periksa ujung panah, terutama kalau warnanya berbeda dari batangnya. Bayangkan ujung itu terhapus. Kalau petunjuknya langsung kehilangan arti, bagian kecil itu layak mendapat perhatian sebesar nama acara.\n\nCoba gambar ulang petunjuk dengan panah tebal di atas bidang yang rata. Tambahkan keterangan, gerbang di sebelah warung beratap biru, persis di seberang halte. Pilih penanda yang benar-benar ada dan terlihat dari arah kedatangan pengunjung. Kalau ada dua warung, cari ciri tambahan yang lebih pasti, misalnya papan nama. Ambil fotonya dari posisi orang mendekat, supaya mereka bisa mencocokkan susunan bangunan dengan mudah.\n\nSekarang bayangkan temanmu datang dari arah sebaliknya. Instruksi belok kanan mungkin membuatnya menjauh. Nama halte dan papan warung tetap mengarah ke gerbang yang sama. Tunjukkan fotonya kepada seseorang yang belum pernah datang dan minta dia menunjuk pintunya. Kalau jarinya mendarat di gerbang yang salah, kita tahu persis bagian mana yang perlu diperbaiki."
+        },
+        {
+          "id": "rosa-poster-6",
+          "title": "Jaga kata yang berpasangan",
+          "queries": [
+            "text alignment typography example",
+            "poster line break editing computer",
+            "event ticket price list",
+            "mobile phone event schedule close up"
+          ],
+          "script": "Ada tulisan yang semua hurufnya jelas, tetapi masih mudah disalahpahami. Coba dengarkan kalimat ini. Masuk gratis untuk anak di bawah lima tahun. Kalau baris pertama berakhir tepat setelah kata gratis, orang yang membaca sekilas mungkin sudah terlanjur senang satu keluarga bisa masuk tanpa bayar. Di bawahnya, syarat umur tercetak kecil dan terpisah cukup jauh. Petugas tiket yang akhirnya kebagian menjelaskan.\n\nSusun ulang sebagai dua informasi yang utuh. Anak di bawah lima tahun masuk gratis. Pengunjung lainnya membayar sepuluh ribu rupiah. Beri keduanya ukuran huruf yang setara. Kalau tempatnya sempit, buat dua baris untuk tiap kelompok dan dekatkan harga dengan kelompoknya. Beri jarak sedikit lebih lebar sebelum kelompok berikutnya. Mata sekarang punya petunjuk tentang bagian yang saling berhubungan.\n\nLihat juga spasi di tengah kalimat. Saat kolom sempit dipaksa rata di kedua sisi, aplikasi bisa merenggangkan jarak antar kata sehingga muncul lubang putih yang besar. Coba pakai rata kiri pada bagian penjelasan. Biarkan ujung kanan tiap baris berhenti secara alami. Baca perlahan dari atas ke bawah dan cari tempat mata kamu salah pindah baris.\n\nTerakhir, lihat kembali versi yang ukurannya paling kecil. Pastikan kata gratis masih berdekatan dengan batas umur, angka sepuluh ribu tetap bersama keterangan pengunjung lainnya, dan singkatan nama tempat tidak terbelah aneh. Kadang solusi terbaik untuk satu baris yang kepanjangan cukup dengan mengganti frasa dikenakan biaya sebesar menjadi satu kata, bayar."
+        },
+        {
+          "id": "rosa-poster-7",
+          "title": "Uji pesan yang sampai",
+          "queries": [
+            "smartphone viewing event invitation",
+            "phone message selectable text",
+            "friend reading flyer phone",
+            "market gate visitor arriving morning"
+          ],
+          "script": "Kirim versi percobaan ke ponselmu sendiri lewat aplikasi yang akan dipakai membagikan undangan. Buka seperti biasa dari daftar percakapan. Tahan dulu keinginan untuk memperbesar gambar. Lihat bagian yang muncul di pratinjau. Apakah ada tanggal yang terpotong, atau justru foto gorengan yang mengisi seluruh layar? Gorengannya memang menarik, tapi kita masih perlu tahu kapan bisa membelinya.\n\nSekarang salin informasi penting ke badan pesan sebagai teks biasa. Cantumkan hari dan tanggal, jam buka sampai jam tutup, nama lokasi, petunjuk gerbang, serta harga masuk. Coba tekan lama nama tempat dan salin ke aplikasi peta. Kalau yang terpilih malah seluruh gambar, kamu akan merasakan sendiri enaknya punya alamat dalam bentuk teks. Teks juga memberi kesempatan kepada pengguna pembaca layar untuk mendengar informasi yang tertulis di poster.\n\nUntuk pemeriksaan terakhir, tunjukkan undangan kepada teman yang belum ikut menyusun acaranya. Beri dia satu situasi nyata. Kamu mau datang bersama anak berumur empat tahun pada hari kedua, lewat gerbang mana dan berapa uang tiket yang perlu disiapkan untuk kalian berdua? Dengarkan bagian yang membuat dia berhenti. Kalau dia membaca harga berkali-kali, perbaiki kelompok harga itu dulu. Kalau dia mencari jadwal hari kedua, letakkan kedua jadwal lebih dekat.\n\nSetelah direvisi, cocokkan sekali lagi isi gambar dengan isi pesan. Jam buka yang sudah diganti di poster sering tertinggal di salinan teks. Begitu keduanya sama, teman yang hendak mampir sebelum kerja tadi akhirnya bisa menjawab pertanyaan paling penting buat dirinya. Masih sempat sarapan atau harus langsung berangkat?"
+        }
+      ],
+      "sources": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html",
+        "https://webaim.org/resources/contrastchecker/"
+      ],
+      "title_variants": [
+        {
+          "title": "Kenapa Jam Acara di Poster Ini Hilang Saat Dilihat di HP?",
+          "thumb": "JAM BERAPA BUKA?",
+          "shape": "plain"
+        }
+      ]
     }
   ]
 }
