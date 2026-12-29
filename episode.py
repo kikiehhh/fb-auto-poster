@@ -2801,12 +2801,17 @@ def mix_opening_hit(voice_mix: Path, dest: Path, work: Path | None = None) -> Pa
     return voice_mix
 
 
-def vertical_segment(src: Path, dest: Path, duration: float, logo: bool = False, zoom: bool = False) -> None:
+def vertical_segment(src: Path, dest: Path, duration: float, logo: bool = False, zoom: bool = False,
+                     source_start: float | None = None) -> None:
     """9:16 1080x1920 muted segment, start at a slight offset when the source is longer."""
     src_dur = ffprobe_duration(src)
-    duration = max(0.8, duration)
+    duration = max(0.05 if source_start is not None else 0.8, duration)
     start = 0.0
-    if src_dur > duration + 1.5:
+    if source_start is not None:
+        start = float(source_start)
+        if start < 0.0 or start + duration > src_dur + 0.05:
+            raise RuntimeError("Planned stock interval exceeds source duration")
+    elif src_dur > duration + 1.5:
         start = min(src_dur - duration, max(0.0, (src_dur - duration) * 0.2))
     grade = GRADE_VF
     if logo:
