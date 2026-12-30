@@ -629,6 +629,27 @@
       "video_id": "xxlniq4pl1E",
       "url": "https://www.youtube.com/watch?v=xxlniq4pl1E",
       "privacy": "public"
+    },
+    {
+      "theme": "sains",
+      "topic_id": "rosa-radar",
+      "fact_ids": [
+        "rosa-radar-1",
+        "rosa-radar-2",
+        "rosa-radar-3",
+        "rosa-radar-4",
+        "rosa-radar-5",
+        "rosa-radar-6",
+        "rosa-radar-7"
+      ],
+      "title": "Radar Menunjukkan Hujan, Kenapa Teras Masih Kering?",
+      "duration_sec": 786.834,
+      "music": "rosa-bed-02-kaca-pembesar.mp3",
+      "timestamp": "2026-12-31T01:41:14+08:00",
+      "date_wita": "2026-12-31",
+      "video_id": "uCv4mhJMpOw",
+      "url": "https://www.youtube.com/watch?v=uCv4mhJMpOw",
+      "privacy": "public"
     }
   ]
 }
