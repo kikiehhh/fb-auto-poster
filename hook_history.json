@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-a4",
-      "style": "number",
-      "spoken": "Tiga dari empat bagian kertas A empat akan hilang kalau panjang lebarnya dipangkas separuh.",
-      "screen": "PANJANG LEBAR DIKURANGI\nLUAS TINGGAL SEPEREMPAT",
-      "source": "llm",
-      "at": "2026-12-25T02:46:04+00:00"
-    },
-    {
-      "id": "rosa-measure",
-      "style": "question",
-      "spoken": "Tahukah kamu kalau ukuran satu inci resmi diseragamkan tepat pada tahun 1959?",
-      "screen": "UKURAN INCI\nTAHUN 1959",
-      "source": "llm",
-      "at": "2026-12-25T07:41:32+00:00"
-    },
-    {
       "id": "rosa-compass",
       "style": "ilmuwan",
       "spoken": "Peneliti menemukan jarum kompas tidak menunjuk ke Kutub Utara geografis.",
@@ -191,6 +175,22 @@
       "screen": "AGAR JUDUL EXCEL\nTETAP TERLIHAT",
       "source": "llm",
       "at": "2026-12-29T21:11:02+00:00"
+    },
+    {
+      "id": "rosa-ritsleting",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau ritsleting modern dulunya bukan dibuat untuk celana.",
+      "screen": "RITSLETING\nBUAT SEPATU BOT?",
+      "source": "llm",
+      "at": "2026-12-30T18:42:36+00:00"
+    },
+    {
+      "id": "rosa-mrzip",
+      "style": "ilmuwan",
+      "spoken": "Tukang pos kecil berlari di amplop lama ini bertugas mengenalkan kode pos.",
+      "screen": "ASAL USUL\nKODE POS",
+      "source": "llm",
+      "at": "2026-12-30T18:43:11+00:00"
     }
   ]
 }
