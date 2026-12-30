@@ -266,6 +266,8 @@ def upload_short(
     as_short: bool = True,
     tags: list[str] | None = None,
     put_timeout: int | None = None,
+    guard_kind: str | None = None,
+    strict_guard: bool = False,
 ) -> dict:
     if not video.is_file() or video.stat().st_size < 1000:
         return {"ok": False, "kind": "upload", "error": "File video YouTube kosong atau tidak ada."}
@@ -290,11 +292,19 @@ def upload_short(
             meta["snippet"]["tags"] = cleaned[:25]
     # Safeguards (anti mass-produced/reused content): unique metadata, daily cap, duplicate video guard.
     pre = None
+    if strict_guard and yt_guard is None:
+        return {"ok": False, "kind": "guard", "error": "Guard unavailable"}
+    if guard_kind is not None and (guard_kind != "experiment" or not strict_guard or not as_short):
+        return {"ok": False, "kind": "guard", "error": "Invalid experiment guard scope"}
     if yt_guard is not None:
         try:
-            pre = yt_guard.preflight("rosa", "short" if as_short else "long", video, title, description,
+            if strict_guard:
+                _, state_sha = yt_guard.load_state()
+                if not state_sha:
+                    return {"ok": False, "kind": "guard", "error": "Persistent guard state unavailable"}
+            pre = yt_guard.preflight("rosa", guard_kind or ("short" if as_short else "long"), video, title, description,
                                      list(meta["snippet"].get("tags") or []), token=access_token,
-                                     summary="", seed=title)
+                                     summary="", seed=title, strict=strict_guard)
             for note in pre.changed + pre.reasons:
                 _log("INFO", f"guard: {note}")
             if not pre.ok:
@@ -305,6 +315,8 @@ def upload_short(
                 meta["snippet"]["tags"] = pre.tags[:25]
             yt_guard.jitter_sleep()
         except Exception as exc:  # noqa: BLE001  fail open
+            if strict_guard:
+                return {"ok": False, "kind": "guard", "error": "Strict guard error: " + type(exc).__name__}
             _log("WARN", f"guard error ignored: {type(exc).__name__}")
             pre = None
     meta["status"]["containsSyntheticMedia"] = True  # AI/synthetic disclosure (AI narration)
@@ -348,7 +360,7 @@ def upload_short(
                     elif ":" in line:
                         k, v = line.split(":", 1)
                         headers[k.strip().lower()] = v.strip()
-            if http == 400 and _synth_try and "containsSyntheticMedia" in meta["status"]:
+            if http == 400 and _synth_try and "containsSyntheticMedia" in meta["status"] and not strict_guard:
                 _log("WARN", "init 400 with containsSyntheticMedia; retrying without it")
                 meta["status"].pop("containsSyntheticMedia", None)
                 meta_path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
@@ -712,3 +724,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

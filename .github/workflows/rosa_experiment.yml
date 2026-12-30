@@ -1,0 +1,60 @@
+name: Rosa - Beneran Bisa (private ready queue)
+on:
+  schedule:
+    # WITA 11:15, 14:15, 19:15. Only today's reviewed manifest and one daily upload.
+    - cron: "15 3,6,11 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish today's exact reviewed queue file (default: read-only check)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+concurrency:
+  group: fb-auto-poster
+  cancel-in-progress: false
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Explicit variable gates the separate lane. Manual dispatch defaults to read-only.
+    if: github.event_name == 'workflow_dispatch' || vars.ROSA_EXPERIMENT_ENABLED == '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt
+      - name: Verify and publish only the existing Rosa channel
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          LOKI_GDRIVE_CLIENT_ID: ${{ secrets.LOKI_GDRIVE_CLIENT_ID }}
+          LOKI_GDRIVE_CLIENT_SECRET: ${{ secrets.LOKI_GDRIVE_CLIENT_SECRET }}
+          LOKI_GDRIVE_REFRESH_TOKEN: ${{ secrets.LOKI_GDRIVE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
+          GEMINI_API_KEY_12: ${{ secrets.GEMINI_API_KEY_12 }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          ROSA_ALLOW_EDGE_TTS: '0'
+          ROSA_TTS_CACHE: .tts_cache_experiment
+          ROSA_TTS_QUOTA_WAIT: '30'
+          ROSA_EXPERIMENT_MUSIC: ${{ vars.ROSA_EXPERIMENT_MUSIC }}
+          ROSA_EXPERIMENT_SOURCE_MODE: ${{ vars.ROSA_EXPERIMENT_SOURCE_MODE }}
+          ROSA_EXPERIMENT_FOLDER_ID: ${{ vars.ROSA_EXPERIMENT_FOLDER_ID }}
+          PUBLISH_REQUEST: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+          ENABLED: ${{ vars.ROSA_EXPERIMENT_ENABLED }}
+        run: |
+          mode="${ROSA_EXPERIMENT_SOURCE_MODE:-private}"
+          if [ "$PUBLISH_REQUEST" = "true" ] && [ "$ENABLED" = "1" ]; then
+            python rosa_experiment.py --source-mode "$mode" --publish
+          else
+            python rosa_experiment.py --source-mode "$mode"
+          fi
