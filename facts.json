@@ -1837,6 +1837,34 @@
         "https://nationalzoo.si.edu/animals/news/how-care-asian-elephants",
         "https://www.mandai.com/content/dam/wrs/singapore-zoo/schools-and-groups/publications/animal_series_elephant.pdf#page=6"
       ]
+    },
+    {
+      "id": "rosa-capung",
+      "hook": "Ada dua capung hinggap di tepi kolam. Yang mana capung jarum? Coba lihat dulu cara mereka parkir.",
+      "script": "Saat hinggap, capung biasa umumnya membentangkan sayap ke samping. Capung jarum biasanya merapatkan sayap di atas tubuhnya. Tapi ada yang suka melanggar aturan parkir tadi. [[Kalau ragu, perhatikan jarak kedua matanya dari atas.]] Pada capung jarum, kedua mata terpisah jelas. Pada kebanyakan capung biasa, kedua mata bertemu di bagian atas kepala. Masih sulit terlihat? Perbesar fotonya dan bandingkan bentuk sayap depan dengan sayap belakang. Pada capung jarum, bentuk kedua pasang sayap itu mirip. Pada capung biasa, bentuk sayap depan dan belakang berbeda.",
+      "queries": [
+        "dragonfly perched wings spread",
+        "damselfly resting wings folded",
+        "damselfly eyes separated macro",
+        "dragonfly hindwing broad base close up"
+      ],
+      "segments": [
+        [
+          "dragonfly perched wings spread"
+        ],
+        [
+          "damselfly resting wings folded"
+        ],
+        [
+          "damselfly eyes separated macro"
+        ],
+        [
+          "dragonfly hindwing broad base close up"
+        ]
+      ],
+      "sources": [
+        "https://british-dragonflies.org.uk/odonata/dragonfly-and-damselfly-identification-help/"
+      ]
     }
   ],
   "ocean": [
