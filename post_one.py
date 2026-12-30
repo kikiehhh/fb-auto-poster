@@ -41,6 +41,7 @@ _bootstrap_venv()
 import episode
 import hook_gen
 import rosa_visual_bank
+import rosa_slot
 
 BASE = Path(__file__).resolve().parent
 SECRETS = BASE / "secrets"
@@ -188,6 +189,23 @@ def facebook_attempted(record: dict) -> bool:
 # --backfill: extra YouTube Short/TikTok for a slot that was missed earlier. Never touches Facebook/Instagram and is
 # invisible to the slot gates, so the next scheduled slot still posts normally (no double post, no skipped slot).
 BACKFILL = False
+SCHEDULE_ANCHOR: datetime | None = None
+SCHEDULE_STARTED: datetime | None = None
+
+
+def job_slot_time() -> datetime:
+    return SCHEDULE_ANCHOR or now_wita()
+
+
+def scheduled_slot_stale() -> bool:
+    return SCHEDULE_ANCHOR is not None and post_slot(SCHEDULE_ANCHOR) != post_slot(now_wita())
+
+
+def stamp_scheduled_record(record: dict) -> None:
+    if SCHEDULE_ANCHOR is not None and SCHEDULE_STARTED is not None:
+        record["scheduled_slot"] = post_slot(SCHEDULE_ANCHOR)
+        record["scheduled_for"] = SCHEDULE_ANCHOR.isoformat()
+        record["run_started_at"] = SCHEDULE_STARTED.isoformat()
 
 
 def records_in_slot(records: list[dict], slot: str) -> list[dict]:
@@ -195,10 +213,9 @@ def records_in_slot(records: list[dict], slot: str) -> list[dict]:
     for rec in records:
         if rec.get('backfill'):
             continue
+        explicit = rec.get("scheduled_slot")
         ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
-            continue
-        if post_slot(ts) == slot:
+        if explicit == slot or (not explicit and ts is not None and post_slot(ts) == slot):
             found.append(rec)
     return found
 
@@ -208,14 +225,14 @@ def posts_in_slot(records: list[dict], slot: str) -> list[dict]:
 
 
 def current_slot_post(records: list[dict], now: datetime | None = None) -> dict | None:
-    slot = post_slot(now or now_wita())
+    slot = post_slot(now or job_slot_time())
     found = posts_in_slot(records, slot)
     return found[-1] if found else None
 
 
 def current_slot_attempt(records: list[dict], now: datetime | None = None) -> dict | None:
     """Last record in this WITA slot, including a failed Facebook attempt."""
-    found = records_in_slot(records, post_slot(now or now_wita()))
+    found = records_in_slot(records, post_slot(now or job_slot_time()))
     return found[-1] if found else None
 
 
@@ -228,16 +245,8 @@ def successful_youtube_post(record: dict) -> bool:
 
 def current_slot_youtube(records: list[dict], now: datetime | None = None) -> dict | None:
     """Last successful YouTube Short in this WITA slot, if any."""
-    slot = post_slot(now or now_wita())
-    found: list[dict] = []
-    for rec in records:
-        if rec.get('backfill') or not successful_youtube_post(rec):
-            continue
-        ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
-            continue
-        if post_slot(ts) == slot:
-            found.append(rec)
+    slot = post_slot(now or job_slot_time())
+    found = [rec for rec in records_in_slot(records, slot) if successful_youtube_post(rec)]
     return found[-1] if found else None
 
 
@@ -250,16 +259,8 @@ def successful_tiktok_post(record: dict) -> bool:
 
 def current_slot_tiktok(records: list[dict], now: datetime | None = None) -> dict | None:
     """Last successful TikTok in this WITA slot, if any."""
-    slot = post_slot(now or now_wita())
-    found: list[dict] = []
-    for rec in records:
-        if rec.get('backfill') or not successful_tiktok_post(rec):
-            continue
-        ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
-            continue
-        if post_slot(ts) == slot:
-            found.append(rec)
+    slot = post_slot(now or job_slot_time())
+    found = [rec for rec in records_in_slot(records, slot) if successful_tiktok_post(rec)]
     return found[-1] if found else None
 
 
@@ -272,16 +273,8 @@ def successful_instagram_post(record: dict) -> bool:
 
 def current_slot_instagram(records: list[dict], now: datetime | None = None) -> dict | None:
     """Last successful Instagram Reel in this WITA slot, if any."""
-    slot = post_slot(now or now_wita())
-    found: list[dict] = []
-    for rec in records:
-        if rec.get('backfill') or not successful_instagram_post(rec):
-            continue
-        ts = parse_posted_time(rec.get("timestamp"))
-        if ts is None:
-            continue
-        if post_slot(ts) == slot:
-            found.append(rec)
+    slot = post_slot(now or job_slot_time())
+    found = [rec for rec in records_in_slot(records, slot) if successful_instagram_post(rec)]
     return found[-1] if found else None
 
 
@@ -1885,7 +1878,18 @@ def _write_job_summary(record: dict, fb_failed: bool) -> None:
         lines.append(f"- Instagram: FAILED {ig.get('error') or ''}")
     if fb_failed:
         lines.append("")
-        lines.append("Job marked failed because Facebook Reel or Story failed after other platforms were attempted.")
+        if successful_youtube_post(record):
+            lines.append("PARTIAL: YouTube published; Facebook/Meta failed. Do not retry this Short.")
+            print("YOUTUBE_PUBLISHED_META_FAILED=1", flush=True)
+            output = os.environ.get("GITHUB_OUTPUT")
+            if output:
+                try:
+                    with open(output, "a", encoding="utf-8") as fh:
+                        fh.write("youtube_published_meta_failed=1\n")
+                except OSError:
+                    pass
+        else:
+            lines.append("Job marked failed because Facebook Reel or Story failed after other platforms were attempted.")
     summary = "\n".join(lines) + "\n"
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
@@ -1951,7 +1955,7 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
     already_yt = None if BACKFILL else current_slot_youtube(load_posted())
     if already_yt:
         prev = already_yt.get("youtube") or {}
-        slot = post_slot(now_wita())
+        slot = post_slot(job_slot_time())
         log(
             "INFO",
             f"Skipping YouTube Short; slot {slot} already has id={prev.get('video_id') or prev.get('url')}",
@@ -1980,7 +1984,7 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
     already_tt = None if BACKFILL else current_slot_tiktok(load_posted())
     if already_tt:
         ttk = already_tt.get("tiktok") or {}
-        slot = post_slot(now_wita())
+        slot = post_slot(job_slot_time())
         log(
             "INFO",
             f"Skipping TikTok; slot {slot} already has publish_id={ttk.get('publish_id') or ttk.get('url')}",
@@ -2000,7 +2004,7 @@ def _share_to_other_platforms(video: Path, meta: dict) -> tuple[dict, dict, dict
         ig = {"ok": False, "skipped": True, "kind": "backfill", "error": "Instagram not used for backfill"}
     elif already_ig:
         prev = already_ig.get("instagram") or {}
-        slot = post_slot(now_wita())
+        slot = post_slot(job_slot_time())
         log(
             "INFO",
             f"Skipping Instagram; slot {slot} already has media_id={prev.get('media_id') or prev.get('url')}",
@@ -2138,6 +2142,10 @@ def publish_short_reserve(records):
     with tempfile.TemporaryDirectory(prefix="rosa-short-ready-") as directory:
         work = Path(directory)
         meta = rosa_queue.load(reserves[0], work)
+        if scheduled_slot_stale():
+            log("WARN", "Scheduled slot expired before reserve upload; skipping")
+            print("SLOT_SKIP=1", flush=True)
+            return 0
         result = youtube_upload.publish_youtube_short(
             BASE, work / "video.mp4", meta["hook"], meta.get("script") or "",
             HASHTAGS.get(meta.get("theme")) or "#RahasiaDunia #FaktaDunia",
@@ -2150,6 +2158,7 @@ def publish_short_reserve(records):
         record = {k: v for k, v in meta.items() if k != "script"}
         record.update(timestamp=iso_now(), queue_id=reserves[0]["name"],
                       youtube={k: v for k, v in result.items() if k != "raw"})
+        stamp_scheduled_record(record)
         append_record(records, record)
         _print_platform_results(record)
         return 0
@@ -2175,8 +2184,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.fill_queue:
         return fill_short_queue()
 
-    global BACKFILL
+    global BACKFILL, SCHEDULE_ANCHOR, SCHEDULE_STARTED
     BACKFILL = bool(getattr(args, "backfill", False))
+    SCHEDULE_ANCHOR = SCHEDULE_STARTED = None
+    if not BACKFILL and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        SCHEDULE_STARTED = now_wita()
+        try:
+            SCHEDULE_ANCHOR = rosa_slot.scheduled_anchor(
+                os.environ.get("EVENT_SCHEDULE", ""),
+                os.environ.get("ROSA_RUN_CREATED_AT", ""), SCHEDULE_STARTED)
+        except ValueError as exc:
+            log("WARN", f"Skipping scheduled run before media generation: {exc}")
+            print("SLOT_SKIP=1", flush=True)
+            print("SLOT_SKIP_REASON=stale_or_ambiguous_schedule", flush=True)
+            return 0
+        log("INFO", f"Intended slot={post_slot(SCHEDULE_ANCHOR)} "
+                    f"actual_start={SCHEDULE_STARTED.isoformat()}")
     workdir = Path(tempfile.mkdtemp(prefix="fbreels-"))
     try:
         fb_preload_error = ""
@@ -2196,11 +2219,13 @@ def main(argv: list[str] | None = None) -> int:
                 pass
         api_key = load_pixabay_key()
         records = load_posted()
-        slot = post_slot(now_wita())
+        slot = post_slot(job_slot_time())
         existing_fb = None if BACKFILL else current_slot_post(records)
         existing_any = None if BACKFILL else current_slot_attempt(records)
         if not BACKFILL:
             if current_slot_youtube(records):
+                log("INFO", f"Skipping YouTube; intended slot {slot} has a receipt")
+                print(f"SLOT={slot}", flush=True)
                 print("SLOT_SKIP=1", flush=True)
                 return 0
             result = publish_short_reserve(records)
@@ -2257,6 +2282,11 @@ def main(argv: list[str] | None = None) -> int:
                 log("ERROR", f"Attempt {idx} failed before upload: {exc}")
                 continue
 
+            if scheduled_slot_stale():
+                log("WARN", "Scheduled slot expired during render; no upload started")
+                print("SLOT_SKIP=1", flush=True)
+                return 0
+
             fb_error = fb_preload_error
             reel: dict = {}
             story_result: dict = {"ok": False}
@@ -2277,6 +2307,7 @@ def main(argv: list[str] | None = None) -> int:
                 log("ERROR", "Skipping Facebook Reel/Story; token unavailable")
 
             record = record_from_meta(meta, reel or None, story_result)
+            stamp_scheduled_record(record)
             record["facebook_attempted"] = not BACKFILL
             if BACKFILL:
                 record["backfill"] = True

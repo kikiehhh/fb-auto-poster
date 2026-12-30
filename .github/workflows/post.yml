@@ -101,6 +101,10 @@ jobs:
         run: |
           set -euo pipefail
           git pull --ff-only origin main
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # Read immutable run creation, not job start. Missing metadata must fail closed.
+            export ROSA_RUN_CREATED_AT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at' || true)"
+          fi
           if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
             hour=$((10#$(TZ=Asia/Makassar date +%H)))
             minute=$((10#$(TZ=Asia/Makassar date +%M)))
@@ -131,7 +135,12 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          YOUTUBE_PUBLISHED_META_FAILED: ${{ steps.production.outputs.youtube_published_meta_failed }}
         run: |
+          if [ "${YOUTUBE_PUBLISHED_META_FAILED:-}" = "1" ]; then
+            python daily_report.py --alert --title "YouTube sudah terbit; Meta gagal" --details "Jangan ulangi Short ini. Periksa izin Meta dan receipt YouTube pada posted.json."
+            exit 0
+          fi
           python daily_report.py --alert \
             --title "Workflow poster gagal" \
             --details "Workflow Post di repositori kikiehhh/fb-auto-poster gagal. Periksa tab Actions. Jika token Facebook atau YouTube bermasalah, perbarui rahasia atau ulangi OAuth (aplikasi Google sudah mode Production; invalid_grant biasanya berarti otorisasi dicabut)."
