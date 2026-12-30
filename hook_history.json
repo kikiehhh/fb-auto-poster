@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-compass",
-      "style": "ilmuwan",
-      "spoken": "Peneliti menemukan jarum kompas tidak menunjuk ke Kutub Utara geografis.",
-      "screen": "KOMPAS TIDAK\nMENUNJUK UTARA",
-      "source": "llm",
-      "at": "2026-12-25T07:41:52+00:00"
-    },
-    {
       "id": "rosa-comet",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau ekor komet itu ternyata selalu menjauhi Matahari.",
@@ -191,6 +183,14 @@
       "screen": "ASAL USUL\nKODE POS",
       "source": "llm",
       "at": "2026-12-30T18:43:11+00:00"
+    },
+    {
+      "id": "rosa-watermeter",
+      "style": "question",
+      "spoken": "Kenapa angka di meteran air tetap berubah padahal semua keran sudah ditutup?",
+      "screen": "KERAN DITUTUP\nTAPI METERAN JALAN?",
+      "source": "llm",
+      "at": "2026-12-30T20:44:43+00:00"
     }
   ]
 }

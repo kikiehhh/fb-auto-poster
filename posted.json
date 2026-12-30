@@ -4233,5 +4233,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 15629,
+    "clip_ids": [
+      15629,
+      147075,
+      147074,
+      136086,
+      3019,
+      198866,
+      119289,
+      27467,
+      46280,
+      25310,
+      180728,
+      56613
+    ],
+    "n_clips": 12,
+    "theme": "sains",
+    "query": "water meter dial,closed faucet,water meter reading,plumber checking water meter,water meter dial,closed faucet,water meter reading,plumber checking water meter,water meter dial,closed faucet,plumber checking water meter,water meter dial,closed faucet,water meter dial,closed faucet,water meter dial",
+    "fact_id": "rosa-watermeter",
+    "hook": "Kenapa angka di meteran air tetap berubah padahal semua keran sudah ditutup?",
+    "hook_style": "question",
+    "comment_prompt": "Rumahmu pernah mengalami ini juga? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-08-arus-digital.mp3",
+    "vo_duration": 45.76,
+    "timestamp": "2026-12-31T04:51:26+08:00",
+    "caption": "Kenapa angka di meteran air tetap berubah padahal semua keran sudah ditutup?\n\nFollow, like, dan komen. Rumahmu pernah mengalami ini juga? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AsSKtF0s9fy7nSLYfJMtahA\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AsSKtF0s9fy7nSLYfJMtahA\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "qVGq-LJxIGM",
+      "url": "https://www.youtube.com/shorts/qVGq-LJxIGM",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7725202336712394758",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
