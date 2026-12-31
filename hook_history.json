@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-skylight",
-      "style": "question",
-      "spoken": "Kenapa langit jadi merah dan kuning saat matahari terbenam padahal aslinya putih?",
-      "screen": "KENAPA LANGIT JADI MERAH\nSAAT SENJA?",
-      "source": "llm",
-      "at": "2026-12-26T02:38:16+00:00"
-    },
-    {
-      "id": "rosa-salt",
-      "style": "number",
-      "spoken": "Angkanya bikin merinding: Ion klorida dan natrium mendominasi hingga delapan puluh lima persen kandungan terlarut di dalam air laut.",
-      "screen": "Ion klorida dan natrium\nmendominasi hingga\ndelapan puluh lima persen kandungan terlarut di dalam air laut",
-      "source": "fallback",
-      "at": "2026-12-26T16:59:01+00:00"
-    },
-    {
       "id": "ocean-anjing-laut-singa-laut",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu cara bedain anjing laut dan singa laut di daratan.",
@@ -191,6 +175,22 @@
       "screen": "KENAPA KERTAS BISA\nLOLOS\\nDARI SELA\nPINTU KULKAS?",
       "source": "llm",
       "at": "2026-12-31T03:04:06+00:00"
+    },
+    {
+      "id": "rosa-oxbow",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau danau berbentuk tapal kuda ini dulunya adalah bagian dari jalur sungai.",
+      "screen": "DANAU TAPAL KUDA\nBEKAS JALUR SUNGAI",
+      "source": "llm",
+      "at": "2026-12-31T19:00:15+00:00"
+    },
+    {
+      "id": "rosa-eink",
+      "style": "question",
+      "spoken": "Kok bisa ya layar pembaca buku tetap ada gambarnya padahal baterainya sudah habis?",
+      "screen": "BATERAI HABIS\nTAPI GAMBAR MASIH ADA?",
+      "source": "llm",
+      "at": "2026-12-31T19:01:16+00:00"
     }
   ]
 }

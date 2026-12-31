@@ -4347,5 +4347,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 215477,
+    "clip_ids": [
+      215477,
+      67358,
+      15451,
+      142755,
+      143683,
+      140591,
+      140668,
+      38916,
+      140805,
+      187225,
+      13232,
+      27803
+    ],
+    "n_clips": 12,
+    "theme": "sains",
+    "query": "e ink reader cover,electronic paper particles,e reader page turn,ebook reader daylight,e ink reader cover,electronic paper particles,e reader page turn,e ink reader cover,electronic paper particles,e reader page turn,e ink reader cover,electronic paper particles,e reader page turn,e ink reader cover,electronic paper particles,e reader page turn",
+    "fact_id": "rosa-eink",
+    "hook": "Kok bisa ya layar pembaca buku tetap ada gambarnya padahal baterainya sudah habis?",
+    "hook_style": "question",
+    "comment_prompt": "Pernah ngalamin ini juga? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-10-ide-menyala.mp3",
+    "vo_duration": 42.37,
+    "timestamp": "2027-01-01T03:07:40+08:00",
+    "caption": "Kok bisa ya layar pembaca buku tetap ada gambarnya padahal baterainya sudah habis?\n\nFollow, like, dan komen. Pernah ngalamin ini juga? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AiXwOzbl9KUTsgGSazeuGs3\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AiXwOzbl9KUTsgGSazeuGs3\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "Kj21Ojhpbgw",
+      "url": "https://www.youtube.com/shorts/Kj21Ojhpbgw",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7725547172963780615",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
