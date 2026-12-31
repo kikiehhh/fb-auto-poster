@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-comet",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau ekor komet itu ternyata selalu menjauhi Matahari.",
-      "screen": "EKOR KOMET\nMENJAUHI MATAHARI",
-      "source": "llm",
-      "at": "2026-12-25T17:56:33+00:00"
-    },
-    {
-      "id": "rosa-comet",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan membuktikan ekor komet selalu menjauhi Matahari, bukan mengikutinya dari belakang.",
-      "screen": "EKOR KOMET\nMENJAUHI MATAHARI",
-      "source": "llm",
-      "at": "2026-12-25T17:56:53+00:00"
-    },
-    {
       "id": "rosa-skylight",
       "style": "question",
       "spoken": "Kenapa langit jadi merah dan kuning saat matahari terbenam padahal aslinya putih?",
@@ -191,6 +175,22 @@
       "screen": "KERAN DITUTUP\nTAPI METERAN JALAN?",
       "source": "llm",
       "at": "2026-12-30T20:44:43+00:00"
+    },
+    {
+      "id": "rosa-solar",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kenapa panel surya di atap nggak butuh cermin raksasa.",
+      "screen": "KENAPA PANEL SURYA\nNGGAK PAKAI CERMIN?",
+      "source": "llm",
+      "at": "2026-12-31T03:03:41+00:00"
+    },
+    {
+      "id": "rosa-fridge-seal",
+      "style": "ilmuwan",
+      "spoken": "Kenapa selembar kertas tetap bisa ditarik dengan mudah dari sela pintu kulkas?",
+      "screen": "KENAPA KERTAS BISA\nLOLOS\\nDARI SELA\nPINTU KULKAS?",
+      "source": "llm",
+      "at": "2026-12-31T03:04:06+00:00"
     }
   ]
 }

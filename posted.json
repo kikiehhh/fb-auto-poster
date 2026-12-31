@@ -4290,5 +4290,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 31851,
+    "clip_ids": [
+      31851,
+      203363,
+      94110,
+      158618,
+      27541,
+      262898,
+      79666,
+      27444,
+      55528,
+      133974,
+      215533,
+      10378
+    ],
+    "n_clips": 12,
+    "theme": "sains",
+    "query": "refrigerator door paper test,fridge rubber gasket,fridge shelf container,refrigerator door seal closeup,refrigerator door paper test,fridge rubber gasket,fridge shelf container,refrigerator door seal closeup,refrigerator door paper test,fridge rubber gasket,refrigerator door seal closeup,refrigerator door paper test,fridge rubber gasket,refrigerator door seal closeup,refrigerator door paper test,fridge rubber gasket",
+    "fact_id": "rosa-fridge-seal",
+    "hook": "Kenapa selembar kertas tetap bisa ditarik dengan mudah dari sela pintu kulkas?",
+    "hook_style": "ilmuwan",
+    "comment_prompt": "Kulkasmu di rumah lolos tes ini nggak? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-01-bengkel-kecil.mp3",
+    "vo_duration": 45.29,
+    "timestamp": "2026-12-31T11:10:00+08:00",
+    "caption": "Kenapa selembar kertas tetap bisa ditarik dengan mudah dari sela pintu kulkas?\n\nFollow, like, dan komen. Kulkasmu di rumah lolos tes ini nggak? Tulis di komentar!\n\n#RahasiaDunia #Sains #Pengetahuan #Fakta\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AYtxsSJJLF_A2yjezk7IYL4\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AYtxsSJJLF_A2yjezk7IYL4\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "VFsFg0OSLyM",
+      "url": "https://www.youtube.com/shorts/VFsFg0OSLyM",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7725299782860130325",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
