@@ -2486,6 +2486,34 @@
       "sources": [
         "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sunflower-star"
       ]
+    },
+    {
+      "id": "rosa-dotillidae",
+      "hook": "Siapa yang bikin ratusan bola pasir seukuran kacang di pantai, lalu menghilang begitu kamu mendekat?",
+      "script": "Coba mundur sedikit dan perhatikan lubang kecil di tengah hamparan pasir basah. Saat laut surut, kepiting mungil dari keluarga Dotillidae keluar dari liangnya. Kalau diperhatikan dari dekat, capitnya sibuk menyuapkan pasir ke mulut. Di situ, kepiting menyaring partikel makanan dari pasir. [[Pasir yang tersisa dikeluarkan dalam bentuk bola kecil.]] Jadi, yang kamu lihat tadi bisa jadi bekas sarapan. Begitu air mulai pasang, kepiting masuk lagi ke liang. Di sana ada gelembung udara yang membantunya bernapas sampai air surut kembali.",
+      "queries": [
+        "sand bubbler crab sand balls beach",
+        "Dotillidae crab burrow low tide",
+        "sand bubbler crab feeding macro",
+        "sand bubbler crab making pellets"
+      ],
+      "sources": [
+        "https://www.unsw.edu.au/news/2022/01/hitting-the-beach-this-summer--here-are-some-of-our-top-animal-p"
+      ],
+      "segments": [
+        [
+          "sand bubbler crab sand balls beach"
+        ],
+        [
+          "Dotillidae crab burrow low tide"
+        ],
+        [
+          "sand bubbler crab feeding macro"
+        ],
+        [
+          "sand bubbler crab making pellets"
+        ]
+      ]
     }
   ],
   "tubuh": [
@@ -3815,6 +3843,34 @@
       ],
       "sources": [
         "https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns"
+      ]
+    },
+    {
+      "id": "rosa-banvelg",
+      "hook": "Dua ban sepeda sama-sama bertuliskan dua puluh delapan inci. Kok yang satu nggak muat di pelek yang sama?",
+      "script": "Coba lihat tulisan kecil di samping ban lama. Cari dua angka yang dipisahkan tanda hubung. Misalnya, tiga puluh tujuh dan enam ratus dua puluh dua. Angka pertama menunjukkan lebar ban dalam milimeter. [[Angka kedua menunjukkan diameter bagian dalam ban yang harus cocok dengan pelek.]] Nah, ada juga ban berlabel dua puluh delapan inci dengan diameter dalam enam ratus tiga puluh lima milimeter. Selisihnya tiga belas milimeter. Sebelum ke toko, foto kedua angka tadi supaya penjual bisa mencocokkan ukuran ban penggantinya.",
+      "queries": [
+        "bicycle tire sidewall size markings",
+        "bicycle tyre 37-622 close up",
+        "bicycle wheel rim and tyre bead",
+        "bike shop comparing bicycle tires"
+      ],
+      "sources": [
+        "https://www.schwalbe.com/en/technology-faq/tire-sizes/"
+      ],
+      "segments": [
+        [
+          "bicycle tire sidewall size markings"
+        ],
+        [
+          "bicycle tyre 37-622 close up"
+        ],
+        [
+          "bicycle wheel rim and tyre bead"
+        ],
+        [
+          "bike shop comparing bicycle tires"
+        ]
       ]
     }
   ]
