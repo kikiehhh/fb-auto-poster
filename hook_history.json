@@ -1,14 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-anjing-laut-singa-laut",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu cara bedain anjing laut dan singa laut di daratan.",
-      "screen": "CARA BEDAIL ANJING LAUT\nDAN SINGA LAUT",
-      "source": "llm",
-      "at": "2026-12-26T16:59:22+00:00"
-    },
-    {
       "id": "rosa-woodpecker",
       "style": "ilmuwan",
       "spoken": "Ilmuwan meneliti bagaimana ekor burung pelatuk berfungsi sebagai penopang tubuh saat memanjat.",
@@ -191,6 +183,14 @@
       "screen": "BATERAI HABIS\nTAPI GAMBAR MASIH ADA?",
       "source": "llm",
       "at": "2026-12-31T19:01:16+00:00"
+    },
+    {
+      "id": "rosa-belalai",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu cara bedain gajah Asia dan Afrika cuma dari ujung belalainya.",
+      "screen": "BEDA BELALAI GAJAH ASIA\n& AFRIKA",
+      "source": "llm",
+      "at": "2027-01-01T03:13:59+00:00"
     }
   ]
 }

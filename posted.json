@@ -4404,5 +4404,62 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 215845,
+    "clip_ids": [
+      215845,
+      123027,
+      81788,
+      131517,
+      217512,
+      125062,
+      31773,
+      126211,
+      126213,
+      126210,
+      219323,
+      180699
+    ],
+    "n_clips": 12,
+    "theme": "nature",
+    "query": "elephant trunk tip picking grass,Asian elephant trunk single finger close up,African elephant trunk two fingers pinching,elephant trunk tip front view,elephant trunk tip picking grass,Asian elephant trunk single finger close up,African elephant trunk two fingers pinching,elephant trunk tip front view,elephant trunk tip picking grass,Asian elephant trunk single finger close up,African elephant trunk two fingers pinching,elephant trunk tip front view,elephant trunk tip picking grass,Asian elephant trunk single finger close up,African elephant trunk two fingers pinching,elephant trunk tip front view",
+    "fact_id": "rosa-belalai",
+    "hook": "Kamu pasti nggak tahu cara bedain gajah Asia dan Afrika cuma dari ujung belalainya.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Pernah perhatiin belalai gajah belum? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-03-embun-daun.mp3",
+    "vo_duration": 44.58,
+    "timestamp": "2027-01-01T11:22:43+08:00",
+    "caption": "Kamu pasti nggak tahu cara bedain gajah Asia dan Afrika cuma dari ujung belalainya.\n\nFollow, like, dan komen. Pernah perhatiin belalai gajah belum? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"APj_uipiD7QYmVPT_DmC8KS\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"APj_uipiD7QYmVPT_DmC8KS\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "bNjnCFDwwL4",
+      "url": "https://www.youtube.com/shorts/bNjnCFDwwL4",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7725674425953519668",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
