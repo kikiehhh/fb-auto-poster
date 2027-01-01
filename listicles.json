@@ -3947,6 +3947,104 @@
         "https://peterfalkingham.com/2014/05/20/historical-photogrammetry-reconstruction-of-birds-paluxy-river-dinosaur-chase-sequence/",
         "https://www.amnh.org/content/download/49379/751532/file/dinoactivity_speed.pdf#page=2"
       ]
+    },
+    {
+      "id": "rosa-tinta",
+      "title": "Dua Spidol Sama Hitam, Bisakah Air Membongkar Rahasianya?",
+      "music": "sains",
+      "intro": "Di meja ada dua spidol hitam dan secarik kertas bertuliskan kata rahasia. Temanmu menulisnya memakai salah satu spidol tadi. Kamu boleh memeriksa tulisan itu sepuasnya, tapi kedua garis hitamnya terlihat sama persis. Lalu temanmu menawarkan satu petunjuk. Dia bersedia membuat satu titik kecil dengan spidol yang sama di selembar kertas penyaring kopi. Apa gunanya satu titik kalau satu kata saja belum cukup? Siapkan sedikit air. Kita akan meminta warna yang bersembunyi di dalam titik itu untuk berbaris sendiri. Di akhir permainan, ada satu kemungkinan yang sering luput dari perhatian. Kamu bisa melakukan seluruh percobaan dengan benar dan tetap harus menjawab, aku belum tahu.",
+      "items": [
+        {
+          "id": "rosa-tinta-1",
+          "title": "Dua hitam di bawah lampu",
+          "queries": [
+            "black felt tip markers drawing swatches",
+            "black ink on white paper macro",
+            "colored transparent plastic sheets overlapping",
+            "washable markers stationery"
+          ],
+          "script": "Coba buat dua kotak kecil berdampingan di kertas putih biasa. Warnai masing-masing dengan spidol hitam yang berbeda. Tunggu sampai kering, lalu lihat di dekat jendela. Kadang salah satunya tampak sedikit kebiruan. Kadang keduanya sama pekatnya. Kalau kamu diminta memilih spidol untuk menebalkan garis gambar, barangkali keduanya sama bagus. Tapi sekarang pertanyaannya berbeda. Apakah bahan yang menghasilkan kesan hitam itu juga sama?\n\nCahaya yang mengenai kertas putih dipantulkan kembali ke mata kita. Ketika ada lapisan tinta di atasnya, sebagian cahaya diserap dalam perjalanan itu. Campuran beberapa pewarna bisa menyerap banyak cahaya di berbagai bagian spektrum yang terlihat. Hasilnya tampak gelap sekali, meskipun masing-masing pewarna punya warna yang mudah kita kenali saat berdiri sendiri.\n\nBayangkan kamu melihat setumpuk plastik warna transparan di depan lampu. Satu lembar masih meneruskan cukup banyak cahaya. Tambahkan lembar dengan warna berbeda, dan cahaya yang berhasil melewati keduanya bisa jauh lebih sedikit. Sekarang pisahkan lagi lembarannya. Baru kelihatan warna apa saja yang tadi bertumpuk.\n\nUntuk tinta, kita perlu cara lain untuk memisahkan bahan yang telanjur bercampur. Pilih dua spidol gambar berbahan dasar air yang mudah dicuci. Kalau bisa, ambil dari dua merek berbeda. Simpan spidol permanen di laci. Kita ingin memakai air biasa sepanjang permainan, dan tinta yang sukar larut dalam air bisa membuat semua peserta lomba tetap berdiri di garis awal."
+        },
+        {
+          "id": "rosa-tinta-2",
+          "title": "Satu kertas untuk tiga peserta",
+          "queries": [
+            "white coffee filter paper strip",
+            "pencil baseline chromatography paper",
+            "black marker ink spots on paper",
+            "blind test markers A B"
+          ],
+          "script": "Ambil kertas penyaring kopi putih yang bersih. Pilih bagian yang rata, jauh dari sambungan yang tebal. Kita perlu selembar persegi panjang yang cukup lebar untuk tiga titik dengan jarak kira kira dua sentimeter di antara titik yang bersebelahan. Pastikan lembaran itu bisa masuk ke gelas bening tanpa terlipat di bagian samping.\n\nDengan pensil, gambar garis tipis melintang sekitar dua sentimeter dari tepi bawah. Di dekat tepi atas, tulis huruf A di kiri, tanda tanya di tengah dan huruf B di kanan. Kenapa sampai labelnya pun pakai pensil? Bayangkan kalau kamu menulis nama peserta dengan tinta yang ikut berjalan saat basah. Tiba tiba ada peserta tambahan yang tak pernah mendaftar.\n\nSentuhkan ujung spidol pertama sebentar saja pada garis di bawah huruf A. Lakukan hal yang sama dengan spidol kedua di bawah huruf B. Sekarang berpalinglah dan minta temanmu membuat titik rahasia di tengah. Sepakati dulu bahwa dia hanya boleh memakai salah satu dari dua spidol tadi. Minta dia mencatat jawabannya di kertas lain dan melipatnya.\n\nBiarkan ketiga titik mengering. Sambil menunggu, periksa ukurannya. Kalau satu titik sudah melebar hingga hampir menyentuh tetangganya, lebih mudah mengulang sekarang. Nanti kita perlu mengikuti warna dari masing-masing titik sampai cukup jauh ke atas. Begitu dua jalur bertemu, menentukan asal sebuah bercak bisa lebih sulit daripada menebak spidol sejak awal."
+        },
+        {
+          "id": "rosa-tinta-3",
+          "title": "Air naik tanpa pompa",
+          "queries": [
+            "paper chromatography water glass",
+            "capillary action paper towel water",
+            "water wicking through paper fibers",
+            "ink chromatography time lapse"
+          ],
+          "script": "Tuang air bersih ke dasar gelas setinggi kira kira setengah sentimeter. Selipkan kertas ke dalam gelas dan lipat ujung atasnya pada bibir gelas agar posisinya tetap. Lihat dari samping. Ujung bawah kertas harus menyentuh air sepanjang lebarnya. Ketiga titik harus masih berada di atas permukaan air. Kalau titiknya langsung terendam, sebagian tinta bisa lepas ke dalam gelas dan kesempatan membandingkan ketiga jalur ikut hanyut.\n\nPerhatikan batas antara kertas basah dan kertas kering. Mula-mula batas itu bergerak cukup cepat. Cobalah mengikuti gerakannya dengan ujung jari dari luar gelas. Padahal permukaan air di dalam gelas tetap jauh di bawah jari.\n\nDi antara serat kertas ada banyak celah sempit yang saling terhubung. Air membasahi permukaan serat. Tarikan antara air dan serat, bersama tarikan antarmolekul air, membantu cairan merambat lewat celah tadi. Gejala ini disebut kapilaritas. Kamu pernah memanfaatkannya kalau menyentuhkan ujung tisu ke tetesan air di meja dan melihat bagian basah merambat menuju tanganmu.\n\nBegitu batas basah mencapai garis pensil, perhatikan sebentar bagian bawah setiap titik. Adakah warna tipis yang mulai muncul lebih dulu di pinggirnya? Kalau kamu merekam dengan ponsel, jaga posisi kamera tetap. Nanti saat rekaman dipercepat, kamu bisa melihat kapan satu noda mulai terpisah menjadi beberapa bagian. Perubahan kecil itu sering terlewat kalau kita hanya membandingkan foto awal dengan hasil akhir."
+        },
+        {
+          "id": "rosa-tinta-4",
+          "title": "Mengapa ada warna yang tertinggal",
+          "queries": [
+            "black ink separating into colors",
+            "water soluble dyes chromatography",
+            "people walking market stalls",
+            "purple dye on filter paper"
+          ],
+          "script": "Sekarang bayangkan jalur tengah memperlihatkan warna biru dekat garis pensil dan warna kuning jauh di atasnya. Air yang melewati keduanya sama. Kertasnya pun sama. Kenapa jarak tempuhnya berbeda?\n\nSaat air mencapai titik tinta, pewarna yang bisa larut mulai terbawa bersama aliran air. Sepanjang perjalanan, molekul pewarna juga berinteraksi dengan lingkungan di sekitar serat kertas. Ada yang lebih sering berada dalam air yang bergerak. Ada pula yang cenderung tinggal lebih lama di bagian yang diam. Selama cairan terus merambat, perbedaan kecil yang terjadi berulang kali itu menghasilkan jarak yang akhirnya terlihat oleh mata.\n\nCoba bayangkan dua orang menyusuri pasar dari pintu masuk yang sama. Keduanya berjalan sama cepat ketika sedang melangkah. Orang pertama sering berhenti untuk melihat dagangan. Orang kedua hanya berhenti sekali. Sepuluh menit kemudian mereka bisa berada di lorong berbeda meskipun tak ada yang berlari.\n\nCara memisahkan campuran seperti ini disebut kromatografi kertas. Air berperan sebagai pelarut yang bergerak. Pilihan pelarut dan jenis kertas ikut menentukan hasilnya. Jadi, jangan buru-buru membuat aturan bahwa kuning selalu paling cepat atau biru pasti tertinggal. Itu baru contoh dari satu kemungkinan susunan warna.\n\nAda juga spidol hitam yang meninggalkan noda gelap di bawah sambil mengirim semburat ungu ke atas. Catat keduanya. Noda yang tertinggal tetap bagian dari pola yang nanti kita cocokkan dengan dua spidol pembanding."
+        },
+        {
+          "id": "rosa-tinta-5",
+          "title": "Penggaris dan jejak yang menghilang",
+          "queries": [
+            "mark solvent front pencil chromatography",
+            "ruler measuring chromatography spots",
+            "blue dye spot paper strip",
+            "chromatography distance diagram"
+          ],
+          "script": "Saat batas basah tinggal sedikit lagi mencapai lipatan atas, angkat kertas. Segera tandai dengan pensil posisi terjauh yang dicapai air pada setiap jalur. Taruh kertas mendatar di atas alas bersih dan biarkan kering. Kalau tadi kamu sempat memotret sebelum mengangkat kertas, bandingkan foto itu dengan lembaran yang sudah kering. Garis batas air yang tadinya begitu jelas sekarang mungkin sulit sekali ditemukan. Itu sebabnya kita memberi tanda saat masih basah.\n\nAmbil penggaris dan ukur dari garis awal ke tanda batas air di jalur kiri. Misalnya jaraknya delapan sentimeter. Lalu ukur dari garis awal yang sama ke tengah bercak biru. Misalnya empat sentimeter. Dengan membagi empat dengan delapan, kita mendapat angka nol koma lima. Artinya, pusat bercak biru menempuh setengah jarak yang dicapai air.\n\nSekarang coba pada kertas lain dengan bahan dan kondisi yang sama, tetapi percobaan dihentikan lebih awal. Air baru menempuh enam sentimeter dan pusat bercak biru ada di angka tiga. Kalau hanya melihat jarak, tiga dan empat sentimeter tampak berbeda. Begitu dibandingkan dengan perjalanan air, keduanya menunjukkan proporsi yang sama.\n\nKalau ada dua bercak yang cukup jelas di satu jalur, hitung perbandingannya secara terpisah. Keduanya memakai jarak tempuh air yang sama sebagai pembagi. Kamu sekarang punya dua angka untuk dicocokkan dengan jalur di sebelahnya. Kalau bercaknya melebar dan kamu ragu di mana titik tengahnya, tulis saja perkiraan. Jangan sampai garis penggaris yang rapi membuat kita merasa bisa mengukur sebuah awan biru sampai pecahan milimeter."
+        },
+        {
+          "id": "rosa-tinta-6",
+          "title": "Tiga cara membaca jawaban",
+          "queries": [
+            "paper chromatography three ink samples",
+            "pink and blue separated ink bands",
+            "student sketching chromatogram",
+            "overloaded ink spot paper chromatography"
+          ],
+          "script": "Letakkan hasil percobaan di meja dengan tanda tanya tepat di hadapanmu. Tutup jalur kanan sebentar dengan selembar kertas putih. Bandingkan jalur tengah dengan jalur kiri dari bawah ke atas. Lihat warna yang tersisa dekat garis, urutan pita warna, lalu posisi pusat setiap pita. Setelah itu, geser penutup dan lakukan perbandingan yang sama dengan jalur kanan.\n\nCoba juga gambar hasilnya di buku catatan. Buat tiga kolom kecil dan beri tanda di tempat setiap warna muncul. Minta temanmu membuat gambar sendiri tanpa melihat catatanmu. Kalau kamu melihat dua pita di tempat dia hanya melihat satu, kembali ke kertas asli. Lihat di bawah cahaya yang sama dengan latar putih. Tandai bagian yang masih kalian ragukan sebelum menyebut nama spidol pilihan masing-masing.\n\nAda tiga kemungkinan menarik. Pertama, jalur tengah dan kiri sama-sama punya pita merah muda yang jelas di antara dua pita biru. Di kanan, warna merah muda itu sama sekali tak terlihat dan susunan birunya juga berbeda. Kalau hasil ini berulang, kamu punya alasan bagus untuk memilih spidol A dalam permainan kita.\n\nKemungkinan kedua, ketiganya menghasilkan pola yang sukar dibedakan. Temanmu mulai senyum karena merasa sudah menang. Tunggu dulu. Kalau dua spidol pembanding saja belum bisa dibedakan dengan cara ini, memang tak ada dasar yang cukup untuk memilih salah satunya. Dua bahan berbeda pun bisa menempuh jarak yang serupa dan tampak sebagai satu bercak.\n\nKemungkinan ketiga, jalur tengah terlihat berbeda dari kedua pembanding. Sebelum menuduh temanmu menyelundupkan spidol ketiga, lihat ukuran titik awal di foto. Bisa jadi titik tengah begitu tipis hingga salah satu pita warnanya nyaris tak terlihat. Atau justru terlalu tebal sehingga beberapa pita melebur menjadi satu sapuan gelap."
+        },
+        {
+          "id": "rosa-tinta-7",
+          "title": "Uji ulang dengan posisi yang ditukar",
+          "queries": [
+            "repeat chromatography paper experiment",
+            "marker samples A B reversed",
+            "compare paper chromatograms side by side",
+            "unfolding secret note"
+          ],
+          "script": "Buat lembar kedua dari penyaring kopi yang sama. Kali ini letakkan spidol B di kiri dan A di kanan. Mintalah temanmu memakai spidol rahasia yang tadi untuk titik tengah. Pakai gelas bersih dengan air baru dan usahakan ukuran ketiga titik serupa. Sebelum kertas masuk, tulis prediksimu. Kalau tadi kamu memilih A, pola di tengah seharusnya sekarang mengikuti pola di kanan.\n\nPertukaran posisi ini berguna kalau salah satu sisi kertas tadi menempel ke dinding gelas atau terendam lebih dalam. Jika jalur di kiri selalu terlihat aneh, bahkan setelah spidolnya ditukar, periksa posisi kertas. Kalau ciri khasnya berpindah bersama spidol, tebakanmu mendapat dukungan tambahan.\n\nSekarang buka catatan yang dilipat tadi. Cocokkan jawabannya dengan prediksimu. Kalau tebakanmu tepat, coba jelaskan kepada temanmu satu ciri yang paling membantu. Misalnya, hanya tinta dari spidol A yang menghasilkan pita ungu dekat batas air pada kedua percobaan. Dengan begitu dia bisa memeriksa sendiri alasan di balik jawabanmu.\n\nAda satu hal yang membuat permainan ini jauh lebih mudah daripada memeriksa tulisan pada surat lama. Kita tahu sejak awal hanya ada dua calon spidol. Kita juga bisa meminta titik baru tanpa merusak tulisan aslinya. Untuk surat yang ingin kamu simpan, biarkan tintanya tetap di tempatnya. Pakai saja dua spidol di meja. Sekarang giliran kamu memilih spidol rahasia, dan giliran temanmu membuktikan seberapa banyak yang bisa diceritakan oleh satu titik hitam."
+        }
+      ],
+      "title_variants": [
+        {
+          "title": "Dua Spidol Sama Hitam, Bisakah Air Membongkar Rahasianya?",
+          "thumb": "SPIDOL MANA?",
+          "shape": "plain"
+        }
+      ],
+      "sources": [
+        "https://www.exploratorium.edu/snacks/separation-anxiety",
+        "https://www2.chem.wisc.edu/deptfiles/genchem/lab/labdocs/modules/paprchrom/paprchrominterp.htm",
+        "https://edu.rsc.org/download?ac=13852#page=4",
+        "https://www.acs.org/content/dam/acsorg/education/outreach/kidszone/kids-zone-investigate-with-chromatography.pdf#page=1"
+      ]
     }
   ]
 }
