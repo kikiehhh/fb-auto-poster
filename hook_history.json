@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "rosa-woodpecker",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan meneliti bagaimana ekor burung pelatuk berfungsi sebagai penopang tubuh saat memanjat.",
-      "screen": "EKOR PELATUK\nPENOPANG TUBUH",
-      "source": "llm",
-      "at": "2026-12-27T01:54:29+00:00"
-    },
-    {
-      "id": "ocean-hiu-paus",
-      "style": "question",
-      "spoken": "Tahukah kamu, hiu paus adalah ikan terbesar di laut… tetapi ia makan dengan menyaring plankton?",
-      "screen": "Tahukah kamu, hiu paus\nikan terbesar di laut",
-      "source": "fallback",
-      "at": "2026-12-27T17:30:16+00:00"
-    },
-    {
       "id": "ocean-hiu-paus",
       "style": "nggak_tahu",
       "spoken": "Kamu pasti nggak tahu kalau ikan terbesar di dunia ini makanannya cuma plankton kecil.",
@@ -191,6 +175,22 @@
       "screen": "BEDA BELALAI GAJAH ASIA\n& AFRIKA",
       "source": "llm",
       "at": "2027-01-01T03:13:59+00:00"
+    },
+    {
+      "id": "rosa-oxbow",
+      "style": "ilmuwan",
+      "spoken": "Sungai bisa memotong jalurnya sendiri dan meninggalkan danau berbentuk tapal kuda di daratan.",
+      "screen": "BAGAIMANA SUNGAI BISA\nMENJADI DANAU TAPAL KUDA?",
+      "source": "llm",
+      "at": "2027-01-01T08:21:40+00:00"
+    },
+    {
+      "id": "rosa-redpanda",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kalau panda merah punya ibu jari tambahan di pergelangan tangannya.",
+      "screen": "PANDA MERAH\nPUNYA IBU JARI?",
+      "source": "llm",
+      "at": "2027-01-01T08:22:11+00:00"
     }
   ]
 }

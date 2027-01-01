@@ -4461,5 +4461,58 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 81457,
+    "clip_ids": [
+      81457,
+      85698,
+      90290,
+      130413,
+      216852,
+      226015,
+      206623,
+      56249,
+      272562,
+      2797,
+      43238,
+      137015
+    ],
+    "n_clips": 12,
+    "theme": "nature",
+    "query": "red panda eating bamboo,red panda paw gripping bamboo,red panda bamboo closeup,red panda feeding,red panda eating bamboo,red panda paw gripping bamboo,red panda bamboo closeup,red panda feeding,red panda eating bamboo,red panda paw gripping bamboo,red panda bamboo closeup,red panda feeding,red panda eating bamboo,red panda paw gripping bamboo,red panda bamboo closeup,red panda feeding",
+    "fact_id": "rosa-redpanda",
+    "hook": "Kamu pasti nggak tahu kalau panda merah punya ibu jari tambahan di pergelangan tangannya.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Kamu baru tahu fakta ini? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-04-jejak-hutan.mp3",
+    "vo_duration": 46.38,
+    "timestamp": "2027-01-01T16:31:11+08:00",
+    "caption": "Kamu pasti nggak tahu kalau panda merah punya ibu jari tambahan di pergelangan tangannya.\n\nFollow, like, dan komen. Kamu baru tahu fakta ini? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AFjpeg8Jiu38F4WgOYoVonz\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AFjpeg8Jiu38F4WgOYoVonz\"}}",
+    "youtube": {
+      "ok": false,
+      "kind": "guard",
+      "error": "Guard: batas harian rosa: 2 short / 2 total hari ini (maks 2/3)"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7725753872056174612",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]
