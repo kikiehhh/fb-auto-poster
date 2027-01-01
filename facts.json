@@ -1120,6 +1120,35 @@
       "sources": [
         "https://postalmuseum.si.edu/object/nmah_860486"
       ]
+    },
+    {
+      "id": "rosa-penny",
+      "hook": "Kalau ketemu koin satu sen Amerika tahun dua ribu tujuh belas, coba cari huruf kecil di bawah angka tahunnya.",
+      "script": "Ada huruf P di sana? Coba tebak, itu singkatan dari apa? Kalau jawabanmu penny, nama koinnya, tebakanmu meleset sedikit. [[Huruf itu menunjukkan tempat koin dicetak, yaitu Philadelphia.]] Yang unik, tempat itu sudah lama membuat koin satu sen tanpa membubuhkan huruf P. Lalu kenapa hurufnya muncul pada tahun itu? Percetakan uang logam Amerika sedang merayakan dua ratus dua puluh lima tahun sejak berdiri. Jadi, kalau kamu membandingkan koleksi koin, perhatikan juga huruf mungil di dekat tahun. Di situ ada petunjuk asalnya.",
+      "queries": [
+        "2017 P Lincoln penny obverse",
+        "2017 penny mint mark macro",
+        "Philadelphia United States Mint building",
+        "Lincoln cents different years collection"
+      ],
+      "sources": [
+        "https://www.usmint.gov/content/usmint/us/en/about/tours-and-locations/philadelphia.html",
+        "https://kids.usmint.gov/coins-life/parts-of-a-coin"
+      ],
+      "segments": [
+        [
+          "2017 P Lincoln penny obverse"
+        ],
+        [
+          "2017 penny mint mark macro"
+        ],
+        [
+          "Philadelphia United States Mint building"
+        ],
+        [
+          "Lincoln cents different years collection"
+        ]
+      ]
     }
   ],
   "nature": [
@@ -3870,6 +3899,62 @@
         ],
         [
           "bike shop comparing bicycle tires"
+        ]
+      ]
+    },
+    {
+      "id": "rosa-tabchrome",
+      "hook": "Niatnya menutup tab iklan, malah halaman resep yang hilang. Masih ingat nama situsnya? Kalau lupa, coba tiga tombol ini.",
+      "script": "Di Google Chrome pada komputer Windows, tahan tombol kontrol dan shift, lalu tekan huruf T. Tab yang baru saja kamu tutup akan terbuka lagi. Ternyata yang muncul malah halaman lain? [[Ulangi kombinasi tadi untuk membuka kembali tab yang kamu tutup sebelumnya.]] Coba latihan di jendela biasa dengan dua halaman yang gampang dikenali. Tutup halaman resep, lalu tutup halaman cuaca. Sekali tekan, cuaca kembali. Tekan lagi, resepnya muncul. Kalau cuma menekan kontrol dan T tanpa shift, yang terbuka justru tab baru yang kosong.",
+      "queries": [
+        "Google Chrome Windows multiple tabs",
+        "closing browser tab mouse pointer",
+        "computer keyboard Ctrl Shift T",
+        "Chrome restored browser tabs"
+      ],
+      "segments": [
+        [
+          "Google Chrome Windows multiple tabs"
+        ],
+        [
+          "closing browser tab mouse pointer"
+        ],
+        [
+          "computer keyboard Ctrl Shift T"
+        ],
+        [
+          "Chrome restored browser tabs"
+        ]
+      ],
+      "sources": [
+        "https://support.google.com/chrome/answer/157179?hl=en"
+      ]
+    },
+    {
+      "id": "rosa-remot",
+      "hook": "Tombol remot televisi sudah ditekan berkali-kali, tapi layarnya tetap gelap. Coba pinjam remot lain dulu untuk menguji kamera ponselmu.",
+      "script": "Cari remot inframerah yang kamu tahu masih berfungsi. Arahkan ujungnya ke kamera ponsel dan tekan tombol daya sambil melihat layar ponsel. Ada kedipan cahaya? Bagus. Sekarang coba remot yang bermasalah dengan kamera dan jarak yang sama. [[Kalau kedipan muncul juga, setidaknya kamu tahu remot itu masih memancarkan sinyal.]] Belum tentu televisinya menerima perintah yang tepat. Kalau remot pertama saja tak terlihat berkedip, jangan buru-buru beli baterai. Sebagian kamera ponsel punya penyaring inframerah. Bisa jadi justru kameranya yang tak bisa melihat sinyal itu.",
+      "queries": [
+        "TV remote control power button",
+        "infrared remote pointed at smartphone camera",
+        "remote infrared LED flashing phone screen",
+        "two television remote controls comparison"
+      ],
+      "sources": [
+        "https://www.sony.com/electronics/support/accessories-personal-computer-accessories/sdm-x95k/articles/00025283?category=accessories-personal-computer-accessories&model=SDM-X95K"
+      ],
+      "segments": [
+        [
+          "TV remote control power button"
+        ],
+        [
+          "infrared remote pointed at smartphone camera"
+        ],
+        [
+          "remote infrared LED flashing phone screen"
+        ],
+        [
+          "two television remote controls comparison"
         ]
       ]
     }
