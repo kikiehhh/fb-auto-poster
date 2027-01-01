@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T01:51:32Z",
+ "generated": "2027-01-01T01:59:46Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,16 +8,36 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 68,
+   "subs": 69,
    "subs_hidden": false,
-   "views": 67593,
-   "videos": 100,
+   "views": 69620,
+   "videos": 102,
    "recent": [
+    {
+     "id": "Kj21Ojhpbgw",
+     "title": "Kok bisa ya layar pembaca buku tetap ada gambarnya padahal baterainya sudah habis? #Shorts",
+     "published": "2026-12-31T19:09:58Z",
+     "views": 17,
+     "likes": 0,
+     "comments": 0,
+     "dur": 43,
+     "privacy": "public"
+    },
+    {
+     "id": "VFsFg0OSLyM",
+     "title": "Kenapa selembar kertas tetap bisa ditarik dengan mudah dari sela pintu kulkas? #Shorts",
+     "published": "2026-12-31T03:10:58Z",
+     "views": 910,
+     "likes": 6,
+     "comments": 0,
+     "dur": 46,
+     "privacy": "public"
+    },
     {
      "id": "qVGq-LJxIGM",
      "title": "Kenapa angka di meteran air tetap berubah padahal semua keran sudah ditutup? #Shorts",
      "published": "2026-12-30T20:53:29Z",
-     "views": 726,
+     "views": 974,
      "likes": 8,
      "comments": 0,
      "dur": 46,
@@ -37,8 +57,8 @@
      "id": "7G6HohsPAwc",
      "title": "Supaya judul tabel Excel tidak hilang saat digeser, kita cukup mengunci sel kuncinya. #Shorts",
      "published": "2026-12-29T21:20:47Z",
-     "views": 261,
-     "likes": 3,
+     "views": 310,
+     "likes": 4,
      "comments": 0,
      "dur": 49,
      "privacy": "public"
@@ -47,7 +67,7 @@
      "id": "FyhotwJ4v70",
      "title": "Bagaimana buah berduri kecil bisa menginspirasi terciptanya perekat sepatu yang sangat kuat? #Shorts",
      "published": "2026-12-29T13:08:37Z",
-     "views": 397,
+     "views": 446,
      "likes": 1,
      "comments": 0,
      "dur": 50,
@@ -112,29 +132,9 @@
      "comments": 0,
      "dur": 829,
      "privacy": "public"
-    },
-    {
-     "id": "4L8gvJpSsDs",
-     "title": "Kenapa langit jadi merah dan kuning saat matahari terbenam padahal aslinya putih? #Shorts",
-     "published": "2026-12-26T02:46:08Z",
-     "views": 1037,
-     "likes": 11,
-     "comments": 0,
-     "dur": 42,
-     "privacy": "public"
-    },
-    {
-     "id": "QwGH1oz9ZB0",
-     "title": "Ilmuwan membuktikan ekor komet selalu menjauhi Matahari, bukan mengikutinya dari belakang. #Shorts",
-     "published": "2026-12-25T18:03:47Z",
-     "views": 597,
-     "likes": 9,
-     "comments": 0,
-     "dur": 47,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 238.0,
+   "hours_365_est": 236.4,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -170,17 +170,17 @@
    "handle": "@pararelstory",
    "token_channel": "UCsYXONkxl1DxkmvkLUdhmnA",
    "match": true,
-   "subs": 59,
+   "subs": 60,
    "subs_hidden": false,
-   "views": 42231,
+   "views": 43050,
    "videos": 62,
    "recent": [
     {
      "id": "3NUFdIPZ3NE",
      "title": "Suster Ngadu ke Dokter! | Kisah Nicol Eps. 8 #Shorts",
      "published": "2026-12-30T23:22:48Z",
-     "views": 188,
-     "likes": 2,
+     "views": 1144,
+     "likes": 16,
      "comments": 0,
      "dur": 52,
      "privacy": "public"
@@ -189,7 +189,7 @@
      "id": "-6a-He9FJ7Y",
      "title": "Salah Pintu, Malah Dikejar Dokter! | Kisah Nicol Eps. 8",
      "published": "2026-12-30T23:21:53Z",
-     "views": 0,
+     "views": 1,
      "likes": 0,
      "comments": 0,
      "dur": 572,
@@ -199,7 +199,7 @@
      "id": "1d9v-p_ukEA",
      "title": "Tiga Hantu Menjaga Udin! | Bayu Vlog Eps. 23",
      "published": "2026-12-29T00:51:48Z",
-     "views": 43,
+     "views": 79,
      "likes": 2,
      "comments": 0,
      "dur": 450,
@@ -209,7 +209,7 @@
      "id": "hPCvLq0JHWA",
      "title": "Bayu 23 — Coming Soon! | Pararel Story #Shorts",
      "published": "2026-12-28T21:51:54Z",
-     "views": 878,
+     "views": 887,
      "likes": 6,
      "comments": 0,
      "dur": 30,
@@ -229,7 +229,7 @@
      "id": "gGCIhEMTLMM",
      "title": "Hantu Kos Ternyata Pak Karto! | Bayu Vlog Eps. 2 #Shorts",
      "published": "2026-12-24T06:56:44Z",
-     "views": 1372,
+     "views": 1374,
      "likes": 12,
      "comments": 0,
      "dur": 34,
@@ -239,7 +239,7 @@
      "id": "abHiV7l3p2M",
      "title": "Paket COD 4,7 Juta?! Kardusnya Gerak! | Bayu Vlog Eps. 1 #Shorts",
      "published": "2026-12-24T06:56:20Z",
-     "views": 1311,
+     "views": 1315,
      "likes": 10,
      "comments": 0,
      "dur": 37,
@@ -269,7 +269,7 @@
      "id": "FNxWpHxusx0",
      "title": "Udin Hilang, Nicol Batalkan Order! | Kisah Nicol Eps. 5 #Shorts",
      "published": "2026-12-24T06:54:11Z",
-     "views": 1119,
+     "views": 1121,
      "likes": 12,
      "comments": 0,
      "dur": 35,
@@ -289,14 +289,14 @@
      "id": "WrRzhmtcuWk",
      "title": "Simpang Lorong Servis | Kisah Nicol Eps. 6",
      "published": "2026-12-24T06:08:37Z",
-     "views": 64,
+     "views": 65,
      "likes": 0,
      "comments": 0,
      "dur": 357,
      "privacy": "public"
     }
    ],
-   "hours_365_est": 258.7,
+   "hours_365_est": 268.6,
    "hours_source": "perkiraan"
   }
  }
