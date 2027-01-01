@@ -650,6 +650,27 @@
       "video_id": "uCv4mhJMpOw",
       "url": "https://www.youtube.com/watch?v=uCv4mhJMpOw",
       "privacy": "public"
+    },
+    {
+      "theme": "ocean",
+      "topic_id": "rosa-whale",
+      "fact_ids": [
+        "rosa-whale-1",
+        "rosa-whale-2",
+        "rosa-whale-3",
+        "rosa-whale-4",
+        "rosa-whale-5",
+        "rosa-whale-6",
+        "rosa-whale-7"
+      ],
+      "title": "Satu Paus atau Tiga? Membaca Identitas dari Foto Ekor",
+      "duration_sec": 852.801,
+      "music": "rosa-bed-07-orbit-jauh.mp3",
+      "timestamp": "2027-01-02T02:03:46+08:00",
+      "date_wita": "2027-01-02",
+      "video_id": "GQK89OYLIPA",
+      "url": "https://www.youtube.com/watch?v=GQK89OYLIPA",
+      "privacy": "public"
     }
   ]
 }
