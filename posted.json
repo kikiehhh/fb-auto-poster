@@ -4514,5 +4514,63 @@
       "kind": "upload",
       "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
     }
+  },
+  {
+    "id": 49459,
+    "clip_ids": [
+      49459,
+      80024,
+      49458,
+      115000,
+      108679,
+      81451,
+      107290,
+      80271,
+      114157,
+      94458,
+      173365,
+      109017,
+      109018
+    ],
+    "n_clips": 13,
+    "theme": "nature",
+    "query": "gray flamingo chick,flamingo chick with parent,flamingo filter feeding beak,pink flamingo flock,gray flamingo chick,flamingo chick with parent,flamingo filter feeding beak,pink flamingo flock,gray flamingo chick,flamingo chick with parent,flamingo filter feeding beak,pink flamingo flock,gray flamingo chick,flamingo chick with parent,flamingo filter feeding beak,pink flamingo flock",
+    "fact_id": "rosa-flamingo",
+    "hook": "Kamu pasti nggak tahu kenapa anak burung flamingo yang baru menetas berwarna abu-abu.",
+    "hook_style": "nggak_tahu",
+    "comment_prompt": "Pernah lihat langsung anak flamingo belum? Tulis di komentar!",
+    "voice": "gemini:Charon",
+    "music": "rosa-bed-02-kaca-pembesar.mp3",
+    "vo_duration": 46.92,
+    "timestamp": "2027-01-02T05:29:17+08:00",
+    "caption": "Kamu pasti nggak tahu kenapa anak burung flamingo yang baru menetas berwarna abu-abu.\n\nFollow, like, dan komen. Pernah lihat langsung anak flamingo belum? Tulis di komentar!\n\n#RahasiaDunia #Alam #Hewan #Nature\n\nVideo: Pixabay\nMusik: FreePD (CC0)",
+    "story": {
+      "ok": false,
+      "error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A2oGHymXFgSa45t5MeEf6TI\"}}"
+    },
+    "facebook_attempted": true,
+    "facebook_error": "curl failed (exit 22): {\"error\":{\"message\":\"Any of the pages_read_engagement, pages_manage_metadata,\\n        pages_read_user_content, pages_manage_ads, pages_show_list or\\n        pages_messaging permission(s) must be granted before impersonating a\\n        user's page.\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"A2oGHymXFgSa45t5MeEf6TI\"}}",
+    "youtube": {
+      "ok": true,
+      "video_id": "pbJAyKaLrKw",
+      "url": "https://www.youtube.com/shorts/pbJAyKaLrKw",
+      "privacy_status": "public",
+      "requested_privacy": "public",
+      "locked_private": false,
+      "upload_status": "uploaded"
+    },
+    "tiktok": {
+      "ok": true,
+      "publish_id": "v_pub_file~v2-1.7725955093606008852",
+      "platform": "tiktok",
+      "privacy": "SELF_ONLY",
+      "status": "PROCESSING_UPLOAD",
+      "creator": "ishh"
+    },
+    "instagram": {
+      "ok": false,
+      "kind": "upload",
+      "error": "Gagal membuat container IG: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+    }
   }
 ]

@@ -1,22 +1,6 @@
 {
   "hooks": [
     {
-      "id": "ocean-hiu-paus",
-      "style": "nggak_tahu",
-      "spoken": "Kamu pasti nggak tahu kalau ikan terbesar di dunia ini makanannya cuma plankton kecil.",
-      "screen": "IKAN TERBESAR\nCUMA MAKAN PLANKTON",
-      "source": "llm",
-      "at": "2026-12-27T17:30:49+00:00"
-    },
-    {
-      "id": "rosa-pear",
-      "style": "ilmuwan",
-      "spoken": "Ilmuwan menemukan gas tak kasat mata ini bisa mempercepat buah pir matang.",
-      "screen": "GAS PEMATANG BUAH\nBISA DIKURUNG?",
-      "source": "llm",
-      "at": "2026-12-27T18:51:13+00:00"
-    },
-    {
       "id": "rosa-issdawn",
       "style": "number",
       "spoken": "Angkanya bikin merinding: Coba ubah dua puluh empat jam menjadi seribu empat ratus empat puluh menit.",
@@ -191,6 +175,22 @@
       "screen": "PANDA MERAH\nPUNYA IBU JARI?",
       "source": "llm",
       "at": "2027-01-01T08:22:11+00:00"
+    },
+    {
+      "id": "rosa-wombat",
+      "style": "question",
+      "spoken": "Kenapa ya kotoran wombat bisa berbentuk kubus seperti dadu?",
+      "screen": "KOTORAN WOMBAT\nBERBENTUK DADU?",
+      "source": "llm",
+      "at": "2027-01-01T21:18:43+00:00"
+    },
+    {
+      "id": "rosa-flamingo",
+      "style": "nggak_tahu",
+      "spoken": "Kamu pasti nggak tahu kenapa anak burung flamingo yang baru menetas berwarna abu-abu.",
+      "screen": "KENAPA ANAK FLAMINGO\nWARNANYA ABU-ABU?",
+      "source": "llm",
+      "at": "2027-01-01T21:19:47+00:00"
     }
   ]
 }
