@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T01:59:46Z",
+ "generated": "2027-01-02T02:08:15Z",
  "channels": {
   "rosa": {
    "id": "UCKw7gffrMga3jMh8Z4GVZvg",
@@ -8,16 +8,46 @@
    "handle": "@rahasiaduniaxyz",
    "token_channel": "UCKw7gffrMga3jMh8Z4GVZvg",
    "match": true,
-   "subs": 69,
+   "subs": 73,
    "subs_hidden": false,
-   "views": 69620,
-   "videos": 102,
+   "views": 71028,
+   "videos": 105,
    "recent": [
+    {
+     "id": "pbJAyKaLrKw",
+     "title": "Kamu pasti nggak tahu kenapa anak burung flamingo yang baru menetas berwarna abu-abu. #Shorts",
+     "published": "2027-01-01T21:32:15Z",
+     "views": 1136,
+     "likes": 16,
+     "comments": 0,
+     "dur": 48,
+     "privacy": "public"
+    },
+    {
+     "id": "GQK89OYLIPA",
+     "title": "Satu Paus atau Tiga? Membaca Identitas dari Foto Ekor",
+     "published": "2027-01-01T18:04:28Z",
+     "views": 3,
+     "likes": 0,
+     "comments": 0,
+     "dur": 853,
+     "privacy": "public"
+    },
+    {
+     "id": "bNjnCFDwwL4",
+     "title": "Kamu pasti nggak tahu cara bedain gajah Asia dan Afrika cuma dari ujung belalainya. #Shorts",
+     "published": "2027-01-01T03:24:24Z",
+     "views": 1260,
+     "likes": 9,
+     "comments": 1,
+     "dur": 45,
+     "privacy": "public"
+    },
     {
      "id": "Kj21Ojhpbgw",
      "title": "Kok bisa ya layar pembaca buku tetap ada gambarnya padahal baterainya sudah habis? #Shorts",
      "published": "2026-12-31T19:09:58Z",
-     "views": 17,
+     "views": 47,
      "likes": 0,
      "comments": 0,
      "dur": 43,
@@ -27,7 +57,7 @@
      "id": "VFsFg0OSLyM",
      "title": "Kenapa selembar kertas tetap bisa ditarik dengan mudah dari sela pintu kulkas? #Shorts",
      "published": "2026-12-31T03:10:58Z",
-     "views": 910,
+     "views": 983,
      "likes": 6,
      "comments": 0,
      "dur": 46,
@@ -37,7 +67,7 @@
      "id": "qVGq-LJxIGM",
      "title": "Kenapa angka di meteran air tetap berubah padahal semua keran sudah ditutup? #Shorts",
      "published": "2026-12-30T20:53:29Z",
-     "views": 974,
+     "views": 1032,
      "likes": 8,
      "comments": 0,
      "dur": 46,
@@ -87,7 +117,7 @@
      "id": "YOo6Jxsj_SQ",
      "title": "Angkanya bikin merinding: Coba ubah dua puluh empat jam menjadi seribu empat ratus empat pu… #Shorts",
      "published": "2026-12-28T02:31:23Z",
-     "views": 612,
+     "views": 613,
      "likes": 5,
      "comments": 0,
      "dur": 47,
@@ -102,39 +132,9 @@
      "comments": 2,
      "dur": 43,
      "privacy": "unlisted"
-    },
-    {
-     "id": "6Duyn2hAO1Y",
-     "title": "Ilmuwan meneliti bagaimana ekor burung pelatuk berfungsi sebagai penopang tubuh saat memanj… #Shorts",
-     "published": "2026-12-27T02:01:18Z",
-     "views": 1219,
-     "likes": 21,
-     "comments": 0,
-     "dur": 46,
-     "privacy": "public"
-    },
-    {
-     "id": "Nej936ojT3k",
-     "title": "Kamu pasti nggak tahu cara bedain anjing laut dan singa laut di daratan. #Shorts",
-     "published": "2026-12-26T17:07:13Z",
-     "views": 918,
-     "likes": 6,
-     "comments": 0,
-     "dur": 46,
-     "privacy": "public"
-    },
-    {
-     "id": "SBkr8RMIvxU",
-     "title": "Sungainya Sudah Hilang, Mengapa Jezero Disebut Bekas Danau?",
-     "published": "2026-12-26T16:23:29Z",
-     "views": 116,
-     "likes": 0,
-     "comments": 0,
-     "dur": 829,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 236.4,
+   "hours_365_est": 234.2,
    "hours_source": "perkiraan"
   },
   "kids": {
@@ -172,14 +172,34 @@
    "match": true,
    "subs": 60,
    "subs_hidden": false,
-   "views": 43050,
-   "videos": 62,
+   "views": 43652,
+   "videos": 63,
    "recent": [
+    {
+     "id": "4DF7iK5m7cw",
+     "title": "Dikejar Dokter, Pintu Keluar Terkunci! | Bayu Vlog Eps. 24",
+     "published": "2027-01-01T09:02:42Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "dur": 445,
+     "privacy": "public"
+    },
+    {
+     "id": "OGKIWqGrnNk",
+     "title": "Bayu 24 Short Hantu Capek Kerja",
+     "published": "2027-01-01T09:00:58Z",
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "dur": 32,
+     "privacy": "private"
+    },
     {
      "id": "3NUFdIPZ3NE",
      "title": "Suster Ngadu ke Dokter! | Kisah Nicol Eps. 8 #Shorts",
      "published": "2026-12-30T23:22:48Z",
-     "views": 1144,
+     "views": 1232,
      "likes": 16,
      "comments": 0,
      "dur": 52,
@@ -199,7 +219,7 @@
      "id": "1d9v-p_ukEA",
      "title": "Tiga Hantu Menjaga Udin! | Bayu Vlog Eps. 23",
      "published": "2026-12-29T00:51:48Z",
-     "views": 79,
+     "views": 97,
      "likes": 2,
      "comments": 0,
      "dur": 450,
@@ -209,7 +229,7 @@
      "id": "hPCvLq0JHWA",
      "title": "Bayu 23 — Coming Soon! | Pararel Story #Shorts",
      "published": "2026-12-28T21:51:54Z",
-     "views": 887,
+     "views": 889,
      "likes": 6,
      "comments": 0,
      "dur": 30,
@@ -249,7 +269,7 @@
      "id": "IsEa-vjm0lg",
      "title": "Dua Bunyi Misterius dari Kamar Jenazah! | Bayu Vlog Eps. 20 #Shorts",
      "published": "2026-12-24T06:55:28Z",
-     "views": 6,
+     "views": 8,
      "likes": 1,
      "comments": 0,
      "dur": 25,
@@ -274,29 +294,9 @@
      "comments": 0,
      "dur": 35,
      "privacy": "public"
-    },
-    {
-     "id": "JDaC33I1qE0",
-     "title": "Dikejar Pocong, Nicol Terpisah! | Kisah Nicol Eps. 6 #Shorts",
-     "published": "2026-12-24T06:12:54Z",
-     "views": 1192,
-     "likes": 10,
-     "comments": 0,
-     "dur": 38,
-     "privacy": "public"
-    },
-    {
-     "id": "WrRzhmtcuWk",
-     "title": "Simpang Lorong Servis | Kisah Nicol Eps. 6",
-     "published": "2026-12-24T06:08:37Z",
-     "views": 65,
-     "likes": 0,
-     "comments": 0,
-     "dur": 357,
-     "privacy": "public"
     }
    ],
-   "hours_365_est": 268.6,
+   "hours_365_est": 249.7,
    "hours_source": "perkiraan"
   }
  }
