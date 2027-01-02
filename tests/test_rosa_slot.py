@@ -163,6 +163,51 @@ class SlotTest(unittest.TestCase):
         self.assertIn("ROSA_RUN_CREATED_AT", wf)
         self.assertIn("steps.production.outputs.youtube_published_meta_failed", wf)
 
+    def test_jan1_morning_backup_crossed_into_evening(self):
+        with self.assertRaisesRegex(ValueError, "intended=2027-01-01-pagi.*created=2027-01-01-malam"):
+            rosa_slot.scheduled_anchor("13 1 * * *", "2027-01-01T08:21:05Z",
+                                       date("2027-01-01T16:21:38+08:00"))  # run 53112397054
+
+    def test_jan1_evening_backup_crossed_into_next_morning(self):
+        with self.assertRaisesRegex(ValueError, "intended=2027-01-01-malam.*created=2027-01-02-pagi"):
+            rosa_slot.scheduled_anchor("13 14 * * *", "2027-01-01T21:17:58Z",
+                                       date("2027-01-02T05:18:40+08:00"))  # run 53201082334
+
+    def test_jan2_real_morning_primary_legacy_flamingo_receipt(self):
+        # Run 53238612546 belongs to Jan 2 morning; historical receipt remains a duplicate guard.
+        now = date("2027-01-02T10:55:32+08:00")
+        anchor = rosa_slot.scheduled_anchor("43 22 * * *", "2027-01-02T02:54:52Z", now)
+        self.assertEqual(rosa_slot.slot_key(anchor), "2027-01-02-pagi")
+        env = namespace(Path("."))
+        env["SCHEDULE_ANCHOR"] = anchor
+        receipt = {"fact_id": "rosa-flamingo", "timestamp": "2027-01-02T05:29:17+08:00",
+                   "youtube": {"ok": True, "video_id": "pbJAyKaLrKw", "privacy_status": "public"},
+                   "facebook_error": "denied", "tiktok": {"ok": True, "privacy": "SELF_ONLY",
+                                                          "status": "PROCESSING_UPLOAD"}}
+        self.assertIs(env["current_slot_youtube"]([receipt]), receipt)
+        self.assertIs(env["current_slot_attempt"]([receipt]), receipt)
+
+    def test_january_crossed_backups_skip_before_platform_work(self):
+        fixtures = [
+            ("13 1 * * *", "2027-01-01T08:21:05Z", "2027-01-01T16:21:38+08:00"),
+            ("13 14 * * *", "2027-01-01T21:17:58Z", "2027-01-02T05:18:40+08:00"),
+        ]
+        for cron, created, actual in fixtures:
+            with self.subTest(cron=cron):
+                env = namespace(Path("."))
+                env.update(rosa_slot=rosa_slot, log=lambda *_: None,
+                           parse_args=lambda _: types.SimpleNamespace(test_local=False,
+                               dry_run=False, fill_queue=False, backfill=False),
+                           now_wita=lambda: date(actual))
+                lane = types.SimpleNamespace(configure_job=lambda *a, **k: None)
+                # Platform clients, token loaders and render functions are intentionally absent.
+                with patch.dict(sys.modules, {"rosa_gemini_lane": lane}), patch.dict(os.environ, {
+                        "GITHUB_EVENT_NAME": "schedule", "EVENT_SCHEDULE": cron,
+                        "ROSA_RUN_CREATED_AT": created}):
+                    with contextlib.redirect_stdout(io.StringIO()) as out:
+                        self.assertEqual(env["main"]([]), 0)
+                self.assertIn("SLOT_SKIP_REASON=stale_or_ambiguous_schedule", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
